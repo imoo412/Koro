@@ -845,6 +845,13 @@ body.focus-on .kbfab,body.cdrag .kbfab{display:none}
 #keyW .seg{display:flex}#keyW .seg button{flex:1}
 
 @media(hover:hover) and (pointer:fine){html,body,main,aside,dialog,.scr{scrollbar-width:thin;scrollbar-color:var(--soft) transparent}}
+@media(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not(#nTime),textarea,select{font-size:16px!important}}
+body:has(#set.open) .kbfab{opacity:0;visibility:hidden;pointer-events:none}
+.iosd{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+@media(max-width:600px){.iosd{padding:18px}}
+#set{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--bg);z-index:25;pointer-events:none}
+.subnav{top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>

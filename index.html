@@ -9,11 +9,13 @@
 <meta property="og:title" content="Kōro — focus et révisions pour la prépa">
 <meta property="og:description" content="Minuteur, fiches, épreuves blanches et un jardin qui pousse avec ton travail. Gratuit, sans pub.">
 <meta property="og:image" content="app/icon-512.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&display=swap">
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <style>
 :root{color-scheme:dark;--bg:#000;--bg2:#0a0a0b;--card:#0f0f10;--ink:#f4f4f5;--mid:#8d8d93;--line:rgba(255,255,255,.09);--fill:rgba(255,255,255,.06);--green:#f4f4f5;--green2:#bdbdc2;--gold:#f2c14e;
-  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--max:1160px}
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Geist","Segoe UI",system-ui,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;--max:1160px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1400px 800px at 50% -10%,rgba(255,255,255,.09),transparent 60%) no-repeat,var(--bg);color:var(--ink);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -185,8 +187,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 /* apparition */
 .rv{opacity:0;transform:translateY(28px)}
-.no-js .rv,.calm .rv{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important}.scroll-cue i{animation:none}}
+.no-js .rv,.still .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue i{animation:none}}
+@media(hover:hover) and (pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}}
 /* v4 : cours, agenda, tarifs */
 .pdfm{position:relative;height:440px}
 .pdfm .pg{position:absolute;inset:0 18% 0 0;background:#f6f6f4;border-radius:10px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);color:#111;transform:rotate(-2deg)}
@@ -424,7 +427,7 @@ const pick=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-s
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)};
 const ua=navigator.userAgent;if(/Macintosh/.test(ua)&&navigator.maxTouchPoints<2)pick('mac');else if(/Android|Windows/.test(ua))pick('other');
 
-if(!window.gsap||calm){document.body.classList.add('calm');
+if(!window.gsap){document.body.classList.add('still');
   document.getElementById('ringPg').style.strokeDashoffset=36;document.getElementById('b1').style.transform=document.getElementById('b2').style.transform='scaleX(1)';document.getElementById('b2').style.transform='scaleX(.62)';document.getElementById('apps').classList.add('on')}
 else{
   gsap.registerPlugin(ScrollTrigger);
@@ -452,8 +455,10 @@ else{
   // blocage : les apps s'éteignent
   ScrollTrigger.create({trigger:'#apps',start:'top 70%',onEnter:()=>document.getElementById('apps').classList.add('on'),onLeaveBack:()=>document.getElementById('apps').classList.remove('on')});
   // appareils : léger parallaxe
+  if(!calm){
   gsap.fromTo('#devices .ipad',{y:60},{y:0,ease:'none',scrollTrigger:{trigger:'#devices',start:'top bottom',end:'bottom 60%',scrub:true}});
   gsap.fromTo('#devices .iph',{y:110},{y:0,ease:'none',scrollTrigger:{trigger:'#devices',start:'top bottom',end:'bottom 60%',scrub:true}});
+  }
 }
 </script>
 <script type="module">

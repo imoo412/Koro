@@ -16,9 +16,9 @@
 <meta name="description" content="Kōro, l’app de concentration et de révision des étudiants de prépa : Pomodoro, fiches, épreuves blanches et un jardin qui pousse avec ton travail.">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@200;400&family=Oswald:wght@500&family=Instrument+Serif&family=Tilt+Neon&family=Share+Tech+Mono&family=Fredoka:wght@500&family=Anton&family=Silkscreen&family=Special+Elite&family=Quicksand:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@200;400&family=Oswald:wght@500&family=Instrument+Serif&family=Tilt+Neon&family=Share+Tech+Mono&family=Fredoka:wght@500&family=Anton&family=Silkscreen&family=Special+Elite&family=Quicksand:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:light-dark(#f4f4f3,#000);--ink:light-dark(#0b0b0c,#f4f4f5);--mid:light-dark(#6b6b70,#8d8d93);--soft:light-dark(#d4d4d8,#2c2c30);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.09));--card:light-dark(#fff,#0e0e10);--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.07));--green:light-dark(#0b0b0c,#f4f4f5);--r:16px;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Noto Sans","Helvetica Neue",sans-serif}
+:root{color-scheme:dark;--bg:light-dark(#f4f4f3,#000);--ink:light-dark(#0b0b0c,#f4f4f5);--mid:light-dark(#6b6b70,#8d8d93);--soft:light-dark(#d4d4d8,#2c2c30);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.09));--card:light-dark(#fff,#0e0e10);--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.07));--green:light-dark(#0b0b0c,#f4f4f5);--r:16px;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Geist","Segoe UI",system-ui,"Noto Sans","Helvetica Neue",sans-serif}
 *{box-sizing:border-box;min-width:0}
 ::selection{background:color-mix(in srgb,var(--green) 30%,transparent)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.47 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color 1.2s,color 1.2s;caret-color:var(--green)}
@@ -445,7 +445,7 @@ main{min-height:100vh;min-height:100dvh}
  #dayM{display:flex}
  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
 /* ===== Kōro v3 : Nuit et forêt ===== */
 body{background:radial-gradient(1200px 720px at 50% -22%,color-mix(in srgb,var(--ink) 11%,transparent),transparent 64%),var(--bg);background-attachment:fixed}
 .go{background:var(--ink);color:var(--bg)}
@@ -794,7 +794,7 @@ body.cdrag,body.cdrag *{cursor:grabbing!important;user-select:none}
 .glr em{font-style:normal;text-align:center;font-weight:700}.glr.err em{color:#ff453a}
 .glsh{max-height:180px;overflow:hidden;mask-image:linear-gradient(transparent,#000 40%);-webkit-mask-image:linear-gradient(transparent,#000 40%);font-size:13px;opacity:.85}
 .glgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.glgo>*{flex:1 1 45%}
-@media(prefers-reduced-motion:reduce){.glr.run .glb u{animation:none}}
+body.calm .glr.run .glb u{animation:none}
 /* Kibo */
 :root{--kbeye:var(--bg)}
 .kbfab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:600 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -844,6 +844,7 @@ body.focus-on .kbfab,body.cdrag .kbfab{display:none}
 #keyW{text-align:left}.aksteps li{opacity:1;color:var(--ink);background:none;padding:0;border:0}
 #keyW .seg{display:flex}#keyW .seg button{flex:1}
 
+@media(hover:hover) and (pointer:fine){html,body,main,aside,dialog,.scr{scrollbar-width:thin;scrollbar-color:var(--soft) transparent}}
 </style>
 </head>
 <body>
@@ -1100,6 +1101,7 @@ body.focus-on .kbfab,body.cdrag .kbfab{display:none}
     <div class="swr" id="bgSw"></div>
     <div class="row" id="bgImgBox"><label class="gh"><input type="file" id="bgFile" accept="image/*" hidden><span data-i="pick"></span></label><button class="gh" id="bgRm" data-i="rm"></button><label class="rng"><span data-i="dim"></span><input type="range" id="bgDim" min="0" max="0.8" step="0.01"></label></div>
     <label class="chk"><input type="checkbox" id="fxOn"><span data-i="fxanim"></span></label>
+    <label class="chk"><input type="checkbox" id="calmOn"><span data-i="calmanim"></span></label>
   </div>
   <h3 data-i="clockd"></h3>
   <div class="gl2"><div class="seg" id="ckMode"><button data-c="pill" data-i="c_pill"></button><button data-c="ring" data-i="c_in"></button><button data-c="off" data-i="c_off"></button></div></div>
@@ -1136,8 +1138,8 @@ const fmtUp=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/3600)+':'+pad(Ma
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const store={get(k,d){try{const v=localStorage.getItem('pomo.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pomo.'+k,JSON.stringify(v));window.__koroDirty&&window.__koroDirty(k);return true}catch(e){return false}}};
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const body=document.body;
+const calm={get matches(){return store.get('calm',false)}};
+const body=document.body;body.classList.toggle('calm',calm.matches);
 window.__koroThm=store.get('thm','dark');
 
 /* ================= langues ================= */
@@ -1304,7 +1306,7 @@ $('bgMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;BG.m=b.d
 $('bgDim').value=BG.dim;$('bgDim').oninput=e=>{BG.dim=+e.target.value;store.set('bg',BG);paint()};
 $('bgRm').onclick=()=>{bgImg=null;try{localStorage.removeItem('pomo.bgimg')}catch(e){}BG.m='auto';store.set('bg',BG);paint()};
 $('bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1920/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>2.6e6&&q>.4){q-=.12;u=c.toDataURL('image/jpeg',q)}if(!store.set('bgimg',u)){toast(t('img_big'));return}bgImg=u;BG.m='img';store.set('bg',BG);paint()};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
-$('fxOn').checked=fxOn;$('fxOn').onchange=e=>{fxOn=e.target.checked;store.set('fxOn',fxOn)};
+$('calmOn').checked=calm.matches;$('calmOn').onchange=e=>{store.set('calm',e.target.checked);body.classList.toggle('calm',e.target.checked)};$('fxOn').checked=fxOn;$('fxOn').onchange=e=>{fxOn=e.target.checked;store.set('fxOn',fxOn)};
 
 /* particules */
 const fx=$('fx'),g2=fx.getContext('2d');let parts=[],fxK='',W=0,H=0,extra={};
@@ -2820,6 +2822,7 @@ $('keyDlg').addEventListener('click',e=>{if(e.target===$('keyDlg'))$('keyDlg').c
 
 window.__bs=buildSub;
 $('proBtn').onclick=()=>{openSet(false);proOpen()};
+Object.entries({fr:'Réduire les animations',en:'Reduce animations',it:'Riduci le animazioni',ar:'تقليل الحركات',ru:'Меньше анимации',zh:'减少动画',ja:'アニメーションを減らす'}).forEach(([k,v])=>{if(L[k])L[k].calmanim=v});
 /* ================= langue ================= */
 const applyLang=()=>{mkDF();const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));

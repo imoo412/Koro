@@ -188,7 +188,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 /* apparition */
 .rv{opacity:0;transform:translateY(28px)}
 .no-js .rv,.still .rv{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue i{animation:none}}
+
 @media(hover:hover) and (pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}}
 /* v4 : cours, agenda, tarifs */
 .pdfm{position:relative;height:440px}
@@ -418,7 +418,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 document.body.classList.remove('no-js');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=false;
 const top_=document.getElementById('top');
 addEventListener('scroll',()=>top_.classList.toggle('sc',scrollY>20),{passive:true});
 // onglets d'installation
@@ -464,7 +464,7 @@ else{
 <script type="module">
 // Héros 3D : un îlot flottant dont les arbres poussent pendant que tu défiles.
 const cv=document.getElementById('scene');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=false;
 let T;try{T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js')}catch(e){cv.remove()}
 if(T){
   const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});

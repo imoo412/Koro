@@ -795,6 +795,54 @@ body.cdrag,body.cdrag *{cursor:grabbing!important;user-select:none}
 .glsh{max-height:180px;overflow:hidden;mask-image:linear-gradient(transparent,#000 40%);-webkit-mask-image:linear-gradient(transparent,#000 40%);font-size:13px;opacity:.85}
 .glgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.glgo>*{flex:1 1 45%}
 @media(prefers-reduced-motion:reduce){.glr.run .glb u{animation:none}}
+/* Kibo */
+:root{--kbeye:var(--bg)}
+.kbfab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:600 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.kbfab svg{width:30px;height:30px;color:var(--bg);--kbeye:var(--ink)}.kbfab:hover{transform:translateY(-2px)}.kbfab:active{transform:scale(.96)}
+.kbfab svg{animation:kbb 4s ease-in-out infinite}@keyframes kbb{0%,92%,100%{transform:none}95%{transform:translateY(-2px) rotate(-4deg)}}
+@media(max-width:600px){.kbfab{bottom:calc(env(safe-area-inset-bottom) + 86px);right:14px;padding:8px}.kbfab span{display:none}}
+body.focus-on .kbfab,body.cdrag .kbfab{display:none}
+.kbdlg{padding:0;border:1px solid var(--line);border-radius:22px;width:min(560px,calc(100vw - 24px));height:min(760px,calc(100vh - 40px));max-height:none;margin:auto 20px 20px auto;background:var(--bg);color:var(--ink)}
+.kbdlg::backdrop{background:rgba(0,0,0,.35)}
+@media(max-width:600px){.kbdlg{margin:0;width:100vw;height:100dvh;max-width:100vw;border-radius:0}}
+.kbw{display:flex;flex-direction:column;height:100%}
+.kbw header{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.kbw header>div{flex:1;min-width:0;display:flex;flex-direction:column}.kbw header small{opacity:.6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbav{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);flex:none}.kbav svg{width:28px;height:28px;color:var(--ink)}
+.kbav.big{width:72px;height:72px;border-radius:24px}.kbav.big svg{width:56px;height:56px}
+.kbx{width:34px;padding:0}
+.kblog{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.kblog .msg{max-width:92%}.kblog .msg.q{align-self:flex-end}
+.kbhi{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:340px}.kbhi b{font-size:20px}.kbhi p{opacity:.7;margin:0}
+.kbsug{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.kbsug .chip{flex:none;white-space:nowrap;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.kbsug .chip:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.kbw .askf{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line);align-items:flex-end}
+.kbw textarea{flex:1;resize:none;font:inherit;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:inherit;min-height:42px}
+.kbmk{opacity:.7;font-size:13px}
+.kbtree{overflow-x:auto;margin:8px 0;padding:4px 0}
+.kbtree ul{list-style:none;margin:0;padding-left:18px;position:relative}.kbtree>ul{padding-left:0}
+.kbtree li{position:relative;padding:4px 0 4px 14px}.kbtree>ul>li{padding-left:0}
+.kbtree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--line)}.kbtree li:last-child::before{bottom:50%}
+.kbtree li::after{content:"";position:absolute;left:0;top:50%;width:12px;border-top:1.5px solid var(--line)}.kbtree li:has(>ul)::after{top:17px}.kbtree li:has(>ul):last-child::before{bottom:auto;height:17px}
+.kbtree>ul>li::before,.kbtree>ul>li::after{display:none}
+.kbtree span{display:inline-block;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px}
+.kbtree>ul>li>span{background:var(--ink);color:var(--bg);font-weight:700;border-color:var(--ink)}
+.kbflow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}.kbflow>b{margin-bottom:4px}
+.kbflow span{display:flex;gap:8px;align-items:center;width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);font-size:13px}
+.kbflow i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;flex:none}.kbflow em{font-style:normal;opacity:.5}
+.kbcards{display:flex;flex-direction:column;gap:6px;margin:8px 0}.kbcards>div{padding:8px 10px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.kbcards small{opacity:.7}
+.kbqcm{display:flex;flex-direction:column;gap:12px;margin:8px 0}.kbq{display:flex;flex-direction:column;gap:6px}
+.kbq button{text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.kbq button.ok{border-color:#30d158;background:color-mix(in srgb,#30d158 18%,transparent)}.kbq button.no{border-color:#ff453a;background:color-mix(in srgb,#ff453a 16%,transparent)}
+.kbq small{opacity:.75}
+/* clé IA */
+.keyd{width:min(460px,calc(100vw - 24px))}
+#keyW{display:flex;flex-direction:column;gap:12px}#keyW h3{margin:0}#keyW p{margin:0}
+.aksteps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+#keyW a.gh{align-self:flex-start;text-decoration:none}
+#keyF{display:flex;flex-direction:column;gap:10px}#keyF input{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:inherit}
+#keyW{text-align:left}.aksteps li{opacity:1;color:var(--ink);background:none;padding:0;border:0}
+#keyW .seg{display:flex}#keyW .seg button{flex:1}
 
 </style>
 </head>
@@ -2185,7 +2233,7 @@ $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)
 const drawDocs=()=>{if(D4.doc){return}
   $('dGrid').innerHTML=DOCS.d.length?[...DOCS.d].sort((a,b)=>(b.open||b.added)-(a.open||a.added)).map(d=>{const s=docStats(d.id);return`<div class="card dc" data-doc="${d.id}"><div class="th" data-open="1"><img alt="" data-th="${d.id}"></div><div class="dm"><b title="${esc(d.name)}">${esc(d.name)}</b><small>${t('d_pages',{n:d.pages})}${s.c+s.q?' · '+t('d_items',{n:s.c+s.q}):''}</small><span class="pb"><i style="width:${s.p}%"></i></span></div><div class="da"><button class="gh sm" data-open="1">${t('d_open')}</button>${s.q?`<button class="gh sm" data-quiz="${d.id}">${t('d_quiz')}</button>`:''}<button class="icb" data-del="1" aria-label="${t('c_del')}"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>`}).join(''):`<div class="card dempty"><svg class="i" viewBox="0 0 24 24">${ICN.docs}</svg><b>${t('d_empty')}</b><p class="lbl">${t('d_empty2')}</p><button class="go sm" data-up="1">${t('d_up')}</button></div>`;
   $('dGrid').querySelectorAll('img[data-th]').forEach(async im=>{try{const u=await IDB.get('thumb',im.dataset.th);if(u)im.src=u}catch(e){}})};
-const dAdd=async files=>{let n=0;for(const f of files){if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;
+const dAdd=async files=>{let n=0;for(const f of files){if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;if(typeof QL==="function"&&DOCS.d.length>=QL().docs){proOpen(t('q_docs',{n:QL().docs}));break}
     try{toast(t('d_adding',{f:f.name}));const buf=await f.arrayBuffer(),pj=await pdfLoad(),doc=await pj.getDocument({data:buf.slice(0)}).promise,id=nid();
       const pg=await doc.getPage(1),vp=pg.getViewport({scale:1}),sc=360/vp.width,v2=pg.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;
       await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;
@@ -2262,15 +2310,15 @@ const plLoad=async()=>{if(!SY.user||!SY.sb)return;try{const{data}=await SY.sb.fr
   PL.lim=LIM[PL.plan]||LIM.free;PL.loaded=true;if($('genDlg').open)genDraw();if($('proDlg').open)proOpen()}catch(e){}};
 const payUrl=u=>u+(u.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(SY.user.id)+(SY.user.email?'&prefilled_email='+encodeURIComponent(SY.user.email):'');
 const PLANS=()=>{const c=CFG;return[
-  {id:'free',n:'Gratuit',p:{m:'0 €',y:'0 €'},f:['pl_f_all','pl_f_free']},
-  {id:'plus',n:'Kōro Plus',p:{m:c.pricePlusMonthly||'5,99 €',y:c.pricePlusYearly||'49,99 €'},u:{m:c.stripePlusMonthly,y:c.stripePlusYearly},f:['pl_f_plus1','pl_f_plus2','pl_f_plus3'],star:1},
-  {id:'max',n:'Kōro Max',p:{m:c.priceMaxMonthly||'11,99 €',y:c.priceMaxYearly||'99,99 €'},u:{m:c.stripeMaxMonthly,y:c.stripeMaxYearly},f:['pl_f_max1','pl_f_max2','pl_f_max3','pl_f_max4']}]};
+  {id:'free',n:'Gratuit',p:{m:'0 €',y:'0 €'},f:['pl_f_all','q_f1','q_f2','q_f3']},
+  {id:'plus',n:'Kōro Plus',p:{m:c.pricePlusMonthly||'5,99 €',y:c.pricePlusYearly||'49,99 €'},u:{m:c.stripePlusMonthly,y:c.stripePlusYearly},f:['q_p1','q_p2','q_p3','pl_f_plus3'],star:1},
+  {id:'max',n:'Kōro Max',p:{m:c.priceMaxMonthly||'11,99 €',y:c.priceMaxYearly||'99,99 €'},u:{m:c.stripeMaxMonthly,y:c.stripeMaxYearly},f:['q_m1','q_m2','q_m3','q_m4']}]};
 const proOpen=why=>{const w=$('proW'),c=CFG,per=PL.per;if(typeof why!=='string')why=PL.why||'';PL.why=why;
   const card=x=>{const mine=PL.plan===x.id,url=x.u&&x.u[per];
     const btn=mine?`<span class="pcur">${t('pl_cur')}</span>`:x.id==='free'?'':!SY.user?`<button class="gh sm" data-a="acc">${t('acc_in')}</button>`:isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pl_change')}</a>`:url?`<a class="${x.star?'go':'gh'} sm" href="${esc(payUrl(url))}" target="_blank" rel="noopener">${t('pl_take',{n:x.n})}</a>`:`<span class="lbl">${t('pro_soon')}</span>`;
     return`<div class="pln${x.star?' star':''}${mine?' mine':''}">${x.star?`<em>${t('pl_pop')}</em>`:''}<h4>${x.n}</h4><p class="pr"><b>${esc(x.p[per])}</b><small>${x.id==='free'?t('pl_ever'):t(per==='y'?'pl_py':'pl_pm')}</small></p><ul>${x.f.map(f=>`<li>${t(f)}</li>`).join('')}</ul>${btn}</div>`};
   w.innerHTML=`<h3>${t('pl_t')}</h3>${why?`<p class="pwhy">${esc(why)}</p>`:''}<div class="bill"><button data-per="y" aria-selected="${per==='y'}">${t('pl_year')} <em>−30 %</em></button><button data-per="m" aria-selected="${per==='m'}">${t('pl_month')}</button></div><div class="plns">${PLANS().map(card).join('')}</div>`+
-  (SY.user&&PL.loaded?`<p class="lbl">${t('pl_used',{n:PL.used,m:PL.lim})}</p>`:'')+
+  (SY.on?`<p class="lbl">${t('q_now',{d:DOCS.d.length,dm:QL().docs===Infinity?'∞':QL().docs,a:QU.ai||0,am:QL().ai===Infinity?'∞':QL().ai})}</p>`:'')+
   (isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pro_manage')}</a>`:'')+
   (SY.user&&!isMax()?`<p class="lbl">${t('pro_after')}</p>`:'')+
   `<div class="row2">${SY.user?`<button class="gh sm" data-a="refresh">${t('pro_refresh')}</button>`:''}<button class="gh" data-a="close">${t('close')}</button></div>`;
@@ -2295,7 +2343,7 @@ const genDraw=()=>{if(CAI.on)return genDrawL();const w=$('genW'),d=D4.doc;if(!d)
   <div class="row2"><button type="button" class="gh" data-a="close">${t('cancel')}</button><button class="go">${t('g_go')}</button></div></form>`;
   $('genF').onsubmit=e=>{e.preventDefault();genRun()};
   w.querySelectorAll('select[data-n]').forEach(s=>s.onchange=()=>{GEN.n[s.dataset.n]=+s.value})};
-const genOpen=()=>{if(!D4.doc)return;GEN.err='';GEN.res=null;GEN.sub=D4.doc.sub;genDraw();$('genDlg').showModal();if(SY.user&&!PL.loaded)plLoad()};
+const genOpen=()=>{if(!D4.doc)return;if(!CAI.on){keyOpen(t('ak_need'));return}GEN.err='';GEN.res=null;GEN.sub=D4.doc.sub;genDraw();$('genDlg').showModal();if(SY.user&&!PL.loaded)plLoad()};
 $('dGen').onclick=genOpen;
 $('genW').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
   if(k==='close'&&!GEN.busy)$('genDlg').close();if(k==='acc'){$('genDlg').close();openAcc('in')}if(k==='pro'){$('genDlg').close();proOpen()}if(k==='quiz'){$('genDlg').close();qStart(D4.doc.id)}};
@@ -2361,10 +2409,10 @@ r_left:'{c} fiches et {q} questions à revoir',r_mast:'{p} % maîtrisé',r_none:
 sj_docs:'{n} cours',sj_cards:'{n} fiches',sj_none:'Ajoute tes matières pour tout ranger : cours, fiches et agenda.',sj_add:'Ajouter une matière',sj_edit:'Modifier',sj_next:'Prochain cours : {d} {h}',sj_nonext:'Pas de cours prévu',
 sj_d:'cours',sj_c:'fiches',sj_q:'questions',sj_due:'à revoir',sj_rev:'Réviser ({n})',sj_focus:'Travailler cette matière',sj_prog:'Progression',sj_mast:'maîtrisé',sj_week:'cette semaine',sj_cls:'Prochains cours',sj_nocls:'Aucun cours dans l’agenda pour cette matière. Donne au cours le nom de la matière pour le relier.',sj_nodoc:'Aucun cours PDF dans cette matière.',
 qz_all:'Tout mélanger',qz_n:'{n} questions dont {m} QCM',qz_go:'Lancer',qz_none:'Pas encore de quiz',qz_none2:'Ouvre un cours PDF et touche « Créer des fiches » pour obtenir des QCM et des QROC.',
-c_del1:'Supprimer ce cours',c_del1q:'Supprimer « {t} » du {d} ? Les autres semaines ne bougent pas.',c_deld:'Cours supprimé',gl_sheet:'Fiche de révision',gl_sheet_s:'Une page claire : définitions, théorèmes, méthodes, pièges',gl_live:'Les fiches arrivent au fur et à mesure. Tu peux arrêter : ce qui est déjà créé est gardé.',gl_stop:'Arrêter',gl_stopped:'Arrêté',gl_claude:'Avec ton compte Claude, directement dans l’app.',gl_ng:'Autorise Kōro à utiliser Claude pour créer tes fiches.',gl_rl:'Limite d’utilisation de Claude atteinte. Réessaie un peu plus tard.',gl_big:'Ce passage est trop long. Choisis moins de pages.',gl_see_sheet:'Voir la fiche de révision',gl_cards_go:'Réviser les fiches',gl_ready:'Prête',gl_writing:'En cours d’écriture…',gl_wait:'Lecture du cours…',c_tip:'Glisse un cours pour le déplacer, tire son bord du bas pour changer l’heure de fin, ou glisse sur un créneau vide pour en créer un. Sur iPad : appui long puis glisse.',c_mvq:'Déplacer « {t} » :',c_rsq:'Changer l’horaire de « {t} » :',c_one:'Cette semaine',c_all:'Toutes les semaines',c_moved:'Cours déplacé',c_resized:'Horaire modifié',
+c_del1:'Supprimer ce cours',c_del1q:'Supprimer « {t} » du {d} ? Les autres semaines ne bougent pas.',c_deld:'Cours supprimé',q_docs:'Tu as atteint la limite de {n} cours PDF de ton offre. Supprime un cours ou passe à l’offre au-dessus.',q_ai:'Tu as utilisé tes {n} créations IA du mois. Passe à l’offre au-dessus pour continuer.',q_kb:'Tu as envoyé tes {n} messages à Kibo aujourd’hui. Reviens demain, ou passe à l’offre au-dessus.',q_aileft:'{n} création(s) IA restante(s) sur {m} ce mois-ci',q_kbleft:'{n} message(s) restant(s) aujourd’hui',q_now:'Ton usage : {d} cours sur {dm} · {a} créations IA sur {am} ce mois-ci.',q_f1:'3 cours PDF',q_f2:'10 créations IA par mois',q_f3:'15 messages à Kibo par jour',q_p1:'30 cours PDF',q_p2:'100 créations IA par mois',q_p3:'100 messages à Kibo par jour',q_m1:'Cours PDF illimités',q_m2:'Créations IA illimitées',q_m3:'Kibo illimité',q_m4:'Fiche de synthèse et questions sur chaque cours, sans limite',ak_t:'Ta clé IA',ak_btn:'Clé IA (fiches, QCM, Kibo)',ak_why:'L’IA de Kōro passe par ta propre clé : elle reste sur cet appareil et c’est toi qui choisis le service. Avec Gemini, c’est gratuit (dans une limite d’usage par jour).',ak_need:'Pour créer des fiches et parler à Kibo, ajoute ta clé IA. Avec Gemini, c’est gratuit.',ak_free:'gratuit',ak_on:'Clé {p} active',ak_g1:'Ouvre Google AI Studio et connecte-toi avec ton compte Google.',ak_g2:'Clique sur « Create API key » (Créer une clé API).',ak_g3:'Copie la clé (elle commence par AIza) et colle-la ici.',ak_c1:'Ouvre la console Claude et connecte-toi.',ak_c2:'Ajoute quelques crédits dans Billing (c’est payant, environ 0,20 € par création).',ak_c3:'Dans API Keys, crée une clé (elle commence par sk-ant) et colle-la ici.',ak_gopen:'Obtenir une clé Gemini gratuite',ak_copen:'Ouvrir la console Claude',ak_priv:'Ta clé est gardée uniquement sur cet appareil. Elle n’est jamais envoyée à Kōro.',ak_save:'Vérifier et enregistrer',ak_test:'Vérification…',ak_del:'Retirer la clé',ak_empty:'Colle ta clé d’abord.',ak_ok:'Clé IA enregistrée : l’IA est prête !',ak_bad:'Cette clé ne marche pas. Vérifie que tu l’as copiée en entier.',ak_fail:'Le service n’a pas accepté la clé. Réessaie dans un moment.',ak_net:'Pas de connexion au service IA. Vérifie ton Internet.',ak_gone:'Clé retirée',ak_credit:'Plus de crédits sur ta clé Claude. Ajoute des crédits dans la console.',ak_ref:'L’IA a refusé de traiter ce contenu.',ak_with:'Avec ta clé {p}, directement depuis ton appareil.',kb_new:'Nouvelle',kb_ph:'Demande à Kibo…',kb_on:'Je lis « {n} »',kb_off:'Ton compagnon de révision',kb_hi:'Salut, moi c’est Kibo !',kb_hi2:'J’ai ton cours sous les yeux. Pose-moi une question, demande un schéma, des fiches ou un petit QCM.',kb_hi3:'Pose-moi une question sur n’importe quel cours. Ouvre un PDF dans Réviser et je m’appuierai dessus.',kb_s1:'Explique-moi ce cours simplement',kb_s2:'Fais-moi un schéma du cours',kb_s3:'Interroge-moi avec 5 QCM',kb_s4:'Crée 10 fiches sur les points clés',kb_draw:'Kibo dessine le schéma…',kb_make:'Kibo prépare les questions…',kb_bad:'Ce schéma n’a pas pu s’afficher.',kb_addc:'Ajouter {n} fiches',kb_addq:'Ajouter {n} QCM au quiz',kb_added:'{n} ajoutés',kb_login:'Connecte-toi pour parler à Kibo.',kb_nosrv:'Sur le site, Kibo a besoin du serveur Kōro (pas encore branché). Il marche déjà dans l’app Mac.',gl_sheet:'Fiche de révision',gl_sheet_s:'Une page claire : définitions, théorèmes, méthodes, pièges',gl_live:'Les fiches arrivent au fur et à mesure. Tu peux arrêter : ce qui est déjà créé est gardé.',gl_stop:'Arrêter',gl_stopped:'Arrêté',gl_claude:'Avec ton compte Claude, directement dans l’app.',gl_ng:'Autorise Kōro à utiliser Claude pour créer tes fiches.',gl_rl:'Limite d’utilisation de Claude atteinte. Réessaie un peu plus tard.',gl_big:'Ce passage est trop long. Choisis moins de pages.',gl_see_sheet:'Voir la fiche de révision',gl_cards_go:'Réviser les fiches',gl_ready:'Prête',gl_writing:'En cours d’écriture…',gl_wait:'Lecture du cours…',c_tip:'Glisse un cours pour le déplacer, tire son bord du bas pour changer l’heure de fin, ou glisse sur un créneau vide pour en créer un. Sur iPad : appui long puis glisse.',c_mvq:'Déplacer « {t} » :',c_rsq:'Changer l’horaire de « {t} » :',c_one:'Cette semaine',c_all:'Toutes les semaines',c_moved:'Cours déplacé',c_resized:'Horaire modifié',
 d_sheet:'Synthèse',d_ask:'Demander',ai_busy:'Rédaction de la fiche de synthèse…',ai_sheet0:'Kōro lit tout le cours et en tire une fiche de synthèse : définitions, théorèmes, méthodes et pièges.',ai_make:'Créer la synthèse',ai_redo:'Refaire',ai_ask0:'Pose une question sur ce cours : Kōro répond à partir du cours seulement.',ai_ph:'Ex. : explique-moi la démonstration du théorème 2',ai_send:'Envoyer',ai_maxonly:'La fiche de synthèse et les questions au cours sont réservées à Kōro Max.',
 pl_t:'Choisis ton offre',pl_year:'Annuel',pl_month:'Mensuel',pl_py:'par an',pl_pm:'par mois',pl_ever:'pour toujours',pl_pop:'Le plus choisi',pl_cur:'Ton offre',pl_take:'Prendre {n}',pl_change:'Changer d’offre',pl_see:'Voir les offres',pl_used:'Ce mois-ci : {n} création(s) IA sur {m}.',
-pl_f_all:'Pomodoro, fiches, cours PDF, agenda, jardin',pl_f_free:'5 créations IA par mois',pl_f_plus1:'40 créations IA par mois',pl_f_plus2:'Fiches, QROC et QCM depuis tes PDF',pl_f_plus3:'Progression par cours et par matière',
+pl_f_all:'Pomodoro, fiches, agenda, jardin, Kibo',pl_f_free:'5 créations IA par mois',pl_f_plus1:'40 créations IA par mois',pl_f_plus2:'Fiches, QROC et QCM depuis tes PDF',pl_f_plus3:'Progression par cours et par matière',
 pl_f_max1:'Créations IA illimitées',pl_f_max2:'Fiche de synthèse de chaque cours',pl_f_max3:'Pose tes questions à ton cours',pl_f_max4:'Cours plus longs (jusqu’à 2× plus de pages)',
 g_free:'{n} création(s) IA sur {m} restantes ce mois-ci.',g_quota:'Tu as utilisé toutes tes créations IA du mois. Passe à une offre supérieure pour continuer.'},
 en:{t_home:'Home',t_subj:'Subjects',t_rev:'Study',t_cal:'Calendar',t_focus:'Focus',t_prog:'Progress',quiz:'Quiz',quiz_s:'Quiz',subj_t:'Subjects',ok5:'OK',del:'Delete',see_all:'See all',
@@ -2373,10 +2421,10 @@ r_left:'{c} cards and {q} questions to review',r_mast:'{p}% mastered',r_none:'Im
 sj_docs:'{n} courses',sj_cards:'{n} cards',sj_none:'Add your subjects to keep courses, cards and classes together.',sj_add:'Add a subject',sj_edit:'Edit',sj_next:'Next class: {d} {h}',sj_nonext:'No class planned',
 sj_d:'courses',sj_c:'cards',sj_q:'questions',sj_due:'due',sj_rev:'Review ({n})',sj_focus:'Study this subject',sj_prog:'Progress',sj_mast:'mastered',sj_week:'this week',sj_cls:'Next classes',sj_nocls:'No class for this subject in your calendar. Name the class after the subject to link it.',sj_nodoc:'No PDF course in this subject.',
 qz_all:'Shuffle all',qz_n:'{n} questions, {m} multiple choice',qz_go:'Start',qz_none:'No quiz yet',qz_none2:'Open a PDF course and tap “Make cards” to get quiz questions.',
-c_del1:'Delete this class',c_del1q:'Delete “{t}” on {d}? Other weeks stay as they are.',c_deld:'Class deleted',gl_sheet:'Revision sheet',gl_sheet_s:'One clear page: definitions, theorems, methods, traps',gl_live:'Items appear as they are written. You can stop: what is already made is kept.',gl_stop:'Stop',gl_stopped:'Stopped',gl_claude:'With your Claude account, right in the app.',gl_ng:'Allow Kōro to use Claude to make your cards.',gl_rl:'Claude usage limit reached. Try again a bit later.',gl_big:'This part is too long. Pick fewer pages.',gl_see_sheet:'See the revision sheet',gl_cards_go:'Review the cards',gl_ready:'Ready',gl_writing:'Writing…',gl_wait:'Reading the course…',c_tip:'Drag a class to move it, pull its bottom edge to change the end time, or drag over an empty slot to add one. On iPad: long-press, then drag.',c_mvq:'Move “{t}”:',c_rsq:'Change the time of “{t}”:',c_one:'This week',c_all:'Every week',c_moved:'Class moved',c_resized:'Time changed',
+c_del1:'Delete this class',c_del1q:'Delete “{t}” on {d}? Other weeks stay as they are.',c_deld:'Class deleted',q_docs:'You’ve reached your plan’s limit of {n} PDF courses. Delete one or upgrade.',q_ai:'You’ve used your {n} AI runs this month. Upgrade to keep going.',q_kb:'You’ve sent your {n} messages to Kibo today. Come back tomorrow, or upgrade.',q_aileft:'{n} of {m} AI runs left this month',q_kbleft:'{n} messages left today',q_now:'Your usage: {d} of {dm} courses · {a} of {am} AI runs this month.',q_f1:'3 PDF courses',q_f2:'10 AI runs a month',q_f3:'15 Kibo messages a day',q_p1:'30 PDF courses',q_p2:'100 AI runs a month',q_p3:'100 Kibo messages a day',q_m1:'Unlimited PDF courses',q_m2:'Unlimited AI runs',q_m3:'Unlimited Kibo',q_m4:'Summary sheet and questions on every course, no limit',ak_t:'Your AI key',ak_btn:'AI key (cards, quizzes, Kibo)',ak_why:'Kōro’s AI runs on your own key: it stays on this device and you choose the service. With Gemini it’s free (within a daily limit).',ak_need:'To make cards and talk to Kibo, add your AI key. With Gemini it’s free.',ak_free:'free',ak_on:'{p} key active',ak_g1:'Open Google AI Studio and sign in with your Google account.',ak_g2:'Click “Create API key”.',ak_g3:'Copy the key (it starts with AIza) and paste it here.',ak_c1:'Open the Claude console and sign in.',ak_c2:'Add some credits in Billing (paid, about €0.20 per creation).',ak_c3:'In API Keys, create a key (it starts with sk-ant) and paste it here.',ak_gopen:'Get a free Gemini key',ak_copen:'Open the Claude console',ak_priv:'Your key is only kept on this device. It is never sent to Kōro.',ak_save:'Check and save',ak_test:'Checking…',ak_del:'Remove key',ak_empty:'Paste your key first.',ak_ok:'AI key saved: the AI is ready!',ak_bad:'This key doesn’t work. Check you copied all of it.',ak_fail:'The service didn’t accept the key. Try again in a moment.',ak_net:'Can’t reach the AI service. Check your connection.',ak_gone:'Key removed',ak_credit:'No credits left on your Claude key. Add credits in the console.',ak_ref:'The AI refused to process this content.',ak_with:'With your {p} key, straight from your device.',kb_new:'New',kb_ph:'Ask Kibo…',kb_on:'Reading “{n}”',kb_off:'Your study buddy',kb_hi:'Hi, I’m Kibo!',kb_hi2:'I have your course open. Ask me anything, or ask for a diagram, cards or a quick quiz.',kb_hi3:'Ask me about any course. Open a PDF in Review and I’ll use it.',kb_s1:'Explain this course simply',kb_s2:'Draw a diagram of the course',kb_s3:'Quiz me with 5 MCQs',kb_s4:'Make 10 cards on the key points',kb_draw:'Kibo is drawing…',kb_make:'Kibo is writing questions…',kb_bad:'This diagram couldn’t be shown.',kb_addc:'Add {n} cards',kb_addq:'Add {n} MCQs to the quiz',kb_added:'{n} added',kb_login:'Sign in to talk to Kibo.',kb_nosrv:'On the website, Kibo needs the Kōro server (not set up yet). It already works in the Mac app.',gl_sheet:'Revision sheet',gl_sheet_s:'One clear page: definitions, theorems, methods, traps',gl_live:'Items appear as they are written. You can stop: what is already made is kept.',gl_stop:'Stop',gl_stopped:'Stopped',gl_claude:'With your Claude account, right in the app.',gl_ng:'Allow Kōro to use Claude to make your cards.',gl_rl:'Claude usage limit reached. Try again a bit later.',gl_big:'This part is too long. Pick fewer pages.',gl_see_sheet:'See the revision sheet',gl_cards_go:'Review the cards',gl_ready:'Ready',gl_writing:'Writing…',gl_wait:'Reading the course…',c_tip:'Drag a class to move it, pull its bottom edge to change the end time, or drag over an empty slot to add one. On iPad: long-press, then drag.',c_mvq:'Move “{t}”:',c_rsq:'Change the time of “{t}”:',c_one:'This week',c_all:'Every week',c_moved:'Class moved',c_resized:'Time changed',
 d_sheet:'Summary',d_ask:'Ask',ai_busy:'Writing the summary sheet…',ai_sheet0:'Kōro reads the whole course and writes a summary sheet: definitions, theorems, methods and traps.',ai_make:'Write the summary',ai_redo:'Redo',ai_ask0:'Ask a question about this course: Kōro answers from the course only.',ai_ph:'E.g. walk me through the proof of theorem 2',ai_send:'Send',ai_maxonly:'Summary sheets and questions to your course come with Kōro Max.',
 pl_t:'Choose your plan',pl_year:'Yearly',pl_month:'Monthly',pl_py:'per year',pl_pm:'per month',pl_ever:'forever',pl_pop:'Most popular',pl_cur:'Your plan',pl_take:'Get {n}',pl_change:'Change plan',pl_see:'See plans',pl_used:'This month: {n} of {m} AI runs.',
-pl_f_all:'Pomodoro, cards, PDF courses, calendar, garden',pl_f_free:'5 AI runs a month',pl_f_plus1:'40 AI runs a month',pl_f_plus2:'Cards and quiz questions from your PDFs',pl_f_plus3:'Progress by course and subject',
+pl_f_all:'Pomodoro, cards, calendar, garden, Kibo',pl_f_free:'5 AI runs a month',pl_f_plus1:'40 AI runs a month',pl_f_plus2:'Cards and quiz questions from your PDFs',pl_f_plus3:'Progress by course and subject',
 pl_f_max1:'Unlimited AI runs',pl_f_max2:'A summary sheet for every course',pl_f_max3:'Ask your course questions',pl_f_max4:'Longer courses (up to 2× the pages)',
 g_free:'{n} of {m} AI runs left this month.',g_quota:'You’ve used all your AI runs this month. Upgrade to keep going.'},
 it:{t_home:'Home',t_subj:'Materie',t_rev:'Ripasso',t_cal:'Agenda',t_focus:'Focus',t_prog:'Progressi'},
@@ -2453,7 +2501,7 @@ const aiDraw=()=>{const d=D4.doc,w=$('aiW');if(!d)return;const sheet=AI.mode==='
   w.innerHTML=head+`<div class="chat" id="aiChat">${ch.length?ch.map(m=>`<div class="msg ${m.r}">${m.r==='a'?md(m.s):esc(m.s)}</div>`).join(''):`<p class="lbl">${t('ai_ask0')}</p>`}${AI.busy?(AI.live?`<div class="msg a" id="aiLive">${md(AI.live)}</div>`:`<div class="msg a"><span class="dots3"><i></i><i></i><i></i></span></div>`):''}</div>`+(AI.err?`<p class="gerr">${esc(AI.err)}</p>`:'')+
     `<form id="aiF" class="askf"><input id="aiQ" maxlength="500" placeholder="${esc(t('ai_ph'))}" ${AI.busy?'disabled':''} autocomplete="off"><button class="go sm" ${AI.busy?'disabled':''}>${t('ai_send')}</button></form><button class="gh sm" data-a="close">${t('close')}</button>`;
   const c=$('aiChat');c.scrollTop=c.scrollHeight;$('aiF').onsubmit=e=>{e.preventDefault();const q=$('aiQ').value.trim();if(q)aiRun(q)};if(!AI.busy)$('aiQ').focus()};
-const aiOpen=mode=>{if(!D4.doc)return;AI.mode=mode;AI.err='';if(CAI.on){aiDraw();if(!$('aiDlg').open)$('aiDlg').showModal();return}
+const aiOpen=mode=>{if(!D4.doc)return;AI.mode=mode;AI.err='';if(CAI.on){aiDraw();if(!$('aiDlg').open)$('aiDlg').showModal();return}keyOpen(t('ak_need'));return;
   if(!SY.on){toast(t('g_nosrv'));return}if(!SY.user){openAcc('in');return}
   if(PL.loaded&&!isMax()){proOpen(t('ai_maxonly'));return}
   aiDraw();if(!$('aiDlg').open)$('aiDlg').showModal();if(!PL.loaded)plLoad().then(()=>{if(!isMax()){$('aiDlg').close();proOpen(t('ai_maxonly'))}})};
@@ -2522,7 +2570,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CD.s&&CD.s.on){cons
 
 /* ---------- IA intégrée (app Mac, via le compte Claude de l'utilisateur) ---------- */
 const CAI={on:false,s:null};
-(async()=>{try{if(!window.claude||!claude.use)return;const s=await claude.use('sample');if(s){CAI.s=s;CAI.on=true;document.body.classList.add('loc-ai')}}catch(e){}})();
+(async()=>{try{if(!window.claude||!claude.use)return;const s=await claude.use('sample');if(s){CAI.sample=s;if(CAI.byok)return;CAI.s=s;CAI.on=true;document.body.classList.add('loc-ai')}}catch(e){}})();
 const LMAX=200000;
 const GL={busy:false,ctl:null,want:{},got:{cards:[],qroc:[],qcm:[]},sheet:'',st:{},res:null,err:'',doSheet:true,raf:0};
 const glLang=()=>({fr:'French',en:'English',es:'Spanish',de:'German',it:'Italian',pt:'Portuguese',ar:'Arabic'}[lang]||'French');
@@ -2540,7 +2588,7 @@ const glPrompt=(kind,d,txt,n)=>{const r=RULES.replace('{L}',glLang());const c=gl
   return c+`Task: write the revision sheet ("fiche de révision") of this course, to learn it before an exam.\n- Use only what the course says. Do not add outside facts.\n- Start with a one-line "# " title, then short "## " parts that follow the course plan, each with "- " bullet points.\n- Keep every definition, theorem (with its hypotheses), property, formula and method, stated precisely. Mark key terms in **bold**.\n- End with a "## Pièges et points clés" part (translated into the course language): common mistakes and what to know by heart.\n- Plain-text maths (x², √2, ∫, ≤, u_n). No tables, no code blocks, no LaTeX.\n- Dense but readable: about one to two pages. Write in the language of the course (if unsure: ${glLang()}).\nReply with the sheet only.`};
 const jl=onItem=>{let buf='';const p=l=>{l=l.trim().replace(/^```\w*/,'').replace(/```$/,'').replace(/,$/,'').trim();if(!l.startsWith('{'))return;try{onItem(JSON.parse(l))}catch(e){}};
   return{feed:({delta})=>{buf+=delta;const ls=buf.split('\n');buf=ls.pop();ls.forEach(p)},end:()=>{if(buf.trim())p(buf);buf=''}}};
-const glErr=c=>t(c==='not_granted'||c==='sampling_disabled'?'gl_ng':c==='rate_limited'?'gl_rl':c==='prompt_too_large'?'gl_big':'g_fail');
+const glErr=c=>t(c==='bad_key'?'ak_bad':c==='no_credit'?'ak_credit':c==='network'?'ak_net':c==='refused'?'ak_ref':c==='not_granted'||c==='sampling_disabled'?'gl_ng':c==='rate_limited'?'gl_rl':c==='prompt_too_large'?'gl_big':'g_fail');
 const glTick=()=>{if(GL.raf)return;GL.raf=requestAnimationFrame(()=>{GL.raf=0;if($('genDlg').open&&GL.busy)genDrawL()})};
 const glRow=(k,l)=>{const s=GL.st[k]||{},want=GL.want[k];const n=k==='sheet'?(GL.sheet?Math.min(99,Math.round(GL.sheet.length/40)):0):GL.got[k].length;
   const pct=k==='sheet'?(s.s==='ok'?100:Math.min(95,n)):Math.min(100,Math.round(n/want*100));
@@ -2557,11 +2605,11 @@ const genDrawL=()=>{const w=$('genW'),d=D4.doc;if(!d)return;GEN.to=GEN.to&&GEN.t
   <label class="gk"><span><b>${t('gl_sheet')}</b><small>${t('gl_sheet_s')}</small></span><input type="checkbox" id="gSh" ${GL.doSheet?'checked':''}></label>
   ${[['cards','g_cards'],['qroc','g_qroc'],['qcm','g_qcm']].map(([k,l])=>`<label class="gk"><span><b>${t(l)}</b><small>${t(l+'_s')}</small></span><select data-n="${k}">${[0,5,10,15,20,30,40].map(v=>`<option value="${v}"${GEN.n[k]===v?' selected':''}>${v||t('g_none')}</option>`).join('')}</select></label>`).join('')}
   ${subs?`<label><span>${t('g_sub')}</span><select id="gS"><option value="">—</option>${subs}</select></label>`:''}
-  ${GEN.err?`<p class="gerr">${esc(GEN.err)}</p>`:''}<p class="gq">${t('gl_claude')}</p>
+  ${GEN.err?`<p class="gerr">${esc(GEN.err)}</p>`:''}<p class="gq">${qTxt('ai')?qTxt('ai')+' · ':''}${CAI.byok?t('ak_with',{p:AIK.p==='claude'?'Claude':'Gemini'}):t('gl_claude')}</p>
   <div class="row2"><button type="button" class="gh" data-a="close">${t('cancel')}</button><button class="go">${t('g_go')}</button></div></form>`;
   $('genF').onsubmit=e=>{e.preventDefault();genRun()};$('gSh').onchange=e=>{GL.doSheet=e.target.checked};
   w.querySelectorAll('select[data-n]').forEach(s=>s.onchange=()=>{GEN.n[s.dataset.n]=+s.value})};
-const genRunL=async()=>{const d=D4.doc;const f=clamp(+$('gF').value||1,1,d.pages),to=clamp(+$('gT').value||d.pages,f,d.pages);GEN.from=f;GEN.to=to;
+const genRunL=async()=>{const d=D4.doc;if(qStop('ai','q_ai'))return;const f=clamp(+$('gF').value||1,1,d.pages),to=clamp(+$('gT').value||d.pages,f,d.pages);GEN.from=f;GEN.to=to;
   const gs=$('gS');if(gs){d.sub=gs.value||null;GEN.sub=d.sub;dSave()}
   const want={cards:GEN.n.cards,qroc:GEN.n.qroc,qcm:GEN.n.qcm,sheet:GL.doSheet};
   if(!want.cards&&!want.qroc&&!want.qcm&&!want.sheet){GEN.err=t('g_pick');genDrawL();return}
@@ -2583,7 +2631,7 @@ const genRunL=async()=>{const d=D4.doc;const f=clamp(+$('gF').value||1,1,d.pages
   GL.got.qcm.forEach(x=>{QZ.q.push({id:nid(),doc:d.id,type:'qcm',q:x.q,opts:x.opts,ans:x.ans,exp:x.exp||'',m:now});m++});
   const sh=!!(want.sheet&&GL.sheet.trim().length>80&&GL.st.sheet.s!=='err');if(sh){d.sheet=GL.sheet.trim();d.sheetAt=now}
   const errs=Object.values(GL.st).filter(s=>s.s==='err');const stop=Object.values(GL.st).some(s=>s.s==='stop');
-  if(c||q||m||sh){kSave();qSave();buildNav();d.gens=(d.gens||0)+1;dSave();dProg()}
+  if(c||q||m||sh){qUse('ai');kSave();qSave();buildNav();d.gens=(d.gens||0)+1;dSave();dProg()}
   GL.busy=false;GEN.busy=false;
   if(!c&&!q&&!m&&!sh&&!stop){GEN.err=errs.length?glErr(errs[0].e):t('g_fail');genDrawL();return}
   GL.res={c,q,m,sh,stop,err:errs.length?glErr(errs[0].e):''};genDrawL();if(view==='home')drawHome()};
@@ -2593,16 +2641,182 @@ $('genW').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   if(k==='glcards'){$('genDlg').close();GL.res=null;show('cards')}
   if(k==='close'||k==='quiz')GL.res=null});
 /* synthèse et questions au cours */
-const aiRunL=async q=>{const d=D4.doc;AI.busy=true;AI.err='';AI.live='';AI.ctl=new AbortController();const ch=AI.chat[d.id]||(AI.chat[d.id]=[]);if(q)ch.push({r:'q',s:q});aiDraw();
+const aiRunL=async q=>{const d=D4.doc;if(qStop(q?'kb':'ai',q?'q_kb':'q_ai'))return;AI.busy=true;AI.err='';AI.live='';AI.ctl=new AbortController();const ch=AI.chat[d.id]||(AI.chat[d.id]=[]);if(q)ch.push({r:'q',s:q});aiDraw();
   try{let txt=await docText(d);if(txt.replace(/\[Page \d+\]|\s/g,'').length<200)throw{code:'_',message:t('g_noText')};txt=txt.slice(0,LMAX);
     const live=text=>{AI.live=text;const el=$('aiLive');if(el){el.innerHTML=md(text);if(q){const c=$('aiChat');c.scrollTop=c.scrollHeight}}else aiDraw()};
-    if(!q){const r=await CAI.s(glPrompt('sheet',d,txt),{modelTier:'default',effort:'low',cache:false,signal:AI.ctl.signal,onText:({text})=>live(text)});d.sheet=r.text.trim();d.sheetAt=Date.now();dSave()}
+    if(!q){const r=await CAI.s(glPrompt('sheet',d,txt),{modelTier:'default',effort:'low',cache:false,signal:AI.ctl.signal,onText:({text})=>live(text)});d.sheet=r.text.trim();d.sheetAt=Date.now();dSave();qUse('ai')}
     else{const hist=ch.slice(-7,-1).map(m=>({role:m.r==='q'?'user':'assistant',content:m.s}));
       const turns=[{role:'user',content:glCourse(d,txt)+`You are a patient tutor helping the student with this course.\n- Answer from the course. If the course does not cover the question, say so in one sentence, then give a short general answer marked as not from the course.\n- Be clear and short: the direct answer first, then steps or an example if it helps. Use "- " bullets and **bold** sparingly; plain-text maths (x², √2, ≤, u_n), no LaTeX.\n- Reply in the student's language.`},...hist,{role:'user',content:q}];
       const r=await CAI.s(turns,{modelTier:'default',effort:'low',cache:false,signal:AI.ctl.signal,onText:({text})=>live(text)});ch.push({r:'a',s:r.text.trim()})}}
   catch(e){const c=e&&e.code;if(c==='cancelled'){if(q&&AI.live)ch.push({r:'a',s:AI.live+' …'});else if(q)ch.pop()}else{AI.err=c==='_'?e.message:glErr(c);if(q&&ch.length&&ch[ch.length-1].r==='q')ch.pop()}}
   AI.busy=false;AI.live='';aiDraw()};
 $('aiW').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&a.dataset.a==='aistop'&&AI.ctl)AI.ctl.abort()});
+
+/* ---------- Kibo : le compagnon de révision ---------- */
+const KIB={msgs:[],busy:false,ctl:null,live:'',err:''};
+try{KIB.msgs=JSON.parse(localStorage.getItem('koro.kibo')||'[]').slice(-30)}catch(e){}
+const kbSave=()=>{try{localStorage.setItem('koro.kibo',JSON.stringify(KIB.msgs.slice(-30)))}catch(e){}};
+const KBFACE=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="#30d158"/><path d="M24 15c0-5-3-8-8-8 0 5 3 8 8 8Z" fill="#30d158" opacity=".7"/><path d="M24 15v4" stroke="#30d158" stroke-width="2.2" stroke-linecap="round"/><rect x="8" y="18" width="32" height="25" rx="12.5" fill="currentColor"/><circle cx="18.5" cy="30" r="2.6" fill="var(--kbeye)"/><circle cx="29.5" cy="30" r="2.6" fill="var(--kbeye)"/><path d="M21 35.5c1.8 1.6 4.2 1.6 6 0" stroke="var(--kbeye)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="34" r="2" fill="#ff6b8b" opacity=".55"/><circle cx="34" cy="34" r="2" fill="#ff6b8b" opacity=".55"/></svg>`;
+const KBRULES=`You are Kibo, the friendly study buddy inside Kōro, a revision app for French "prépa" and university students.
+Personality: warm, encouraging, a bit playful, never childish. In French, use "tu". Keep answers short and clear; go deeper only if asked.
+How you help:
+- Explain step by step, with a simple example or an analogy when it helps, then check understanding with one quick question if useful.
+- If a course is given, answer from it first and say clearly when you go beyond it. Never invent what the course says.
+- You can quiz the student, correct their answers, make a study plan, summarise, or rephrase more simply.
+Format: plain text with "## " short headings, "- " bullets and **bold** sparingly. Plain-text maths (x², √2, ∫, ≤, u_n, f'(x)); no LaTeX, no tables.
+Special blocks (valid JSON only, at most one of each per reply, only when useful or asked):
+- A diagram (schéma, carte mentale, étapes): either
+\`\`\`schema
+{"type":"tree","t":"Main idea","c":[{"t":"Sub idea","c":[{"t":"Detail","c":[]}]}]}
+\`\`\`
+or
+\`\`\`schema
+{"type":"flow","t":"Title","steps":["Step 1","Step 2","Step 3"]}
+\`\`\`
+Labels are short (at most 8 words). At most 3 levels and 20 boxes.
+- Flashcards the student can save:
+\`\`\`cartes
+[{"q":"…","a":"…"}]
+\`\`\`
+- Multiple-choice questions the student can answer right here (4 options, "ans" = index 0-3 of the right one):
+\`\`\`qcm
+[{"q":"…","opts":["…","…","…","…"],"ans":0,"exp":"…"}]
+\`\`\`
+Reply in the student's language.`;
+const kbCtx=async()=>{const d=D4.doc;if(!d)return null;let txt='';try{txt=D4.pdf?await docText(d):''}catch(e){}
+  if(txt.replace(/\[Page \d+\]|\s/g,'').length<200)txt=d.sheet||'';if(!txt)return{d,txt:''};return{d,txt:txt.slice(0,150000)}};
+const kbJson=s=>{try{return JSON.parse(s.trim())}catch(e){return null}};
+const kbTree=n=>`<li><span>${esc(String(n.t||''))}</span>${Array.isArray(n.c)&&n.c.length?`<ul>${n.c.slice(0,8).map(kbTree).join('')}</ul>`:''}</li>`;
+const kbBlock=(kind,raw,mi,bi)=>{const j=kbJson(raw);if(!j)return`<p class="lbl">${t('kb_bad')}</p>`;
+  if(kind==='schema'){if(j.type==='flow'&&Array.isArray(j.steps))return`<div class="kbflow">${j.t?`<b>${esc(String(j.t))}</b>`:''}${j.steps.slice(0,12).map((s,i)=>`<span><i>${i+1}</i>${esc(String(s))}</span>`).join('<em>↓</em>')}</div>`;
+    return`<div class="kbtree"><ul>${kbTree(j)}</ul></div>`}
+  if(!Array.isArray(j))return'';
+  if(kind==='cartes'){const ok=j.filter(x=>x&&x.q&&x.a).slice(0,30);return`<div class="kbcards">${ok.slice(0,6).map(x=>`<div><b>${esc(String(x.q))}</b><small>${esc(String(x.a))}</small></div>`).join('')}${ok.length>6?`<p class="lbl">+ ${ok.length-6}</p>`:''}<button class="go sm" data-kb="addc" data-m="${mi}" data-b="${bi}">${t('kb_addc',{n:ok.length})}</button></div>`}
+  if(kind==='qcm'){const ok=j.filter(x=>x&&x.q&&Array.isArray(x.opts)&&x.opts.length>=2&&x.ans>=0&&x.ans<x.opts.length).slice(0,10);
+    return`<div class="kbqcm">${ok.map((x,qi)=>`<div class="kbq" data-ans="${x.ans}"><b>${esc(String(x.q))}</b>${x.opts.map((o,oi)=>`<button data-kb="opt" data-o="${oi}">${esc(String(o))}</button>`).join('')}<small hidden>${esc(String(x.exp||''))}</small></div>`).join('')}<button class="gh sm" data-kb="addq" data-m="${mi}" data-b="${bi}">${t('kb_addq',{n:ok.length})}</button></div>`}
+  return''};
+const kbRender=(s,mi,live)=>{let out='',bi=0;const re=/```(schema|cartes|qcm)\s*\n([\s\S]*?)(```|$)/g;let last=0,m;
+  while((m=re.exec(s))){out+=md(s.slice(last,m.index));const closed=m[3]==='```';out+=closed?kbBlock(m[1],m[2],mi,bi++):`<p class="kbmk"><span class="dots3"><i></i><i></i><i></i></span> ${t(m[1]==='schema'?'kb_draw':'kb_make')}</p>`;last=re.lastIndex;if(!closed)break}
+  if(last<s.length&&!(live&&/```[a-z]*$/.test(s.slice(last))))out+=md(s.slice(last).replace(/```[a-z]*$/,''));return out};
+const kbBlocks=(s,kind)=>[...s.matchAll(/```(schema|cartes|qcm)\s*\n([\s\S]*?)```/g)];
+const kbEl=document.createElement('div');kbEl.innerHTML=`<button id="kbFab" class="kbfab" aria-label="Kibo">${KBFACE}<span>Kibo</span></button>
+<dialog id="kbDlg" class="kbdlg"><div class="kbw"><header><i class="kbav">${KBFACE}</i><div><b>Kibo</b><small id="kbSub"></small></div><button class="gh sm" data-kb="new" title="">${t('kb_new')}</button><button class="gh sm kbx" data-kb="close" aria-label="${t('close')}">✕</button></header>
+<div id="kbLog" class="kblog"></div><div id="kbSug" class="kbsug"></div><form id="kbF" class="askf"><textarea id="kbQ" rows="1" maxlength="1500" placeholder="${esc(t('kb_ph'))}"></textarea><button class="go sm" id="kbGo">${t('ai_send')}</button></form></div></dialog>`;
+document.body.append(...kbEl.children);
+const kbSug=()=>[t('kb_s1'),t('kb_s2'),t('kb_s3'),t('kb_s4')];
+const kbDraw=()=>{const L=$('kbLog'),d=D4.doc;
+  $('kbSub').textContent=d?t('kb_on',{n:d.name}):t('kb_off');
+  const msgs=KIB.msgs.map((m,i)=>`<div class="msg ${m.r}">${m.r==='a'?kbRender(m.s,i):esc(m.s)}</div>`).join('');
+  L.innerHTML=(KIB.msgs.length?'':`<div class="kbhi"><i class="kbav big">${KBFACE}</i><b>${t('kb_hi')}</b><p>${t(d?'kb_hi2':'kb_hi3')}</p></div>`)+msgs+
+    (KIB.busy?`<div class="msg a" id="kbLive">${KIB.live?kbRender(KIB.live,-1,true):'<span class="dots3"><i></i><i></i><i></i></span>'}</div>`:'')+(KIB.err?`<p class="gerr">${esc(KIB.err)}</p>`:'');
+  $('kbSug').innerHTML=KIB.busy?`<button class="gh sm" data-kb="stop">${t('gl_stop')}</button>`:kbSug().map(s=>`<button class="chip" data-kb="sug">${esc(s)}</button>`).join('');
+  $('kbGo').disabled=KIB.busy;L.scrollTop=L.scrollHeight};
+const kbOpen=()=>{KIB.err='';kbDraw();if(!$('kbDlg').open)$('kbDlg').showModal();setTimeout(()=>$('kbQ').focus(),50)};
+const kbAsk=async q=>{if(KIB.busy)return;q=q.trim();if(!q)return;if(!CAI.on){$('kbQ').value=q;keyOpen(t('ak_need'));return}if(qStop('kb','q_kb'))return;qUse('kb');
+  if(!CAI.on){keyOpen(t('ak_need'));return}
+  KIB.msgs.push({r:'q',s:q});KIB.busy=true;KIB.live='';KIB.err='';kbDraw();
+  try{const ctx=await kbCtx();const hist=KIB.msgs.slice(-9,-1);let ans='';
+    if(CAI.on){KIB.ctl=new AbortController();
+      const head=KBRULES+`\nFallback language: ${glLang()}.`+(ctx&&ctx.txt?`\n\n`+glCourse(ctx.d,ctx.txt):ctx?`\n\nThe student has the course "${ctx.d.name}" open, but its text is not available.`:'');
+      const turns=[{role:'user',content:head},...hist.map(m=>({role:m.r==='q'?'user':'assistant',content:m.s})),{role:'user',content:q}];
+      let pend=0;const r=await CAI.s(turns,{modelTier:'default',effort:'low',cache:false,signal:KIB.ctl.signal,onText:({text})=>{KIB.live=text;if(!pend){pend=requestAnimationFrame(()=>{pend=0;const el=$('kbLive');if(el){el.innerHTML=kbRender(KIB.live,-1,true);$('kbLog').scrollTop=$('kbLog').scrollHeight}})}}});ans=r.text.trim()}
+    else{const{data,error}=await SY.sb.functions.invoke('generate',{body:{mode:'kibo',title:ctx?ctx.d.name:'',text:ctx?ctx.txt:'',question:q,history:hist,lang}});
+      if(error){let m='';try{const j=await error.context.json();m=j.error||'';if(j.code==='quota'){PL.used=j.used;PL.lim=j.limit;throw{code:'quota'}}}catch(x){if(x&&x.code)throw x}throw{code:'_',message:m||t('g_fail')}}
+      ans=String(data.answer||'').trim();if(typeof data.used==='number')PL.used=data.used}
+    KIB.msgs.push({r:'a',s:ans||'…'})}
+  catch(e){const c=e&&e.code;if(c==='cancelled'){if(KIB.live)KIB.msgs.push({r:'a',s:KIB.live+' …'});else KIB.msgs.pop()}
+    else{KIB.msgs.pop();if(c==='quota'){KIB.busy=false;$('kbDlg').close();proOpen(t('g_quota'));kbDraw();return}KIB.err=c==='_'?e.message:glErr(c);$('kbQ').value=q}}
+  KIB.busy=false;KIB.live='';kbSave();kbDraw()};
+$('kbFab').onclick=kbOpen;
+$('kbF').onsubmit=e=>{e.preventDefault();const q=$('kbQ').value;$('kbQ').value='';kbAsk(q)};
+$('kbQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('kbF').requestSubmit()}});
+$('kbQ').addEventListener('input',e=>{const a=e.target;a.style.height='auto';a.style.height=Math.min(140,a.scrollHeight)+'px'});
+$('kbDlg').addEventListener('click',e=>{if(e.target===$('kbDlg')){$('kbDlg').close();return}const b=e.target.closest('[data-kb]');if(!b)return;const k=b.dataset.kb;
+  if(k==='close')$('kbDlg').close();
+  if(k==='stop'&&KIB.ctl)KIB.ctl.abort();
+  if(k==='new'&&!KIB.busy){KIB.msgs=[];KIB.err='';kbSave();kbDraw()}
+  if(k==='sug')kbAsk(b.textContent);
+  if(k==='opt'){const box=b.closest('.kbq');if(box.classList.contains('done'))return;box.classList.add('done');const ans=+box.dataset.ans;
+    box.querySelectorAll('button').forEach((x,i)=>{if(i===ans)x.classList.add('ok');else if(x===b)x.classList.add('no')});box.querySelector('small').hidden=false}
+  if(k==='addc'||k==='addq'){const m=KIB.msgs[+b.dataset.m];if(!m)return;const bl=kbBlocks(m.s)[+b.dataset.b];const j=bl&&kbJson(bl[2]);if(!Array.isArray(j))return;
+    const now=Date.now(),d=D4.doc,sub=d?d.sub||null:null,doc=d?d.id:null;let n=0;
+    if(k==='addc')j.forEach(x=>{if(x&&x.q&&x.a){K.c.push({id:nid(),q:String(x.q),a:String(x.a),sub,b:1,due:now,c:now,m:now,doc});n++}});
+    else j.forEach(x=>{if(x&&x.q&&Array.isArray(x.opts)&&x.ans>=0&&x.ans<x.opts.length){QZ.q.push({id:nid(),doc,type:'qcm',q:String(x.q),opts:x.opts.map(String),ans:x.ans,exp:String(x.exp||''),m:now});n++}});
+    kSave();qSave();buildNav();b.disabled=true;b.textContent=t('kb_added',{n});toast(t('kb_added',{n}))}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='j'){e.preventDefault();$('kbDlg').open?$('kbDlg').close():kbOpen()}});
+/* comptes : pas de bouton sans serveur */
+if(!SY.on){const ab=$('accBtn');if(ab)ab.hidden=true;const as=$('accSet');if(as)as.hidden=true}
+
+/* ---------- Limites par offre (cours, créations IA, Kibo) ---------- */
+const QLIM={free:{docs:3,ai:10,kb:15},plus:{docs:30,ai:100,kb:100},max:{docs:Infinity,ai:Infinity,kb:Infinity}};
+const QL=()=>SY.on?QLIM[PL.plan]||QLIM.free:QLIM.max;
+const QU=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('koro.q')||'{}')}catch(e){}return o})();
+const qNow=()=>{const n=new Date(),m=n.toISOString().slice(0,7),d=n.toISOString().slice(0,10);if(QU.m!==m){QU.m=m;QU.ai=0}if(QU.d!==d){QU.d=d;QU.kb=0}return QU};
+const qLeft=k=>{qNow();const l=QL()[k];return l===Infinity?Infinity:Math.max(0,l-(QU[k]||0))};
+const qUse=k=>{qNow();QU[k]=(QU[k]||0)+1;try{localStorage.setItem('koro.q',JSON.stringify(QU))}catch(e){}};
+const qStop=(k,msg)=>{if(qLeft(k)>0)return false;proOpen(t(msg,{n:QL()[k]}));return true};
+const qTxt=k=>{const l=qLeft(k);return l===Infinity?'':t(k==='kb'?'q_kbleft':'q_aileft',{n:l,m:QL()[k]})};
+
+/* ---------- Clé IA de l'élève (Gemini gratuit ou Claude) : appel direct depuis l'appareil ---------- */
+const AIK={p:'',k:'',m:''};try{Object.assign(AIK,JSON.parse(localStorage.getItem('koro.aikey')||'{}'))}catch(e){}
+const aikSave=()=>{try{localStorage.setItem('koro.aikey',JSON.stringify(AIK))}catch(e){}};
+async function*sseRead(res){const rd=res.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);if(l.startsWith('data:')){const d=l.slice(5).trim();if(d&&d!=='[DONE]')yield d}}}}
+const aikErr=async res=>{let m='';try{const j=await res.json();m=(j.error&&(j.error.message||j.error.type))||''}catch(e){}
+  const c=res.status===401||res.status===403||/api.?key|permission|auth/i.test(m)&&res.status===400?'bad_key':res.status===429?'rate_limited':/credit|billing|balance/i.test(m)?'no_credit':'upstream_error';return{code:c,message:m}};
+const aikTurns=input=>{const a=typeof input==='string'?[{role:'user',content:input}]:input,out=[];a.forEach(x=>{const l=out[out.length-1];if(l&&l.role===x.role)l.content+='\n\n'+x.content;else out.push({role:x.role,content:String(x.content)})});return out};
+const aikRun=async(input,o={})=>{const turns=aikTurns(input);let text='';const emit=d=>{if(!d)return;text+=d;if(o.onText)try{o.onText({text,delta:d})}catch(e){}};
+  try{if(AIK.p==='claude'){
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':AIK.k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:AIK.m||'claude-opus-5-5',max_tokens:16000,stream:true,output_config:{effort:'low'},messages:turns})});
+      if(!res.ok)throw await aikErr(res);
+      for await(const d of sseRead(res)){let j;try{j=JSON.parse(d)}catch(e){continue}
+        if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta')emit(j.delta.text);
+        if(j.type==='message_delta'&&j.delta&&j.delta.stop_reason==='refusal')throw{code:'refused'};
+        if(j.type==='error')throw{code:/overloaded/i.test(j.error&&j.error.type)?'rate_limited':'upstream_error',message:j.error&&j.error.message}}}
+    else{const contents=turns.map(x=>({role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]}));
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/${AIK.m||'models/gemini-2.5-flash'}:streamGenerateContent?alt=sse`,{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-goog-api-key':AIK.k},
+        body:JSON.stringify({contents,generationConfig:{maxOutputTokens:16000}})});
+      if(!res.ok)throw await aikErr(res);
+      for await(const d of sseRead(res)){let j;try{j=JSON.parse(d)}catch(e){continue}
+        const c=j.candidates&&j.candidates[0];((c&&c.content&&c.content.parts)||[]).forEach(p=>{if(p.text&&!p.thought)emit(p.text)});
+        if(j.error)throw{code:'upstream_error',message:j.error.message}}}}
+  catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled',text};if(e&&e.code)throw Object.assign(e,{text:text||undefined});throw{code:'network',message:String((e&&e.message)||e),text:text||undefined}}
+  if(!text.trim())throw{code:'empty_completion'};return{text,truncated:false}};
+const aikUse=()=>{if(AIK.k){CAI.s=aikRun;CAI.on=true;CAI.byok=true}else if(CAI.byok){CAI.byok=false;CAI.on=!!CAI.sample;CAI.s=CAI.sample||null}};
+aikUse();
+/* vérifie la clé (gratuit : liste des modèles) et choisit le meilleur modèle disponible */
+const aikCheck=async(p,k)=>{if(p==='claude'){const r=await fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});
+    if(!r.ok)throw await aikErr(r);const ids=((await r.json()).data||[]).map(m=>m.id);return ids.includes('claude-opus-5-5')?'claude-opus-5-5':ids.find(i=>/opus/.test(i))||ids.find(i=>/sonnet/.test(i))||ids[0]||'claude-opus-5-5'}
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':k}});if(!r.ok)throw await aikErr(r);
+  const ms=((await r.json()).models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name);
+  const ver=n=>{const v=(n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1];return v?parseFloat(v):0};
+  const pick=re=>ms.filter(n=>re.test(n)).sort((a,b)=>ver(b)-ver(a))[0];
+  return pick(/gemini-[\d.]+-flash$/)||pick(/gemini-[\d.]+-flash(-latest)?$/)||pick(/flash(?!.*(lite|image|tts|live|audio|embed))/)||'models/gemini-2.5-flash'};
+const KD={p:AIK.p||'gemini',err:'',busy:false,why:''};
+const keyEl=document.createElement('div');keyEl.innerHTML=`<dialog id="keyDlg" class="iosd keyd"><div id="keyW"></div></dialog>`;document.body.append(keyEl.firstElementChild);
+const keyDraw=()=>{const w=$('keyW'),has=!!AIK.k,gem=KD.p==='gemini';
+  w.innerHTML=`<h3>${t('ak_t')}</h3>${KD.why?`<p class="lbl">${esc(KD.why)}</p>`:''}<p>${t('ak_why')}</p>
+  ${has?`<div class="gres"><b>${t('ak_on',{p:AIK.p==='claude'?'Claude':'Gemini'})}</b><p class="lbl">${esc(String(AIK.m).replace('models/',''))} · ${esc(AIK.k.slice(0,6))}…${esc(AIK.k.slice(-4))}</p></div>`:''}
+  <div class="seg"><button data-k="p:gemini" class="${gem?'on':''}">Gemini · ${t('ak_free')}</button><button data-k="p:claude" class="${gem?'':'on'}">Claude</button></div>
+  <ol class="aksteps">${gem?`<li>${t('ak_g1')}</li><li>${t('ak_g2')}</li><li>${t('ak_g3')}</li>`:`<li>${t('ak_c1')}</li><li>${t('ak_c2')}</li><li>${t('ak_c3')}</li>`}</ol>
+  <a class="gh sm" href="${gem?'https://aistudio.google.com/apikey':'https://platform.claude.com/settings/keys'}" target="_blank" rel="noopener">${t(gem?'ak_gopen':'ak_copen')} ↗</a>
+  <form id="keyF"><input id="keyI" type="password" autocomplete="off" spellcheck="false" placeholder="${gem?'AIza…':'sk-ant-…'}" ${KD.busy?'disabled':''}>
+  ${KD.err?`<p class="gerr">${esc(KD.err)}</p>`:''}<p class="lbl">${t('ak_priv')}</p>
+  <div class="row2">${has?`<button type="button" class="gh" data-k="del">${t('ak_del')}</button>`:`<button type="button" class="gh" data-k="close">${t('cancel')}</button>`}<button class="go" ${KD.busy?'disabled':''}>${KD.busy?t('ak_test'):t('ak_save')}</button></div></form>
+  ${has?`<button class="lnk mid" data-k="close">${t('close')}</button>`:''}`;
+  $('keyF').onsubmit=async e=>{e.preventDefault();const k=$('keyI').value.trim();if(!k){KD.err=t('ak_empty');keyDraw();return}
+    KD.busy=true;KD.err='';keyDraw();
+    try{const m=await aikCheck(KD.p,k);Object.assign(AIK,{p:KD.p,k,m});aikSave();aikUse();KD.busy=false;$('keyDlg').close();toast(t('ak_ok'));if(view==='home')drawHome()}
+    catch(x){KD.busy=false;KD.err=x&&x.code==='bad_key'?t('ak_bad'):x&&x.code==='rate_limited'?t('gl_rl'):x&&x.code?t('ak_fail'):t('ak_net');keyDraw()}}};
+const keyOpen=why=>{KD.p=AIK.p||KD.p||'gemini';KD.err='';KD.busy=false;KD.why=why||'';keyDraw();if(!$('keyDlg').open)$('keyDlg').showModal()};
+$('keyW').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(k.startsWith('p:')){KD.p=k.slice(2);KD.err='';keyDraw()}
+  if(k==='close')$('keyDlg').close();
+  if(k==='del'){Object.assign(AIK,{p:'',k:'',m:''});localStorage.removeItem('koro.aikey');aikUse();keyDraw();toast(t('ak_gone'))}});
+$('keyDlg').addEventListener('click',e=>{if(e.target===$('keyDlg'))$('keyDlg').close()});
+{const pb=$('proBtn');if(pb){const b=document.createElement('button');b.className='gh';b.id='keyBtn';b.textContent=t('ak_btn');b.onclick=()=>{openSet(false);keyOpen()};pb.parentNode.insertBefore(b,pb)}}
 
 window.__bs=buildSub;
 $('proBtn').onclick=()=>{openSet(false);proOpen()};

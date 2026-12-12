@@ -50,3 +50,10 @@ create index if not exists profiles_stripe_customer on public.profiles (stripe_c
 alter table public.profiles drop constraint if exists profiles_plan_check;
 update public.profiles set plan = 'plus' where plan = 'pro';
 alter table public.profiles add constraint profiles_plan_check check (plan in ('free','plus','max'));
+
+-- Accès explicites (Supabase ne les donne plus toujours automatiquement aux nouvelles tables).
+-- La sécurité ligne par ligne (RLS) ci-dessus limite chaque élève à ses propres données.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.progress to authenticated;
+grant select on public.profiles to authenticated;
+grant all on public.progress, public.profiles to service_role;

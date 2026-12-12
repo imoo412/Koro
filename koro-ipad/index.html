@@ -362,6 +362,10 @@ body.app #toast{top:38px}
 main{padding-top:calc(clamp(20px,4vh,44px) + env(safe-area-inset-top))}
 #toast{top:calc(18px + env(safe-area-inset-top))}
 #set{padding-top:calc(18px + env(safe-area-inset-top))}
+.side{padding-top:calc(20px + env(safe-area-inset-top))}
+main{min-height:100vh;min-height:100dvh}
+#pomo,#deep,#exam,#chrono,#timer,#nap,#clock{align-self:center}
+@media(min-width:1000px) and (min-height:700px){.stage{--w:max(260px,min(60vw,520px,58vh))}}
 .today{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 4px;cursor:pointer;text-align:start;transition:transform .15s}
 .today:active{transform:scale(.98)}
 .today .ring{width:44px;height:44px;flex:none}
@@ -1274,7 +1278,7 @@ const streak=()=>{const dm=dayMap(),d=dayStart(new Date());let n=0;if((dm[ymd(d)
 const jLeft=()=>{if(!CONC.d)return null;const[y,m,dd]=CONC.d.split('-').map(Number);return Math.round((new Date(y,m-1,dd)-dayStart(new Date()))/864e5)};
 const jTxt=()=>{const j=jLeft();if(j==null||j<0)return'';return(j===0?t('c_today'):t('jx',{n:j}))+(CONC.n?' · '+esc(CONC.n):'')};
 const drawDay=()=>{const m=dayMap()[ymd(new Date())]||0,g=GOAL*60,f=clamp(m/g,0,1),st=streak(),R=19,C2=2*Math.PI*R,j=jTxt();
-  const h=`<svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--fill)" stroke-width="6"/><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C2*f).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 24 24)"/>${f>=1?'<path d="M17 24l5 5 9-10" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg><div><small>${t('today')}</small><b>${t('goal_of',{a:fmtDur(m),b:fmtDur(g)})}</b><span>${st?`<svg class="i fl" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z"/></svg>${t('streak',{n:st})}`:''}${st&&j?' · ':''}${j}</span></div>`;
+  const h=`<svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--fill)" stroke-width="6"/>${f>0?`<circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C2*f).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 24 24)"/>`:""}${f>=1?'<path d="M17 24l5 5 9-10" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg><div><small>${t('today')}</small><b>${t('goal_of',{a:fmtDur(m),b:fmtDur(g)})}</b><span>${st?`<svg class="i fl" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z"/></svg>${t('streak',{n:st})}`:''}${st&&j?' · ':''}${j}</span></div>`;
   ['dayS','dayM'].forEach(id=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}})};
 ['dayS','dayM'].forEach(id=>$(id).onclick=()=>show('hist'));
 $('sGoal').value=GOAL;$('sGoal').onchange=e=>{GOAL=clamp(+e.target.value||GOAL,0.5,16);e.target.value=GOAL;store.set('goal',GOAL);drawDay()};

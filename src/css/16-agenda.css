@@ -1,0 +1,24 @@
+/* Agenda */
+.cal-act{display:flex;gap:8px;align-items:center}
+.pnav .gh.sm{min-height:30px;font-size:13px;margin-inline-start:6px}
+.calw{width:100%;padding:0;overflow:hidden}
+.cg{display:grid;grid-template-columns:54px repeat(7,minmax(0,1fr));grid-template-rows:auto calc(var(--h)*46px)}
+.ch{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.ch span{font-size:11px;color:var(--mid);text-transform:uppercase;letter-spacing:.04em}.ch b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.ch.on b{background:var(--ink);color:var(--bg);border-radius:999px;width:32px;height:32px;line-height:32px;margin:0 auto}
+.ct{display:grid;grid-template-rows:repeat(var(--h),1fr)}.ct span{font-size:11px;color:var(--mid);text-align:end;padding:0 8px;transform:translateY(-.6em);font-variant-numeric:tabular-nums}.ct span:first-child{visibility:hidden}
+.cd{position:relative;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(100%/var(--h) - 1px),var(--line) calc(100%/var(--h) - 1px),var(--line) calc(100%/var(--h)))}
+.ce{position:absolute;inset-inline:3px;border:0;border-radius:8px;padding:5px 7px;text-align:start;overflow:hidden;background:color-mix(in srgb,var(--ink) var(--k),var(--card));border-inline-start:3px solid var(--ink);display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.25;cursor:pointer;transition:filter .15s}
+.ce:hover{filter:brightness(1.12)}.ce b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.ce small{color:var(--mid);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn{position:absolute;inset-inline:0;height:2px;background:var(--ink);z-index:2}.cn::before{content:"";position:absolute;inset-inline-start:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.calday{display:none;width:100%;flex-direction:column;gap:10px}
+.cdl{padding:14px;display:flex;flex-direction:column;gap:6px}.cdl h4{margin:0 0 4px;font-size:14px;text-transform:capitalize}.cdl.on{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.cr{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;border:0;border-radius:10px;padding:8px 10px;text-align:start;background:color-mix(in srgb,var(--ink) var(--k),var(--card));border-inline-start:3px solid var(--ink)}
+.cr time{font-size:12px;color:var(--mid);font-variant-numeric:tabular-nums;line-height:1.35}.cr b{display:block;font-size:15px}.cr small{color:var(--mid);font-size:13px}
+.cal-src{margin:0}
+@media(max-width:760px){.calw{display:none}.calday{display:flex}.cal-act .gh span{display:none}}
+.evd form{display:flex;flex-direction:column;gap:12px}.evd h3,.gend h3,.prod h3{margin:0;font-size:20px}
+.evd label,.gend label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mid);flex:1}
+.evd input,.evd select,.gend input,.gend select,.qcard textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.evd .row2,.gend .row2{display:flex;gap:10px}.evd .row2 .go,.evd .row2 .gh{flex:1;min-width:0}
+.evk{display:flex;gap:8px}.evk button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:color-mix(in srgb,var(--ink) var(--k),var(--card));box-shadow:inset 0 0 0 1px var(--line)}.evk button.on{border-color:var(--ink)}

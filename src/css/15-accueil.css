@@ -1,0 +1,35 @@
+/* Accueil */
+.hm-top{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hm-top h1{margin:2px 0 0;font-size:clamp(30px,4vw,42px);letter-spacing:-.03em}
+.hm-top .lbl{text-transform:capitalize;margin:0}
+.hm-grid{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.w{padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-height:170px;text-align:start;transition:border-color .2s,transform .2s}
+.w h4{margin:0;font-size:13px;font-weight:600;color:var(--mid);display:flex;justify-content:space-between;letter-spacing:.01em}
+.w h4 span{color:var(--ink);font-variant-numeric:tabular-nums}
+.w-day{grid-column:span 3}.w-goal{grid-column:span 3;cursor:pointer}.w-rev{grid-column:span 2}.w-quick{grid-column:span 2}.w-week{grid-column:span 2}.w-docs{grid-column:span 6}
+.w-goal:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.wempty{margin:0;color:var(--mid);font-size:14px;line-height:1.45}
+.w .gh.sm{align-self:flex-start;min-height:32px;font-size:13px}
+.big2{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.gw{display:flex;align-items:center;gap:18px}.gw .ring{width:96px;height:96px;flex:none}.gw div{display:flex;flex-direction:column;gap:3px}.gw small{color:var(--mid);font-size:13px}.gw .jx{color:var(--ink);font-weight:600}
+.evl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.evl li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 10px;border-radius:10px}
+.evl li.now{background:var(--fill)}.evl time{font-variant-numeric:tabular-nums;color:var(--mid);font-size:14px;padding-top:1px}
+.evl b{display:block;font-weight:600;font-size:15px}.evl small{color:var(--mid);font-size:13px}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rv div{display:flex;flex-direction:column;gap:2px}.rv small{color:var(--mid);font-size:12px;line-height:1.3}
+.w .row2{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.qk button{border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;transition:background .2s,transform .15s}
+.qk button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}.qk button:active{transform:scale(.97)}
+.qk svg{width:22px;height:22px}.qk small{color:var(--mid);font-weight:500;font-size:12px}
+.wb{position:relative;flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;min-height:110px}
+.wb div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.wb i{display:block;width:100%;max-width:26px;border-radius:6px;background:color-mix(in srgb,var(--ink) 28%,transparent);transition:height .5s}
+.wb .on i{background:var(--ink)}.wb span{font-size:11px;color:var(--mid);text-transform:uppercase}.wb .on span{color:var(--ink);font-weight:700}
+.wb hr{position:absolute;inset-inline:0;margin:0;border:0;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dl li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--fill);cursor:pointer;transition:background .2s}
+.dl li:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.dl b{grid-column:1/-1;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl small{color:var(--mid);font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.w-day,.w-goal{grid-column:span 3}.w-rev,.w-quick,.w-week{grid-column:span 3}.w-week{grid-column:span 6}}
+@media(max-width:720px){.hm-grid{grid-template-columns:1fr}.w-day,.w-goal,.w-rev,.w-quick,.w-week,.w-docs{grid-column:auto}.w{min-height:0}.dl{grid-template-columns:1fr}.hm-top .go{display:none}}

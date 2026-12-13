@@ -1,0 +1,33 @@
+/* compte */
+.av{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
+#accBtn{position:relative}
+.sdot{width:7px;height:7px;border-radius:50%;margin-inline-start:auto;background:var(--soft);flex:none}
+.sdot.ok{background:var(--green)}.sdot.busy{background:#e3b341;animation:pul 1s infinite alternate}.sdot.err{background:#ff6b6b}
+@keyframes pul{to{opacity:.35}}
+.accd{width:min(420px,calc(100vw - 32px));padding:0}
+.accd .aw{display:flex;flex-direction:column;gap:14px;padding:26px 24px 22px}
+.accd .ah{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.accd .ah svg{width:54px;height:54px;border-radius:13px}
+.accd h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.accd p{margin:0;color:var(--mid);font-size:14px}
+.accd form{display:flex;flex-direction:column;gap:10px}
+.accd input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:0 14px;outline:none}
+.accd input:focus{border-color:var(--green)}
+.accd .go{width:100%;min-width:0}
+.accd .lnk{background:none;border:0;color:var(--green);font-size:14px;padding:6px;align-self:center}
+.accd .lnk.mid{color:var(--mid)}
+.accd .err{color:#ff6b6b;font-size:13px;text-align:center;min-height:1em}
+.accd .note{font-size:13px;color:var(--mid);text-align:center;padding:10px 12px;border-radius:12px;background:var(--fill)}
+.accd .seg{align-self:center}
+.accd .who{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--fill)}
+.accd .who .av{width:40px;height:40px;font-size:16px}
+.accd .who div{display:flex;flex-direction:column;min-width:0}
+.accd .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accd .who small{color:var(--mid)}
+#accSet{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#accSet .who{display:flex;align-items:center;gap:10px}
+@media(min-width:601px) and (max-width:1099px){#accBtn .sdot{position:absolute;top:8px;right:22px;margin:0}#accTx{display:none}}
+@media(max-width:600px){#accBtn{display:none!important}.kcard{height:clamp(220px,42vh,300px)}#kBtns .go,#kBtns .gh{min-width:0;flex:1}}
+.accd{border:1px solid var(--line)!important}
+.accd::backdrop{background:rgba(4,8,6,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.isl:has(#gEmpty:not([hidden])) .g3h{display:none}

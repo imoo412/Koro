@@ -1,5 +1,5 @@
 // Kōro v3 : réseau d'abord, cache en secours (marche hors ligne après la 1re visite)
-const C='koro-v17',F=['./','./index.html','./config.js','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
+const C='koro-v18',F=['./','./index.html','./koro.css','./koro.js','./config.js','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -7,4 +7,4 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   const lib=u.hostname==='cdn.jsdelivr.net'||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
   if(u.origin!==location.origin&&!lib)return;
   e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})
-    .catch(()=>caches.match(r).then(x=>x||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
+    .catch(()=>caches.match(r,{ignoreSearch:u.origin===location.origin}).then(x=>x||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))))});

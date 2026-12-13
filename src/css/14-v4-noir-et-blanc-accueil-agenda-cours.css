@@ -1,0 +1,9 @@
+/* ===== v4 : noir et blanc, accueil, agenda, cours ===== */
+.fbox .fic{background:var(--ink);color:var(--bg)}.fbox.live{border-color:var(--ink)}
+.side .nb[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.side .nb[aria-selected=true] em{color:inherit;opacity:.7}
+.go.sm{min-height:38px;min-width:0;padding:0 18px;font-size:14px}
+.go:disabled{opacity:.35;pointer-events:none}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pb{display:block;height:5px;border-radius:9px;background:var(--fill);overflow:hidden}.pb i{display:block;height:100%;background:var(--ink);border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+section#home,section#cal,section#docs{width:min(1120px,100%)}

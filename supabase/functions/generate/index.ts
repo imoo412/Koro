@@ -53,7 +53,7 @@ const TOOL = {
   },
 };
 
-const SYSTEM = `You write revision material for French "classe préparatoire" and university students from their own course notes.
+const SYSTEM = `You write revision material for students (high school, university, classe préparatoire, vocational) from their own course notes.
 Rules:
 - Use only what the course says. Never add facts that are not in it.
 - Cover the important points: definitions, theorems, properties, formulas, methods, key dates or names.

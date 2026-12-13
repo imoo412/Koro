@@ -1,0 +1,13 @@
+/* agenda interactif */
+.ce{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;touch-action:manipulation}
+.ce .rz{position:absolute;left:0;right:0;bottom:0;height:9px;cursor:ns-resize;touch-action:none}
+.ce .rz::after{content:"";position:absolute;left:50%;bottom:3px;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:var(--ink);opacity:0;transition:opacity .15s}
+.ce:hover .rz::after,.ce.drag .rz::after{opacity:.55}
+.ce.drag{z-index:6;cursor:grabbing;box-shadow:0 10px 28px rgba(0,0,0,.55);filter:brightness(1.15);transition:none}
+.ce.ghost{z-index:6;pointer-events:none;align-items:flex-start;justify-content:flex-start;font-weight:600;--c:var(--ink);background:color-mix(in srgb,var(--ink) 14%,transparent);border:1px dashed color-mix(in srgb,var(--ink) 60%,transparent)}
+.cd{cursor:cell}
+body.cdrag,body.cdrag *{cursor:grabbing!important;user-select:none}
+.ctip{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:13px}
+@media(pointer:coarse){.ce .rz{height:16px}.ce .rz::after{opacity:.45}.cd{cursor:auto}}
+.askd.three .row2{flex-wrap:wrap}.askd.three .row2>*{flex:1 1 45%}.askd.three #askNo{order:3;flex-basis:100%}
+@media(min-width:601px){#nav .nb[aria-selected=true] svg{stroke:var(--bg);color:var(--bg)}}

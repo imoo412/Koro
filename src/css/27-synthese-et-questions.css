@@ -1,0 +1,19 @@
+/* synthèse et questions */
+.aid{width:min(720px,calc(100vw - 24px));max-width:none}
+#aiW{display:flex;flex-direction:column;gap:12px}#aiW h3{margin:0}
+.sheet{max-height:60vh;overflow:auto;padding:4px 2px;line-height:1.55}.sheet h4{font-size:18px;margin:16px 0 6px}.sheet h5{font-size:15px;margin:14px 0 4px}.sheet p{margin:6px 0}.sheet ul{margin:4px 0;padding-inline-start:20px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;min-height:120px;overflow:auto;padding:4px 0}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;font-size:15px}.msg p{margin:4px 0}.msg ul{margin:4px 0;padding-inline-start:18px}
+.msg.q{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:var(--fill);border-bottom-left-radius:5px}
+.askf{display:flex;gap:8px}.askf input{flex:1;min-height:44px}
+.dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--mid);animation:d3 1s infinite alternate}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
+@keyframes d3{to{opacity:.25}}
+@media(max-width:720px){#dSheet,#dAsk{min-height:36px;padding:0 12px}}
+.nw0 small{font-size:15px;color:var(--mid)}
+.sjdocs .dl{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+main{flex-direction:column;align-items:center;justify-content:flex-start}
+.subnav{align-self:center;flex:none;height:auto}
+#evF .row2:last-child{display:flex;flex-wrap:wrap;gap:8px}#evF .row2:last-child>*{flex:1 1 0}#evDel{flex:1 1 100%!important;order:3}
+.askd .row2{display:flex;gap:8px}.askd .row2>*{flex:1}
+.subnav{margin:-6px 0 14px}

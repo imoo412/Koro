@@ -1,0 +1,320 @@
+/* ================= v4 : accueil, agenda, cours PDF, IA, Pro ================= */
+ICN.home='<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>';
+ICN.cal='<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h3v3h-3z"/>';
+ICN.docs='<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13l2.2 2.2L15.5 11"/>';
+const D4={doc:null,pdf:null,zoom:store.get('dzoom',1),tool:'read',col:0,undo:[],ink:{},pen:false,obs:null,q:null};
+const PDF_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtD=(d,o)=>d.toLocaleDateString(lang==='zh'?'zh-CN':lang,o);
+
+/* ---------- IndexedDB (PDF, encre, vignettes) ---------- */
+const IDB={db:null,
+  open(){if(this.db)return Promise.resolve(this.db);return new Promise((ok,ko)=>{const r=indexedDB.open('koro',1);r.onupgradeneeded=()=>{['pdf','ink','thumb'].forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s)})};r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>ko(r.error)})},
+  async tx(s,m,f){const db=await this.open();return new Promise((ok,ko)=>{const x=db.transaction(s,m),q=f(x.objectStore(s));x.oncomplete=()=>ok(q&&q.result);x.onerror=()=>ko(x.error)})},
+  get(s,k){return this.tx(s,'readonly',o=>o.get(k))},put(s,k,v){return this.tx(s,'readwrite',o=>o.put(v,k))},del(s,k){return this.tx(s,'readwrite',o=>o.delete(k))}};
+let pdfjs=null;
+const pdfLoad=async()=>{if(pdfjs)return pdfjs;const m=await import(PDF_URL);m.GlobalWorkerOptions.workerSrc=PDF_URL.replace('pdf.min.mjs','pdf.worker.min.mjs');return pdfjs=m};
+
+/* ---------- données ---------- */
+const DOCS=Object.assign({d:[]},store.get('docs',{}));const dSave=()=>store.set('docs',DOCS);
+const QZ=Object.assign({q:[]},store.get('quiz',{}));const qSave=()=>store.set('quiz',QZ);
+const CAL=Object.assign({ev:[],src:null},store.get('cal',{}));const cSave=()=>store.set('cal',CAL);
+const docById=id=>DOCS.d.find(d=>d.id===id);
+const docStats=id=>{const c=K.c.filter(k=>k.doc===id),q=QZ.q.filter(x=>x.doc===id),okC=c.filter(k=>k.b>=3).length,okQ=q.filter(x=>x.last===1).length,n=c.length+q.length;return{c:c.length,q:q.length,okC,okQ,p:n?Math.round((okC+okQ)/n*100):0,due:c.filter(k=>k.due<=Date.now()).length}};
+
+/* ---------- Accueil ---------- */
+const ringSvg=(f,R=34,w=7)=>{const C=2*Math.PI*R;return`<svg class="ring" viewBox="0 0 ${2*R+w*2} ${2*R+w*2}"><circle cx="${R+w}" cy="${R+w}" r="${R}" fill="none" stroke="var(--fill)" stroke-width="${w}"/>${f>0?`<circle cx="${R+w}" cy="${R+w}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,f)} ${C}" transform="rotate(-90 ${R+w} ${R+w})"/>`:''}</svg>`};
+const drawHome=()=>{const now=new Date(),h=now.getHours();
+  $('hmDate').textContent=fmtD(now,{weekday:'long',day:'numeric',month:'long'});
+  $('hmHi').textContent=t(h<5||h>=18?'hi_e':h<12?'hi_m':'hi_a');
+  // maintenant
+  const a=dayStart(now),occ=calOcc(a,new Date(+a+864e5)).filter(o=>o.e>now),cur=occ.find(o=>o.s<=now),nx=occ.find(o=>o.s>now);
+  const tm=calOcc(new Date(+a+864e5),new Date(+a+2*864e5))[0];
+  const row=o=>`<li style="--c:${ECOL[o.ev.k||0]}"><time>${hm(o.s)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></li>`;
+  let big='';
+  if(cur)big=`<p class="nw"><span>${t('n_now')}</span><b>${esc(cur.ev.t)}</b><small>${t('n_until',{h:hm(cur.e)})}</small></p>`;
+  else if(nx){const m=Math.round((nx.s-now)/6e4);big=`<p class="nw"><span>${t('n_next')}</span><b>${esc(nx.ev.t)}</b><small>${m<=90?t('n_in',{n:m}):t('n_at',{h:hm(nx.s)})}${nx.ev.l?' · '+esc(nx.ev.l):''}</small></p>`}
+  else big=`<p class="nw nw0"><small>${t(CAL.ev.length?'w_free':'w_noev')}</small>${tm?`<small>${t('n_tom',{t:esc(tm.ev.t),h:hm(tm.s)})}</small>`:''}</p>`;
+  const rest=occ.filter(o=>o!==cur&&o!==nx).slice(0,3);
+  $('wNow').innerHTML=`<h4>${t('n_t')}</h4>${big}${rest.length?`<ul class="evl">${rest.map(row).join('')}</ul>`:''}<div class="row2"><button class="go sm" data-go="pomo">${t('n_focus')}</button><button class="gh sm" data-go="cal">${t(CAL.ev.length?'cal':'c_imp')}</button></div>`;
+  // objectif
+  const m=dayMap()[ymd(now)]||0,st=streak();
+  $('wGoal').innerHTML=`<h4>${t('w_goal')}</h4><div class="gw">${ringSvg(m/(GOAL*60))}<div><b class="big2">${fmtDur(m)}</b><small>${t('goal_of',{a:'',b:fmtDur(GOAL*60)}).replace(/^\s*/,'')}</small>${st?`<small>${t('streak',{n:st})}</small>`:''}</div></div>`;
+  // réviser
+  const due=kDueN(),qn=QZ.q.filter(x=>x.last!==1).length,tot=K.c.length+QZ.q.length,okAll=K.c.filter(k=>k.b>=3).length+QZ.q.filter(x=>x.last===1).length,p=tot?Math.round(okAll/tot*100):0;
+  $('wRev').innerHTML=`<h4>${t('w_rev')}</h4>`+(tot?`<p class="nw"><b>${due+qn}</b><small>${t('r_left',{c:due,q:qn})}</small></p><span class="pb"><i style="width:${p}%"></i></span><small class="lbl">${t('r_mast',{p})}</small><div class="row2">${due||!qn?`<button class="go sm" data-go="cards"${due?'':' disabled'}>${t('w_revgo')}</button>`:''}${QZ.q.length?`<button class="${due||!qn?'gh':'go'} sm" data-go="quiz">${t('quiz')}</button>`:''}</div>`:`<p class="wempty">${t('r_none')}</p><div class="row2"><button class="go sm" data-go="docs">${t('d_up')}</button><button class="gh sm" data-go="cards">${t('k_new')}</button></div>`);
+  // matières
+  const sj=SUBJ.list.slice(0,6);
+  $('wSubj').innerHTML=`<h4>${t('subj_t')}<button class="lnk" data-go="subj">${t('see_all')}</button></h4>`+(sj.length?`<div class="sjc">${sj.map(s=>{const x=sjStats(s);return`<button data-sj="${s.id}" style="--c:${s.c}"><i></i><b>${esc(s.n)}</b><small>${x.docs?t('sj_docs',{n:x.docs})+' · ':''}${t('sj_cards',{n:x.cards})}</small><span class="pb"><i style="width:${x.p}%"></i></span></button>`}).join('')}</div>`:`<p class="wempty">${t('sj_none')}</p><button class="gh sm" data-go="subj">${t('sj_add')}</button>`);
+};
+$('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+  const d=e.target.closest('[data-doc]');if(d){show('docs');dOpen(d.dataset.doc);return}
+  if(e.target.closest('[data-up]')){show('docs');$('dFile').click();return}
+  const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz)}});
+$('wGoal').onclick=()=>show('hist');$('hmSet').onclick=()=>openSet(true);
+
+/* ---------- Agenda ---------- */
+const CALS={w:0,sel:null};
+const pDT=v=>{const m=v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/);if(!m)return null;const[,Y,M,D,h='0',mi='0',s='0',z]=m;return z?new Date(Date.UTC(+Y,M-1,+D,+h,+mi,+s)):new Date(+Y,M-1,+D,+h,+mi,+s)};
+const loc=d=>ymd(d)+'T'+hm(d);
+const parseICS=txt=>{const lines=txt.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'').split(/\r?\n/),out=[];let ev=null;
+  const un=s=>s.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').trim();
+  for(const ln of lines){if(ln==='BEGIN:VEVENT'){ev={ex:[]};continue}if(ln==='END:VEVENT'){if(ev&&ev.s)out.push(ev);ev=null;continue}if(!ev)continue;
+    const i=ln.indexOf(':');if(i<0)continue;const k=ln.slice(0,i).split(';')[0].toUpperCase(),v=ln.slice(i+1),dt=k.startsWith('DT')||k==='EXDATE';
+    if(k==='SUMMARY')ev.t=un(v);else if(k==='LOCATION')ev.l=un(v);else if(k==='UID')ev.uid=v;else if(k==='DTSTART'){ev.s=pDT(v);ev.allDay=!/T/.test(v)}else if(k==='DTEND')ev.e=pDT(v);else if(k==='RRULE')ev.rr=Object.fromEntries(v.split(';').map(p=>p.split('=')));else if(k==='EXDATE')v.split(',').forEach(x=>{const d=pDT(x);if(d)ev.ex.push(ymd(d))});else if(k==='STATUS'&&v==='CANCELLED')ev.cancel=1;void dt}
+  const res=[],BD={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
+  out.forEach(o=>{if(o.cancel||o.allDay)return;const dur=(o.e?o.e-o.s:3600e3);const base={t:o.t||'—',l:o.l||'',k:0,src:'ics',ex:o.ex};
+    const r=o.rr;
+    if(r&&r.FREQ==='WEEKLY'){const iv=+(r.INTERVAL||1);let until=r.UNTIL?pDT(r.UNTIL):null;if(!until&&r.COUNT){until=new Date(+o.s+(+r.COUNT)*7*iv*864e5)}
+      const days=r.BYDAY?r.BYDAY.split(',').map(x=>BD[x.slice(-2)]).filter(x=>x!=null):[o.s.getDay()];
+      days.forEach(dw=>{const s=new Date(o.s);s.setDate(s.getDate()+((dw-s.getDay()+7)%7));res.push({...base,id:nid(),s:loc(s),e:loc(new Date(+s+dur)),r:'w',iv,u:until?ymd(until):''})})}
+    else if(r&&(r.FREQ==='DAILY'||r.FREQ==='MONTHLY')){const n=Math.min(+(r.COUNT||(r.FREQ==='DAILY'?120:24)),366),u=r.UNTIL?pDT(r.UNTIL):null;
+      for(let i=0;i<n;i++){const s=new Date(o.s);if(r.FREQ==='DAILY')s.setDate(s.getDate()+i*(+(r.INTERVAL||1)));else s.setMonth(s.getMonth()+i*(+(r.INTERVAL||1)));if(u&&s>u)break;if(o.ex.includes(ymd(s)))continue;res.push({...base,id:nid(),s:loc(s),e:loc(new Date(+s+dur)),r:''})}}
+    else res.push({...base,id:nid(),s:loc(o.s),e:loc(new Date(+o.s+dur)),r:''})});
+  return res};
+const calOcc=(a,b)=>{const out=[];CAL.ev.forEach(ev=>{const s0=new Date(ev.s),dur=new Date(ev.e)-s0;
+  if(ev.r==='w'){const step=7*864e5*(ev.iv||1);let k=Math.max(0,Math.floor((a-s0)/step));for(;;k++){const s=new Date(s0);s.setDate(s.getDate()+k*7*(ev.iv||1));if(s>=b)break;if(ev.u&&ymd(s)>ev.u)break;if(new Date(+s+dur)<=a||(ev.ex||[]).includes(ymd(s)))continue;out.push({ev,s,e:new Date(+s+dur)})}}
+  else if(s0<b&&new Date(+s0+dur)>a)out.push({ev,s:s0,e:new Date(+s0+dur)})});return out.sort((x,y)=>x.s-y.s)};
+const ECOL=['#8e8e93','#0a84ff','#5e5ce6','#bf5af2','#ff2d92','#ff453a','#ff9f0a','#ffd60a','#30d158','#64d2ff','#ac8e68'];
+const shade=k=>`--c:${ECOL[k||0]||ECOL[0]}`;
+const drawCal=()=>{const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),we=new Date(+ws+7*864e5),occ=calOcc(ws,we),now=new Date();
+  const last=new Date(+we-864e5);$('calLbl').textContent=fmtD(ws,{day:'numeric',month:'short'})+' – '+fmtD(last,{day:'numeric',month:'short',year:'numeric'});
+  let h0=8,h1=19;occ.forEach(o=>{h0=Math.min(h0,o.s.getHours());h1=Math.max(h1,o.e.getHours()+(o.e.getMinutes()?1:0))});h0=Math.max(0,h0);h1=Math.min(24,Math.max(h1,h0+6));
+  const H=h1-h0,days=[...Array(7)].map((_,i)=>new Date(+ws+i*864e5));
+  let g=`<div class="cg" style="--h:${H}" data-h0="${h0}"><div class="ch"></div>${days.map(d=>`<div class="ch${ymd(d)===ymd(now)?' on':''}"><span>${fmtD(d,{weekday:'short'})}</span><b>${d.getDate()}</b></div>`).join('')}<div class="ct">${[...Array(H)].map((_,i)=>`<span>${pad(h0+i)}:00</span>`).join('')}</div>`;
+  days.forEach(d=>{const ds=ymd(d);g+=`<div class="cd" data-d="${ds}">`+occ.filter(o=>ymd(o.s)===ds).map(o=>{const top=((o.s.getHours()+o.s.getMinutes()/60)-h0)/H*100,ht=Math.max(2.2,(o.e-o.s)/36e5/H*100);return`<button class="ce" data-e="${o.ev.id}" data-day="${ds}" style="top:${top}%;height:${ht}%;${shade(o.ev.k)}"><b>${esc(o.ev.t)}</b><small>${hm(o.s)}–${hm(o.e)}${o.ev.l?' · '+esc(o.ev.l):''}</small><i class="rz" aria-hidden="true"></i></button>`}).join('')+(ds===ymd(now)&&now.getHours()>=h0&&now.getHours()<h1?`<i class="cn" style="top:${((now.getHours()+now.getMinutes()/60)-h0)/H*100}%"></i>`:'')+`</div>`});
+  $('calW').innerHTML=g+'</div><p class="lbl ctip">'+t('c_tip')+'</p>';
+  $('calD').innerHTML=days.map(d=>{const ds=ymd(d),l=occ.filter(o=>ymd(o.s)===ds);return`<div class="card cdl${ds===ymd(now)?' on':''}"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'short'})}</h4>${l.length?l.map(o=>`<button class="cr" data-e="${o.ev.id}" data-day="${ds}" style="${shade(o.ev.k)}"><time>${hm(o.s)}<br>${hm(o.e)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></button>`).join(''):`<p class="lbl">${t('c_none')}</p>`}</div>`}).join('');
+  $('calSrc').textContent=CAL.src?t('c_src',{n:CAL.src.n,f:CAL.src.name}):'';
+};
+$('calNav').onclick=e=>{const b=e.target.closest('[data-o]');if(b){CALS.w+=+b.dataset.o;drawCal()}};
+$('calToday').onclick=()=>{CALS.w=0;drawCal()};
+$('calImp').onclick=()=>$('calFile').click();
+$('calFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const evs=parseICS(await f.text());if(!evs.length){toast(t('c_empty'));return}
+    CAL.ev=CAL.ev.filter(x=>x.src!=='ics').concat(evs);CAL.src={name:f.name,n:evs.length,at:Date.now()};cSave();CALS.w=0;drawCal();toast(t('c_ok',{n:evs.length}))}
+  catch(x){toast(t('c_bad'))}};
+const evOpen=(id,day)=>{const ev=id?CAL.ev.find(x=>x.id===id):null,d=$('evDlg');CALS.sel=ev;CALS.day=day||null;
+  const s=ev?new Date(ev.s):new Date(Math.ceil(Date.now()/36e5)*36e5),e=ev?new Date(ev.e):new Date(+s+36e5);
+  $('evH').textContent=t(ev?'c_edit':'c_add');$('evT').value=ev?ev.t:'';$('evL').value=ev?ev.l:'';$('evD').value=day||ymd(s);$('evS').value=hm(s);$('evE').value=hm(e);$('evR').value=ev?ev.r:'';
+  if(ev&&ev.r==='w')$('evD').value=ymd(s);if(ev&&ev.r==='w'&&day){CALS.occ=day}else CALS.occ=null;
+  $('evK').innerHTML=ECOL.map((_,k)=>k).map(k=>`<button type="button" data-k="${k}" style="${shade(k)}" class="${(ev?ev.k:0)===k?'on':''}" aria-label="${k+1}"></button>`).join('');
+  $('evDel').hidden=!ev;d.showModal();$('evT').focus()};
+$('evK').onclick=e=>{const b=e.target.closest('[data-k]');if(b)$('evK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+$('evNo').onclick=()=>$('evDlg').close();
+$('evDel').onclick=()=>{const ev=CALS.sel;if(!ev)return;const one=CALS.occ;$('evDlg').close();ask(one?t('c_del1q',{t:ev.t,d:fmtD(new Date(one+'T12:00'),{weekday:'long',day:'numeric',month:'long'})}):t('c_delq')+'\n\n'+ev.t,t('c_del1')).then(ok=>{if(!ok)return;if(one){ev.ex=(ev.ex||[]).concat(one)}else CAL.ev=CAL.ev.filter(x=>x!==ev);cSave();drawCal();if(view==='home')drawHome();toast(t('c_deld'))})};
+$('evF').onsubmit=e=>{e.preventDefault();const d=$('evD').value,s=$('evS').value,en=$('evE').value;if(!d||!s||!en)return;
+  if(en<=s){toast(t('c_badt'));return}
+  const k=+(($('evK').querySelector('.on')||{}).dataset||{}).k||0,o={t:$('evT').value.trim()||'—',l:$('evL').value.trim(),s:d+'T'+s,e:d+'T'+en,r:$('evR').value,k};
+  const ev=CALS.sel;if(ev)Object.assign(ev,o);else CAL.ev.push({id:nid(),iv:1,ex:[],...o});cSave();$('evDlg').close();drawCal()};
+$('calAdd').onclick=()=>evOpen(null);
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){evOpen(b.dataset.e,b.dataset.day);return}
+  const c=e.target.closest('.cd');if(c&&e.target===c&&matchMedia('(pointer:fine)').matches){const r=c.getBoundingClientRect(),cg=c.closest('.cg'),H=+getComputedStyle(cg).getPropertyValue('--h'),h0=+cg.querySelector('.ct span').textContent.slice(0,2),hh=Math.floor(h0+(e.clientY-r.top)/r.height*H);evOpen(null,c.dataset.d);$('evS').value=pad(hh)+':00';$('evE').value=pad(Math.min(23,hh+1))+':00'}});
+
+/* ---------- Cours PDF : bibliothèque ---------- */
+const drawDocs=()=>{if(D4.doc){return}
+  $('dGrid').innerHTML=DOCS.d.length?[...DOCS.d].sort((a,b)=>(b.open||b.added)-(a.open||a.added)).map(d=>{const s=docStats(d.id);return`<div class="card dc" data-doc="${d.id}"><div class="th" data-open="1"><img alt="" data-th="${d.id}"></div><div class="dm"><b title="${esc(d.name)}">${esc(d.name)}</b><small>${t('d_pages',{n:d.pages})}${s.c+s.q?' · '+t('d_items',{n:s.c+s.q}):''}</small><span class="pb"><i style="width:${s.p}%"></i></span></div><div class="da"><button class="gh sm" data-open="1">${t('d_open')}</button>${s.q?`<button class="gh sm" data-quiz="${d.id}">${t('d_quiz')}</button>`:''}<button class="icb" data-del="1" aria-label="${t('c_del')}"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>`}).join(''):`<div class="card dempty"><svg class="i" viewBox="0 0 24 24">${ICN.docs}</svg><b>${t('d_empty')}</b><p class="lbl">${t('d_empty2')}</p><button class="go sm" data-up="1">${t('d_up')}</button></div>`;
+  $('dGrid').querySelectorAll('img[data-th]').forEach(async im=>{try{const u=await IDB.get('thumb',im.dataset.th);if(u)im.src=u}catch(e){}})};
+const dAdd=async files=>{let n=0;for(const f of files){if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;if(typeof QL==="function"&&DOCS.d.length>=QL().docs){proOpen(t('q_docs',{n:QL().docs}));break}
+    try{toast(t('d_adding',{f:f.name}));const buf=await f.arrayBuffer(),pj=await pdfLoad(),doc=await pj.getDocument({data:buf.slice(0)}).promise,id=nid();
+      const pg=await doc.getPage(1),vp=pg.getViewport({scale:1}),sc=360/vp.width,v2=pg.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;
+      await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;
+      await IDB.put('pdf',id,new Blob([buf],{type:'application/pdf'}));await IDB.put('thumb',id,cv.toDataURL('image/jpeg',.7));
+      DOCS.d.push({id,sub:D4.upSub||null,name:f.name.replace(/\.pdf$/i,''),pages:doc.numPages,added:Date.now(),open:0,page:1,sub:null});n++;doc.destroy()}
+    catch(e){console.error(e);toast(t('d_bad',{f:f.name}))}}
+  D4.upSub=null;if(n){dSave();drawDocs();if(view==='home')drawHome();toast(t('d_added',{n}))}};
+$('dUp').onclick=()=>$('dFile').click();
+$('dFile').onchange=e=>{const f=[...e.target.files];e.target.value='';dAdd(f)};
+$('docs').addEventListener('dragover',e=>{if(!D4.doc){e.preventDefault();$('dLib').classList.add('drop')}});
+$('docs').addEventListener('dragleave',()=>$('dLib').classList.remove('drop'));
+$('docs').addEventListener('drop',e=>{$('dLib').classList.remove('drop');if(D4.doc)return;e.preventDefault();dAdd([...e.dataTransfer.files])});
+$('dGrid').onclick=async e=>{if(e.target.closest('[data-up]')){$('dFile').click();return}
+  const c=e.target.closest('[data-doc]');if(!c)return;const id=c.dataset.doc,d=docById(id);
+  if(e.target.closest('[data-del]')){ask(t('d_delq')+'\n\n'+d.name,t('del')).then(ok=>{if(!ok)return;DOCS.d=DOCS.d.filter(x=>x!==d);dSave();['pdf','ink','thumb'].forEach(s=>IDB.del(s,id).catch(()=>{}));QZ.q=QZ.q.filter(x=>x.doc!==id);qSave();K.c.forEach(k=>{if(k.doc===id)delete k.doc});kSave();drawDocs()});return}
+  if(e.target.closest('[data-quiz]')){qStart(id);return}
+  if(e.target.closest('[data-open]'))dOpen(id)};
+
+/* ---------- Lecteur + annotations ---------- */
+const INKC=['#111111','#1f5eff','#e5383b','#ff8fab'],HLC=['#ffd60a','#7dd3fc','#ff8fab','#c4b5fd'];
+const dTools=()=>{$('dTools').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tool===D4.tool));
+  const cs=D4.tool==='hl'?HLC:INKC;$('dCol').hidden=!(D4.tool==='pen'||D4.tool==='hl');$('dCol').innerHTML=cs.map((c,i)=>`<button data-c="${i}" class="${i===D4.col?'on':''}" style="--c:${c}" aria-label="${c}"></button>`).join('');
+  $('dPages').classList.toggle('drawing',D4.tool!=='read');$('dPages').classList.toggle('pen',D4.pen)};
+$('dTools').onclick=e=>{const b=e.target.closest('[data-tool]');if(b){D4.tool=b.dataset.tool;D4.col=0;dTools()}};
+$('dCol').onclick=e=>{const b=e.target.closest('[data-c]');if(b){D4.col=+b.dataset.c;dTools()}};
+const inkSave=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{if(D4.doc)IDB.put('ink',D4.doc.id,D4.ink).catch(()=>{})},500)}})();
+const drawInk=(cv,n)=>{const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);(D4.ink[n]||[]).forEach(s=>{c.save();c.lineCap=c.lineJoin='round';c.strokeStyle=s.c;c.globalAlpha=s.h?.38:1;if(s.h)c.globalCompositeOperation='multiply';c.lineWidth=s.w*W;c.beginPath();s.p.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));if(s.p.length===1)c.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);c.stroke();c.restore()})};
+const pageEl=n=>$('dPages').querySelector(`[data-p="${n}"]`);
+const renderPage=async n=>{const w=pageEl(n);if(!w||w.dataset.r==='1'||!D4.pdf)return;w.dataset.r='1';
+  try{const pg=await D4.pdf.getPage(n),cw=w.clientWidth,vp0=pg.getViewport({scale:1}),dpr=Math.min(2,devicePixelRatio||1),vp=pg.getViewport({scale:cw/vp0.width*dpr});
+    const cv=w.querySelector('canvas.pg'),ik=w.querySelector('canvas.ik');cv.width=ik.width=vp.width;cv.height=ik.height=vp.height;
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;drawInk(ik,n)}catch(e){w.dataset.r='0'}};
+const layoutPages=async()=>{const doc=D4.doc,p=D4.pdf;if(!p)return;const first=await p.getPage(1),vp=first.getViewport({scale:1}),ratio=vp.height/vp.width;
+  const box=$('dPages');box.style.setProperty('--z',D4.zoom);
+  box.innerHTML=[...Array(p.numPages)].map((_,i)=>`<div class="pw" data-p="${i+1}" style="aspect-ratio:1/${ratio}"><canvas class="pg"></canvas><canvas class="ik"></canvas><span class="pn">${i+1}</span></div>`).join('');
+  if(D4.obs)D4.obs.disconnect();D4.obs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)renderPage(+x.target.dataset.p)}),{root:null,rootMargin:'600px 0px'});
+  box.querySelectorAll('.pw').forEach(el=>D4.obs.observe(el));
+  if(doc.page>1)requestAnimationFrame(()=>{const el=pageEl(doc.page);if(el)el.scrollIntoView({block:'start'})})};
+const dProg=()=>{const d=D4.doc;if(!d)return;const s=docStats(d.id);
+  $('dProg').innerHTML=s.c+s.q?`<span class="pb"><i style="width:${s.p}%"></i></span><span>${t('d_mast',{p:s.p})}</span>${s.c?`<button class="gh sm" data-rv="1">${t('d_cards',{n:s.c})}${s.due?` · ${t('d_due',{n:s.due})}`:''}</button>`:''}${s.q?`<button class="gh sm" data-quiz="${d.id}">${t('d_quiz')} (${s.q})</button>`:''}`:`<span class="lbl">${t('d_hint')}</span>`};
+$('dProg').onclick=e=>{if(e.target.closest('[data-quiz]'))qStart(D4.doc.id);else if(e.target.closest('[data-rv]')){KS.sub=D4.doc.sub||'';dClose();show('cards')}};
+const dOpen=async id=>{const d=docById(id);if(!d)return;D4.doc=d;d.open=Date.now();dSave();
+  $('dLib').hidden=true;$('qView').hidden=true;$('dView').hidden=false;$('dTitle').textContent=d.name;$('dPages').innerHTML=`<p class="lbl">${t('loading')}</p>`;D4.undo=[];dTools();dProg();scrollTo({top:0});
+  try{const [blob,ink]=await Promise.all([IDB.get('pdf',id),IDB.get('ink',id)]);if(!blob)throw new Error('missing');D4.ink=ink||{};
+    const pj=await pdfLoad();if(D4.pdf)D4.pdf.destroy();D4.pdf=await pj.getDocument({data:await blob.arrayBuffer()}).promise;if(D4.doc!==d)return;await layoutPages()}
+  catch(e){console.error(e);$('dPages').innerHTML=`<p class="lbl">${t(String(e.message)==='missing'?'d_missing':'d_err')}</p>`}};
+const dClose=()=>{D4.doc=null;if(D4.obs)D4.obs.disconnect();if(D4.pdf){D4.pdf.destroy();D4.pdf=null}$('dView').hidden=true;$('qView').hidden=true;$('dLib').hidden=false;drawDocs()};
+$('dBack').onclick=dClose;
+const zoom=f=>{D4.zoom=clamp(Math.round(D4.zoom*f*100)/100,.6,2.4);store.set('dzoom',D4.zoom);const n=D4.doc&&D4.doc.page;layoutPages().then(()=>{const el=pageEl(n);if(el)el.scrollIntoView({block:'start'})})};
+$('dZi').onclick=()=>zoom(1.2);$('dZo').onclick=()=>zoom(1/1.2);
+$('dUndo').onclick=()=>{const u=D4.undo.pop();if(!u)return;const[n,s,kind]=u;const arr=D4.ink[n]||(D4.ink[n]=[]);if(kind==='add'){const i=arr.indexOf(s);if(i>=0)arr.splice(i,1)}else arr.push(s);const w=pageEl(n);if(w)drawInk(w.querySelector('.ik'),n);inkSave()};
+(()=>{let cur=null,cv=null,n=0;
+  const pt=(e)=>{const r=cv.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]};
+  const erase=([x,y])=>{const arr=D4.ink[n]||[],rad=.018;let hit=false;for(let i=arr.length-1;i>=0;i--){if(arr[i].p.some(([a,b])=>Math.hypot(a-x,(b-y)*cv.height/cv.width)<rad+arr[i].w/2)){D4.undo.push([n,arr[i],'del']);arr.splice(i,1);hit=true}}if(hit){drawInk(cv,n);inkSave()}};
+  const box=$('dPages');
+  box.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!D4.pen){D4.pen=true;dTools()}
+    if(D4.tool==='read'||!e.target.classList.contains('ik'))return;if(D4.pen&&e.pointerType==='touch')return;
+    cv=e.target;n=+cv.parentNode.dataset.p;try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();
+    if(D4.tool==='erase'){cur={erase:1};erase(pt(e));return}
+    const hl=D4.tool==='hl';cur={c:(hl?HLC:INKC)[D4.col],w:hl?.022:(e.pointerType==='pen'?.0022+.0022*(e.pressure||.5):.003),h:hl?1:0,p:[pt(e)]};(D4.ink[n]||(D4.ink[n]=[])).push(cur);drawInk(cv,n)});
+  box.addEventListener('pointermove',e=>{if(!cur||!cv)return;e.preventDefault();const ce=e.getCoalescedEvents?e.getCoalescedEvents():[],evs=ce.length?ce:[e];
+    if(cur.erase){evs.forEach(x=>erase(pt(x)));return}evs.forEach(x=>{const p=pt(x),l=cur.p[cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.0015)cur.p.push(cur.h?[p[0],cur.p[0][1]+(p[1]-cur.p[0][1])*.15]:p)});drawInk(cv,n)});
+  const end=()=>{if(cur&&!cur.erase){cur.p=cur.p.map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)]);D4.undo.push([n,cur,'add']);inkSave()}cur=null};
+  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end)})();
+addEventListener('scroll',(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!D4.doc||$('dView').hidden)return;const mid=innerHeight*.4;let cur=1;$('dPages').querySelectorAll('.pw').forEach(w=>{if(w.getBoundingClientRect().top<mid)cur=+w.dataset.p});if(D4.doc.page!==cur){D4.doc.page=cur;dSave()}},250)}})(),{passive:true});
+addEventListener('resize',(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{if(D4.doc&&!$('dView').hidden)$('dPages').querySelectorAll('.pw').forEach(w=>{w.dataset.r='0'});if(D4.obs&&D4.doc){D4.obs.disconnect();$('dPages').querySelectorAll('.pw').forEach(el=>D4.obs.observe(el))}},300)}})());
+
+/* ---------- Abonnement Pro ---------- */
+const LIM={free:5,plus:40,max:300};
+const PL={plan:'free',used:0,lim:LIM.free,loaded:false,per:'y'};
+const isPro=()=>PL.plan!=='free';const isMax=()=>PL.plan==='max';
+const plLoad=async()=>{if(!SY.user||!SY.sb)return;try{const{data}=await SY.sb.from('profiles').select('plan,plan_until,ai_month,ai_month_used').eq('id',SY.user.id).maybeSingle();
+  if(data){const ok=data.plan!=='free'&&(!data.plan_until||new Date(data.plan_until)>new Date());PL.plan=ok?(data.plan==='pro'?'plus':data.plan):'free';PL.used=data.ai_month===new Date().toISOString().slice(0,7)?data.ai_month_used||0:0}
+  PL.lim=LIM[PL.plan]||LIM.free;PL.loaded=true;if($('genDlg').open)genDraw();if($('proDlg').open)proOpen()}catch(e){}};
+const payUrl=u=>u+(u.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(SY.user.id)+(SY.user.email?'&prefilled_email='+encodeURIComponent(SY.user.email):'');
+const PLANS=()=>{const c=CFG;return[
+  {id:'free',n:'Gratuit',p:{m:'0 €',y:'0 €'},f:['pl_f_all','q_f1','q_f2','q_f3']},
+  {id:'plus',n:'Kōro Plus',p:{m:c.pricePlusMonthly||'5,99 €',y:c.pricePlusYearly||'49,99 €'},u:{m:c.stripePlusMonthly,y:c.stripePlusYearly},f:['q_p1','q_p2','q_p3','pl_f_plus3'],star:1},
+  {id:'max',n:'Kōro Max',p:{m:c.priceMaxMonthly||'11,99 €',y:c.priceMaxYearly||'99,99 €'},u:{m:c.stripeMaxMonthly,y:c.stripeMaxYearly},f:['q_m1','q_m2','q_m3','q_m4']}]};
+const proOpen=why=>{const w=$('proW'),c=CFG,per=PL.per;if(typeof why!=='string')why=PL.why||'';PL.why=why;
+  const card=x=>{const mine=PL.plan===x.id,url=x.u&&x.u[per];
+    const btn=mine?`<span class="pcur">${t('pl_cur')}</span>`:x.id==='free'?'':!SY.user?`<button class="gh sm" data-a="acc">${t('acc_in')}</button>`:isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pl_change')}</a>`:url?`<a class="${x.star?'go':'gh'} sm" href="${esc(payUrl(url))}" target="_blank" rel="noopener">${t('pl_take',{n:x.n})}</a>`:`<span class="lbl">${t('pro_soon')}</span>`;
+    return`<div class="pln${x.star?' star':''}${mine?' mine':''}">${x.star?`<em>${t('pl_pop')}</em>`:''}<h4>${x.n}</h4><p class="pr"><b>${esc(x.p[per])}</b><small>${x.id==='free'?t('pl_ever'):t(per==='y'?'pl_py':'pl_pm')}</small></p><ul>${x.f.map(f=>`<li>${t(f)}</li>`).join('')}</ul>${btn}</div>`};
+  w.innerHTML=`<h3>${t('pl_t')}</h3>${why?`<p class="pwhy">${esc(why)}</p>`:''}<div class="bill"><button data-per="y" aria-selected="${per==='y'}">${t('pl_year')} <em>−30 %</em></button><button data-per="m" aria-selected="${per==='m'}">${t('pl_month')}</button></div><div class="plns">${PLANS().map(card).join('')}</div>`+
+  (SY.on?`<p class="lbl">${t('q_now',{d:DOCS.d.length,dm:QL().docs===Infinity?'∞':QL().docs,a:QU.ai||0,am:QL().ai===Infinity?'∞':QL().ai})}</p>`:'')+
+  (isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pro_manage')}</a>`:'')+
+  (SY.user&&!isMax()?`<p class="lbl">${t('pro_after')}</p>`:'')+
+  `<div class="row2">${SY.user?`<button class="gh sm" data-a="refresh">${t('pro_refresh')}</button>`:''}<button class="gh" data-a="close">${t('close')}</button></div>`;
+  if(!$('proDlg').open)$('proDlg').showModal()};
+$('proW').onclick=async e=>{const p=e.target.closest('[data-per]');if(p){PL.per=p.dataset.per;proOpen();return}
+  const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='close'){PL.why='';$('proDlg').close()}if(a.dataset.a==='acc'){$('proDlg').close();openAcc('in')}if(a.dataset.a==='refresh'){await plLoad();proOpen();toast(t(isPro()?'pro_ok':'pro_wait'))}};
+
+/* ---------- Génération IA ---------- */
+const GEN={busy:false,from:1,to:0,n:{cards:15,qroc:8,qcm:10},sub:null,err:'',res:null};
+const genDraw=()=>{if(CAI.on)return genDrawL();const w=$('genW'),d=D4.doc;if(!d)return;GEN.to=GEN.to&&GEN.to<=d.pages?GEN.to:d.pages;
+  const head=`<h3>${t('g_t')}</h3><p class="lbl">${esc(d.name)}</p>`;
+  if(!SY.on){w.innerHTML=head+`<p>${t('g_nosrv')}</p><button class="gh" data-a="close">${t('close')}</button>`;return}
+  if(!SY.user){w.innerHTML=head+`<p>${t('g_login')}</p><button class="go" data-a="acc">${t('acc_in')}</button><button class="gh" data-a="close">${t('cancel')}</button>`;return}
+  if(GEN.busy){w.innerHTML=head+`<div class="gbusy"><i></i><p>${t('g_busy')}</p><small class="lbl">${t('g_busy2')}</small></div>`;return}
+  if(GEN.res){const r=GEN.res;w.innerHTML=head+`<div class="gres"><b>${t('g_done')}</b><p>${t('g_sum',{c:r.c,q:r.q,m:r.m})}</p></div><div class="row2"><button class="gh" data-a="close">${t('close')}</button>${r.q+r.m?`<button class="go" data-a="quiz">${t('d_quiz')}</button>`:''}</div>`;return}
+  const left=isMax()?'':`<p class="gq">${PL.loaded?t('g_free',{n:Math.max(0,PL.lim-PL.used),m:PL.lim}):''} <button class="lnk" data-a="pro">${t('pl_see')}</button></p>`;
+  const subs=SUBJ.list.map(s=>`<option value="${s.id}"${(GEN.sub||d.sub)===s.id?' selected':''}>${esc(s.n)}</option>`).join('');
+  w.innerHTML=head+`<form id="genF"><div class="row2"><label><span>${t('g_from')}</span><input type="number" id="gF" min="1" max="${d.pages}" value="${GEN.from}"></label><label><span>${t('g_to')}</span><input type="number" id="gT" min="1" max="${d.pages}" value="${GEN.to}"></label></div>
+  ${[['cards','g_cards'],['qroc','g_qroc'],['qcm','g_qcm']].map(([k,l])=>`<label class="gk"><span><b>${t(l)}</b><small>${t(l+'_s')}</small></span><select data-n="${k}">${[0,5,10,15,20,30].map(v=>`<option value="${v}"${GEN.n[k]===v?' selected':''}>${v||t('g_none')}</option>`).join('')}</select></label>`).join('')}
+  ${subs?`<label><span>${t('g_sub')}</span><select id="gS"><option value="">—</option>${subs}</select></label>`:''}
+  ${GEN.err?`<p class="gerr">${esc(GEN.err)}</p>`:''}${left}
+  <div class="row2"><button type="button" class="gh" data-a="close">${t('cancel')}</button><button class="go">${t('g_go')}</button></div></form>`;
+  $('genF').onsubmit=e=>{e.preventDefault();genRun()};
+  w.querySelectorAll('select[data-n]').forEach(s=>s.onchange=()=>{GEN.n[s.dataset.n]=+s.value})};
+const genOpen=()=>{if(!D4.doc)return;if(!CAI.on){keyOpen(t('ak_need'));return}GEN.err='';GEN.res=null;GEN.sub=D4.doc.sub;genDraw();$('genDlg').showModal();if(SY.user&&!PL.loaded)plLoad()};
+$('dGen').onclick=genOpen;
+$('genW').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+  if(k==='close'&&!GEN.busy)$('genDlg').close();if(k==='acc'){$('genDlg').close();openAcc('in')}if(k==='pro'){$('genDlg').close();proOpen()}if(k==='quiz'){$('genDlg').close();qStart(D4.doc.id)}};
+$('genDlg').addEventListener('cancel',e=>{if(GEN.busy)e.preventDefault()});$('genDlg').addEventListener('close',()=>{if(typeof GL!=='undefined'&&!GL.busy)GL.res=null});
+const pdfText=async(from,to)=>{let out='';for(let i=from;i<=to;i++){const pg=await D4.pdf.getPage(i),tc=await pg.getTextContent();let s='';tc.items.forEach(it=>{s+=it.str+(it.hasEOL?'\n':' ')});out+=`\n\n[Page ${i}]\n`+s.replace(/[ \t]+/g,' ').trim()}return out.trim()};
+const MAXCH=180000;const maxCh=()=>isMax()?400000:MAXCH;
+const genRun=async()=>{if(CAI.on)return genRunL();const d=D4.doc;const f=clamp(+$('gF').value||1,1,d.pages),to=clamp(+$('gT').value||d.pages,f,d.pages);GEN.from=f;GEN.to=to;
+  const gs=$('gS');if(gs){d.sub=gs.value||null;GEN.sub=d.sub;dSave()}
+  if(!GEN.n.cards&&!GEN.n.qroc&&!GEN.n.qcm){GEN.err=t('g_pick');genDraw();return}
+  GEN.err='';GEN.busy=true;genDraw();
+  try{const txt=await pdfText(f,to);
+    if(txt.replace(/\[Page \d+\]|\s/g,'').length<200)throw new Error(t('g_noText'));
+    if(txt.length>maxCh())throw new Error(t('g_long',{n:Math.max(1,Math.floor((to-f+1)*maxCh()/txt.length))}));
+    const{data,error}=await SY.sb.functions.invoke('generate',{body:{title:d.name,text:txt,counts:GEN.n,lang}});
+    if(error){let m='';try{const j=await error.context.json();m=j.error||'';if(j.code==='quota'){PL.used=j.used;PL.lim=j.limit;GEN.busy=false;$('genDlg').close();proOpen(t('g_quota'));return}}catch(x){}throw new Error(m||t('g_fail'))}
+    const now=Date.now(),sub=d.sub||null;let c=0,q=0,m=0;
+    (data.cards||[]).forEach(x=>{K.c.push({id:nid(),q:x.q,a:x.a,sub,b:1,due:now,c:now,m:now,doc:d.id});c++});
+    (data.qroc||[]).forEach(x=>{QZ.q.push({id:nid(),doc:d.id,type:'qroc',q:x.q,a:x.a,m:now});q++});
+    (data.qcm||[]).forEach(x=>{if(Array.isArray(x.opts)&&x.opts.length>=2&&x.ans>=0&&x.ans<x.opts.length){QZ.q.push({id:nid(),doc:d.id,type:'qcm',q:x.q,opts:x.opts,ans:x.ans,exp:x.exp||'',m:now});m++}});
+    kSave();qSave();buildNav();if(typeof data.used==='number')PL.used=data.used;
+    d.gens=(d.gens||0)+1;dSave();GEN.res={c,q,m};dProg()}
+  catch(e){GEN.err=String(e.message||e)}
+  GEN.busy=false;genDraw()};
+
+/* ---------- Quiz (QCM + QROC) ---------- */
+const qStart=id=>{const pool=QZ.q.filter(x=>id==='*'||x.doc===id);if(!pool.length){toast(t('q_none'));return}
+  const fresh=pool.filter(x=>x.last==null),wrong=pool.filter(x=>x.last===0),rest=pool.filter(x=>x.last===1);
+  const list=[...shuffle(wrong),...shuffle(fresh),...shuffle(rest)].slice(0,10);
+  D4.q={id,list,i:0,ok:0,t0:Date.now(),done:false,ans:null};const d=id==='*'?null:docById(id);
+  if(D4.doc){if(D4.obs)D4.obs.disconnect();if(D4.pdf){D4.pdf.destroy();D4.pdf=null}D4.doc=null}
+  $('dLib').hidden=true;$('dView').hidden=true;$('qView').hidden=false;$('qTitle').textContent=d?d.name:t('d_quiz');qDraw();scrollTo({top:0})};
+const qMark=(x,good)=>{x.last=good?1:0;x.n=(x.n||0)+1;x.m=Date.now();qSave()};
+const qDraw=()=>{const Q=D4.q,w=$('qCard');$('qCount').textContent=Q.done?'':`${Q.i+1} / ${Q.list.length}`;$('qBarI').style.width=(Q.done?100:Q.i/Q.list.length*100)+'%';
+  if(Q.done){const el=Math.round((Date.now()-Q.t0)/1000),p=Math.round(Q.ok/Q.list.length*100);
+    w.innerHTML=`<div class="qend">${ringSvg(Q.ok/Q.list.length,40,8)}<b class="big2">${Q.ok} / ${Q.list.length}</b><p>${t(p>=80?'q_great':p>=50?'q_good':'q_keep')}</p><div class="row2"><button class="gh" data-a="back">${t('close')}</button><button class="go" data-a="again">${t('q_again')}</button></div></div>`;return}
+  const x=Q.list[Q.i],A=Q.ans;
+  if(x.type==='qcm'){w.innerHTML=`<small class="qt">${t('g_qcm')}</small><p class="qq">${esc(x.q)}</p><div class="qo">${x.opts.map((o,i)=>`<button data-o="${i}" class="${A==null?'':i===x.ans?'ok':i===A?'ko':'dim'}"${A==null?'':' disabled'}><i>${'ABCDEF'[i]}</i>${esc(o)}</button>`).join('')}</div>${A!=null?`${x.exp?`<p class="qx">${esc(x.exp)}</p>`:''}<button class="go" data-a="next">${t('q_next')}</button>`:''}`}
+  else{w.innerHTML=`<small class="qt">${t('g_qroc')}</small><p class="qq">${esc(x.q)}</p>`+(A==null?`<textarea id="qIn" rows="3" placeholder="${esc(t('q_your'))}"></textarea><button class="go" data-a="show">${t('q_show')}</button>`:`${A.txt?`<div class="qy"><small>${t('q_you')}</small><p>${esc(A.txt)}</p></div>`:''}<div class="qy qa"><small>${t('q_ans')}</small><p>${esc(x.a)}</p></div>${A.g==null?`<div class="row2"><button class="gh" data-a="bad">${t('k_no')}</button><button class="go" data-a="good">${t('k_yes')}</button></div>`:`<button class="go" data-a="next">${t('q_next')}</button>`}`);
+    const ta=$('qIn');if(ta)ta.focus()}};
+const qNext=()=>{const Q=D4.q;Q.ans=null;Q.i++;if(Q.i>=Q.list.length){Q.done=true;const el=Math.round((Date.now()-Q.t0)/1000);if(el>=60){addSess({s:Q.t0,d:el,ok:true,rv:true,note:t('q_note',{a:Q.ok,b:Q.list.length})});plant();toast(t('q_tree'))}}qDraw()};
+$('qCard').onclick=e=>{const Q=D4.q;if(!Q)return;const x=Q.list[Q.i],o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]');
+  if(o&&Q.ans==null){Q.ans=+o.dataset.o;const g=Q.ans===x.ans;if(g)Q.ok++;qMark(x,g);qDraw();return}
+  if(!a)return;const k=a.dataset.a;
+  if(k==='show'){Q.ans={txt:($('qIn').value||'').trim(),g:null};qDraw()}
+  else if(k==='good'||k==='bad'){Q.ans.g=k==='good';if(Q.ans.g)Q.ok++;qMark(x,Q.ans.g);qNext()}
+  else if(k==='next')qNext();else if(k==='again')qStart(Q.id);else if(k==='back')qBack()};
+const qBack=()=>{const id=D4.q&&D4.q.id;D4.q=null;$('qView').hidden=true;if(id&&id!=='*'&&docById(id))dOpen(id);else{$('dLib').hidden=false;drawDocs()}};
+$('qBack').onclick=qBack;
+document.addEventListener('keydown',e=>{if(view!=='docs'||!D4.q||D4.q.done||$('qView').hidden||e.target.closest('input,textarea,select,dialog'))return;const x=D4.q.list[D4.q.i];
+  if(x.type==='qcm'&&D4.q.ans==null&&/^[1-6]$/.test(e.key)&&+e.key<=x.opts.length){$('qCard').querySelector(`[data-o="${+e.key-1}"]`).click()}
+  else if(e.key==='Enter'){const b=$('qCard').querySelector('[data-a="next"],[data-a="show"]');if(b){e.preventDefault();b.click()}}});
+
+/* ---------- branchements ---------- */
+const v4Show=v=>{if(v==='home')drawHome();if(v==='cal')drawCal();if(v==='docs'){if(!D4.doc&&!D4.q){$('dLib').hidden=false;$('dView').hidden=true;$('qView').hidden=true}drawDocs()}};
+const v4Lang=()=>{if(view==='home')drawHome();if(view==='cal')drawCal();if(view==='docs'){drawDocs();if(D4.doc){dTools();dProg()}if(D4.q&&!$('qView').hidden)qDraw()}};
+setInterval(()=>{if(document.hidden)return;if(view==='home')drawHome();if(view==='cal'&&CALS.w===0)drawCal()},60000);
+if(location.hash==='#pro'){history.replaceState(null,'',location.pathname);setTimeout(proOpen,900)}
+
+const L6={
+fr:{t_home:'Accueil',t_subj:'Matières',t_rev:'Réviser',t_cal:'Agenda',t_focus:'Focus',t_prog:'Progrès',quiz:'Quiz',quiz_s:'Quiz',subj_t:'Matières',ok5:'OK',del:'Supprimer',see_all:'Tout voir',
+n_t:'Maintenant',n_now:'En cours',n_next:'Prochain cours',n_until:'jusqu’à {h}',n_in:'dans {n} min',n_at:'à {h}',n_tom:'Demain : {t} à {h}',n_focus:'Lancer un Pomodoro',
+r_left:'{c} fiches et {q} questions à revoir',r_mast:'{p} % maîtrisé',r_none:'Importe un cours PDF ou écris tes premières fiches pour commencer.',
+sj_docs:'{n} cours',sj_cards:'{n} fiches',sj_none:'Ajoute tes matières pour tout ranger : cours, fiches et agenda.',sj_add:'Ajouter une matière',sj_edit:'Modifier',sj_next:'Prochain cours : {d} {h}',sj_nonext:'Pas de cours prévu',
+sj_d:'cours',sj_c:'fiches',sj_q:'questions',sj_due:'à revoir',sj_rev:'Réviser ({n})',sj_focus:'Travailler cette matière',sj_prog:'Progression',sj_mast:'maîtrisé',sj_week:'cette semaine',sj_cls:'Prochains cours',sj_nocls:'Aucun cours dans l’agenda pour cette matière. Donne au cours le nom de la matière pour le relier.',sj_nodoc:'Aucun cours PDF dans cette matière.',
+qz_all:'Tout mélanger',qz_n:'{n} questions dont {m} QCM',qz_go:'Lancer',qz_none:'Pas encore de quiz',qz_none2:'Ouvre un cours PDF et touche « Créer des fiches » pour obtenir des QCM et des QROC.',
+c_del1:'Supprimer ce cours',c_del1q:'Supprimer « {t} » du {d} ? Les autres semaines ne bougent pas.',c_deld:'Cours supprimé',q_docs:'Tu as atteint la limite de {n} cours PDF de ton offre. Supprime un cours ou passe à l’offre au-dessus.',q_ai:'Tu as utilisé tes {n} créations IA du mois. Passe à l’offre au-dessus pour continuer.',q_kb:'Tu as envoyé tes {n} messages à Kibo aujourd’hui. Reviens demain, ou passe à l’offre au-dessus.',q_aileft:'{n} création(s) IA restante(s) sur {m} ce mois-ci',q_kbleft:'{n} message(s) restant(s) aujourd’hui',q_now:'Ton usage : {d} cours sur {dm} · {a} créations IA sur {am} ce mois-ci.',q_f1:'3 cours PDF',q_f2:'10 créations IA par mois',q_f3:'15 messages à Kibo par jour',q_p1:'30 cours PDF',q_p2:'100 créations IA par mois',q_p3:'100 messages à Kibo par jour',q_m1:'Cours PDF illimités',q_m2:'Créations IA illimitées',q_m3:'Kibo illimité',q_m4:'Fiche de synthèse et questions sur chaque cours, sans limite',ak_t:'Ta clé IA',ak_btn:'Clé IA (fiches, QCM, Kibo)',ak_why:'L’IA de Kōro passe par ta propre clé : elle reste sur cet appareil et c’est toi qui choisis le service. Avec Gemini, c’est gratuit (dans une limite d’usage par jour).',ak_need:'Pour créer des fiches et parler à Kibo, ajoute ta clé IA. Avec Gemini, c’est gratuit.',ak_free:'gratuit',ak_on:'Clé {p} active',ak_g1:'Ouvre Google AI Studio et connecte-toi avec ton compte Google.',ak_g2:'Clique sur « Create API key » (Créer une clé API).',ak_g3:'Copie la clé (elle commence par AIza) et colle-la ici.',ak_c1:'Ouvre la console Claude et connecte-toi.',ak_c2:'Ajoute quelques crédits dans Billing (c’est payant, environ 0,20 € par création).',ak_c3:'Dans API Keys, crée une clé (elle commence par sk-ant) et colle-la ici.',ak_gopen:'Obtenir une clé Gemini gratuite',ak_copen:'Ouvrir la console Claude',ak_priv:'Ta clé est gardée uniquement sur cet appareil. Elle n’est jamais envoyée à Kōro.',ak_save:'Vérifier et enregistrer',ak_test:'Vérification…',ak_del:'Retirer la clé',ak_empty:'Colle ta clé d’abord.',ak_ok:'Clé IA enregistrée : l’IA est prête !',ak_bad:'Cette clé ne marche pas. Vérifie que tu l’as copiée en entier.',ak_fail:'Le service n’a pas accepté la clé. Réessaie dans un moment.',ak_net:'Pas de connexion au service IA. Vérifie ton Internet.',ak_gone:'Clé retirée',ak_credit:'Plus de crédits sur ta clé Claude. Ajoute des crédits dans la console.',ak_ref:'L’IA a refusé de traiter ce contenu.',ak_with:'Avec ta clé {p}, directement depuis ton appareil.',kb_new:'Nouvelle',kb_ph:'Demande à Kibo…',kb_on:'Je lis « {n} »',kb_off:'Ton compagnon de révision',kb_hi:'Salut, moi c’est Kibo !',kb_hi2:'J’ai ton cours sous les yeux. Pose-moi une question, demande un schéma, des fiches ou un petit QCM.',kb_hi3:'Pose-moi une question sur n’importe quel cours. Ouvre un PDF dans Réviser et je m’appuierai dessus.',kb_s1:'Explique-moi ce cours simplement',kb_s2:'Fais-moi un schéma du cours',kb_s3:'Interroge-moi avec 5 QCM',kb_s4:'Crée 10 fiches sur les points clés',kb_draw:'Kibo dessine le schéma…',kb_make:'Kibo prépare les questions…',kb_bad:'Ce schéma n’a pas pu s’afficher.',kb_addc:'Ajouter {n} fiches',kb_addq:'Ajouter {n} QCM au quiz',kb_added:'{n} ajoutés',kb_login:'Connecte-toi pour parler à Kibo.',kb_nosrv:'Sur le site, Kibo a besoin du serveur Kōro (pas encore branché). Il marche déjà dans l’app Mac.',gl_sheet:'Fiche de révision',gl_sheet_s:'Une page claire : définitions, théorèmes, méthodes, pièges',gl_live:'Les fiches arrivent au fur et à mesure. Tu peux arrêter : ce qui est déjà créé est gardé.',gl_stop:'Arrêter',gl_stopped:'Arrêté',gl_claude:'Avec ton compte Claude, directement dans l’app.',gl_ng:'Autorise Kōro à utiliser Claude pour créer tes fiches.',gl_rl:'Limite d’utilisation de Claude atteinte. Réessaie un peu plus tard.',gl_big:'Ce passage est trop long. Choisis moins de pages.',gl_see_sheet:'Voir la fiche de révision',gl_cards_go:'Réviser les fiches',gl_ready:'Prête',gl_writing:'En cours d’écriture…',gl_wait:'Lecture du cours…',c_tip:'Glisse un cours pour le déplacer, tire son bord du bas pour changer l’heure de fin, ou glisse sur un créneau vide pour en créer un. Sur iPad : appui long puis glisse.',c_mvq:'Déplacer « {t} » :',c_rsq:'Changer l’horaire de « {t} » :',c_one:'Cette semaine',c_all:'Toutes les semaines',c_moved:'Cours déplacé',c_resized:'Horaire modifié',
+d_sheet:'Synthèse',d_ask:'Demander',ai_busy:'Rédaction de la fiche de synthèse…',ai_sheet0:'Kōro lit tout le cours et en tire une fiche de synthèse : définitions, théorèmes, méthodes et pièges.',ai_make:'Créer la synthèse',ai_redo:'Refaire',ai_ask0:'Pose une question sur ce cours : Kōro répond à partir du cours seulement.',ai_ph:'Ex. : explique-moi la démonstration du théorème 2',ai_send:'Envoyer',ai_maxonly:'La fiche de synthèse et les questions au cours sont réservées à Kōro Max.',
+pl_t:'Choisis ton offre',pl_year:'Annuel',pl_month:'Mensuel',pl_py:'par an',pl_pm:'par mois',pl_ever:'pour toujours',pl_pop:'Le plus choisi',pl_cur:'Ton offre',pl_take:'Prendre {n}',pl_change:'Changer d’offre',pl_see:'Voir les offres',pl_used:'Ce mois-ci : {n} création(s) IA sur {m}.',
+pl_f_all:'Pomodoro, fiches, agenda, jardin, Kibo',pl_f_free:'5 créations IA par mois',pl_f_plus1:'40 créations IA par mois',pl_f_plus2:'Fiches, QROC et QCM depuis tes PDF',pl_f_plus3:'Progression par cours et par matière',
+pl_f_max1:'Créations IA illimitées',pl_f_max2:'Fiche de synthèse de chaque cours',pl_f_max3:'Pose tes questions à ton cours',pl_f_max4:'Cours plus longs (jusqu’à 2× plus de pages)',
+g_free:'{n} création(s) IA sur {m} restantes ce mois-ci.',g_quota:'Tu as utilisé toutes tes créations IA du mois. Passe à une offre supérieure pour continuer.'},
+en:{t_home:'Home',t_subj:'Subjects',t_rev:'Study',t_cal:'Calendar',t_focus:'Focus',t_prog:'Progress',quiz:'Quiz',quiz_s:'Quiz',subj_t:'Subjects',ok5:'OK',del:'Delete',see_all:'See all',
+n_t:'Now',n_now:'In class',n_next:'Next class',n_until:'until {h}',n_in:'in {n} min',n_at:'at {h}',n_tom:'Tomorrow: {t} at {h}',n_focus:'Start a Pomodoro',
+r_left:'{c} cards and {q} questions to review',r_mast:'{p}% mastered',r_none:'Import a PDF course or write your first cards to get started.',
+sj_docs:'{n} courses',sj_cards:'{n} cards',sj_none:'Add your subjects to keep courses, cards and classes together.',sj_add:'Add a subject',sj_edit:'Edit',sj_next:'Next class: {d} {h}',sj_nonext:'No class planned',
+sj_d:'courses',sj_c:'cards',sj_q:'questions',sj_due:'due',sj_rev:'Review ({n})',sj_focus:'Study this subject',sj_prog:'Progress',sj_mast:'mastered',sj_week:'this week',sj_cls:'Next classes',sj_nocls:'No class for this subject in your calendar. Name the class after the subject to link it.',sj_nodoc:'No PDF course in this subject.',
+qz_all:'Shuffle all',qz_n:'{n} questions, {m} multiple choice',qz_go:'Start',qz_none:'No quiz yet',qz_none2:'Open a PDF course and tap “Make cards” to get quiz questions.',
+c_del1:'Delete this class',c_del1q:'Delete “{t}” on {d}? Other weeks stay as they are.',c_deld:'Class deleted',q_docs:'You’ve reached your plan’s limit of {n} PDF courses. Delete one or upgrade.',q_ai:'You’ve used your {n} AI runs this month. Upgrade to keep going.',q_kb:'You’ve sent your {n} messages to Kibo today. Come back tomorrow, or upgrade.',q_aileft:'{n} of {m} AI runs left this month',q_kbleft:'{n} messages left today',q_now:'Your usage: {d} of {dm} courses · {a} of {am} AI runs this month.',q_f1:'3 PDF courses',q_f2:'10 AI runs a month',q_f3:'15 Kibo messages a day',q_p1:'30 PDF courses',q_p2:'100 AI runs a month',q_p3:'100 Kibo messages a day',q_m1:'Unlimited PDF courses',q_m2:'Unlimited AI runs',q_m3:'Unlimited Kibo',q_m4:'Summary sheet and questions on every course, no limit',ak_t:'Your AI key',ak_btn:'AI key (cards, quizzes, Kibo)',ak_why:'Kōro’s AI runs on your own key: it stays on this device and you choose the service. With Gemini it’s free (within a daily limit).',ak_need:'To make cards and talk to Kibo, add your AI key. With Gemini it’s free.',ak_free:'free',ak_on:'{p} key active',ak_g1:'Open Google AI Studio and sign in with your Google account.',ak_g2:'Click “Create API key”.',ak_g3:'Copy the key (it starts with AIza) and paste it here.',ak_c1:'Open the Claude console and sign in.',ak_c2:'Add some credits in Billing (paid, about €0.20 per creation).',ak_c3:'In API Keys, create a key (it starts with sk-ant) and paste it here.',ak_gopen:'Get a free Gemini key',ak_copen:'Open the Claude console',ak_priv:'Your key is only kept on this device. It is never sent to Kōro.',ak_save:'Check and save',ak_test:'Checking…',ak_del:'Remove key',ak_empty:'Paste your key first.',ak_ok:'AI key saved: the AI is ready!',ak_bad:'This key doesn’t work. Check you copied all of it.',ak_fail:'The service didn’t accept the key. Try again in a moment.',ak_net:'Can’t reach the AI service. Check your connection.',ak_gone:'Key removed',ak_credit:'No credits left on your Claude key. Add credits in the console.',ak_ref:'The AI refused to process this content.',ak_with:'With your {p} key, straight from your device.',kb_new:'New',kb_ph:'Ask Kibo…',kb_on:'Reading “{n}”',kb_off:'Your study buddy',kb_hi:'Hi, I’m Kibo!',kb_hi2:'I have your course open. Ask me anything, or ask for a diagram, cards or a quick quiz.',kb_hi3:'Ask me about any course. Open a PDF in Review and I’ll use it.',kb_s1:'Explain this course simply',kb_s2:'Draw a diagram of the course',kb_s3:'Quiz me with 5 MCQs',kb_s4:'Make 10 cards on the key points',kb_draw:'Kibo is drawing…',kb_make:'Kibo is writing questions…',kb_bad:'This diagram couldn’t be shown.',kb_addc:'Add {n} cards',kb_addq:'Add {n} MCQs to the quiz',kb_added:'{n} added',kb_login:'Sign in to talk to Kibo.',kb_nosrv:'On the website, Kibo needs the Kōro server (not set up yet). It already works in the Mac app.',gl_sheet:'Revision sheet',gl_sheet_s:'One clear page: definitions, theorems, methods, traps',gl_live:'Items appear as they are written. You can stop: what is already made is kept.',gl_stop:'Stop',gl_stopped:'Stopped',gl_claude:'With your Claude account, right in the app.',gl_ng:'Allow Kōro to use Claude to make your cards.',gl_rl:'Claude usage limit reached. Try again a bit later.',gl_big:'This part is too long. Pick fewer pages.',gl_see_sheet:'See the revision sheet',gl_cards_go:'Review the cards',gl_ready:'Ready',gl_writing:'Writing…',gl_wait:'Reading the course…',c_tip:'Drag a class to move it, pull its bottom edge to change the end time, or drag over an empty slot to add one. On iPad: long-press, then drag.',c_mvq:'Move “{t}”:',c_rsq:'Change the time of “{t}”:',c_one:'This week',c_all:'Every week',c_moved:'Class moved',c_resized:'Time changed',
+d_sheet:'Summary',d_ask:'Ask',ai_busy:'Writing the summary sheet…',ai_sheet0:'Kōro reads the whole course and writes a summary sheet: definitions, theorems, methods and traps.',ai_make:'Write the summary',ai_redo:'Redo',ai_ask0:'Ask a question about this course: Kōro answers from the course only.',ai_ph:'E.g. walk me through the proof of theorem 2',ai_send:'Send',ai_maxonly:'Summary sheets and questions to your course come with Kōro Max.',
+pl_t:'Choose your plan',pl_year:'Yearly',pl_month:'Monthly',pl_py:'per year',pl_pm:'per month',pl_ever:'forever',pl_pop:'Most popular',pl_cur:'Your plan',pl_take:'Get {n}',pl_change:'Change plan',pl_see:'See plans',pl_used:'This month: {n} of {m} AI runs.',
+pl_f_all:'Pomodoro, cards, calendar, garden, Kibo',pl_f_free:'5 AI runs a month',pl_f_plus1:'40 AI runs a month',pl_f_plus2:'Cards and quiz questions from your PDFs',pl_f_plus3:'Progress by course and subject',
+pl_f_max1:'Unlimited AI runs',pl_f_max2:'A summary sheet for every course',pl_f_max3:'Ask your course questions',pl_f_max4:'Longer courses (up to 2× the pages)',
+g_free:'{n} of {m} AI runs left this month.',g_quota:'You’ve used all your AI runs this month. Upgrade to keep going.'},
+it:{t_home:'Home',t_subj:'Materie',t_rev:'Ripasso',t_cal:'Agenda',t_focus:'Focus',t_prog:'Progressi'},
+ar:{t_home:'الرئيسية',t_subj:'المواد',t_rev:'مراجعة',t_cal:'التقويم',t_focus:'تركيز',t_prog:'التقدم'},
+ru:{t_home:'Главная',t_subj:'Предметы',t_rev:'Учёба',t_cal:'Календарь',t_focus:'Фокус',t_prog:'Прогресс'},
+zh:{t_home:'首页',t_subj:'科目',t_rev:'复习',t_cal:'日程',t_focus:'专注',t_prog:'进度'},
+ja:{t_home:'ホーム',t_subj:'科目',t_rev:'復習',t_cal:'予定',t_focus:'集中',t_prog:'進捗'}
+};
+for(const k in L){Object.assign(L[k],k==='fr'||k==='en'?L6[k]:Object.assign({},L6.en,L6[k]||{}))}
+

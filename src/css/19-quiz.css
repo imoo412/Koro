@@ -1,0 +1,18 @@
+/* Quiz */
+.qbar{height:4px;border-radius:9px;background:var(--fill);overflow:hidden}.qbar i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.qcard{width:100%;max-width:720px;align-self:center;padding:26px;display:flex;flex-direction:column;gap:14px}
+.qt{font-size:12px;color:var(--mid);text-transform:uppercase;letter-spacing:.06em}
+.qq{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:600;line-height:1.4}
+.qo{display:flex;flex-direction:column;gap:8px}
+.qo button{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--fill);font-size:15px;line-height:1.4;transition:background .2s,border-color .2s,opacity .2s}
+.qo button:hover:not(:disabled){border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.qo i{font-style:normal;font-weight:700;width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;background:var(--card);font-size:12px}
+.qo .ok{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 14%,transparent)}.qo .ok i{background:var(--ink);color:var(--bg)}
+.qo .ko{border-color:light-dark(#d70015,#ff6b6b);color:light-dark(#d70015,#ff8080)}.qo .dim{opacity:.45}
+.qx{margin:0;padding:12px 14px;border-radius:12px;background:var(--fill);font-size:14px;line-height:1.5;color:var(--mid)}
+.qy{padding:12px 14px;border-radius:12px;background:var(--fill)}.qy small{color:var(--mid);font-size:12px}.qy p{margin:4px 0 0;line-height:1.5}.qy.qa{border-inline-start:3px solid var(--ink)}
+.qcard .row2{display:flex;gap:10px}.qcard .row2>*{flex:1;min-width:0}.qcard>.go{align-self:flex-end;min-width:150px}
+.qend{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.qend .ring{width:110px;height:110px}.qend p{margin:0;color:var(--mid)}.qend .row2{width:100%;max-width:360px;margin-top:8px}
+.cal-act .gh svg,.gh svg.i{width:18px;height:18px;flex:none}
+@media(max-width:720px){#dBack,#qBack{order:-2}#calNav{flex-wrap:wrap;justify-content:center;row-gap:6px}}
+.ng>span:empty{display:none}

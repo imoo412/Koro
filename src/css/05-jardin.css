@@ -1,0 +1,20 @@
+/* jardin */
+.pnav{display:flex;align-items:center;gap:12px}
+.pnav span{min-width:180px;text-align:center;font-weight:600}
+.pnav span::first-letter{text-transform:uppercase}
+.ginfo{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.big{font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);transition:font-size .8s cubic-bezier(.2,.8,.2,1)}
+.isl{width:100%;padding:18px;display:grid;place-items:center;overflow:hidden;background:light-dark(linear-gradient(180deg,#e8f4ff,#f7fbff),linear-gradient(180deg,#0e1a24,#121212))}
+.isl svg{width:min(100%,620px);height:auto;overflow:visible}
+.isl .tree{animation:grow .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes grow{from{transform:scale(0)}}
+.empty{color:var(--mid);text-align:center;padding:8px 0 0;margin:0}
+.lvl{width:min(520px,100%);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.lvl div:first-child{display:flex;justify-content:space-between;gap:12px}
+.lvl b{font-weight:600}
+.bar{height:6px;border-radius:99px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--green);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.lvl small,.pinfo small{color:var(--mid)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;color:var(--mid)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend svg{width:26px;height:30px}

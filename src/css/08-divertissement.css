@@ -1,0 +1,16 @@
+/* divertissement */
+#fun{position:relative}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;width:100%}
+.fc{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.cov{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px;color:#fff;position:relative;overflow:hidden}
+.cov::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.cov b{position:relative;z-index:1;font:400 23px/1.02 Anton,"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.cov small{position:relative;z-index:1;font-size:11px;font-weight:600;opacity:.9}
+.cov i{position:absolute;top:-12%;inset-inline-end:-22%;width:84%;aspect-ratio:1;border-radius:50%;border:14px solid rgba(255,255,255,.14)}
+.cov i+i{top:auto;bottom:22%;inset-inline-end:auto;inset-inline-start:-30%;width:60%;border-width:8px;border-color:rgba(255,255,255,.09)}
+.fc .act{display:flex;gap:6px;padding:10px}
+.fc .act a{flex:1;min-height:32px;border-radius:999px;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:600;background:var(--fill);color:var(--ink)}
+.fc .act a.w{background:var(--ink);color:var(--bg)}
+.lock{position:absolute;inset:-12px;z-index:3;border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:140px;gap:14px;text-align:center}
+.lock svg{width:44px;height:44px}
+.lock p{max-width:340px;margin:0;font-size:17px;font-weight:600}

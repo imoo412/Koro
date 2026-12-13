@@ -1,0 +1,16 @@
+/* Génération + Pro */
+.gend form,#genW,#proW{display:flex;flex-direction:column;gap:12px}
+.gend p{margin:0}.gend .lbl{margin:-6px 0 2px}
+.gk{flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--fill)}
+.gk span{display:flex;flex-direction:column;color:var(--ink);font-size:15px}.gk small{color:var(--mid);font-size:12px}.gk select{width:auto!important;min-width:96px}
+.gq{font-size:13px;color:var(--mid)}.gerr{color:light-dark(#d70015,#ff6b6b);font-size:14px}
+.gbusy{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0;text-align:center}
+.gbusy i{width:34px;height:34px;border-radius:50%;border:3px solid var(--fill);border-top-color:var(--ink);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gres{padding:18px;border-radius:14px;background:var(--fill);text-align:center}.gres b{font-size:20px}.gres p{margin:6px 0 0}
+#proW{align-items:stretch;text-align:center}#proW .lg{width:52px;height:52px;margin:0 auto}
+.pf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:start}.pf li{padding-inline-start:26px;position:relative}.pf li::before{content:"";position:absolute;inset-inline-start:4px;top:.45em;width:10px;height:6px;border-inline-start:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--fill);color:var(--ink);text-decoration:none}
+.pc.on{border-color:var(--ink)}.pc span{font-size:20px;font-weight:700}.pc small{color:var(--mid);font-size:12px}
+#proW a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}

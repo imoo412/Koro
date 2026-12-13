@@ -279,3 +279,12 @@ button,a,[role=button],.chip,.nb{touch-action:manipulation}
 main{overflow-x:hidden}@supports (overflow-x:clip){main{overflow-x:clip}}
 /* écrans bas (téléphone en paysage, petite fenêtre) : le menu latéral défile au lieu d'écraser les onglets */
 @media (min-width:601px) and (max-height:620px){.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side>*{flex-shrink:0}.side #nav{overflow:visible}}
+/* réglage Animations */
+.k8mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
+.k8mrow select{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--fill,transparent);color:var(--ink);min-height:36px}
+.k8mh{font-size:12px;margin:-4px 0 4px}
+/* mode doux : on garde fondus, Kibo et petits retours, on retire les grands mouvements */
+@keyframes k8fadeonly{from{opacity:0}}
+html.k8gentle section.k8enter,html.k8gentle section.k8back{animation-name:k8fadeonly}
+html.k8gentle .k8spark,html.k8gentle .kbfab.k8hop svg,html.k8gentle .isle-b{animation:none!important}
+html.k8gentle .k8plin .pln{animation-name:k8fadeonly}

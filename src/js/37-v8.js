@@ -478,3 +478,28 @@ $('proW').addEventListener('click',e=>{const c=e.target.closest('.pln');if(!c)re
   if(e.target.closest('a,button')){c.classList.remove('k8go');void c.offsetWidth;c.classList.add('k8go');if(K8PL.sel!==c.dataset.id)k8plPick(c,true);return}
   if(K8PL.sel!==c.dataset.id)k8plPick(c,true)});
 $('proW').addEventListener('keydown',e=>{const c=e.target.classList&&e.target.classList.contains('pln')?e.target:null;if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();k8plPick(c,true)}});
+
+/* ---------- 11. réglage des animations (Windows coupe souvent les « effets d'animation ») ---------- */
+const LK8m={fr:{k8m_t:'Animations',k8m_auto:'Automatique',k8m_full:'Toujours',k8m_soft:'Réduites',k8m_h:'Automatique : si ton ordinateur demande moins d’animations, Kōro garde seulement les effets doux.'},
+  en:{k8m_t:'Animations',k8m_auto:'Automatic',k8m_full:'Always',k8m_soft:'Reduced',k8m_h:'Automatic: if your computer asks for less motion, Kōro keeps only the gentle effects.'},
+  it:{k8m_t:'Animazioni',k8m_auto:'Automatiche',k8m_full:'Sempre',k8m_soft:'Ridotte',k8m_h:'Automatiche: se il computer chiede meno movimento, Kōro mantiene solo gli effetti delicati.'},
+  ar:{k8m_t:'الحركات',k8m_auto:'تلقائي',k8m_full:'دائمًا',k8m_soft:'مخفّفة',k8m_h:'تلقائي: إذا طلب جهازك حركة أقل، يُبقي Kōro المؤثرات الخفيفة فقط.'},
+  ru:{k8m_t:'Анимации',k8m_auto:'Авто',k8m_full:'Всегда',k8m_soft:'Меньше',k8m_h:'Авто: если система просит меньше движения, Kōro оставляет только мягкие эффекты.'},
+  zh:{k8m_t:'动画',k8m_auto:'自动',k8m_full:'始终',k8m_soft:'减少',k8m_h:'自动：如果电脑要求减少动态效果，Kōro 只保留柔和的效果。'},
+  ja:{k8m_t:'アニメーション',k8m_auto:'自動',k8m_full:'常に',k8m_soft:'控えめ',k8m_h:'自動：パソコンが動きを減らす設定なら、Kōro はやさしい効果だけを残します。'}};
+for(const k in LK8m)if(L[k])Object.assign(L[k],LK8m[k]);
+const K8MO=window.K8MOT||{mode:'auto',eff:'full',sys:false};
+/* les règles « moins d'animations » des feuilles de style : coupées (Toujours / doux), ou imposées (Réduites) */
+const k8motApply=()=>{const m=K8MO.mode,eff=m==='full'?'full':m==='soft'?'soft':(K8MO.sys?'gentle':'full');K8MO.eff=eff;
+  document.documentElement.classList.toggle('k8gentle',eff==='gentle');
+  const walk=rules=>{for(const r of rules){if(typeof CSSMediaRule!=='undefined'&&r instanceof CSSMediaRule){const txt=r._k8||r.media.mediaText;if(/prefers-reduced-motion\s*:\s*reduce/.test(txt)){r._k8=txt;try{r.media.mediaText=eff==='soft'?'all':'not all'}catch(e){}continue}}if(r.cssRules)walk(r.cssRules)}};
+  for(const sh of document.styleSheets){try{walk(sh.cssRules)}catch(e){}}};
+k8motApply();
+(()=>{const ref=$('k8rOn')&&$('k8rOn').closest('label');if(!ref||$('k8mSel'))return;const w=document.createElement('label');w.className='k8mrow';
+  w.innerHTML=`<span>${esc(t('k8m_t'))}</span><select id="k8mSel"><option value="auto">${esc(t('k8m_auto'))}</option><option value="full">${esc(t('k8m_full'))}</option><option value="soft">${esc(t('k8m_soft'))}</option></select>`;
+  const h=document.createElement('p');h.className='k8hint k8mh';h.textContent=t('k8m_h');ref.after(w,h);$('k8mSel').value=K8MO.mode;
+  /* l'ancienne case « Réduire les animations » devient le choix « Réduites » */
+  const old=$('calmOn')&&$('calmOn').closest('label');if(old)old.hidden=true;
+  if(store.get('calm',false)&&K8MO.mode!=='soft'){K8MO.mode='soft';store.set('motion','soft');k8motApply()}
+  $('k8mSel').value=K8MO.mode;
+  $('k8mSel').onchange=e=>{K8MO.mode=e.target.value;store.set('motion',K8MO.mode);const c=K8MO.mode==='soft';store.set('calm',c);document.body.classList.toggle('calm',c);if($('calmOn'))$('calmOn').checked=c;k8motApply()}})();

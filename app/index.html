@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script>/* animations : « auto » suit le système, mais si Windows/macOS demande moins d'animations on garde les effets doux au lieu de tout couper */try{(function(){var m=JSON.parse(localStorage.getItem('pomo.motion')||'"auto"'),mm=window.matchMedia.bind(window),sys=mm('(prefers-reduced-motion: reduce)').matches;var eff=m==='full'?'full':m==='soft'?'soft':(sys?'gentle':'full');window.K8MOT={mode:m,eff:eff,sys:sys};document.documentElement.classList.toggle('k8gentle',eff==='gentle');window.matchMedia=function(q){var r=mm(q);if(/prefers-reduced-motion\s*:\s*reduce/.test(q)){var v=window.K8MOT.eff!=='full';return{matches:v,media:q,onchange:null,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}}}return r}})()}catch(e){}</script>
 <script>/* thème choisi appliqué avant le premier affichage (évite le flash sombre en thème Jour) */try{var t=JSON.parse(localStorage.getItem('pomo.thm')||'"dark"');var p=JSON.parse(localStorage.getItem('pomo.pal')||'"mono"');document.documentElement.dataset.pal=p;document.documentElement.style.colorScheme=t==='light'?'light':t==='auto'?'light dark':'dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro</title>
@@ -19,7 +20,7 @@
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Caveat:wght@600&family=Hanken+Grotesk:ital,wght@0,300..800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=Geist+Mono:wght@200;400&family=Oswald:wght@500&family=Instrument+Serif&family=Tilt+Neon&family=Share+Tech+Mono&family=Fredoka:wght@500&family=Anton&family=Silkscreen&family=Special+Elite&family=Quicksand:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="koro.css?v=daeaf63e">
+<link rel="stylesheet" href="koro.css?v=97d98103">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -339,6 +340,6 @@
 </div>
 <span id="probe" style="color:var(--acc,var(--ink));display:none"></span>
 
-<script src="koro.js?v=bd832994"></script>
+<script src="koro.js?v=bc07d57f"></script>
 </body>
 </html>

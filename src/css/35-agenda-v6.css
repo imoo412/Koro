@@ -1,0 +1,25 @@
+/* ==========================================================================
+   v6 lot 2 — Agenda : fenêtre d'un bloc (type, lien, description, liste)
+   ========================================================================== */
+.evd{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+.evd textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:72px;width:100%;resize:vertical}
+/* boutons du bas : texte centré, mêmes largeurs (corrige « Annuler » décalé) */
+.evd .row2 button{justify-content:center;text-align:center}
+.evf{display:flex;flex-direction:column;gap:6px}
+.evlb{font-size:13px;color:var(--mid)}
+.evty{display:flex;flex-wrap:wrap;gap:6px}
+.evty button{min-height:36px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line);background:none;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer}
+.evty button:hover{background:var(--fill)}
+.evty button[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.evlk{display:flex;gap:8px;align-items:flex-end}
+.evlk label{flex:1}
+.evlk .gh{min-height:44px;flex:none}
+.evcl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.evcl li{display:flex;align-items:center;gap:6px;min-height:40px;border-radius:8px;padding:0 0 0 6px}
+.evcl li:hover{background:var(--fill)}
+.evcl label{flex:1;flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.evcl input{width:20px!important;height:20px;min-height:0!important;padding:0!important;accent-color:var(--ink);flex:none}
+.evcl input:checked+span{text-decoration:line-through;color:var(--mid)}
+.evcl .icb{width:36px;height:36px;flex:none}
+.evtag{display:block;font-size:12px;color:var(--mid);margin-top:1px}
+@media (max-width:520px){.evd .row2:last-child{flex-wrap:wrap}.evd .row2:last-child #evDel{order:3;flex-basis:100%}}

@@ -9,7 +9,7 @@ const drawD=()=>{const now=Date.now(),fin=spOf({d:DP.dur*60,ok:true});let left=D
   const seq=['sprout','bush','tree','pine','blossom'],fi=seq.indexOf(fin),sp=DP.run?seq[Math.min(fi,Math.floor(f*(fi+1)))]:fin,sc=DP.run?.55+.45*f:.9;
   const key=sp+'|'+sc.toFixed(2)+'|'+DP.run;
   if($('dTree')._k!==key){$('dTree')._k=key;$('dTree').innerHTML=`<ellipse cx="0" cy="4" rx="52" ry="10" fill="var(--fill)"/><g transform="scale(${(sc*2).toFixed(3)})" opacity="${DP.run?1:.35}">${TREE[sp]}</g>`}
-  $('dSub').textContent=DP.run?t('d_run',{t:hm(new Date(DP.end))}):t('d_idle');
+  $('dSub').textContent=DP.run?t(window.__bkFull&&!window.__bkFull()?'bk_runw':'d_run',{t:hm(new Date(DP.end))}):t('d_idle');
   $('dCfg').hidden=DP.run;$('dGo').textContent=DP.run?t('d_giveup'):t('d_start');$('dGo').classList.toggle('quit',DP.run);
   $('dRange').value=DP.dur;document.querySelectorAll('#dPre button').forEach(b=>b.classList.toggle('on',+b.dataset.m===DP.dur));
   $('deep').querySelector('.dstage').classList.toggle('live',DP.run)};

@@ -254,17 +254,17 @@ let toastT;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('s
 
 /* ================= navigation ================= */
 const ICN={deep:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/>',pomo:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',chrono:'<circle cx="12" cy="14" r="7.5"/><path d="M12 10.5V14M10 2.5h4M12 2.5v4M18.5 6.5l1.5-1.5"/>',timer:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',nap:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/>',garden:'<path d="M12 21V11M12 15c-4 0-6-3-6-7 4 0 6 3 6 7zM12 12c0-4 2-7 6-7 0 4-2 7-6 7zM5 21h14"/>',hist:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h2M11 13h2M14.5 13h2M7.5 17h2M11 17h2"/>',pet:'<circle cx="6.5" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="10" r="2"/><path d="M12 11c-3 0-6 3.5-6 6.2 0 1.6 1.2 2.8 2.8 2.8 1.2 0 2-.6 3.2-.6s2 .6 3.2.6c1.6 0 2.8-1.2 2.8-2.8 0-2.7-3-6.2-6-6.2z"/>',amb:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',fun:'<rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9l5 2.5-5 2.5zM8 21h8"/>'};
-const NAV=[["home",["home"]],["subj",["subj"]],["rev",["docs","cards","quiz"]],["cal",["cal"]],["focus",["pomo","deep","exam","chrono","timer","nap","clock","amb"]],["prog",["garden","hist"]]];const PRI=NAV.map(g=>g[0]);const KB=!matchMedia('(pointer:coarse)').matches;ICN.exam='<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>';
+const NAV=[["home",["home"]],["subj",["subj"]],["rev",["docs","cards","quiz"]],["cal",["cal","todo","proj"]],["focus",["pomo","deep","exam","chrono","timer","nap","clock","amb"]],["prog",["garden","goals","hist"]]];const PRI=NAV.map(g=>g[0]);const KB=!matchMedia('(pointer:coarse)').matches;ICN.exam='<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>';
 ICN.cards='<rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/><path d="M7 12h6M7 15.5h4"/>';
 ICN.subj='<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 11h8M8 15h5"/>';ICN.quiz='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>';
 const TICN={home:'home',subj:'subj',rev:'cards',cal:'cal',focus:'pomo',prog:'garden'};
 const VIEWS=NAV.flatMap(g=>g[1]);
 let view='pomo';
-const navCount=k=>{if(k==='cards'){const n=kDueN();return n?String(n):''}if(k==='garden'){const n=inRange(dayStart(new Date()),new Date(+dayStart(new Date())+864e5)).filter(s=>s.ok).length;return n?String(n):''}if(k==='hist'){const a=weekStart(new Date()),b=new Date(+a+7*864e5),m=minsOf(inRange(a,b));return m?fmtDur(m):''}return''};
-const tabCount=g=>g==='rev'?navCount('cards'):g==='prog'?navCount('garden'):'';
+const navCount=k=>{if(k==='todo')return window.__todoN?window.__todoN():'';if(k==='cards'){const n=kDueN();return n?String(n):''}if(k==='garden'){const n=inRange(dayStart(new Date()),new Date(+dayStart(new Date())+864e5)).filter(s=>s.ok).length;return n?String(n):''}if(k==='hist'){const a=weekStart(new Date()),b=new Date(+a+7*864e5),m=minsOf(inRange(a,b));return m?fmtDur(m):''}return''};
+const tabCount=g=>g==='cal'?navCount('todo'):g==='rev'?navCount('cards'):g==='prog'?navCount('garden'):'';
 const buildNav=()=>{$('nav').innerHTML=NAV.map(([g,v],i)=>`<button class="nb pri" role="tab" data-v="${g}" aria-selected="${v.includes(view)}" title="${esc(t('t_'+g))+(KB?' (⌘'+(i+1)+')':'')}"><svg class="i" viewBox="0 0 24 24">${ICN[TICN[g]]}</svg><span class="lf">${t('t_'+g)}</span><span class="ls">${t('t_'+g)}</span><em>${tabCount(g)}</em></button>`).join('');if(window.__bs)window.__bs()};
 $('nav').onclick=e=>{const b=e.target.closest('.nb');if(b)show(b.dataset.v)};
-const show=v=>{const g0=NAV.find(x=>x[0]===v);if(g0&&!g0[1].includes(v))v=SUBL[v]&&g0[1].includes(SUBL[v])?SUBL[v]:g0[1][0];if(!VIEWS.includes(v))v='home';if(v!=='garden'&&window.g3Leave)window.g3Leave();view=v;document.querySelectorAll('#nav .nb').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tabOf(v)[0]));VIEWS.forEach(k=>$(k).hidden=k!==v);store.set('tab',v);if(v==='amb')vizSize();if(v==='garden')drawGarden();if(v==='hist')drawHist();if(v==="deep")drawD();if(v==='exam')drawEx();if(v==='cards')drawCards();v4Show(v);{const g=tabOf(v);if(g[1].length>1){SUBL[g[0]]=v;store.set('subl',SUBL)}}v5Show(v);lastSec=-1;scrollTo({top:0})};
+const show=v=>{const g0=NAV.find(x=>x[0]===v);if(g0&&!g0[1].includes(v))v=SUBL[v]&&g0[1].includes(SUBL[v])?SUBL[v]:g0[1][0];if(!VIEWS.includes(v))v='home';if(v!=='garden'&&window.g3Leave)window.g3Leave();view=v;document.querySelectorAll('#nav .nb').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tabOf(v)[0]));VIEWS.forEach(k=>$(k).hidden=k!==v);store.set('tab',v);if(v==='amb')vizSize();if(v==='garden')drawGarden();if(v==='hist')drawHist();if(v==="deep")drawD();if(v==='exam')drawEx();if(v==='cards')drawCards();v4Show(v);{const g=tabOf(v);if(g[1].length>1){SUBL[g[0]]=v;store.set('subl',SUBL)}}v5Show(v);if(window.__orgShow)window.__orgShow(v);lastSec=-1;scrollTo({top:0})};
 const openSet=(o,sec)=>{const was=$('set').classList.contains('open');if(!o&&!was)return;$('set').classList.toggle('open',o);$('scrim').classList.toggle('show',o);if(window.__setOpen)window.__setOpen(o,sec);if(o)$('closeSet').focus()};
 $('openSet').onclick=()=>openSet(true);$('closeSet').onclick=$('scrim').onclick=()=>openSet(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSet(false)});
@@ -426,11 +426,11 @@ const drawGarden=()=>{const[a,b,lb]=range(G.p,G.o),list=inRange(a,b),m=minsOf(li
   $('gNav').hidden=G.p==='all';$('gLbl').textContent=lb;$('gNav').querySelector('[data-o="1"]').disabled=G.o>=0;
   $('gBig').textContent=fmtDur(m);$('gBig').style.fontSize=Math.round(clamp(36+14*Math.log2(1+m/30),36,96))+'px';
   const dead=list.filter(s=>!s.ok).length;$('gSub').textContent=t('total')+' · '+t('trees',{n:list.length-dead})+(dead?' · '+t('withered',{n:dead}):'');
-  const[vb,svg]=island(list);$('isl').setAttribute('viewBox',vb);$('isl').innerHTML=svg;g3Draw(list);$('gEmpty').hidden=list.length>0;
+  const[vb,svg]=island(list);$('isl').setAttribute('viewBox',vb);$('isl').innerHTML=svg;if(window.__city&&window.__city(list))g3Stop();else g3Draw(list);$('gEmpty').hidden=list.length>0;
   let li=0;while(li<LVT.length-1&&all>=LVT[li+1])li++;
   $('lvName').textContent=ta('lv',li);$('lvTot').textContent=fmtDur(all*60);
   const nx=LVT[li+1];$('lvBar').style.width=(nx?((all-LVT[li])/(nx-LVT[li])*100):100)+'%';$('lvNext').textContent=nx?t('lv_next',{t:fmtDur((nx-all)*60),s:ta('lv',li+1)}):'';
-  drawWal();$('gLeg').innerHTML=SPK.map((k,i)=>`<span><svg viewBox="-16 -56 32 60">${TREE[k]}</svg>${ta('sp',i)}</span>`).join('');
+  drawWal();$('gLeg').innerHTML=SPK.map((k,i)=>`<span><svg viewBox="-16 -56 32 60">${TREE[k]}</svg>${ta('sp',i)}</span>`).join('');if(window.__cityAfter)window.__cityAfter(list);
 };
 $('gPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.p=b.dataset.p;G.o=0;store.set('gp',G.p);drawGarden()};
 $('gNav').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;G.o=Math.min(0,G.o+ +b.dataset.o);drawGarden()};
@@ -472,7 +472,7 @@ const drawD=()=>{const now=Date.now(),fin=spOf({d:DP.dur*60,ok:true});let left=D
   const seq=['sprout','bush','tree','pine','blossom'],fi=seq.indexOf(fin),sp=DP.run?seq[Math.min(fi,Math.floor(f*(fi+1)))]:fin,sc=DP.run?.55+.45*f:.9;
   const key=sp+'|'+sc.toFixed(2)+'|'+DP.run;
   if($('dTree')._k!==key){$('dTree')._k=key;$('dTree').innerHTML=`<ellipse cx="0" cy="4" rx="52" ry="10" fill="var(--fill)"/><g transform="scale(${(sc*2).toFixed(3)})" opacity="${DP.run?1:.35}">${TREE[sp]}</g>`}
-  $('dSub').textContent=DP.run?t('d_run',{t:hm(new Date(DP.end))}):t('d_idle');
+  $('dSub').textContent=DP.run?t(window.__bkFull&&!window.__bkFull()?'bk_runw':'d_run',{t:hm(new Date(DP.end))}):t('d_idle');
   $('dCfg').hidden=DP.run;$('dGo').textContent=DP.run?t('d_giveup'):t('d_start');$('dGo').classList.toggle('quit',DP.run);
   $('dRange').value=DP.dur;document.querySelectorAll('#dPre button').forEach(b=>b.classList.toggle('on',+b.dataset.m===DP.dur));
   $('deep').querySelector('.dstage').classList.toggle('live',DP.run)};
@@ -589,15 +589,15 @@ const doInstall=()=>{const f=FX.inst==='installed'&&D.install.open?D.install.ope
 const notify=b=>{if(isApp()&&FX.perm.notifications==='granted')D.notification.show({body:String(b).slice(0,300)}).catch(()=>{})};
 const runSc=n=>{try{const p=D.childProcess.spawn('shortcuts',['run',n]);p.on('error',()=>{})}catch(e){}};
 let fTimer=null;const lastQ={};
-const enforce=async()=>{if(!FX.active||!isFull())return;try{const r=await D.childProcess.exec('ps -axo comm=');for(const n of FX.apps||[]){if(/["\\]/.test(n))continue;if(r.stdout.includes('/'+n+'.app/Contents/MacOS/')){if(Date.now()-(lastQ[n]||0)<5000)continue;lastQ[n]=Date.now();const p=D.childProcess.spawn('osascript',['-e',`tell application "${n}" to quit`]);p.on('error',()=>{});toast(t('blocked',{a:n}))}}}catch(e){}};
-const startFocus=()=>{FX.active=true;if(isFull()){if(FX.dnd)runSc(FX.a);enforce();clearInterval(fTimer);fTimer=setInterval(enforce,2500)}drawFocus()};
-const stopFocus=()=>{FX.active=false;clearInterval(fTimer);if(isFull()&&FX.dnd)runSc(FX.b);drawFocus()};
+const enforce=async()=>{if(!FX.active||!isFull())return;try{const r=await D.childProcess.exec('ps -axo comm=');for(const n of FX.apps||[]){if(/["\\]/.test(n))continue;if(r.stdout.includes('/'+n+'.app/Contents/MacOS/')){if(Date.now()-(lastQ[n]||0)<5000)continue;lastQ[n]=Date.now();const p=D.childProcess.spawn('osascript',['-e',`tell application "${n}" to quit`]);p.on('error',()=>{});toast(t('blocked',{a:n}))}}if(window.__siteEnforce)window.__siteEnforce(r.stdout)}catch(e){}};
+const startFocus=()=>{FX.active=true;store.set('fLive',{dnd:!!(isFull()&&FX.dnd),at:Date.now()});if(isFull()){if(FX.dnd)runSc(FX.a);enforce();clearInterval(fTimer);fTimer=setInterval(enforce,2500)}drawFocus()};
+const stopFocus=()=>{FX.active=false;store.set('fLive',null);clearInterval(fTimer);if(isFull()&&FX.dnd)runSc(FX.b);drawFocus()};
 const drawFocus=()=>{$('fBox').classList.toggle('live',FX.active);const a=$('fAct');a.hidden=true;let s;
   const n=(FX.apps||[]).length;
   if(isFull())s=(FX.active?t('f_live',{n}):t('f_ready',{n}))+(FX.dnd?' · '+t('f_dnd'):'');
   else if(isApp()){s=t('f_allow');a.hidden=false;a.textContent=t('allow');a.onclick=allow}
   else{s="";if(FX.inst==='available'||FX.inst==='installed'){a.hidden=false;a.textContent=FX.inst==='installed'?t('open'):t('install');a.onclick=doInstall}}
-  $('fStat').textContent=s;$("fBox").hidden=!isApp()};
+  $('fStat').textContent=s;$("fBox").hidden=!isApp();if(window.__fAfter)window.__fAfter()};
 const buildFSet=()=>{const box=$('fSet');let h='';
   if(isFull()){const q=FX.q.toLowerCase(),sel=new Set(FX.apps||[]);
     h+=`<b style="font-weight:600">${t('f_apps')} (${sel.size})</b><input id="fQ" placeholder="${esc(t('f_search'))}" value="${esc(FX.q)}"><div class="applist" id="fList">${FX.all.filter(n=>!q||n.toLowerCase().includes(q)).map(n=>`<label><input type="checkbox" data-a="${esc(n)}"${sel.has(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>`;
@@ -615,7 +615,8 @@ const buildFSet=()=>{const box=$('fSet');let h='';
     $('fList').onchange=e=>{const n=e.target.dataset.a;if(!n)return;const s=new Set(FX.apps);e.target.checked?s.add(n):s.delete(n);FX.apps=[...s];store.set('fApps',FX.apps);drawFocus();box.querySelector('b').textContent=t('f_apps')+' ('+s.size+')'};
     $('fDnd').onchange=e=>{FX.dnd=e.target.checked;store.set('fDnd',FX.dnd);drawFocus()};
     $('fOpenSc').onclick=()=>{try{D.childProcess.spawn('open',['-a','Shortcuts']).on('error',()=>{})}catch(e){}};
-    $('fTest').onclick=async()=>{await checkSc();buildFSet();if(FX.sc){runSc(FX.a);setTimeout(()=>runSc(FX.b),4000)}}}};
+    $('fTest').onclick=async()=>{await checkSc();buildFSet();if(FX.sc){runSc(FX.a);setTimeout(()=>runSc(FX.b),4000)}}}
+  if(window.__fSetAfter)window.__fSetAfter(box)};
 let away=null,awayN=0;
 const leave=()=>{if(!(FX.strict&&(DP.run||(P.run&&P.mode==="work")))||away)return;awayN=15;away=setInterval(()=>{awayN-=5;if(awayN<=0){clearInterval(away);away=null;if(DP.run){failDeep();return}P.left=(P.end-Date.now())/1000;P.run=false;abandon();setMode('work')}else notify(t('strict_warn',{s:awayN}))},5000);notify(t('strict_warn',{s:15}))};
 const back=()=>{if(away){clearInterval(away);away=null}};
@@ -754,20 +755,21 @@ const KIV=[0,1,3,7,16];
 const K=Object.assign({c:[]},store.get('cards',{}));
 const kSave=()=>store.set('cards',K);
 const KS={mode:'rev',sub:'',q:[],cur:null,t0:0,n:0,good:0,edit:null};
-const kDueN=()=>{const n=Date.now();return K.c.filter(c=>c.due<=n).length};
+const kDueN=()=>{const n=Date.now();return K.c.filter(c=>c.due<=n&&!c.fl).length};
 const kSubName=id=>{const x=SUBJ.list.find(s=>s.id===id);return x?x.n:t('k_gen')};
 const kSubCol=id=>{const x=SUBJ.list.find(s=>s.id===id);return x?x.c:'var(--mid)'};
 const kBoxes=b=>`<span class="kbox" aria-label="${b}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'on':''}"></i>`).join('')}</span>`;
-const kQueue=()=>{const n=Date.now();KS.q=K.c.filter(c=>c.due<=n&&(!KS.sub||c.sub===KS.sub)).sort((a,b)=>a.b-b.b||a.due-b.due).map(c=>c.id)};
+const kQueue=()=>{const n=Date.now();KS.q=K.c.filter(c=>c.due<=n&&!c.fl&&(!KS.eo||c.err)&&(!KS.sub||c.sub===KS.sub)).sort((a,b)=>a.b-b.b||a.due-b.due).map(c=>c.id)};
 const kNext=()=>{KS.cur=KS.q.length?K.c.find(c=>c.id===KS.q[0])||null:null;$('kCard').classList.remove('flip');drawRev()};
 const kFinish=()=>{if(!KS.n)return;const el=Math.round((Date.now()-KS.t0)/1000);
   if(el>=60){addSess({s:KS.t0,d:el,ok:true,rv:true,note:t('k_sess',{n:KS.n})});plant();toast(t('k_done_t',{n:KS.n,g:KS.good}))}
   else toast(t('k_done_s',{n:KS.n,g:KS.good}));
   KS.n=0;KS.good=0;KS.t0=0};
 const kAnswer=good=>{const c=KS.cur;if(!c||!$('kCard').classList.contains('flip'))return;
-  if(!KS.t0)KS.t0=Date.now();KS.n++;if(good)KS.good++;
-  KS.q.shift();
-  if(good){c.b=Math.min(5,c.b+1);c.due=+dayStart(new Date())+KIV[c.b-1]*864e5;if(c.b===1)c.due=Date.now()}
+  const gr=good===true?3:good===false?1:+good;if(!KS.t0)KS.t0=Date.now();KS.n++;if(gr>1)KS.good++;
+  KS.q.shift();if(window.speechSynthesis)speechSynthesis.cancel();
+  if(window.__fsrs){if(window.__fsrs(c,gr))KS.q.push(c.id)}
+  else if(gr>1){c.b=Math.min(5,c.b+1);c.due=+dayStart(new Date())+KIV[c.b-1]*864e5;if(c.b===1)c.due=Date.now()}
   else{c.b=1;c.due=Date.now();KS.q.push(c.id)}
   c.m=Date.now();kSave();buildNav();
   if(!KS.q.length)kFinish();
@@ -782,7 +784,7 @@ const drawRev=()=>{drawStats();
   $('kCard').hidden=!has;$('kBtns').hidden=!has;$('kEmpty').hidden=has;
   if(has){$('kQ').textContent=c.q;$('kA').textContent=c.a;
     const tag=`<i style="width:8px;height:8px;border-radius:50%;background:${kSubCol(c.sub)}"></i>${esc(kSubName(c.sub))} · ${kBoxes(c.b)}`;
-    $('kfS').innerHTML=tag;$('kbS').innerHTML=tag;
+    $('kfS').innerHTML=tag;$('kbS').innerHTML=tag;if(window.__kCard)window.__kCard(c);
     $('kBtns').classList.toggle('wait',!$('kCard').classList.contains('flip'));
     $('kProg').textContent=t('k_left',{n:KS.q.length})}
   else{$('kProg').textContent='';
@@ -802,14 +804,15 @@ const kForm=()=>{const cur=KS.edit?K.c.find(c=>c.id===KS.edit):null;
   $('kfQ').value=cur?cur.q:'';$('kfA').value=cur?cur.a:'';
   $('kfGo').textContent=cur?t('k_save'):t('k_add');$('kfCancel').hidden=!cur;$('kfCancel').textContent=t('cancel')};
 const drawCards=()=>{document.querySelectorAll('#kMode button').forEach(b=>b.classList.toggle('on',b.dataset.k===KS.mode));
-  $('kRev').hidden=KS.mode!=='rev';$('kAll').hidden=KS.mode!=='all';
+  $('kRev').hidden=KS.mode!=='rev';$('kAll').hidden=KS.mode!=='all';$('kErr').hidden=KS.mode!=='err';if(KS.mode!=='rev')KS.eo=false;
   if(KS.mode==='rev'){if(!KS.cur||!KS.q.includes(KS.cur.id)){kQueue();kNext()}else drawRev()}
+  else if(KS.mode==='err'){drawStats();window.__kErr()}
   else{drawStats();kForm();drawList()}};
 $('kMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(KS.mode==='rev'&&b.dataset.k!=='rev'&&KS.n)kFinish();KS.mode=b.dataset.k;KS.edit=null;drawCards()};
 $('kSub').onclick=e=>{const b=e.target.closest('button');if(!b)return;KS.sub=b.dataset.s;kQueue();kNext()};
 $('kEmpty').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;KS.mode='all';drawCards();$('kfQ').focus()};
 $('kCard').onclick=()=>{$('kCard').classList.toggle('flip');$('kBtns').classList.toggle('wait',!$('kCard').classList.contains('flip'))};
-$('kNo').onclick=()=>kAnswer(false);$('kYes').onclick=()=>kAnswer(true);
+$('kBtns').onclick=e=>{const b=e.target.closest('[data-g]');if(b)kAnswer(+b.dataset.g)};
 $('kForm').onsubmit=e=>{e.preventDefault();const q=$('kfQ').value.trim(),a=$('kfA').value.trim();if(!q||!a)return;
   const sub=$('kfSub').value,now=Date.now();
   if(KS.edit){const c=K.c.find(x=>x.id===KS.edit);if(c){c.q=q;c.a=a;c.sub=sub;c.m=now}KS.edit=null;toast(t('k_saved'))}
@@ -822,8 +825,9 @@ $('kList').onclick=e=>{const x=e.target.closest('[data-x]');
   const it=e.target.closest('.kit');if(it){KS.edit=it.dataset.id;kForm();$('kfQ').focus();scrollTo({top:0,behavior:'smooth'})}};
 document.addEventListener('keydown',e=>{if(view!=='cards'||KS.mode!=='rev'||!KS.cur||e.target.closest('input,textarea,select,dialog,button')||e.metaKey||e.ctrlKey)return;
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();$('kCard').click()}
-  else if(e.key==='1'||e.key==='ArrowLeft')kAnswer(false);
-  else if(e.key==='2'||e.key==='ArrowRight')kAnswer(true)});
+  else if(/^[1-4]$/.test(e.key))kAnswer(+e.key);
+  else if(e.key==='ArrowLeft')kAnswer(1);
+  else if(e.key==='ArrowRight')kAnswer(3)});
 
 /* ---------- jardin 3D (three.js, chargé à la demande) ---------- */
 /* ---------- jardin 3D : la clairière (module partagé avec le site, src/3d/koro-forest.js) ---------- */
@@ -1126,20 +1130,24 @@ function createForest(container, opts = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   let modeName = opts.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dusk' : 'dawn');
   const rng = rngOf(opts.seed || 20261213);
+  /* mode léger (site sur appareil modeste) : moins de pixels, d’herbe et de pollen, pas d’ombres douces, 30 i/s */
+  const lite = !!opts.lite;
 
   /* Rendu net : MSAA, pixel ratio réel (max 2), couleurs sRGB, tone mapping AgX */
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: garden, powerPreference: 'high-performance' });
-  let dprCap = 2;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite || (devicePixelRatio || 1) < 1.5, alpha: garden, powerPreference: lite ? 'low-power' : 'high-performance' });
+  let dprCap = lite ? 1.25 : 2;
   renderer.setPixelRatio(opts.pixelRatio || Math.min(devicePixelRatio || 1, dprCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   canvas.className = 'k3d-canvas';
   container.appendChild(canvas);
+  /* si le GPU perd le contexte (veille, onglet lourd), on arrête proprement au lieu de planter */
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); renderer.setAnimationLoop(null); running = false; reduced_stop = true; container.classList.add('k3d-lost'); });
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(garden ? 32 : 38, 1, 0.1, 2200);
@@ -1153,8 +1161,8 @@ function createForest(container, opts = {}) {
   const sun = new THREE.DirectionalLight('#fff', 2);
   const hemi = new THREE.HemisphereLight('#fff', '#333', 0.5);
   scene.add(sun, sun.target, hemi);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = !lite;
+  sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const sc = sun.shadow.camera; const span = garden ? 12 : 42;
   sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.near = 1; sc.far = 260;
@@ -1244,7 +1252,7 @@ function createForest(container, opts = {}) {
   /* Herbe : un seul appel de dessin, vent dans le shader */
   const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, dithering: true });
   addWind(grassMat, uniforms, { amp: 0.12, height: 0.42, sway: 1.35 });
-  const grassMax = garden ? 5000 : (coarse ? 9000 : 26000);
+  const grassMax = garden ? 5000 : lite ? 4000 : (coarse ? 9000 : 26000);
   const grass = new THREE.InstancedMesh(buildBlade(), grassMat, grassMax);
   for (let i = 0; i < grassMax; i++) {
     let x, z;
@@ -1271,7 +1279,7 @@ function createForest(container, opts = {}) {
   }
 
   /* Pollen dans la lumière */
-  const pollenN = garden ? 60 : 380;
+  const pollenN = garden ? 60 : lite ? 120 : 380;
   const pg = new THREE.BufferGeometry(), pp = new Float32Array(pollenN * 3);
   for (let i = 0; i < pollenN; i++) {
     if (garden) pp.set([(rng() - 0.5) * 16, 0.5 + rng() * 5, (rng() - 0.5) * 16], i * 3);
@@ -1341,6 +1349,7 @@ function createForest(container, opts = {}) {
   const ro = new ResizeObserver(resize); ro.observe(container);
 
   /* ---------- Boucle : pause hors écran / onglet caché ---------- */
+  let reduced_stop = false;
   let visible = true, running = false, last = performance.now(), needsRender = true, frames = 0, acc = 0, tier = 0, firstFrame = true;
   let hud = null, hudAcc = 0, hudFrames = 0;
   if (opts.hud) { hud = document.createElement('div'); hud.className = 'k3d-hud'; container.appendChild(hud); }
@@ -1348,7 +1357,7 @@ function createForest(container, opts = {}) {
   io.observe(container);
   const onVis = () => sync(); document.addEventListener('visibilitychange', onVis);
   function sync() {
-    const want = visible && !document.hidden && !reduced;
+    const want = visible && !document.hidden && !reduced && !reduced_stop;
     if (want && !running) { running = true; last = performance.now(); renderer.setAnimationLoop(loop); }
     else if (!want && running) { running = false; renderer.setAnimationLoop(null); }
     if (reduced) requestRender();
@@ -1359,14 +1368,17 @@ function createForest(container, opts = {}) {
   function degrade() {
     tier++;
     if (tier === 1) { dprCap = 1.5; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); grass.count = Math.floor(grass.count * 0.6); }
+    if (tier === 3) { renderer.setAnimationLoop(null); running = false; reduced_stop = true; requestRender(); return; }
     if (tier === 2) { sun.castShadow = false; renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); dprCap = 1.25; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); }
     resize();
   }
 
+  let skip = false;
   function loop(now) {
+    if (lite) { skip = !skip; if (skip) return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     draw(dt);
-    if (tier < 2 && frames < 240) { frames++; if (frames > 30) { acc += dt; if (frames === 150 && acc / 120 > 1 / 42) { degrade(); frames = 0; acc = 0; } } }
+    if (tier < 3 && frames < 240) { frames++; if (frames > 30) { acc += dt; if (frames === 150 && acc / 120 > (lite ? 1 / 22 : 1 / 42)) { degrade(); frames = 0; acc = 0; } } }
     if (hud) { hudAcc += dt; hudFrames++; if (hudAcc > 0.5) { const i = renderer.info.render; hud.textContent = `${Math.round(hudFrames / hudAcc)} i/s · ${i.calls} appels · ${(i.triangles / 1000).toFixed(0)} k triangles · pixel ratio ${renderer.getPixelRatio().toFixed(2)} · niveau ${tier}`; hudAcc = 0; hudFrames = 0; } }
   }
 
@@ -2048,7 +2060,7 @@ const drawAccDlg=()=>{const u=SY.user,w=$('accW');
   if(v==='newpw'){w.innerHTML=accHead(t('acc_newpw'))+`<form data-f="newpw"><input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${esc(t('acc_pw'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(t('k_save'))}</button></form>`;return}
   if(v==='reset'){w.innerHTML=accHead(t('acc_forgot'),t('acc_reset'))+`<form data-f="reset"><input type="email" name="em" autocomplete="email" required value="${esc(SY.em||'')}" placeholder="${esc(t('acc_mail'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(t('acc_send'))}</button></form><button class="lnk mid" data-a="v:in">${esc(t('cancel'))}</button>`;return}
   if(v==='mail'){w.innerHTML=accHead(t('acc_check'),SY.msg)+`<button class="go" data-a="v:in">${esc(t('acc_in'))}</button>`;return}
-  w.innerHTML=accHead(t('acc_wel'),t('acc_why'))+
+  w.innerHTML=accHead(t('acc_wel'),t('acc_why'))+(window.__oauthBtns?window.__oauthBtns():'')+
     `<div class="seg"><button data-a="v:up" class="${v==='up'?'on':''}">${esc(t('acc_up'))}</button><button data-a="v:in" class="${v==='in'?'on':''}">${esc(t('acc_in'))}</button></div>`+
     `<form data-f="${v}"><input type="email" name="em" autocomplete="email" required value="${esc(SY.em||'')}" placeholder="${esc(t('acc_mail'))}"><input type="password" name="pw" autocomplete="${v==='up'?'new-password':'current-password'}" minlength="${v==='up'?8:1}" required placeholder="${esc(v==='up'?t('acc_pw8'):t('acc_pw'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(v==='up'?t('acc_up'):t('acc_in'))}</button></form>`+
     (v==='in'?`<button class="lnk" data-a="v:reset">${esc(t('acc_forgot'))}</button>`:'')+`<button class="lnk mid" data-a="skip">${esc(t('acc_skip'))}</button>`};
@@ -2079,7 +2091,7 @@ const syStart=async()=>{drawAcc();if(sessionStorage.getItem('koro.synced')){sess
       if(ev==='PASSWORD_RECOVERY'){openAcc('newpw');return}
       drawAcc();if(nu&&nu.id!==was){setTimeout(()=>syPull(true),0);plLoad()}if(!nu){PL.plan='free';PL.loaded=false}});
     const{data}=await sb.auth.getSession();
-    if(!data.session&&!localStorage.getItem('koro.welcomed'))openAcc('up')}
+    if(!data.session&&!localStorage.getItem('koro.welcomed')&&!window.__obPending)openAcc('up')}
   catch(e){SY.st='err';SY.msg=String(e.message||e);drawAcc()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SY.user&&SY.dirty)syPush()});
 addEventListener('online',()=>{if(SY.user)syPull()});
@@ -2142,7 +2154,7 @@ const drawHome=()=>{const now=new Date(),h=now.getHours();
   // maintenant
   const a=dayStart(now),occ=calOcc(a,new Date(+a+864e5)).filter(o=>o.e>now),cur=occ.find(o=>o.s<=now),nx=occ.find(o=>o.s>now);
   const tm=calOcc(new Date(+a+864e5),new Date(+a+2*864e5))[0];
-  const row=o=>`<li style="--c:${ECOL[o.ev.k||0]}"><time>${hm(o.s)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></li>`;
+  const row=o=>`<li style="--c:${ECOL[o.ev.k||0]}"><time>${hm(o.s)}</time><div><b>${esc(o.ev.t)}</b>${window.__evSub?window.__evSub(o.ev):''}${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></li>`;
   let big='';
   if(cur)big=`<p class="nw"><span>${t('n_now')}</span><b>${esc(cur.ev.t)}</b><small>${t('n_until',{h:hm(cur.e)})}</small></p>`;
   else if(nx){const m=Math.round((nx.s-now)/6e4);big=`<p class="nw"><span>${t('n_next')}</span><b>${esc(nx.ev.t)}</b><small>${m<=90?t('n_in',{n:m}):t('n_at',{h:hm(nx.s)})}${nx.ev.l?' · '+esc(nx.ev.l):''}</small></p>`}
@@ -2157,7 +2169,7 @@ const drawHome=()=>{const now=new Date(),h=now.getHours();
   $('wRev').innerHTML=`<h4>${t('w_rev')}</h4>`+(tot?`<p class="nw"><b>${due+qn}</b><small>${t('r_left',{c:due,q:qn})}</small></p><span class="pb"><i style="width:${p}%"></i></span><small class="lbl">${t('r_mast',{p})}</small><div class="row2">${due||!qn?`<button class="go sm" data-go="cards"${due?'':' disabled'}>${t('w_revgo')}</button>`:''}${QZ.q.length?`<button class="${due||!qn?'gh':'go'} sm" data-go="quiz">${t('quiz')}</button>`:''}</div>`:`<p class="wempty">${t('r_none')}</p><div class="row2"><button class="go sm" data-go="docs">${t('d_up')}</button><button class="gh sm" data-go="cards">${t('k_new')}</button></div>`);
   // matières
   const sj=SUBJ.list.slice(0,6);
-  $('wSubj').innerHTML=`<h4>${t('subj_t')}<button class="lnk" data-go="subj">${t('see_all')}</button></h4>`+(sj.length?`<div class="sjc">${sj.map(s=>{const x=sjStats(s);return`<button data-sj="${s.id}" style="--c:${s.c}"><i></i><b>${esc(s.n)}</b><small>${x.docs?t('sj_docs',{n:x.docs})+' · ':''}${t('sj_cards',{n:x.cards})}</small><span class="pb"><i style="width:${x.p}%"></i></span></button>`}).join('')}</div>`:`<p class="wempty">${t('sj_none')}</p><button class="gh sm" data-go="subj">${t('sj_add')}</button>`);
+  $('wSubj').innerHTML=`<h4>${t('subj_t')}<button class="lnk" data-go="subj">${t('see_all')}</button></h4>`+(sj.length?`<div class="sjc">${sj.map(s=>{const x=sjStats(s);return`<button data-sj="${s.id}" style="--c:${s.c}"><i></i><b>${esc(s.n)}</b><small>${x.docs?t('sj_docs',{n:x.docs})+' · ':''}${t('sj_cards',{n:x.cards})}</small><span class="pb"><i style="width:${x.p}%"></i></span></button>`}).join('')}</div>`:`<p class="wempty">${t('sj_none')}</p><button class="gh sm" data-go="subj">${t('sj_add')}</button>`);;if(window.__home6)window.__home6()
 };
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
   const d=e.target.closest('[data-doc]');if(d){show('docs');dOpen(d.dataset.doc);return}
@@ -2194,9 +2206,9 @@ const drawCal=()=>{const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),we=n
   let h0=8,h1=19;occ.forEach(o=>{h0=Math.min(h0,o.s.getHours());h1=Math.max(h1,o.e.getHours()+(o.e.getMinutes()?1:0))});h0=Math.max(0,h0);h1=Math.min(24,Math.max(h1,h0+6));
   const H=h1-h0,days=[...Array(7)].map((_,i)=>new Date(+ws+i*864e5));
   let g=`<div class="cg" style="--h:${H}" data-h0="${h0}"><div class="ch"></div>${days.map(d=>`<div class="ch${ymd(d)===ymd(now)?' on':''}"><span>${fmtD(d,{weekday:'short'})}</span><b>${d.getDate()}</b></div>`).join('')}<div class="ct">${[...Array(H)].map((_,i)=>`<span>${pad(h0+i)}:00</span>`).join('')}</div>`;
-  days.forEach(d=>{const ds=ymd(d);g+=`<div class="cd" data-d="${ds}">`+occ.filter(o=>ymd(o.s)===ds).map(o=>{const top=((o.s.getHours()+o.s.getMinutes()/60)-h0)/H*100,ht=Math.max(2.2,(o.e-o.s)/36e5/H*100);return`<button class="ce" data-e="${o.ev.id}" data-day="${ds}" style="top:${top}%;height:${ht}%;${shade(o.ev.k)}"><b>${esc(o.ev.t)}</b><small>${hm(o.s)}–${hm(o.e)}${o.ev.l?' · '+esc(o.ev.l):''}</small><i class="rz" aria-hidden="true"></i></button>`}).join('')+(ds===ymd(now)&&now.getHours()>=h0&&now.getHours()<h1?`<i class="cn" style="top:${((now.getHours()+now.getMinutes()/60)-h0)/H*100}%"></i>`:'')+`</div>`});
+  days.forEach(d=>{const ds=ymd(d);g+=`<div class="cd" data-d="${ds}">`+occ.filter(o=>ymd(o.s)===ds).map(o=>{const top=((o.s.getHours()+o.s.getMinutes()/60)-h0)/H*100,ht=Math.max(2.2,(o.e-o.s)/36e5/H*100);return`<button class="ce" data-e="${o.ev.id}" data-day="${ds}" style="top:${top}%;height:${ht}%;${shade(o.ev.k)}"><b>${esc(o.ev.t)}</b><small>${window.__evTag?window.__evTag(o.ev):''}${hm(o.s)}–${hm(o.e)}${o.ev.l?' · '+esc(o.ev.l):''}</small><i class="rz" aria-hidden="true"></i></button>`}).join('')+(ds===ymd(now)&&now.getHours()>=h0&&now.getHours()<h1?`<i class="cn" style="top:${((now.getHours()+now.getMinutes()/60)-h0)/H*100}%"></i>`:'')+`</div>`});
   $('calW').innerHTML=g+'</div><p class="lbl ctip">'+t('c_tip')+'</p>';
-  $('calD').innerHTML=days.map(d=>{const ds=ymd(d),l=occ.filter(o=>ymd(o.s)===ds);return`<div class="card cdl${ds===ymd(now)?' on':''}"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'short'})}</h4>${l.length?l.map(o=>`<button class="cr" data-e="${o.ev.id}" data-day="${ds}" style="${shade(o.ev.k)}"><time>${hm(o.s)}<br>${hm(o.e)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></button>`).join(''):`<p class="lbl">${t('c_none')}</p>`}</div>`}).join('');
+  $('calD').innerHTML=days.map(d=>{const ds=ymd(d),l=occ.filter(o=>ymd(o.s)===ds);return`<div class="card cdl${ds===ymd(now)?' on':''}"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'short'})}</h4>${l.length?l.map(o=>`<button class="cr" data-e="${o.ev.id}" data-day="${ds}" style="${shade(o.ev.k)}"><time>${hm(o.s)}<br>${hm(o.e)}</time><div><b>${esc(o.ev.t)}</b>${window.__evSub?window.__evSub(o.ev):''}${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></button>`).join(''):`<p class="lbl">${t('c_none')}</p>`}</div>`}).join('');
   $('calSrc').textContent=CAL.src?t('c_src',{n:CAL.src.n,f:CAL.src.name}):'';
 };
 $('calNav').onclick=e=>{const b=e.target.closest('[data-o]');if(b){CALS.w+=+b.dataset.o;drawCal()}};
@@ -2211,14 +2223,14 @@ const evOpen=(id,day)=>{const ev=id?CAL.ev.find(x=>x.id===id):null,d=$('evDlg');
   $('evH').textContent=t(ev?'c_edit':'c_add');$('evT').value=ev?ev.t:'';$('evL').value=ev?ev.l:'';$('evD').value=day||ymd(s);$('evS').value=hm(s);$('evE').value=hm(e);$('evR').value=ev?ev.r:'';
   if(ev&&ev.r==='w')$('evD').value=ymd(s);if(ev&&ev.r==='w'&&day){CALS.occ=day}else CALS.occ=null;
   $('evK').innerHTML=ECOL.map((_,k)=>k).map(k=>`<button type="button" data-k="${k}" style="${shade(k)}" class="${(ev?ev.k:0)===k?'on':''}" aria-label="${k+1}"></button>`).join('');
-  $('evDel').hidden=!ev;d.showModal();$('evT').focus()};
+  $('evDel').hidden=!ev;if(window.__evFill)window.__evFill(ev);d.showModal();$('evT').focus()};
 $('evK').onclick=e=>{const b=e.target.closest('[data-k]');if(b)$('evK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('evNo').onclick=()=>$('evDlg').close();
 $('evDel').onclick=()=>{const ev=CALS.sel;if(!ev)return;const one=CALS.occ;$('evDlg').close();ask(one?t('c_del1q',{t:ev.t,d:fmtD(new Date(one+'T12:00'),{weekday:'long',day:'numeric',month:'long'})}):t('c_delq')+'\n\n'+ev.t,t('c_del1')).then(ok=>{if(!ok)return;if(one){ev.ex=(ev.ex||[]).concat(one)}else CAL.ev=CAL.ev.filter(x=>x!==ev);cSave();drawCal();if(view==='home')drawHome();toast(t('c_deld'))})};
 $('evF').onsubmit=e=>{e.preventDefault();const d=$('evD').value,s=$('evS').value,en=$('evE').value;if(!d||!s||!en)return;
   if(en<=s){toast(t('c_badt'));return}
-  const k=+(($('evK').querySelector('.on')||{}).dataset||{}).k||0,o={t:$('evT').value.trim()||'—',l:$('evL').value.trim(),s:d+'T'+s,e:d+'T'+en,r:$('evR').value,k};
-  const ev=CALS.sel;if(ev)Object.assign(ev,o);else CAL.ev.push({id:nid(),iv:1,ex:[],...o});cSave();$('evDlg').close();drawCal()};
+  const k=+(($('evK').querySelector('.on')||{}).dataset||{}).k||0,o={t:$('evT').value.trim()||'—',l:$('evL').value.trim(),s:d+'T'+s,e:d+'T'+en,r:$('evR').value,k};if(window.__evExtra)Object.assign(o,window.__evExtra());
+  const ev=CALS.sel;if(ev)Object.assign(ev,o);else CAL.ev.push({id:nid(),iv:1,ex:[],...o});cSave();$('evDlg').close();drawCal();if(window.__evAfter)window.__evAfter(ev||CAL.ev[CAL.ev.length-1],!ev)};
 $('calAdd').onclick=()=>evOpen(null);
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){evOpen(b.dataset.e,b.dataset.day);return}
   const c=e.target.closest('.cd');if(c&&e.target===c&&matchMedia('(pointer:fine)').matches){const r=c.getBoundingClientRect(),cg=c.closest('.cg'),H=+getComputedStyle(cg).getPropertyValue('--h'),h0=+cg.querySelector('.ct span').textContent.slice(0,2),hh=Math.floor(h0+(e.clientY-r.top)/r.height*H);evOpen(null,c.dataset.d);$('evS').value=pad(hh)+':00';$('evE').value=pad(Math.min(23,hh+1))+':00'}});
@@ -2593,14 +2605,15 @@ const genRun=async()=>{if(CAI.on)return genRunL();const d=D4.doc;const f=clamp(+
   GEN.busy=false;genDraw()};
 
 /* ---------- Quiz (QCM + QROC) ---------- */
-const qStart=id=>{const pool=QZ.q.filter(x=>id==='*'||x.doc===id);if(!pool.length){toast(t('q_none'));return}
+const qStart=(id,mode='std')=>{let list;if(mode!=='std'&&window.__qBuild){list=window.__qBuild(id,mode);if(!list.length){toast(t('q_none'));return}}
+  else{const pool=QZ.q.filter(x=>id==='*'||x.doc===id);if(!pool.length){toast(t('q_none'));return}
   const fresh=pool.filter(x=>x.last==null),wrong=pool.filter(x=>x.last===0),rest=pool.filter(x=>x.last===1);
-  const list=[...shuffle(wrong),...shuffle(fresh),...shuffle(rest)].slice(0,10);
-  D4.q={id,list,i:0,ok:0,t0:Date.now(),done:false,ans:null};const d=id==='*'?null:docById(id);
+  list=[...shuffle(wrong),...shuffle(fresh),...shuffle(rest)].slice(0,10)}
+  D4.q={id,mode,list,i:0,ok:0,t0:Date.now(),done:false,ans:null,wr:[]};if(window.__qInit)window.__qInit(D4.q);const d=id==='*'?null:docById(id);
   if(D4.doc){if(D4.obs)D4.obs.disconnect();if(D4.pdf){D4.pdf.destroy();D4.pdf=null}D4.doc=null}
   $('dLib').hidden=true;$('dView').hidden=true;$('qView').hidden=false;$('qTitle').textContent=d?d.name:t('d_quiz');qDraw();scrollTo({top:0})};
-const qMark=(x,good)=>{x.last=good?1:0;x.n=(x.n||0)+1;x.m=Date.now();qSave()};
-const qDraw=()=>{const Q=D4.q,w=$('qCard');$('qCount').textContent=Q.done?'':`${Q.i+1} / ${Q.list.length}`;$('qBarI').style.width=(Q.done?100:Q.i/Q.list.length*100)+'%';
+const qMark=(x,good)=>{x.last=good?1:0;x.n=(x.n||0)+1;x.m=Date.now();qSave();if(!good&&window.__qWrong)window.__qWrong(x)};
+const qDraw=()=>{const Q=D4.q,w=$('qCard');$('qCount').textContent=Q.done?'':`${Q.i+1} / ${Q.list.length}`;$('qBarI').style.width=(Q.done?100:Q.i/Q.list.length*100)+'%';if(Q.mode&&Q.mode!=='std'&&window.__qDraw&&window.__qDraw(Q,w))return;
   if(Q.done){const el=Math.round((Date.now()-Q.t0)/1000),p=Math.round(Q.ok/Q.list.length*100);
     w.innerHTML=`<div class="qend">${ringSvg(Q.ok/Q.list.length,40,8)}<b class="big2">${Q.ok} / ${Q.list.length}</b><p>${t(p>=80?'q_great':p>=50?'q_good':'q_keep')}</p><div class="row2"><button class="gh" data-a="back">${t('close')}</button><button class="go" data-a="again">${t('q_again')}</button></div></div>`;return}
   const x=Q.list[Q.i],A=Q.ans;
@@ -2613,7 +2626,7 @@ $('qCard').onclick=e=>{const Q=D4.q;if(!Q)return;const x=Q.list[Q.i],o=e.target.
   if(!a)return;const k=a.dataset.a;
   if(k==='show'){Q.ans={txt:($('qIn').value||'').trim(),g:null};qDraw()}
   else if(k==='good'||k==='bad'){Q.ans.g=k==='good';if(Q.ans.g)Q.ok++;qMark(x,Q.ans.g);qNext()}
-  else if(k==='next')qNext();else if(k==='again')qStart(Q.id);else if(k==='back')qBack()};
+  else if(k==='next')qNext();else if(k==='again')qStart(Q.id,Q.mode);else if(k==='back')qBack()};
 const qBack=()=>{const id=D4.q&&D4.q.id;D4.q=null;$('qView').hidden=true;if(id&&id!=='*'&&docById(id))dOpen(id);else{$('dLib').hidden=false;drawDocs()}};
 $('qBack').onclick=qBack;
 document.addEventListener('keydown',e=>{if(view!=='docs'||!D4.q||D4.q.done||$('qView').hidden||e.target.closest('input,textarea,select,dialog'))return;const x=D4.q.list[D4.q.i];
@@ -2709,8 +2722,8 @@ const drawQuizL=()=>{const ds=DOCS.d.filter(d=>QZ.q.some(q=>q.doc===d.id));$('qz
   $('qzList').innerHTML=ds.length?ds.map(d=>{const q=QZ.q.filter(x=>x.doc===d.id),ok=q.filter(x=>x.last===1).length,p=Math.round(ok/q.length*100),sj=SUBJ.list.find(s=>s.id===d.sub);
     return`<div class="card qzr"${sj?` style="--c:${sj.c}"`:''}><div><b>${esc(d.name)}</b><small class="lbl">${sj?esc(sj.n)+' · ':''}${t('qz_n',{n:q.length,m:q.filter(x=>x.type==='qcm').length})}</small><span class="pb"><i style="width:${p}%"></i></span></div><span class="qzp">${p} %</span><button class="go sm" data-quiz="${d.id}">${t('qz_go')}</button></div>`}).join('')
    :`<div class="card emp5"><h2>${t('qz_none')}</h2><p class="lbl">${t('qz_none2')}</p><button class="go sm" data-go="docs">${t('docs')}</button></div>`};
-$('quiz').addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz);return}const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
-$('qzAll').onclick=()=>{show('docs');qStart('*')};
+$('quiz').addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz,window.__qMode?window.__qMode():'std');return}const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+$('qzAll').onclick=()=>{show('docs');qStart('*',window.__qMode?window.__qMode():'std')};
 
 /* ---------- fiche de synthèse et questions au cours (Kōro Max) ---------- */
 const md=s=>esc(s).split('\n').map(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');if(/^###?\s/.test(l))return`<h5>${l.replace(/^###?\s/,'')}</h5>`;if(/^#\s/.test(l))return`<h4>${l.slice(2)}</h4>`;if(/^\s*[-•*]\s/.test(l))return`<li>${l.replace(/^\s*[-•*]\s/,'')}</li>`;return l.trim()?`<p>${l}</p>`:''}).join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
@@ -2897,7 +2910,19 @@ or
 \`\`\`schema
 {"type":"flow","t":"Title","steps":["Step 1","Step 2","Step 3"]}
 \`\`\`
-Labels are short (at most 8 words). At most 3 levels and 20 boxes.
+or a comparison table:
+\`\`\`schema
+{"type":"compare","t":"Title","cols":["A","B"],"rows":[["Criterion","for A","for B"]]}
+\`\`\`
+or a cycle (steps that loop back):
+\`\`\`schema
+{"type":"cycle","t":"Title","steps":["Step 1","Step 2","Step 3"]}
+\`\`\`
+or a timeline (dates or periods in order):
+\`\`\`schema
+{"type":"timeline","t":"Title","items":[{"d":"1789","t":"Event"}]}
+\`\`\`
+Pick the type that fits best: tree for a lesson map, flow for a method, compare for differences, cycle for loops, timeline for history. Labels are short (at most 8 words). At most 3 levels and 20 boxes; 2 to 4 columns and 8 rows for compare; 3 to 8 steps for cycle; 12 items for timeline.
 - Flashcards the student can save:
 \`\`\`cartes
 [{"q":"…","a":"…"}]
@@ -2912,7 +2937,7 @@ const kbCtx=async()=>{const d=D4.doc;if(!d)return null;let txt='';try{txt=D4.pdf
 const kbJson=s=>{try{return JSON.parse(s.trim())}catch(e){return null}};
 const kbTree=n=>`<li><span>${esc(String(n.t||''))}</span>${Array.isArray(n.c)&&n.c.length?`<ul>${n.c.slice(0,8).map(kbTree).join('')}</ul>`:''}</li>`;
 const kbBlock=(kind,raw,mi,bi)=>{const j=kbJson(raw);if(!j)return`<p class="lbl">${t('kb_bad')}</p>`;
-  if(kind==='schema'){if(j.type==='flow'&&Array.isArray(j.steps))return`<div class="kbflow">${j.t?`<b>${esc(String(j.t))}</b>`:''}${j.steps.slice(0,12).map((s,i)=>`<span><i>${i+1}</i>${esc(String(s))}</span>`).join('<em>↓</em>')}</div>`;
+  if(kind==='schema'){if(window.__kbSchema){const h=window.__kbSchema(j);if(h)return h}if(j.type==='flow'&&Array.isArray(j.steps))return`<div class="kbflow">${j.t?`<b>${esc(String(j.t))}</b>`:''}${j.steps.slice(0,12).map((s,i)=>`<span><i>${i+1}</i>${esc(String(s))}</span>`).join('<em>↓</em>')}</div>`;
     return`<div class="kbtree"><ul>${kbTree(j)}</ul></div>`}
   if(!Array.isArray(j))return'';
   if(kind==='cartes'){const ok=j.filter(x=>x&&x.q&&x.a).slice(0,30);return`<div class="kbcards">${ok.slice(0,6).map(x=>`<div><b>${esc(String(x.q))}</b><small>${esc(String(x.a))}</small></div>`).join('')}${ok.length>6?`<p class="lbl">+ ${ok.length-6}</p>`:''}<button class="go sm" data-kb="addc" data-m="${mi}" data-b="${bi}">${t('kb_addc',{n:ok.length})}</button></div>`}
@@ -2930,7 +2955,7 @@ document.body.append(...kbEl.children);
 const kbSug=()=>[t('kb_s1'),t('kb_s2'),t('kb_s3'),t('kb_s4')];
 const kbDraw=()=>{const L=$('kbLog'),d=D4.doc;
   $('kbSub').textContent=d?t('kb_on',{n:d.name}):t('kb_off');
-  const msgs=KIB.msgs.map((m,i)=>`<div class="msg ${m.r}">${m.r==='a'?kbRender(m.s,i):esc(m.s)}</div>`).join('');
+  const msgs=KIB.msgs.map((m,i)=>`<div class="msg ${m.r}">${m.r==='a'?kbRender(m.s,i):esc(m.s)}${m.r==='q'&&!KIB.busy?`<button type="button" class="kbdel" data-kb="del" data-m="${i}" aria-label="${esc(t('kb_del'))}" title="${esc(t('kb_del'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`:''}</div>`).join('');
   L.innerHTML=(KIB.msgs.length?'':`<div class="kbhi"><i class="kbav big">${KBFACE}</i><b>${t('kb_hi')}</b><p>${t(d?'kb_hi2':'kb_hi3')}</p></div>`)+msgs+
     (KIB.busy?`<div class="msg a" id="kbLive">${KIB.live?kbRender(KIB.live,-1,true):'<span class="dots3"><i></i><i></i><i></i></span>'}</div>`:'')+(KIB.err?`<p class="gerr">${esc(KIB.err)}</p>`:'');
   $('kbSug').innerHTML=KIB.busy?`<button class="gh sm" data-kb="stop">${t('gl_stop')}</button>`:kbSug().map(s=>`<button class="chip" data-kb="sug">${esc(s)}</button>`).join('');
@@ -2960,6 +2985,7 @@ $('kbDlg').addEventListener('click',e=>{if(e.target===$('kbDlg')){$('kbDlg').clo
   if(k==='stop'&&KIB.ctl)KIB.ctl.abort();
   if(k==='new'&&!KIB.busy){KIB.msgs=[];KIB.err='';kbSave();kbDraw()}
   if(k==='sug')kbAsk(b.textContent);
+  if(k==='del'&&!KIB.busy){const i=+b.dataset.m;if(KIB.msgs[i]&&KIB.msgs[i].r==='q'){const n=KIB.msgs[i+1]&&KIB.msgs[i+1].r==='a'?2:1;KIB.msgs.splice(i,n);kbSave();kbDraw();toast(t('kb_deld'))}}
   if(k==='opt'){const box=b.closest('.kbq');if(box.classList.contains('done'))return;box.classList.add('done');const ans=+box.dataset.ans;
     box.querySelectorAll('button').forEach((x,i)=>{if(i===ans)x.classList.add('ok');else if(x===b)x.classList.add('no')});box.querySelector('small').hidden=false}
   if(k==='addc'||k==='addq'){const m=KIB.msgs[+b.dataset.m];if(!m)return;const bl=kbBlocks(m.s)[+b.dataset.b];const j=bl&&kbJson(bl[2]);if(!Array.isArray(j))return;
@@ -3095,6 +3121,1792 @@ $('set').addEventListener('keydown',e=>{if(e.key!=='Tab')return;
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 window.__setOpen=(o,sec)=>{if(o){setBack=document.activeElement;if(sec)setTab(sec)}else if(setBack&&setBack.focus&&document.contains(setBack)){try{setBack.focus({preventScroll:true})}catch(e){}setBack=null}};
 document.querySelectorAll('#set [data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+/* ================= v6 lot 2 : agenda — types de blocs, lien matière/cours, description, liste à cocher, révisions d'examen ================= */
+const LAG={
+  fr:{ag_ty:'Type',ag_tys:'Cours|Devoir|Examen|Révision|Projet|Perso',ag_lk:'Lié à',ag_none:'Rien',ag_subj:'Matières',ag_docs:'Cours importés',ag_desc:'Description',ag_cl:'Liste à cocher',ag_clp:'Ajouter un élément, puis Entrée',ag_clx:'Retirer',ag_open:'Ouvrir le cours',ag_opens:'Voir les cours',
+    ag_revq:'Créer des séances de révision avant « {t} » ? Kōro en place jusqu’à 5, de plus en plus rapprochées à l’approche de l’examen.',ag_revok:'Créer les révisions',ag_revt:'Révision : {t}',ag_revd:'{n} séances de révision ajoutées'},
+  en:{ag_ty:'Type',ag_tys:'Class|Homework|Exam|Revision|Project|Personal',ag_lk:'Linked to',ag_none:'Nothing',ag_subj:'Subjects',ag_docs:'Imported courses',ag_desc:'Description',ag_cl:'Checklist',ag_clp:'Add an item, then Enter',ag_clx:'Remove',ag_open:'Open the course',ag_opens:'See courses',
+    ag_revq:'Create revision sessions before “{t}”? Kōro adds up to 5, closer together as the exam gets near.',ag_revok:'Create revisions',ag_revt:'Revision: {t}',ag_revd:'{n} revision sessions added'},
+  it:{ag_ty:'Tipo',ag_tys:'Lezione|Compito|Esame|Ripasso|Progetto|Personale',ag_lk:'Collegato a',ag_none:'Niente',ag_subj:'Materie',ag_docs:'Corsi importati',ag_desc:'Descrizione',ag_cl:'Lista di controllo',ag_clp:'Aggiungi un elemento, poi Invio',ag_clx:'Rimuovi',ag_open:'Apri il corso',ag_opens:'Vedi i corsi',
+    ag_revq:'Creare sessioni di ripasso prima di «{t}»? Kōro ne aggiunge fino a 5, sempre più vicine all’esame.',ag_revok:'Crea i ripassi',ag_revt:'Ripasso: {t}',ag_revd:'{n} sessioni di ripasso aggiunte'},
+  ar:{ag_ty:'النوع',ag_tys:'حصة|واجب|امتحان|مراجعة|مشروع|شخصي',ag_lk:'مرتبط بـ',ag_none:'لا شيء',ag_subj:'المواد',ag_docs:'الدروس المستوردة',ag_desc:'الوصف',ag_cl:'قائمة مهام',ag_clp:'أضف عنصرًا ثم اضغط Enter',ag_clx:'إزالة',ag_open:'افتح الدرس',ag_opens:'عرض الدروس',
+    ag_revq:'إنشاء جلسات مراجعة قبل «{t}»؟ يضيف Kōro حتى 5 جلسات تتقارب كلما اقترب الامتحان.',ag_revok:'إنشاء المراجعات',ag_revt:'مراجعة: {t}',ag_revd:'تمت إضافة {n} جلسات مراجعة'},
+  ru:{ag_ty:'Тип',ag_tys:'Занятие|Домашка|Экзамен|Повторение|Проект|Личное',ag_lk:'Связано с',ag_none:'Ничего',ag_subj:'Предметы',ag_docs:'Загруженные курсы',ag_desc:'Описание',ag_cl:'Чек-лист',ag_clp:'Добавьте пункт и нажмите Enter',ag_clx:'Удалить',ag_open:'Открыть курс',ag_opens:'Все курсы',
+    ag_revq:'Создать занятия для повторения перед «{t}»? Kōro добавит до 5, всё чаще ближе к экзамену.',ag_revok:'Создать повторения',ag_revt:'Повторение: {t}',ag_revd:'Добавлено занятий: {n}'},
+  zh:{ag_ty:'类型',ag_tys:'课程|作业|考试|复习|项目|个人',ag_lk:'关联到',ag_none:'无',ag_subj:'科目',ag_docs:'已导入的课程',ag_desc:'描述',ag_cl:'清单',ag_clp:'添加一项，然后按回车',ag_clx:'移除',ag_open:'打开课程',ag_opens:'查看课程',
+    ag_revq:'要在“{t}”之前创建复习时段吗？Kōro 最多添加 5 次，越接近考试越密集。',ag_revok:'创建复习',ag_revt:'复习：{t}',ag_revd:'已添加 {n} 个复习时段'},
+  ja:{ag_ty:'種類',ag_tys:'授業|宿題|試験|復習|プロジェクト|個人',ag_lk:'リンク先',ag_none:'なし',ag_subj:'科目',ag_docs:'取り込んだ授業',ag_desc:'説明',ag_cl:'チェックリスト',ag_clp:'項目を入力して Enter',ag_clx:'削除',ag_open:'授業を開く',ag_opens:'授業を見る',
+    ag_revq:'「{t}」の前に復習セッションを作成しますか？試験が近づくほど間隔を詰めて最大5回追加します。',ag_revok:'復習を作成',ag_revt:'復習：{t}',ag_revd:'{n} 件の復習を追加しました'}
+};
+for(const k in LAG)if(L[k])Object.assign(L[k],LAG[k]);
+
+const EVTY=['class','hw','exam','rev','proj','perso'];
+const evTyName=ty=>{const i=EVTY.indexOf(ty);return i<0?'':t('ag_tys').split('|')[i]||''};
+const EVE={ty:'',cl:[]};
+const evTyDraw=()=>{$('evTy').innerHTML=EVTY.map(k=>`<button type="button" role="radio" data-ty="${k}" aria-checked="${EVE.ty===k}" tabindex="${EVE.ty===k||(!EVE.ty&&k==='class')?0:-1}">${esc(evTyName(k))}</button>`).join('')};
+$('evTy').onclick=e=>{const b=e.target.closest('[data-ty]');if(!b)return;EVE.ty=EVE.ty===b.dataset.ty?'':b.dataset.ty;evTyDraw();const n=$('evTy').querySelector(`[data-ty="${b.dataset.ty}"]`);n&&n.focus()};
+$('evTy').onkeydown=e=>{const bs=[...$('evTy').children],i=bs.indexOf(document.activeElement);if(i<0)return;const rtl=document.documentElement.dir==='rtl';
+  const d=e.key===(rtl?'ArrowLeft':'ArrowRight')||e.key==='ArrowDown'?1:e.key===(rtl?'ArrowRight':'ArrowLeft')||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();
+  const j=(i+d+bs.length)%bs.length;EVE.ty=EVTY[j];evTyDraw();$('evTy').children[j].focus()};
+const evLkOpts=sel=>{const sj=(SUBJ.list||[]).map(s=>`<option value="s:${s.id}"${sel==='s:'+s.id?' selected':''}>${esc(s.n)}</option>`).join('');
+  const dc=(DOCS.d||[]).slice().sort((a,b)=>(b.open||b.added||0)-(a.open||a.added||0)).map(d=>`<option value="d:${d.id}"${sel==='d:'+d.id?' selected':''}>${esc(d.name)}</option>`).join('');
+  $('evLk').innerHTML=`<option value="">${esc(t('ag_none'))}</option>`+(sj?`<optgroup label="${esc(t('ag_subj'))}">${sj}</optgroup>`:'')+(dc?`<optgroup label="${esc(t('ag_docs'))}">${dc}</optgroup>`:'');evGoDraw()};
+const evGoDraw=()=>{const v=$('evLk').value,b=$('evGo');b.hidden=!v;b.textContent=v.startsWith('d:')?t('ag_open'):t('ag_opens')};
+$('evLk').onchange=evGoDraw;
+$('evGo').onclick=()=>{const v=$('evLk').value;$('evDlg').close();show('docs');if(v.startsWith('d:')&&docById(v.slice(2)))dOpen(v.slice(2))};
+const evClDraw=()=>{$('evCl').innerHTML=EVE.cl.map((c,i)=>`<li><label><input type="checkbox" data-n="${i}"${c.d?' checked':''}><span>${esc(c.t)}</span></label><button type="button" class="icb" data-x="${i}" aria-label="${esc(t('ag_clx'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('');
+  $('evClIn').placeholder=t('ag_clp')};
+$('evCl').onchange=e=>{const c=e.target.closest('input[data-n]');if(c)EVE.cl[+c.dataset.n].d=c.checked};
+$('evCl').onclick=e=>{const b=e.target.closest('button[data-x]');if(b&&$('evCl').contains(b)){EVE.cl.splice(+b.dataset.x,1);evClDraw();$('evClIn').focus()}};
+$('evClIn').onkeydown=e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const v=e.target.value.trim();if(!v)return;EVE.cl.push({t:v,d:false});e.target.value='';evClDraw()};
+
+window.__evFill=ev=>{EVE.ty=ev&&ev.ty||'';EVE.cl=ev&&ev.cl?ev.cl.map(c=>({...c})):[];$('evN').value=ev&&ev.n||'';$('evClIn').value='';
+  evTyDraw();evLkOpts(ev?ev.lk||'':'');evClDraw()};
+window.__evExtra=()=>{const p=$('evClIn').value.trim();if(p){EVE.cl.push({t:p,d:false});$('evClIn').value=''}
+  return{ty:EVE.ty,lk:$('evLk').value,n:$('evN').value.trim(),cl:EVE.cl.map(c=>({...c}))}};
+/* examen → proposer des révisions, de plus en plus rapprochées */
+window.__evAfter=(ev,isNew)=>{if(!ev||ev.ty!=='exam'||ev.rg)return;const ex=new Date(ev.s);if(ex<=new Date())return;
+  const days=[10,6,3,2,1].filter(n=>{const d=new Date(ex);d.setDate(d.getDate()-n);d.setHours(18,0,0,0);return d>new Date()});
+  if(!days.length)return;
+  setTimeout(()=>ask(t('ag_revq',{t:ev.t}),t('ag_revok')).then(ok=>{ev.rg=1;if(ok){for(const n of days){const d=new Date(ex);d.setDate(d.getDate()-n);const ds=ymd(d);
+      CAL.ev.push({id:nid(),iv:1,ex:[],t:t('ag_revt',{t:ev.t}),l:'',s:ds+'T18:00',e:ds+'T19:00',r:'',k:ev.k||0,ty:'rev',lk:ev.lk||'',n:'',cl:[],from:ev.id})}
+      toast(t('ag_revd',{n:days.length}))}
+    cSave();drawCal();if(view==='home'&&typeof drawHome==='function')drawHome()}),250)};
+/* étiquettes dans la semaine et la liste */
+const evProg=ev=>ev.cl&&ev.cl.length?` · ${ev.cl.filter(c=>c.d).length}/${ev.cl.length}`:'';
+window.__evTag=ev=>ev.ty?esc(evTyName(ev.ty))+evProg(ev)+' · ':(ev.cl&&ev.cl.length?evProg(ev).slice(3)+' · ':'');
+const evLkName=v=>{if(!v)return'';if(v.startsWith('s:')){const s=(SUBJ.list||[]).find(x=>x.id===v.slice(2));return s?s.n:''}const d=docById(v.slice(2));return d?d.name:''};
+window.__evSub=ev=>{const bits=[ev.ty?evTyName(ev.ty):'',evLkName(ev.lk)].filter(Boolean);return bits.length||(ev.cl&&ev.cl.length)?`<span class="evtag">${esc(bits.join(' · '))}${esc(evProg(ev))}</span>`:''};
+/* ================= v6 lot 3 : tâches (saisie rapide en langage naturel) + projets ================= */
+const LTD={
+  fr:{t_cal:'Organiser',todo:'Tâches',proj:'Projets',td_ph:'Ex. : Rendre DM maths vendredi 18h #Maths !1',td_add:'Ajouter',td_v:'Aujourd’hui|À venir|Tableau',td_late:'En retard',td_today:'Aujourd’hui',td_tom:'Demain',td_yest:'Hier',td_later:'Plus tard',td_nodate:'Sans date',
+    td_st:'À faire|En cours|Fait',td_e0:'Rien de prévu aujourd’hui. Ajoute une tâche au-dessus, ou appuie sur Q n’importe où.',td_e1:'Aucune tâche à venir.',td_doneN:'Terminées aujourd’hui : {n}',td_ok:'Tâche ajoutée',td_okd:'Tâche terminée',td_okr:'Tâche terminée, prochaine le {d}',
+    td_edit:'Modifier la tâche',td_new:'Nouvelle tâche',td_title:'Titre',td_note:'Notes',td_due:'Échéance',td_time:'Heure',td_pr:'Priorité',td_prs:'Urgente|Haute|Moyenne|Aucune',td_subj:'Matière',td_proj:'Projet',td_rc:'Répéter',td_rcs:'Jamais|Chaque jour|Chaque semaine|Chaque mois',
+    td_status:'État',td_lk:'Lien',td_lkev:'Blocs d’agenda',td_sub:'Sous-tâches',td_subp:'Ajouter une sous-tâche, puis Entrée',td_delq:'Supprimer cette tâche ?',td_none:'Aucun',td_open:'Ouvrir',td_hint:'Reconnu à la saisie : aujourd’hui, demain, un jour de la semaine, 12/01, 18h, chaque lundi, #matière ou #projet, !1 à !4.',td_check:'Terminer « {t} »',td_uncheck:'Rouvrir « {t} »',td_move:'Déplacé vers « {s} »',
+    pj_new:'Nouveau projet',pj_name:'Nom du projet',pj_desc:'Description',pj_docs:'Cours liés',pj_col:'Couleur',pj_edit:'Modifier le projet',pj_delq:'Supprimer ce projet ? Ses tâches sont gardées, sans projet.',pj_empty:'Pas encore de projet. Un projet réunit une échéance, des tâches et des cours.',
+    pj_left:'Dans {n} j',pj_over:'Échéance passée',pj_nodue:'Sans échéance',pj_prog:'{a} sur {b} tâches',pj_back:'Tous les projets',pj_cal:'Mettre l’échéance dans l’agenda',pj_cald:'Échéance ajoutée à l’agenda',pj_nodocs:'Aucun cours lié',pj_ph:'Ajouter une tâche à ce projet…',pj_tasks:'Tâches du projet'},
+  en:{t_cal:'Organize',todo:'Tasks',proj:'Projects',td_ph:'E.g. Hand in maths homework friday 6pm #Maths !1',td_add:'Add',td_v:'Today|Upcoming|Board',td_late:'Overdue',td_today:'Today',td_tom:'Tomorrow',td_yest:'Yesterday',td_later:'Later',td_nodate:'No date',
+    td_st:'To do|Doing|Done',td_e0:'Nothing planned today. Add a task above, or press Q anywhere.',td_e1:'No upcoming tasks.',td_doneN:'Done today: {n}',td_ok:'Task added',td_okd:'Task done',td_okr:'Task done, next on {d}',
+    td_edit:'Edit task',td_new:'New task',td_title:'Title',td_note:'Notes',td_due:'Due date',td_time:'Time',td_pr:'Priority',td_prs:'Urgent|High|Medium|None',td_subj:'Subject',td_proj:'Project',td_rc:'Repeat',td_rcs:'Never|Every day|Every week|Every month',
+    td_status:'Status',td_lk:'Link',td_lkev:'Calendar blocks',td_sub:'Subtasks',td_subp:'Add a subtask, then Enter',td_delq:'Delete this task?',td_none:'None',td_open:'Open',td_hint:'Understood as you type: today, tomorrow, a weekday, 12/01, 6pm, every monday, #subject or #project, !1 to !4.',td_check:'Complete “{t}”',td_uncheck:'Reopen “{t}”',td_move:'Moved to “{s}”',
+    pj_new:'New project',pj_name:'Project name',pj_desc:'Description',pj_docs:'Linked courses',pj_col:'Color',pj_edit:'Edit project',pj_delq:'Delete this project? Its tasks are kept, without a project.',pj_empty:'No project yet. A project brings together a deadline, tasks and courses.',
+    pj_left:'In {n} d',pj_over:'Deadline passed',pj_nodue:'No deadline',pj_prog:'{a} of {b} tasks',pj_back:'All projects',pj_cal:'Add the deadline to the calendar',pj_cald:'Deadline added to the calendar',pj_nodocs:'No linked course',pj_ph:'Add a task to this project…',pj_tasks:'Project tasks'},
+  it:{t_cal:'Organizza',todo:'Attività',proj:'Progetti',td_ph:'Es.: Consegna compito mate venerdì 18h #Matematica !1',td_add:'Aggiungi',td_v:'Oggi|Prossime|Bacheca',td_late:'In ritardo',td_today:'Oggi',td_tom:'Domani',td_yest:'Ieri',td_later:'Più avanti',td_nodate:'Senza data',
+    td_st:'Da fare|In corso|Fatto',td_e0:'Niente in programma oggi. Aggiungi un’attività qui sopra o premi Q ovunque.',td_e1:'Nessuna attività in arrivo.',td_doneN:'Completate oggi: {n}',td_ok:'Attività aggiunta',td_okd:'Attività completata',td_okr:'Completata, prossima il {d}',
+    td_edit:'Modifica attività',td_new:'Nuova attività',td_title:'Titolo',td_note:'Note',td_due:'Scadenza',td_time:'Ora',td_pr:'Priorità',td_prs:'Urgente|Alta|Media|Nessuna',td_subj:'Materia',td_proj:'Progetto',td_rc:'Ripeti',td_rcs:'Mai|Ogni giorno|Ogni settimana|Ogni mese',
+    td_status:'Stato',td_lk:'Collegamento',td_lkev:'Blocchi agenda',td_sub:'Sotto-attività',td_subp:'Aggiungi una sotto-attività, poi Invio',td_delq:'Eliminare questa attività?',td_none:'Nessuno',td_open:'Apri',td_hint:'Riconosciuto mentre scrivi: oggi, domani, un giorno della settimana, 12/01, 18h, ogni lunedì, #materia o #progetto, da !1 a !4.',td_check:'Completa «{t}»',td_uncheck:'Riapri «{t}»',td_move:'Spostata in «{s}»',
+    pj_new:'Nuovo progetto',pj_name:'Nome del progetto',pj_desc:'Descrizione',pj_docs:'Corsi collegati',pj_col:'Colore',pj_edit:'Modifica progetto',pj_delq:'Eliminare questo progetto? Le attività restano, senza progetto.',pj_empty:'Nessun progetto. Un progetto riunisce una scadenza, attività e corsi.',
+    pj_left:'Tra {n} g',pj_over:'Scadenza passata',pj_nodue:'Senza scadenza',pj_prog:'{a} di {b} attività',pj_back:'Tutti i progetti',pj_cal:'Metti la scadenza in agenda',pj_cald:'Scadenza aggiunta all’agenda',pj_nodocs:'Nessun corso collegato',pj_ph:'Aggiungi un’attività al progetto…',pj_tasks:'Attività del progetto'},
+  ar:{t_cal:'التنظيم',todo:'المهام',proj:'المشاريع',td_ph:'مثال: تسليم واجب الرياضيات 12/01 18h #الرياضيات !1',td_add:'إضافة',td_v:'اليوم|القادمة|اللوحة',td_late:'متأخرة',td_today:'اليوم',td_tom:'غدًا',td_yest:'أمس',td_later:'لاحقًا',td_nodate:'بلا تاريخ',
+    td_st:'للقيام|قيد التنفيذ|منجزة',td_e0:'لا شيء مخطط اليوم. أضف مهمة أعلاه أو اضغط Q من أي مكان.',td_e1:'لا مهام قادمة.',td_doneN:'أُنجزت اليوم: {n}',td_ok:'أُضيفت المهمة',td_okd:'أُنجزت المهمة',td_okr:'أُنجزت، والتالية في {d}',
+    td_edit:'تعديل المهمة',td_new:'مهمة جديدة',td_title:'العنوان',td_note:'ملاحظات',td_due:'الموعد',td_time:'الوقت',td_pr:'الأولوية',td_prs:'عاجلة|عالية|متوسطة|بلا',td_subj:'المادة',td_proj:'المشروع',td_rc:'تكرار',td_rcs:'أبدًا|كل يوم|كل أسبوع|كل شهر',
+    td_status:'الحالة',td_lk:'رابط',td_lkev:'مواعيد الأجندة',td_sub:'مهام فرعية',td_subp:'أضف مهمة فرعية ثم اضغط Enter',td_delq:'حذف هذه المهمة؟',td_none:'لا شيء',td_open:'فتح',td_hint:'يُفهم أثناء الكتابة: تاريخ 12/01، الساعة 18h، #مادة أو #مشروع، من !1 إلى !4.',td_check:'إنهاء «{t}»',td_uncheck:'إعادة فتح «{t}»',td_move:'نُقلت إلى «{s}»',
+    pj_new:'مشروع جديد',pj_name:'اسم المشروع',pj_desc:'الوصف',pj_docs:'الدروس المرتبطة',pj_col:'اللون',pj_edit:'تعديل المشروع',pj_delq:'حذف هذا المشروع؟ تبقى مهامه بلا مشروع.',pj_empty:'لا مشاريع بعد. يجمع المشروع موعدًا نهائيًا ومهامًا ودروسًا.',
+    pj_left:'بعد {n} يوم',pj_over:'انتهى الموعد',pj_nodue:'بلا موعد',pj_prog:'{a} من {b} مهام',pj_back:'كل المشاريع',pj_cal:'إضافة الموعد إلى الأجندة',pj_cald:'أُضيف الموعد إلى الأجندة',pj_nodocs:'لا دروس مرتبطة',pj_ph:'أضف مهمة إلى هذا المشروع…',pj_tasks:'مهام المشروع'},
+  ru:{t_cal:'Планы',todo:'Задачи',proj:'Проекты',td_ph:'Напр.: Сдать ДЗ по математике 12/01 18h #Математика !1',td_add:'Добавить',td_v:'Сегодня|Предстоящие|Доска',td_late:'Просрочено',td_today:'Сегодня',td_tom:'Завтра',td_yest:'Вчера',td_later:'Позже',td_nodate:'Без даты',
+    td_st:'Сделать|В работе|Готово',td_e0:'На сегодня ничего. Добавьте задачу выше или нажмите Q где угодно.',td_e1:'Нет предстоящих задач.',td_doneN:'Сделано сегодня: {n}',td_ok:'Задача добавлена',td_okd:'Задача выполнена',td_okr:'Выполнено, следующая {d}',
+    td_edit:'Изменить задачу',td_new:'Новая задача',td_title:'Название',td_note:'Заметки',td_due:'Срок',td_time:'Время',td_pr:'Приоритет',td_prs:'Срочно|Высокий|Средний|Нет',td_subj:'Предмет',td_proj:'Проект',td_rc:'Повтор',td_rcs:'Никогда|Каждый день|Каждую неделю|Каждый месяц',
+    td_status:'Статус',td_lk:'Ссылка',td_lkev:'Блоки календаря',td_sub:'Подзадачи',td_subp:'Добавьте подзадачу и нажмите Enter',td_delq:'Удалить задачу?',td_none:'Нет',td_open:'Открыть',td_hint:'Распознаётся при вводе: дата 12/01, время 18h, #предмет или #проект, от !1 до !4.',td_check:'Завершить «{t}»',td_uncheck:'Вернуть «{t}»',td_move:'Перемещено в «{s}»',
+    pj_new:'Новый проект',pj_name:'Название проекта',pj_desc:'Описание',pj_docs:'Связанные курсы',pj_col:'Цвет',pj_edit:'Изменить проект',pj_delq:'Удалить проект? Его задачи останутся без проекта.',pj_empty:'Проектов пока нет. Проект объединяет срок, задачи и курсы.',
+    pj_left:'Через {n} дн.',pj_over:'Срок прошёл',pj_nodue:'Без срока',pj_prog:'{a} из {b} задач',pj_back:'Все проекты',pj_cal:'Добавить срок в календарь',pj_cald:'Срок добавлен в календарь',pj_nodocs:'Нет связанных курсов',pj_ph:'Добавить задачу в проект…',pj_tasks:'Задачи проекта'},
+  zh:{t_cal:'规划',todo:'任务',proj:'项目',td_ph:'例：12/01 18h 交数学作业 #数学 !1',td_add:'添加',td_v:'今天|即将到来|看板',td_late:'已逾期',td_today:'今天',td_tom:'明天',td_yest:'昨天',td_later:'以后',td_nodate:'无日期',
+    td_st:'待办|进行中|完成',td_e0:'今天没有安排。在上方添加任务，或在任意位置按 Q。',td_e1:'没有即将到来的任务。',td_doneN:'今天完成：{n}',td_ok:'已添加任务',td_okd:'任务已完成',td_okr:'已完成，下次在 {d}',
+    td_edit:'编辑任务',td_new:'新任务',td_title:'标题',td_note:'备注',td_due:'截止日期',td_time:'时间',td_pr:'优先级',td_prs:'紧急|高|中|无',td_subj:'科目',td_proj:'项目',td_rc:'重复',td_rcs:'从不|每天|每周|每月',
+    td_status:'状态',td_lk:'链接',td_lkev:'日程',td_sub:'子任务',td_subp:'添加子任务，然后按回车',td_delq:'删除此任务？',td_none:'无',td_open:'打开',td_hint:'输入时可识别：日期 12/01、时间 18h、#科目或#项目、!1 至 !4。',td_check:'完成“{t}”',td_uncheck:'重新打开“{t}”',td_move:'已移至“{s}”',
+    pj_new:'新项目',pj_name:'项目名称',pj_desc:'描述',pj_docs:'关联课程',pj_col:'颜色',pj_edit:'编辑项目',pj_delq:'删除此项目？其任务会保留，但不再属于项目。',pj_empty:'还没有项目。项目汇集截止日期、任务和课程。',
+    pj_left:'还有 {n} 天',pj_over:'已过截止日期',pj_nodue:'无截止日期',pj_prog:'{b} 个任务完成 {a} 个',pj_back:'所有项目',pj_cal:'将截止日期加入日程',pj_cald:'已加入日程',pj_nodocs:'没有关联课程',pj_ph:'为此项目添加任务…',pj_tasks:'项目任务'},
+  ja:{t_cal:'整理',todo:'タスク',proj:'プロジェクト',td_ph:'例：12/01 18h 数学の宿題を提出 #数学 !1',td_add:'追加',td_v:'今日|予定|ボード',td_late:'期限切れ',td_today:'今日',td_tom:'明日',td_yest:'昨日',td_later:'それ以降',td_nodate:'日付なし',
+    td_st:'未着手|進行中|完了',td_e0:'今日の予定はありません。上で追加するか、どこでも Q を押してください。',td_e1:'予定のタスクはありません。',td_doneN:'今日完了：{n}',td_ok:'タスクを追加しました',td_okd:'タスク完了',td_okr:'完了、次回は {d}',
+    td_edit:'タスクを編集',td_new:'新しいタスク',td_title:'タイトル',td_note:'メモ',td_due:'期限',td_time:'時刻',td_pr:'優先度',td_prs:'緊急|高|中|なし',td_subj:'科目',td_proj:'プロジェクト',td_rc:'繰り返し',td_rcs:'しない|毎日|毎週|毎月',
+    td_status:'状態',td_lk:'リンク',td_lkev:'予定',td_sub:'サブタスク',td_subp:'サブタスクを入力して Enter',td_delq:'このタスクを削除しますか？',td_none:'なし',td_open:'開く',td_hint:'入力中に認識：日付 12/01、時刻 18h、#科目 または #プロジェクト、!1〜!4。',td_check:'「{t}」を完了',td_uncheck:'「{t}」を再開',td_move:'「{s}」に移動しました',
+    pj_new:'新しいプロジェクト',pj_name:'プロジェクト名',pj_desc:'説明',pj_docs:'関連する授業',pj_col:'色',pj_edit:'プロジェクトを編集',pj_delq:'このプロジェクトを削除しますか？タスクはプロジェクトなしで残ります。',pj_empty:'まだプロジェクトがありません。期限・タスク・授業をまとめられます。',
+    pj_left:'あと {n} 日',pj_over:'期限切れ',pj_nodue:'期限なし',pj_prog:'{b} 件中 {a} 件',pj_back:'すべてのプロジェクト',pj_cal:'期限を予定に追加',pj_cald:'予定に追加しました',pj_nodocs:'関連する授業はありません',pj_ph:'このプロジェクトにタスクを追加…',pj_tasks:'プロジェクトのタスク'}
+};
+for(const k in LTD)if(L[k])Object.assign(L[k],LTD[k]);
+ICN.todo='<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>';
+ICN.proj='<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M8 13h8"/>';
+
+/* ---------- données ---------- */
+const TD=Object.assign({t:[],p:[]},store.get('todo',{}));
+const TDS={v:store.get('tdv','today'),pj:null};
+const tdSave=()=>{store.set('todo',TD);buildNav();if(typeof buildSub==='function')buildSub()};
+const today=()=>ymd(new Date());
+const addDays=(ds,n)=>{const d=new Date(ds+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+const dayDiff=ds=>Math.round((new Date(ds+'T12:00')-new Date(today()+'T12:00'))/864e5);
+const prOf=k=>t('td_prs').split('|')[k-1]||'';
+const subjOf=id=>(SUBJ.list||[]).find(s=>s.id===id);
+const projOf=id=>TD.p.find(p=>p.id===id);
+const taskOf=id=>TD.t.find(x=>x.id===id);
+const openN=()=>TD.t.filter(x=>x.st!=='done'&&x.d&&x.d<=today()).length;
+window.__todoN=()=>{const n=openN();return n?String(n):''};
+
+/* ---------- saisie rapide : comprendre la phrase ---------- */
+const fold=s=>s.split('').map(c=>c.normalize('NFD')[0].toLowerCase()).join('');
+const WDN=[['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],['sunday','monday','tuesday','wednesday','thursday','friday','saturday'],['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato']];
+const MON=[['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],['january','february','march','april','may','june','july','august','september','october','november','december'],['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre']];
+const wdIdx=w=>{for(const l of WDN){const i=l.findIndex(x=>w===x||w===x+'s');if(i>=0)return i}return -1};
+const nextWd=i=>{const d=new Date();d.setDate(d.getDate()+((i-d.getDay()+7)%7));return ymd(d)};
+const parseTask=str=>{const r={t:str,d:'',tm:'',pr:4,sj:'',p:'',rc:'',hits:[]};let low=fold(str);const orig=str.split('');
+  const cut=(m,i0)=>{const a=m.index+i0,b=m.index+m[0].length;for(let i=a;i<b;i++){orig[i]=' '}low=low.slice(0,a)+' '.repeat(b-a)+low.slice(b)};
+  const W=WDN.flat().join('|'),B='(?:^|\\s)',E='(?=\\s|$|[,.;])';let m;
+  // répétition
+  if((m=new RegExp(B+'(?:chaque|tous les|toutes les|every|ogni|tutti i)\\s+('+W+'|jours?|semaines?|mois|days?|weeks?|months?|giorno|giorni|settimana|settimane|mese|mesi)'+E).exec(low))){const w=m[1],i=wdIdx(w);
+    if(i>=0){r.rc='w';r.d=nextWd(i)}else if(/^(jour|day|giorn)/.test(w)){r.rc='d';r.d=r.d||today()}else if(/^(sem|week|sett)/.test(w)){r.rc='w';r.d=r.d||today()}else{r.rc='m';r.d=r.d||today()}cut(m,m[0].search(/\S/))}
+  // jours relatifs
+  const REL=[[/(?:^|\s)(apres[- ]demain|day after tomorrow|dopodomani)(?=\s|$|[,.;])/,2],[/(?:^|\s)(aujourd'?hui|auj|today|oggi|ce soir|tonight|stasera)(?=\s|$|[,.;])/,0],[/(?:^|\s)(demain|tomorrow|tmr|domani)(?=\s|$|[,.;])/,1]];
+  for(const[re,n]of REL)if(!r.d&&(m=re.exec(low))){r.d=addDays(today(),n);cut(m,m[0].search(/\S/))}
+  if(!r.d&&(m=/(?:^|\s)(?:dans|in|tra|fra)\s+(\d{1,3})\s*(?:j|jours?|days?|d|giorni)(?=\s|$|[,.;])/.exec(low))){r.d=addDays(today(),+m[1]);cut(m,m[0].search(/\S/))}
+  if(!r.d&&(m=/(?:^|\s)(semaine prochaine|next week|settimana prossima)(?=\s|$|[,.;])/.exec(low))){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));r.d=ymd(d);cut(m,m[0].search(/\S/))}
+  if(!r.d&&(m=new RegExp(B+'(?:(?:le|on|ce|this|questo)\\s+)?('+W+')'+E).exec(low))){r.d=nextWd(wdIdx(m[1]));cut(m,m[0].search(/\S/))}
+  // dates : 12/01, 12/01/2027, 12 mars, le 12
+  if(!r.d&&(m=/(?:^|\s)(?:le\s+)?(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?(?=\s|$|[,;])/.exec(low))){const now=new Date();let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;
+    const d=new Date(y,+m[2]-1,+m[1],12);if(d.getMonth()===+m[2]-1){if(!m[3]&&ymd(d)<today())d.setFullYear(y+1);r.d=ymd(d);cut(m,m[0].search(/\S/))}}
+  if(!r.d&&(m=new RegExp(B+'(?:le\\s+)?(\\d{1,2})\\s+('+MON.flat().join('|')+')'+E).exec(low))){const mi=MON.map(l=>l.indexOf(m[2])).find(i=>i>=0),now=new Date(),d=new Date(now.getFullYear(),mi,+m[1],12);if(ymd(d)<today())d.setFullYear(d.getFullYear()+1);r.d=ymd(d);cut(m,m[0].search(/\S/))}
+  if(!r.d&&(m=/(?:^|\s)le\s+(\d{1,2})(?=\s|$|[,.;])/.exec(low))){const now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),+m[1],12);if(ymd(d)<today())d.setMonth(d.getMonth()+1);r.d=ymd(d);cut(m,m[0].search(/\S/))}
+  // heure : 18h, 18h30, 18:30, 6pm
+  if((m=/(?:^|\s)(?:(?:a|at|alle|vers)\s+)?(\d{1,2})(?:h(\d{2})?|:(\d{2}))(?=\s|$|[,.;])/.exec(low))&&+m[1]<24){r.tm=pad(+m[1])+':'+(m[2]||m[3]||'00');cut(m,m[0].search(/\S/))}
+  else if((m=/(?:^|\s)(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s?(am|pm)(?=\s|$|[,.;])/.exec(low))){let h=+m[1]%12;if(m[3]==='pm')h+=12;r.tm=pad(h)+':'+(m[2]||'00');cut(m,m[0].search(/\S/))}
+  if(r.tm&&!r.d)r.d=today();
+  // priorité
+  if((m=/(?:^|\s)(?:!|p)([1-4])(?=\s|$|[,.;])/.exec(low))){r.pr=+m[1];cut(m,m[0].search(/\S/))}
+  // #matière ou #projet
+  const tagRe=/(?:^|\s)#([^\s#]+)/g;let tg;const tags=[];while((tg=tagRe.exec(low)))tags.push({index:tg.index,0:tg[0],1:tg[1],length:2});
+  for(const g of tags){const w=g[1].replace(/[_-]/g,' ');const s=(SUBJ.list||[]).find(x=>fold(x.n).replace(/[_-]/g,' ').startsWith(w));const p=!s&&TD.p.find(x=>fold(x.n).startsWith(w));
+    if(s&&!r.sj){r.sj=s.id;cut({index:g.index,0:g[0]},g[0].search(/\S/))}else if(p&&!r.p){r.p=p.id;cut({index:g.index,0:g[0]},g[0].search(/\S/))}}
+  r.t=orig.join('').replace(/\s+/g,' ').trim();return r};
+const dLbl=ds=>{if(!ds)return t('td_nodate');const n=dayDiff(ds);if(n===0)return t('td_today');if(n===1)return t('td_tom');if(n===-1)return t('td_yest');
+  const d=new Date(ds+'T12:00');return n>1&&n<7?fmtD(d,{weekday:'long'}):fmtD(d,{weekday:'short',day:'numeric',month:'short'})};
+const RCN=()=>t('td_rcs').split('|');
+const chips=r=>[r.d?`<span class="tkchip">${esc(dLbl(r.d))}${r.tm?' · '+r.tm:''}</span>`:'',r.rc?`<span class="tkchip">⟳ ${esc(RCN()[{d:1,w:2,m:3}[r.rc]])}</span>`:'',
+  r.pr<4?`<span class="tkchip pr${r.pr}">${esc(prOf(r.pr))}</span>`:'',r.sj&&subjOf(r.sj)?`<span class="tkchip"><i style="background:${subjOf(r.sj).c}"></i>${esc(subjOf(r.sj).n)}</span>`:'',
+  r.p&&projOf(r.p)?`<span class="tkchip">▦ ${esc(projOf(r.p).n)}</span>`:''].join('');
+const addTask=(str,extra={})=>{const r=parseTask(str);if(!r.t)return null;const x={id:nid(),t:r.t,d:r.d,tm:r.tm,pr:r.pr,sj:r.sj||extra.sj||'',p:r.p||extra.p||'',rc:r.rc,st:'todo',sub:[],n:'',lk:'',cr:Date.now()};TD.t.push(x);tdSave();return x};
+
+/* ---------- ligne de tâche ---------- */
+const tkRow=x=>{const s=subjOf(x.sj),p=projOf(x.p),late=x.d&&x.st!=='done'&&x.d<today(),sd=(x.sub||[]).filter(c=>c.d).length;
+  const meta=[x.d?`<span class="${late?'late':''}">${esc(dLbl(x.d))}${x.tm?' · '+x.tm:''}</span>`:'',x.rc?'<span aria-hidden="true">⟳</span>':'',s?`<span><i class="dot" style="background:${s.c}"></i>${esc(s.n)}</span>`:'',
+    p&&TDS.pj!==p.id?`<span>▦ ${esc(p.n)}</span>`:'',x.sub&&x.sub.length?`<span>${sd}/${x.sub.length}</span>`:'',x.lk?'<span aria-hidden="true">↗</span>':'',x.st==='doing'?`<span class="doing">${esc(t('td_st').split('|')[1])}</span>`:''].filter(Boolean).join('');
+  return`<li class="tk pr${x.pr||4}${x.st==='done'?' done':''}" data-tk="${x.id}" draggable="true"><button type="button" class="tkc" role="checkbox" aria-checked="${x.st==='done'}" aria-label="${esc(t(x.st==='done'?'td_uncheck':'td_check',{t:x.t}))}"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.2 3.2L17 9"/></svg></button><button type="button" class="tkb" data-op="${x.id}"><span class="tkt">${esc(x.t)}</span>${meta?`<span class="tkm">${meta}</span>`:''}</button></li>`};
+const tkList=(arr,h,cls='')=>arr.length?`${h?`<h3 class="tkh ${cls}">${h}<em>${arr.length}</em></h3>`:''}<ul class="tkl">${arr.map(tkRow).join('')}</ul>`:'';
+const bySort=(a,b)=>(a.d||'9999')<(b.d||'9999')?-1:(a.d||'9999')>(b.d||'9999')?1:(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(a.pr||4)-(b.pr||4)||a.cr-b.cr;
+
+const qaBox=(id,ph)=>`<form class="tkqa" data-qa="${id}"><input id="${id}" autocomplete="off" enterkeyhint="done" placeholder="${esc(ph)}" aria-describedby="${id}H"><button class="go sm">${esc(t('td_add'))}</button><div class="tkprev" aria-live="polite"></div><p class="lbl" id="${id}H">${esc(t('td_hint'))}</p></form>`;
+const drawTodo=()=>{const el=$('todo'),v=TDS.v,T=today(),open=TD.t.filter(x=>x.st!=='done');let body='';
+  if(v==='today'){const late=open.filter(x=>x.d&&x.d<T).sort(bySort),now=open.filter(x=>x.d===T).sort(bySort),dn=TD.t.filter(x=>x.st==='done'&&x.dn&&ymd(new Date(x.dn))===T);
+    body=tkList(late,esc(t('td_late')),'late')+tkList(now,esc(t('td_today')))+(!late.length&&!now.length?`<p class="tkempty">${esc(t('td_e0'))}</p>`:'')+(dn.length?`<details class="tkdone"><summary>${esc(t('td_doneN',{n:dn.length}))}</summary><ul class="tkl">${dn.map(tkRow).join('')}</ul></details>`:'')}
+  else if(v==='up'){const g={};open.forEach(x=>{const k=!x.d?'~':x.d<T?T:dayDiff(x.d)>14?'}':x.d;(g[k]=g[k]||[]).push(x)});
+    body=Object.keys(g).sort().map(k=>tkList(g[k].sort(bySort),esc(k==='~'?t('td_nodate'):k==='}'?t('td_later'):dLbl(k)+(dayDiff(k)>1&&dayDiff(k)<7?' · '+fmtD(new Date(k+'T12:00'),{day:'numeric',month:'short'}):'')))).join('')||`<p class="tkempty">${esc(t('td_e1'))}</p>`}
+  else{const st=t('td_st').split('|');body=`<div class="tkboard">${['todo','doing','done'].map((k,i)=>{const arr=TD.t.filter(x=>(x.st||'todo')===k).sort(k==='done'?(a,b)=>(b.dn||0)-(a.dn||0):bySort).slice(0,k==='done'?30:999);
+      return`<div class="tkcol" data-col="${k}"><h3 class="tkh">${esc(st[i])}<em>${arr.length}</em></h3><ul class="tkl">${arr.map(tkRow).join('')}</ul></div>`}).join('')}</div>`}
+  const vs=t('td_v').split('|');
+  el.innerHTML=`<div class="hd1"><h1>${esc(t('todo'))}</h1></div>${qaBox('tdQ',t('td_ph'))}
+    <div class="seg tkseg" role="tablist">${['today','up','board'].map((k,i)=>`<button role="tab" data-tv="${k}" aria-selected="${v===k}" class="${v===k?'on':''}">${esc(vs[i])}</button>`).join('')}</div><div class="tkbody">${body}</div>`};
+
+/* ---------- projets ---------- */
+const pjStats=p=>{const ts=TD.t.filter(x=>x.p===p.id);return{a:ts.filter(x=>x.st==='done').length,b:ts.length,ts}};
+const pjDue=p=>{if(!p.due)return t('pj_nodue');const n=dayDiff(p.due);return n<0?t('pj_over'):n===0?t('td_today'):t('pj_left',{n})};
+const drawProj=()=>{const el=$('proj');const p=TDS.pj&&projOf(TDS.pj);
+  if(!p){TDS.pj=null;const ps=TD.p.slice().sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:1);
+    el.innerHTML=`<div class="hd1"><h1>${esc(t('proj'))}</h1><button class="go sm" id="pjNew">${esc(t('pj_new'))}</button></div>`+(ps.length?`<div class="pjgrid">${ps.map(p=>{const s=pjStats(p),pc=s.b?Math.round(s.a/s.b*100):0,late=p.due&&dayDiff(p.due)<0&&s.a<s.b;
+      return`<button type="button" class="pjcard" data-pj="${p.id}" style="--c:${ECOL[p.c||0]}"><b>${esc(p.n)}</b><span class="${late?'late':''}">${esc(pjDue(p))}${p.due?' · '+esc(fmtD(new Date(p.due+'T12:00'),{day:'numeric',month:'short'})):''}</span><i class="pjbar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(t('pj_prog',{a:s.a,b:s.b}))}"><i style="width:${pc}%"></i></i><small>${esc(t('pj_prog',{a:s.a,b:s.b}))}${(p.docs||[]).length?' · '+(p.docs||[]).length+' '+esc(t('docs')).toLowerCase():''}</small></button>`}).join('')}</div>`:`<p class="tkempty">${esc(t('pj_empty'))}</p>`);return}
+  const s=pjStats(p),pc=s.b?Math.round(s.a/s.b*100):0,docs=(p.docs||[]).map(docById).filter(Boolean);
+  const open=s.ts.filter(x=>x.st!=='done').sort(bySort),done=s.ts.filter(x=>x.st==='done');
+  el.innerHTML=`<button type="button" class="lnk pjback" id="pjBack">‹ ${esc(t('pj_back'))}</button>
+   <div class="hd1 pjhd" style="--c:${ECOL[p.c||0]}"><h1>${esc(p.n)}</h1><button class="gh sm" id="pjEdit">${esc(t('pj_edit'))}</button></div>
+   <div class="card pjsum"><div class="pjrow"><span>${esc(pjDue(p))}${p.due?' · '+esc(fmtD(new Date(p.due+'T12:00'),{weekday:'long',day:'numeric',month:'long'})):''}</span>${p.due?`<button class="gh sm" id="pjCal">${esc(t('pj_cal'))}</button>`:''}</div>
+   <i class="pjbar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(t('pj_prog',{a:s.a,b:s.b}))}"><i style="width:${pc}%;background:${ECOL[p.c||0]}"></i></i><small class="lbl">${esc(t('pj_prog',{a:s.a,b:s.b}))}</small>
+   ${p.desc?`<p class="pjdesc">${esc(p.desc)}</p>`:''}
+   <div class="pjdocs">${docs.length?docs.map(d=>`<button type="button" class="gh sm" data-doc="${d.id}">${esc(d.name)}</button>`).join(''):`<span class="lbl">${esc(t('pj_nodocs'))}</span>`}</div></div>
+   <h2 class="tkh2">${esc(t('pj_tasks'))}</h2>${qaBox('pjQ',t('pj_ph'))}<div class="tkbody">${tkList(open,'')}${done.length?`<details class="tkdone"><summary>${esc(t('td_st').split('|')[2])} · ${done.length}</summary><ul class="tkl">${done.map(tkRow).join('')}</ul></details>`:''}</div>`};
+
+/* ---------- fenêtres : tâche et projet ---------- */
+document.body.insertAdjacentHTML('beforeend',`<dialog id="tkDlg" class="iosd evd tkd"><form method="dialog" id="tkF"></form></dialog><dialog id="pjDlg" class="iosd evd tkd"><form method="dialog" id="pjF"></form></dialog>`);
+const TKE={x:null,sub:[],pr:4};
+const optSel=(arr,val)=>arr.map(([v,n])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(n)}</option>`).join('');
+const tkOpen=(id,preset={})=>{const x=id?taskOf(id):null;TKE.x=x;TKE.sub=x?(x.sub||[]).map(c=>({...c})):[];TKE.pr=x?x.pr||4:preset.pr||4;const v=x||{t:'',n:'',d:preset.d||'',tm:'',sj:preset.sj||'',p:preset.p||'',rc:'',st:'todo',lk:''};
+  const st=t('td_st').split('|'),rcs=RCN();
+  const evs=calOcc(new Date(Date.now()-864e5),new Date(Date.now()+30*864e5)).slice(0,40);
+  $('tkF').innerHTML=`<h3>${esc(t(x?'td_edit':'td_new'))}</h3>
+   <label><span>${esc(t('td_title'))}</span><input id="tkT" maxlength="160" required value="${esc(v.t)}"></label>
+   <div class="row2"><label><span>${esc(t('td_due'))}</span><input type="date" id="tkD" value="${esc(v.d||'')}"></label><label><span>${esc(t('td_time'))}</span><input type="time" id="tkTm" value="${esc(v.tm||'')}"></label></div>
+   <div class="evf"><span class="evlb" id="tkPrL">${esc(t('td_pr'))}</span><div class="evty tkpr" id="tkPr" role="radiogroup" aria-labelledby="tkPrL">${[1,2,3,4].map(k=>`<button type="button" role="radio" class="pr${k}" data-pr="${k}" aria-checked="${TKE.pr===k}">${esc(prOf(k))}</button>`).join('')}</div></div>
+   <div class="row2"><label><span>${esc(t('td_subj'))}</span><select id="tkS">${optSel([['',t('td_none')],...(SUBJ.list||[]).map(s=>[s.id,s.n])],v.sj)}</select></label><label><span>${esc(t('td_proj'))}</span><select id="tkP">${optSel([['',t('td_none')],...TD.p.map(p=>[p.id,p.n])],v.p)}</select></label></div>
+   <div class="row2"><label><span>${esc(t('td_rc'))}</span><select id="tkR">${optSel([['',rcs[0]],['d',rcs[1]],['w',rcs[2]],['m',rcs[3]]],v.rc)}</select></label><label><span>${esc(t('td_status'))}</span><select id="tkSt">${optSel([['todo',st[0]],['doing',st[1]],['done',st[2]]],v.st)}</select></label></div>
+   <div class="evlk"><label><span>${esc(t('td_lk'))}</span><select id="tkL"><option value="">${esc(t('td_none'))}</option>${(DOCS.d||[]).length?`<optgroup label="${esc(t('ag_docs'))}">${optSel(DOCS.d.map(d=>['d:'+d.id,d.name]),v.lk)}</optgroup>`:''}${evs.length?`<optgroup label="${esc(t('td_lkev'))}">${optSel(evs.map(o=>['e:'+o.ev.id+'@'+ymd(o.s),fmtD(o.s,{weekday:'short',day:'numeric',month:'short'})+' '+hm(o.s)+' · '+o.ev.t]),v.lk)}</optgroup>`:''}</select></label><button type="button" class="gh" id="tkGo"${v.lk?'':' hidden'}>${esc(t('td_open'))}</button></div>
+   <label><span>${esc(t('td_note'))}</span><textarea id="tkN" rows="3" maxlength="2000">${esc(v.n||'')}</textarea></label>
+   <div class="evf"><span class="evlb">${esc(t('td_sub'))}</span><ul class="evcl" id="tkSub"></ul><input id="tkSubIn" maxlength="120" enterkeyhint="done" placeholder="${esc(t('td_subp'))}"></div>
+   <div class="row2"><button type="button" class="gh danger" id="tkDel"${x?'':' hidden'}>${esc(t('del'))}</button><button type="button" class="gh" id="tkNo">${esc(t('cancel'))}</button><button class="go">${esc(t('c_save'))}</button></div>`;
+  tkSubDraw();$('tkDlg').showModal();if(!x)$('tkT').focus()};
+const tkSubDraw=()=>{$('tkSub').innerHTML=TKE.sub.map((c,i)=>`<li><label><input type="checkbox" data-sn="${i}"${c.d?' checked':''}><span>${esc(c.t)}</span></label><button type="button" class="icb" data-sx="${i}" aria-label="${esc(t('ag_clx'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('')};
+$('tkF').addEventListener('click',e=>{const pr=e.target.closest('#tkPr [data-pr]');if(pr){TKE.pr=+pr.dataset.pr;$('tkPr').querySelectorAll('[data-pr]').forEach(b=>b.setAttribute('aria-checked',b===pr))}
+  const sx=e.target.closest('#tkSub button[data-sx]');if(sx){TKE.sub.splice(+sx.dataset.sx,1);tkSubDraw()}
+  if(e.target.closest('#tkNo'))$('tkDlg').close();
+  if(e.target.closest('#tkGo'))tkFollow($('tkL').value);
+  if(e.target.closest('#tkDel')){const x=TKE.x;$('tkDlg').close();ask(t('td_delq')+'\n\n'+x.t,t('del')).then(ok=>{if(!ok)return;TD.t=TD.t.filter(y=>y!==x);tdSave();orgDraw()})}});
+$('tkF').addEventListener('change',e=>{const c=e.target.closest('#tkSub input[data-sn]');if(c)TKE.sub[+c.dataset.sn].d=c.checked;if(e.target.id==='tkL')$('tkGo').hidden=!e.target.value});
+$('tkF').addEventListener('keydown',e=>{if(e.target.id==='tkSubIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim();if(v){TKE.sub.push({t:v,d:false});e.target.value='';tkSubDraw()}}});
+$('tkF').onsubmit=e=>{e.preventDefault();const p=$('tkSubIn').value.trim();if(p)TKE.sub.push({t:p,d:false});
+  const o={t:$('tkT').value.trim()||'—',d:$('tkD').value,tm:$('tkTm').value,pr:TKE.pr,sj:$('tkS').value,p:$('tkP').value,rc:$('tkR').value,st:$('tkSt').value,lk:$('tkL').value,n:$('tkN').value.trim(),sub:TKE.sub};
+  if(o.rc&&!o.d)o.d=today();
+  let x=TKE.x;if(x){const was=x.st;Object.assign(x,o);if(o.st==='done'&&was!=='done')x.dn=Date.now();if(o.st!=='done')delete x.dn}else{x={id:nid(),cr:Date.now(),...o};if(o.st==='done')x.dn=Date.now();TD.t.push(x);toast(t('td_ok'))}
+  tdSave();$('tkDlg').close();orgDraw()};
+const tkFollow=v=>{if(!v)return;$('tkDlg').close();if(v.startsWith('d:')){show('docs');if(docById(v.slice(2)))dOpen(v.slice(2))}
+  else if(v.startsWith('e:')){const ds=v.split('@')[1];show('cal');if(ds){CALS.w=Math.round((weekStart(new Date(ds+'T12:00'))-weekStart(new Date()))/(7*864e5));drawCal()}}};
+
+const PJE={c:0};
+const pjOpen=id=>{const p=id?projOf(id):null;PJE.p=p;PJE.c=p?p.c||0:Math.floor(Math.random()*ECOL.length);const sel=new Set(p?p.docs||[]:[]);
+  $('pjF').innerHTML=`<h3>${esc(t(p?'pj_edit':'pj_new'))}</h3>
+   <label><span>${esc(t('pj_name'))}</span><input id="pjN" maxlength="80" required value="${esc(p?p.n:'')}"></label>
+   <label><span>${esc(t('td_due'))}</span><input type="date" id="pjD" value="${esc(p?p.due||'':'')}"></label>
+   <label><span>${esc(t('pj_desc'))}</span><textarea id="pjS" rows="3" maxlength="2000">${esc(p?p.desc||'':'')}</textarea></label>
+   <div class="evf"><span class="evlb">${esc(t('pj_col'))}</span><div class="evk" id="pjK">${ECOL.map((c,k)=>`<button type="button" data-pk="${k}" style="--c:${c}" class="${PJE.c===k?'on':''}" aria-label="${k+1}" aria-pressed="${PJE.c===k}"></button>`).join('')}</div></div>
+   <div class="evf"><span class="evlb">${esc(t('pj_docs'))}</span>${(DOCS.d||[]).length?`<ul class="evcl pjdl">${DOCS.d.map(d=>`<li><label><input type="checkbox" value="${d.id}"${sel.has(d.id)?' checked':''}><span>${esc(d.name)}</span></label></li>`).join('')}</ul>`:`<span class="lbl">${esc(t('pj_nodocs'))}</span>`}</div>
+   <div class="row2"><button type="button" class="gh danger" id="pjDel"${p?'':' hidden'}>${esc(t('del'))}</button><button type="button" class="gh" id="pjNo">${esc(t('cancel'))}</button><button class="go">${esc(t('c_save'))}</button></div>`;
+  $('pjDlg').showModal();if(!p)$('pjN').focus()};
+$('pjF').addEventListener('click',e=>{const k=e.target.closest('#pjK [data-pk]');if(k){PJE.c=+k.dataset.pk;$('pjK').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===k);b.setAttribute('aria-pressed',b===k)})}
+  if(e.target.closest('#pjNo'))$('pjDlg').close();
+  if(e.target.closest('#pjDel')){const p=PJE.p;$('pjDlg').close();ask(t('pj_delq')+'\n\n'+p.n,t('del')).then(ok=>{if(!ok)return;TD.p=TD.p.filter(y=>y!==p);TD.t.forEach(x=>{if(x.p===p.id)x.p=''});TDS.pj=null;tdSave();orgDraw()})}});
+$('pjF').onsubmit=e=>{e.preventDefault();const o={n:$('pjN').value.trim()||'—',due:$('pjD').value,desc:$('pjS').value.trim(),c:PJE.c,docs:[...$('pjF').querySelectorAll('.pjdl input:checked')].map(i=>i.value)};
+  if(PJE.p)Object.assign(PJE.p,o);else{const p={id:nid(),cr:Date.now(),...o};TD.p.push(p);TDS.pj=p.id}tdSave();$('pjDlg').close();orgDraw()};
+
+/* ---------- actions ---------- */
+const tkToggle=x=>{if(x.st==='done'){x.st='todo';delete x.dn}else if(x.rc){const step={d:1,w:7}[x.rc];let d=x.d||today();
+    if(x.rc==='m'){const q=new Date(d+'T12:00');q.setMonth(q.getMonth()+1);d=ymd(q)}else{d=addDays(d,step);while(d<today())d=addDays(d,step)}
+    x.d=d;x.sub=(x.sub||[]).map(c=>({...c,d:false}));toast(t('td_okr',{d:dLbl(d)}))}else{x.st='done';x.dn=Date.now();toast(t('td_okd'))}tdSave()};
+const orgDraw=()=>{if(view==='todo')drawTodo();if(view==='proj')drawProj()};
+window.__orgShow=v=>{if(v==='todo')drawTodo();if(v==='proj')drawProj()};
+const onOrgClick=e=>{const c=e.target.closest('.tkc');if(c){const li=c.closest('[data-tk]'),x=taskOf(li.dataset.tk);if(!x)return;li.classList.add('pop');setTimeout(()=>{tkToggle(x);orgDraw()},x.st==='done'?0:260);return}
+  const op=e.target.closest('.tkb[data-op]');if(op){tkOpen(op.dataset.op);return}
+  const tv=e.target.closest('[data-tv]');if(tv){TDS.v=tv.dataset.tv;store.set('tdv',TDS.v);drawTodo();$('todo').querySelector(`[data-tv="${TDS.v}"]`).focus();return}
+  if(e.target.closest('#pjNew')){pjOpen(null);return}
+  const pc=e.target.closest('.pjcard[data-pj]');if(pc){TDS.pj=pc.dataset.pj;drawProj();scrollTo({top:0});return}
+  if(e.target.closest('#pjBack')){TDS.pj=null;drawProj();return}
+  if(e.target.closest('#pjEdit')){pjOpen(TDS.pj);return}
+  const dc=e.target.closest('.pjdocs [data-doc]');if(dc){show('docs');dOpen(dc.dataset.doc);return}
+  if(e.target.closest('#pjCal')){const p=projOf(TDS.pj);if(!p||!p.due)return;CAL.ev.push({id:nid(),iv:1,ex:[],t:p.n,l:'',s:p.due+'T08:00',e:p.due+'T09:00',r:'',k:p.c||0,ty:'proj',lk:'',n:p.desc||'',cl:[]});cSave();toast(t('pj_cald'))}};
+const onOrgSubmit=e=>{const f=e.target.closest('form[data-qa]');if(!f)return;e.preventDefault();const inp=f.querySelector('input'),x=addTask(inp.value,f.dataset.qa==='pjQ'?{p:TDS.pj}:{});if(!x)return;
+  inp.value='';toast(t('td_ok'));orgDraw();const n=$(f.dataset.qa);if(n)n.focus()};
+const onOrgInput=e=>{const f=e.target.closest('form[data-qa]');if(!f)return;const r=parseTask(e.target.value);f.querySelector('.tkprev').innerHTML=e.target.value.trim()?chips(r):''};
+['todo','proj'].forEach(id=>{$(id).addEventListener('click',onOrgClick);$(id).addEventListener('submit',onOrgSubmit);$(id).addEventListener('input',onOrgInput)});
+/* tableau : glisser une tâche d'une colonne à l'autre */
+let tkDrag=null;
+$('todo').addEventListener('dragstart',e=>{const li=e.target.closest('[data-tk]');if(!li||TDS.v!=='board')return;tkDrag=li.dataset.tk;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',tkDrag);li.classList.add('drag')});
+$('todo').addEventListener('dragend',()=>{tkDrag=null;document.querySelectorAll('.tkcol.over,.tk.drag').forEach(n=>n.classList.remove('over','drag'))});
+$('todo').addEventListener('dragover',e=>{const c=e.target.closest('.tkcol');if(!c||!tkDrag)return;e.preventDefault();document.querySelectorAll('.tkcol.over').forEach(n=>n!==c&&n.classList.remove('over'));c.classList.add('over')});
+$('todo').addEventListener('drop',e=>{const c=e.target.closest('.tkcol');if(!c||!tkDrag)return;e.preventDefault();const x=taskOf(tkDrag);if(!x)return;const k=c.dataset.col;
+  if(x.st!==k){if(k==='done'&&x.rc)tkToggle(x);else{x.st=k;if(k==='done')x.dn=Date.now();else delete x.dn;tdSave()}toast(t('td_move',{s:t('td_st').split('|')[['todo','doing','done'].indexOf(k)]}))}drawTodo()});
+/* Q = ajout rapide depuis n'importe où */
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='q'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  if(e.target.closest('input,textarea,select,[contenteditable="true"]')||document.querySelector('dialog[open]')||$('set').classList.contains('open'))return;
+  e.preventDefault();if(view!=='todo'&&view!=='proj')show('todo');const q=$(view==='proj'&&TDS.pj?'pjQ':'tdQ');if(q){q.focus();q.scrollIntoView({block:'center'})}});
+/* ================= v6 lot 4 : accueil — emploi du temps · focus en un geste · révisions du jour · 3 tâches ================= */
+const LHM={
+  fr:{n_t:'Ton emploi du temps',h_add:'Ajouter un cours',h_foc:'Focus',h_pomo:'Pomodoro',h_chrono:'Chrono libre',h_timer:'Minuteur',h_go:'Lancer',h_run:'En cours',h_paused:'En pause',h_back:'Reprendre',h_last:'Dernier choix',h_revd:'Révisions du jour',h_revm:'≈ {n} min',h_tk:'3 tâches du jour',h_tkall:'Tout voir',h_tknone:'Aucune tâche pour aujourd’hui.',h_tkadd:'Ajouter une tâche',h_tkmore:'+ {n} de plus'},
+  en:{n_t:'Your schedule',h_add:'Add a class',h_foc:'Focus',h_pomo:'Pomodoro',h_chrono:'Stopwatch',h_timer:'Timer',h_go:'Start',h_run:'Running',h_paused:'Paused',h_back:'Resume',h_last:'Last choice',h_revd:'Today’s reviews',h_revm:'≈ {n} min',h_tk:'3 tasks for today',h_tkall:'See all',h_tknone:'No tasks for today.',h_tkadd:'Add a task',h_tkmore:'+ {n} more'},
+  it:{n_t:'Il tuo orario',h_add:'Aggiungi una lezione',h_foc:'Focus',h_pomo:'Pomodoro',h_chrono:'Cronometro',h_timer:'Timer',h_go:'Avvia',h_run:'In corso',h_paused:'In pausa',h_back:'Riprendi',h_last:'Ultima scelta',h_revd:'Ripassi di oggi',h_revm:'≈ {n} min',h_tk:'3 attività di oggi',h_tkall:'Vedi tutto',h_tknone:'Nessuna attività per oggi.',h_tkadd:'Aggiungi un’attività',h_tkmore:'+ altre {n}'},
+  ar:{n_t:'جدولك',h_add:'إضافة حصة',h_foc:'التركيز',h_pomo:'بومودورو',h_chrono:'ساعة إيقاف',h_timer:'مؤقت',h_go:'ابدأ',h_run:'قيد التشغيل',h_paused:'متوقف مؤقتًا',h_back:'استئناف',h_last:'آخر اختيار',h_revd:'مراجعات اليوم',h_revm:'≈ {n} دقيقة',h_tk:'3 مهام لليوم',h_tkall:'عرض الكل',h_tknone:'لا مهام لليوم.',h_tkadd:'إضافة مهمة',h_tkmore:'+ {n} أخرى'},
+  ru:{n_t:'Твоё расписание',h_add:'Добавить занятие',h_foc:'Фокус',h_pomo:'Помодоро',h_chrono:'Секундомер',h_timer:'Таймер',h_go:'Старт',h_run:'Идёт',h_paused:'Пауза',h_back:'Продолжить',h_last:'Последний выбор',h_revd:'Повторение на сегодня',h_revm:'≈ {n} мин',h_tk:'3 задачи на сегодня',h_tkall:'Все',h_tknone:'На сегодня задач нет.',h_tkadd:'Добавить задачу',h_tkmore:'+ ещё {n}'},
+  zh:{n_t:'你的日程',h_add:'添加课程',h_foc:'专注',h_pomo:'番茄钟',h_chrono:'秒表',h_timer:'计时器',h_go:'开始',h_run:'进行中',h_paused:'已暂停',h_back:'继续',h_last:'上次选择',h_revd:'今日复习',h_revm:'约 {n} 分钟',h_tk:'今天的 3 个任务',h_tkall:'查看全部',h_tknone:'今天没有任务。',h_tkadd:'添加任务',h_tkmore:'还有 {n} 个'},
+  ja:{n_t:'今日の時間割',h_add:'授業を追加',h_foc:'集中',h_pomo:'ポモドーロ',h_chrono:'ストップウォッチ',h_timer:'タイマー',h_go:'開始',h_run:'実行中',h_paused:'一時停止中',h_back:'再開',h_last:'前回の選択',h_revd:'今日の復習',h_revm:'約 {n} 分',h_tk:'今日のタスク 3 件',h_tkall:'すべて表示',h_tknone:'今日のタスクはありません。',h_tkadd:'タスクを追加',h_tkmore:'他 {n} 件'}
+};
+for(const k in LHM)if(L[k])Object.assign(L[k],LHM[k]);
+
+const HF={m:store.get('hfm','pomo')};
+const hfRunning=()=>P.run?'pomo':C.run?'chrono':T.run?'timer':P.began&&P.left<P.total?'pomo-p':C.acc?'chrono-p':T.left<T.total&&T.left>0?'timer-p':'';
+const hfVal=m=>m==='pomo'?fmt(P.run?(P.end-Date.now())/1000:P.left):m==='chrono'?fmtC(cNow()):fmt(T.run?(T.end-Date.now())/1000:T.left);
+const drawFoc=()=>{const r=hfRunning(),k=r.replace('-p',''),ic={pomo:ICN.pomo,chrono:ICN.chrono,timer:ICN.timer};
+  const opt=[['pomo',t('h_pomo'),cfg.work+' '+t('min')],['chrono',t('h_chrono'),'0:00'],['timer',t('h_timer'),fmt(T.total)]];
+  const live=r?`<div class="hflive" data-hf="${k}"><span class="lbl">${esc(t(r.endsWith('-p')?'h_paused':'h_run'))} · ${esc(opt.find(o=>o[0]===k)[1])}</span><b class="hfv" id="hfV">${hfVal(k)}</b></div>`:'';
+  $('wFoc').innerHTML=`<h4>${esc(t('h_foc'))}</h4>${live}<div class="hfopts" role="radiogroup" aria-label="${esc(t('h_foc'))}">${opt.map(([m,n,s])=>`<button type="button" role="radio" data-hm="${m}" aria-checked="${(k||HF.m)===m}"><svg class="i" viewBox="0 0 24 24">${ic[m]}</svg><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join('')}</div>
+   <button class="go hfgo" id="hfGo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>${esc(t(r?'h_back':'h_go'))}</button>`};
+const hfStart=m=>{const r=hfRunning();HF.m=m;store.set('hfm',m);
+  if(m==='pomo'){show('pomo');if(!P.run)$('pGo').click()}
+  else if(m==='chrono'){show('chrono');if(!C.run)$('cGo').click()}
+  else{show('timer');if(!T.run)$('tGo').click()}};
+$('wFoc').addEventListener('click',e=>{const o=e.target.closest('[data-hm]');if(o){if(hfRunning()){hfStart(o.dataset.hm);return}HF.m=o.dataset.hm;store.set('hfm',HF.m);drawFoc();$('wFoc').querySelector(`[data-hm="${HF.m}"]`).focus();return}
+  if(e.target.closest('#hfGo')){const r=hfRunning();hfStart(r?r.replace('-p',''):HF.m);return}
+  if(e.target.closest('.hflive'))hfStart(e.target.closest('.hflive').dataset.hf)});
+$('wFoc').addEventListener('dblclick',e=>{const o=e.target.closest('[data-hm]');if(o)hfStart(o.dataset.hm)});
+setInterval(()=>{if(view!=='home'||document.hidden)return;const v=$('hfV');if(v){const k=$('wFoc').querySelector('.hflive').dataset.hf;v.textContent=hfVal(k)}else if(hfRunning())drawFoc()},1000);
+
+/* 3 tâches du jour */
+const drawTk=()=>{const T0=today(),open=TD.t.filter(x=>x.st!=='done'&&x.d&&x.d<=T0).sort((a,b)=>(a.pr||4)-(b.pr||4)||bySort(a,b)),top=open.slice(0,3);
+  $('wTk').innerHTML=`<h4>${esc(t('h_tk'))}<button class="lnk" data-go="todo">${esc(t('h_tkall'))}</button></h4>`+(top.length?`<ul class="tkl">${top.map(tkRow).join('')}</ul>${open.length>3?`<button class="lnk hmmore" data-go="todo">${esc(t('h_tkmore',{n:open.length-3}))}</button>`:''}`:`<p class="wempty">${esc(t('h_tknone'))}</p><button class="gh sm" id="hTkAdd">${esc(t('h_tkadd'))}</button>`)};
+$('wTk').addEventListener('click',e=>{const c=e.target.closest('.tkc');if(c){const li=c.closest('[data-tk]'),x=taskOf(li.dataset.tk);if(!x)return;li.classList.add('pop');setTimeout(()=>{tkToggle(x);drawTk()},260);return}
+  const op=e.target.closest('.tkb[data-op]');if(op){tkOpen(op.dataset.op);return}
+  if(e.target.closest('#hTkAdd')){show('todo');setTimeout(()=>$('tdQ')&&$('tdQ').focus(),50)}});
+$('tkF').addEventListener('submit',()=>setTimeout(()=>{if(view==='home')drawTk()},0));
+
+window.__home6=()=>{drawFoc();drawTk();
+  /* emploi du temps : un seul bouton principal sur la page (celui du Focus) */
+  const r2=$('wNow').querySelector('.row2');if(r2)r2.innerHTML=`<button class="gh sm" id="hAddEv">${esc(t('h_add'))}</button><button class="gh sm" data-go="cal">${esc(t(CAL.ev.length?'cal':'c_imp'))}</button>`;
+  /* révisions du jour, avec une durée estimée */
+  const due=kDueN(),qn=QZ.q.filter(x=>x.last!==1).length,n=due+qn,mins=n?Math.max(5,Math.round((due*.4+qn*.8)/5)*5):0,h=$('wRev').querySelector('h4');
+  if(h)h.innerHTML=`${esc(t('h_revd'))}${mins?`<span class="lbl">${esc(t('h_revm',{n:mins}))}</span>`:''}`;
+  $('home').querySelectorAll('.go:not(.hfgo)').forEach(b=>{b.classList.remove('go');b.classList.add('gh')})};
+$('home').addEventListener('click',e=>{if(e.target.closest('#hAddEv')){show('cal');$('calAdd').click()}});
+/* ================= v6 lot 5 : progrès — objectifs (général + par matière), historique, Jardin ou Ville ================= */
+const LPG={
+  fr:{goals:'Objectifs',pg_t:'Progression',pg_g:'Jardin',pg_c:'Ville',pg_d:'Le Jardin fait pousser un arbre par séance. La Ville pose un bâtiment par heure de travail ; chaque matière a son quartier.',
+    og_gen:'Objectif général',og_day:'Par jour',og_week:'Par semaine',og_h:'Heures',og_rest:'Jours de repos par semaine',og_today:'Aujourd’hui',og_wk:'Cette semaine',og_of:'{a} sur {b}',
+    og_ok:'Objectif de la semaine atteint. Tout ce que tu fais en plus est du bonus.',og_left:'Encore {t} cette semaine, il reste {d} jours. Pas besoin de tout faire d’un coup.',og_last:'Dernier jour de la semaine : ce qui compte, c’est la régularité, pas la perfection.',og_rest0:'Pas encore de travail aujourd’hui ? Ça peut être un jour de repos, il t’en reste {n} cette semaine.',og_dayok:'Objectif du jour atteint.',
+    og_sub:'Objectifs par matière',og_subd:'Heures par semaine. Laisse 0 pour ne pas en fixer.',og_nosub:'Ajoute des matières pour leur fixer un objectif.',og_subadd:'Gérer les matières',og_hist:'Historique',og_wkof:'Semaine du {d}',og_reg:'{n} semaines régulières d’affilée',og_reg0:'Une semaine régulière, c’est atteindre ton objectif en gardant tes jours de repos.',og_hw:'h/sem.',
+    c_sub:'{b} bâtiments · {q} quartiers',c_sub1:'1 bâtiment · {q} quartier(s)',c_free:'Sans matière',c_build:'en construction',c_h:'{n} h'},
+  en:{goals:'Goals',pg_t:'Progress',pg_g:'Garden',pg_c:'City',pg_d:'The Garden grows one tree per session. The City adds one building per hour of work; each subject has its own district.',
+    og_gen:'Main goal',og_day:'Per day',og_week:'Per week',og_h:'Hours',og_rest:'Rest days per week',og_today:'Today',og_wk:'This week',og_of:'{a} of {b}',
+    og_ok:'Weekly goal reached. Anything more is a bonus.',og_left:'{t} left this week, with {d} days to go. No need to do it all at once.',og_last:'Last day of the week: consistency matters more than perfection.',og_rest0:'No work yet today? It can be a rest day — you have {n} left this week.',og_dayok:'Today’s goal reached.',
+    og_sub:'Goals per subject',og_subd:'Hours per week. Leave 0 for no goal.',og_nosub:'Add subjects to set goals for them.',og_subadd:'Manage subjects',og_hist:'History',og_wkof:'Week of {d}',og_reg:'{n} consistent weeks in a row',og_reg0:'A consistent week means reaching your goal while keeping your rest days.',og_hw:'h/wk',
+    c_sub:'{b} buildings · {q} districts',c_sub1:'1 building · {q} district(s)',c_free:'No subject',c_build:'under construction',c_h:'{n} h'},
+  it:{goals:'Obiettivi',pg_t:'Progressi',pg_g:'Giardino',pg_c:'Città',pg_d:'Il Giardino fa crescere un albero per sessione. La Città aggiunge un edificio per ogni ora di studio; ogni materia ha il suo quartiere.',
+    og_gen:'Obiettivo generale',og_day:'Al giorno',og_week:'A settimana',og_h:'Ore',og_rest:'Giorni di riposo a settimana',og_today:'Oggi',og_wk:'Questa settimana',og_of:'{a} su {b}',
+    og_ok:'Obiettivo settimanale raggiunto. Il resto è un bonus.',og_left:'Ancora {t} questa settimana, mancano {d} giorni. Non serve fare tutto subito.',og_last:'Ultimo giorno della settimana: conta la costanza, non la perfezione.',og_rest0:'Ancora niente oggi? Può essere un giorno di riposo: te ne restano {n} questa settimana.',og_dayok:'Obiettivo di oggi raggiunto.',
+    og_sub:'Obiettivi per materia',og_subd:'Ore a settimana. Lascia 0 per nessun obiettivo.',og_nosub:'Aggiungi delle materie per fissare obiettivi.',og_subadd:'Gestisci le materie',og_hist:'Storico',og_wkof:'Settimana del {d}',og_reg:'{n} settimane costanti di fila',og_reg0:'Una settimana costante significa raggiungere l’obiettivo tenendo i giorni di riposo.',og_hw:'h/sett.',
+    c_sub:'{b} edifici · {q} quartieri',c_free:'Senza materia',c_build:'in costruzione',c_h:'{n} h'},
+  ar:{goals:'الأهداف',pg_t:'التقدّم',pg_g:'الحديقة',pg_c:'المدينة',pg_d:'تنمو في الحديقة شجرة لكل جلسة. وتضيف المدينة مبنى لكل ساعة عمل، ولكل مادة حيّها.',
+    og_gen:'الهدف العام',og_day:'يوميًا',og_week:'أسبوعيًا',og_h:'الساعات',og_rest:'أيام الراحة في الأسبوع',og_today:'اليوم',og_wk:'هذا الأسبوع',og_of:'{a} من {b}',
+    og_ok:'تحقق هدف الأسبوع. كل ما تفعله الآن إضافة.',og_left:'بقي {t} هذا الأسبوع، وأمامك {d} أيام. لا داعي لإنجاز كل شيء دفعة واحدة.',og_last:'آخر يوم في الأسبوع: الانتظام أهم من الكمال.',og_rest0:'لم تعمل اليوم بعد؟ يمكن أن يكون يوم راحة، بقي لك {n} هذا الأسبوع.',og_dayok:'تحقق هدف اليوم.',
+    og_sub:'أهداف المواد',og_subd:'ساعات في الأسبوع. اترك 0 بلا هدف.',og_nosub:'أضف مواد لتحديد أهداف لها.',og_subadd:'إدارة المواد',og_hist:'السجل',og_wkof:'أسبوع {d}',og_reg:'{n} أسابيع منتظمة متتالية',og_reg0:'الأسبوع المنتظم يعني بلوغ هدفك مع الحفاظ على أيام راحتك.',og_hw:'س/أسبوع',
+    c_sub:'{b} مبانٍ · {q} أحياء',c_free:'بلا مادة',c_build:'قيد البناء',c_h:'{n} س'},
+  ru:{goals:'Цели',pg_t:'Прогресс',pg_g:'Сад',pg_c:'Город',pg_d:'В Саду за каждую сессию вырастает дерево. В Городе за каждый час работы появляется здание; у каждого предмета свой район.',
+    og_gen:'Общая цель',og_day:'В день',og_week:'В неделю',og_h:'Часы',og_rest:'Дней отдыха в неделю',og_today:'Сегодня',og_wk:'Эта неделя',og_of:'{a} из {b}',
+    og_ok:'Цель недели достигнута. Всё остальное — бонус.',og_left:'Осталось {t} на этой неделе, впереди {d} дн. Не нужно делать всё сразу.',og_last:'Последний день недели: важна регулярность, а не идеал.',og_rest0:'Сегодня ещё не занимались? Это может быть день отдыха — осталось {n} на этой неделе.',og_dayok:'Цель на сегодня достигнута.',
+    og_sub:'Цели по предметам',og_subd:'Часов в неделю. 0 — без цели.',og_nosub:'Добавьте предметы, чтобы задать им цели.',og_subadd:'Предметы',og_hist:'История',og_wkof:'Неделя с {d}',og_reg:'{n} регулярных недель подряд',og_reg0:'Регулярная неделя — это цель, достигнутая с сохранением дней отдыха.',og_hw:'ч/нед.',
+    c_sub:'Зданий: {b} · районов: {q}',c_free:'Без предмета',c_build:'строится',c_h:'{n} ч'},
+  zh:{goals:'目标',pg_t:'进度',pg_g:'花园',pg_c:'城市',pg_d:'花园每次专注长出一棵树。城市每学习一小时建一栋楼，每个科目都有自己的街区。',
+    og_gen:'总目标',og_day:'每天',og_week:'每周',og_h:'小时',og_rest:'每周休息天数',og_today:'今天',og_wk:'本周',og_of:'{a} / {b}',
+    og_ok:'本周目标已达成，之后的都是额外收获。',og_left:'本周还差 {t}，还剩 {d} 天。不必一次做完。',og_last:'本周最后一天：坚持比完美更重要。',og_rest0:'今天还没学习？可以当作休息日，本周还剩 {n} 天。',og_dayok:'今日目标已达成。',
+    og_sub:'各科目标',og_subd:'每周小时数。填 0 表示不设目标。',og_nosub:'添加科目后即可设定目标。',og_subadd:'管理科目',og_hist:'历史',og_wkof:'{d} 这一周',og_reg:'连续 {n} 周保持规律',og_reg0:'规律的一周：在保留休息日的同时达成目标。',og_hw:'小时/周',
+    c_sub:'{b} 栋楼 · {q} 个街区',c_free:'无科目',c_build:'建造中',c_h:'{n} 小时'},
+  ja:{goals:'目標',pg_t:'進み具合',pg_g:'庭',pg_c:'街',pg_d:'庭はセッションごとに木が育ちます。街は1時間の勉強ごとに建物が建ち、科目ごとに地区があります。',
+    og_gen:'全体の目標',og_day:'1日あたり',og_week:'1週間あたり',og_h:'時間',og_rest:'週の休息日',og_today:'今日',og_wk:'今週',og_of:'{a} / {b}',
+    og_ok:'今週の目標を達成しました。ここからはおまけです。',og_left:'今週はあと {t}、残り {d} 日です。一度にやらなくて大丈夫。',og_last:'今週最後の日：大切なのは完璧より続けることです。',og_rest0:'今日はまだ？休息日にしても大丈夫、今週はあと {n} 日あります。',og_dayok:'今日の目標を達成しました。',
+    og_sub:'科目ごとの目標',og_subd:'1週間あたりの時間。0 は目標なし。',og_nosub:'科目を追加すると目標を設定できます。',og_subadd:'科目を管理',og_hist:'履歴',og_wkof:'{d} の週',og_reg:'{n} 週連続で継続',og_reg0:'継続できた週とは、休息日を守りながら目標を達成した週です。',og_hw:'時間/週',
+    c_sub:'建物 {b} · 地区 {q}',c_free:'科目なし',c_build:'建設中',c_h:'{n} 時間'}
+};
+for(const k in LPG)if(L[k])Object.assign(L[k],LPG[k]);
+ICN.goals='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>';
+ICN.city='<path d="M3 21h18M5 21V10l4-2v13M9 21V5l6-2v18M15 21v-9l4 1.5V21M11.5 8h1M11.5 11h1M11.5 14h1"/>';
+
+/* ---------- objectifs ---------- */
+const OBJ=Object.assign({m:'day',h:GOAL,rest:1,sub:{}},store.get('gl',{}));
+const glWeekH=()=>OBJ.m==='week'?OBJ.h:OBJ.h*(7-OBJ.rest);
+const glDayH=()=>OBJ.m==='day'?OBJ.h:Math.round(OBJ.h/(7-OBJ.rest)*2)/2||.5;
+const glSave=()=>{GOAL=clamp(glDayH(),.5,16);store.set('goal',GOAL);store.set('gl',OBJ);if($('sGoal'))$('sGoal').value=GOAL;if(typeof drawDay==='function')drawDay()};
+$('sGoal').addEventListener('change',()=>{OBJ.m='day';OBJ.h=GOAL;store.set('gl',OBJ)});
+const wkMins=(o=0,sub)=>{const a=weekStart(new Date());a.setDate(a.getDate()+7*o);const b=new Date(a);b.setDate(b.getDate()+7);return minsOf(inRange(a,b).filter(s=>sub===undefined||s.sub===sub))};
+const wkDays=(o=0)=>{const dm=dayMap(),a=weekStart(new Date());a.setDate(a.getDate()+7*o);let n=0;for(let i=0;i<7;i++){const d=new Date(a);d.setDate(d.getDate()+i);if((dm[ymd(d)]||0)>=25)n++}return n};
+/* semaines régulières : objectif hebdo atteint, les jours de repos ne cassent rien */
+const glRegular=()=>{let n=0,o=wkMins(0)>=glWeekH()*60?0:-1;for(;o>-104;o--){if(wkMins(o)>=glWeekH()*60)n++;else break}return n};
+const bar=(p,c)=>`<span class="pb ogb"><i style="width:${Math.round(clamp(p,0,1)*100)}%${c?';background:'+c:''}"></i></span>`;
+const drawGoals=()=>{const now=new Date(),dm=dayMap(),td=dm[ymd(now)]||0,wk=wkMins(0),wh=glWeekH()*60,dh=glDayH()*60;
+  const dow=(now.getDay()+6)%7,left=6-dow,restLeft=Math.max(0,OBJ.rest-(dow-(wkDays(0)-(td>=25?1:0)))),reg=glRegular();
+  let msg=wk>=wh?t('og_ok'):td<1&&restLeft>0?t('og_rest0',{n:restLeft}):left<=0?t('og_last'):t('og_left',{t:fmtDur(wh-wk),d:left+1});
+  const sj=SUBJ.list||[];
+  const hist=[...Array(8)].map((_,i)=>{const o=-i,a=weekStart(now);a.setDate(a.getDate()+7*o);const m=wkMins(o);return{a,m,ok:m>=wh}});
+  const mx=Math.max(wh,...hist.map(x=>x.m))||1;
+  $('goals').innerHTML=`<div class="hd1"><h1>${esc(t('goals'))}</h1></div>
+   <div class="card ogc"><div class="ogtop"><h4>${esc(t('og_gen'))}</h4>
+     <div class="seg" id="ogM" role="radiogroup"><button role="radio" data-m="day" aria-checked="${OBJ.m==='day'}" class="${OBJ.m==='day'?'on':''}">${esc(t('og_day'))}</button><button role="radio" data-m="week" aria-checked="${OBJ.m==='week'}" class="${OBJ.m==='week'?'on':''}">${esc(t('og_week'))}</button></div></div>
+     <div class="ogset"><label><span>${esc(t('og_h'))}</span><input type="number" id="ogH" min="0.5" max="${OBJ.m==='day'?16:100}" step="0.5" value="${OBJ.h}" inputmode="decimal"></label>
+       <label><span>${esc(t('og_rest'))}</span><select id="ogR">${[0,1,2,3].map(n=>`<option value="${n}"${OBJ.rest===n?' selected':''}>${n}</option>`).join('')}</select></label></div>
+     <div class="ogrow"><span>${esc(t('og_today'))}</span><b>${esc(t('og_of',{a:fmtDur(td),b:fmtDur(dh)}))}</b></div>${bar(td/dh)}
+     <div class="ogrow"><span>${esc(t('og_wk'))}</span><b>${esc(t('og_of',{a:fmtDur(wk),b:fmtDur(wh)}))}</b></div>${bar(wk/wh)}
+     <p class="ogmsg">${esc(msg)}</p><p class="lbl ogreg">${esc(reg?t('og_reg',{n:reg}):t('og_reg0'))}</p></div>
+   <div class="card ogc"><h4>${esc(t('og_sub'))}</h4>${sj.length?`<p class="lbl">${esc(t('og_subd'))}</p><div class="ogsub">${sj.map(s=>{const g=+(OBJ.sub[s.id]||0),m=wkMins(0,s.id);
+      return`<div class="ogs" style="--c:${s.c}"><div class="ogrow"><span><i></i>${esc(s.n)}</span><b>${g?esc(t('og_of',{a:fmtDur(m),b:fmtDur(g*60)})):esc(fmtDur(m))}</b><label class="ogsi"><input type="number" min="0" max="60" step="0.5" value="${g}" data-sg="${s.id}" aria-label="${esc(s.n)} · ${esc(t('og_hw'))}" inputmode="decimal"><small>${esc(t('og_hw'))}</small></label></div>${g?bar(m/(g*60),s.c):''}</div>`}).join('')}</div>`:`<p class="wempty">${esc(t('og_nosub'))}</p>`}<button class="gh sm" id="ogSj">${esc(t('og_subadd'))}</button></div>
+   <div class="card ogc"><h4>${esc(t('og_hist'))}</h4><ul class="oghist">${hist.map(x=>`<li class="${x.ok?'ok':''}"><span>${esc(t('og_wkof',{d:fmtD(x.a,{day:'numeric',month:'short'})}))}</span><span class="ogbar"><i style="width:${Math.round(x.m/mx*100)}%"></i><em style="left:${Math.round(wh/mx*100)}%"></em></span><b>${esc(fmtDur(x.m))}${x.ok?' <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>':''}</b></li>`).join('')}</ul></div>`};
+$('goals').addEventListener('click',e=>{const m=e.target.closest('#ogM [data-m]');if(m&&m.dataset.m!==OBJ.m){const wh=glWeekH();OBJ.m=m.dataset.m;OBJ.h=OBJ.m==='week'?wh:Math.round(wh/(7-OBJ.rest)*2)/2||.5;glSave();drawGoals();$('ogM').querySelector(`[data-m="${OBJ.m}"]`).focus();return}
+  if(e.target.closest('#ogSj'))openSet(true,'study')});
+$('goals').addEventListener('change',e=>{const x=e.target;
+  if(x.id==='ogH'){OBJ.h=clamp(+x.value||OBJ.h,.5,OBJ.m==='day'?16:100);glSave();drawGoals();$('ogH').focus()}
+  else if(x.id==='ogR'){OBJ.rest=+x.value;glSave();drawGoals();$('ogR').focus()}
+  else if(x.dataset.sg){const v=clamp(+x.value||0,0,60);if(v)OBJ.sub[x.dataset.sg]=v;else delete OBJ.sub[x.dataset.sg];store.set('gl',OBJ);drawGoals();const n=$('goals').querySelector(`[data-sg="${x.dataset.sg}"]`);n&&n.focus()}});
+
+/* ---------- Jardin ou Ville ---------- */
+let PG=store.get('pg','garden');
+const GNAME={};for(const k in L)GNAME[k]=L[k].garden;
+const pgApply=()=>{for(const k in L)L[k].garden=PG==='city'?(L[k].pg_c||L.fr.pg_c):GNAME[k];ICN.garden=PG==='city'?ICN.city:ICN0g;
+  document.querySelectorAll('#pgSet [data-pg]').forEach(b=>{b.setAttribute('aria-checked',b.dataset.pg===PG);b.classList.toggle('on',b.dataset.pg===PG)});
+  const h=$('garden').querySelector('h1');if(h)h.textContent=t('garden');buildNav();if(typeof buildSub==='function')buildSub()};
+const ICN0g=ICN.garden;
+$('pgSet').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;PG=b.dataset.pg;store.set('pg',PG);pgApply();if(view==='garden')drawGarden()};
+const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const CTW=44,CTH=22,iso=(x,y,z=0)=>[(x-y)*CTW/2,(x+y)*CTH/2-z];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+const cmix=(c,k)=>`color-mix(in srgb,${c} ${100-Math.round(Math.abs(k)*100)}%,${k<0?'#000':'#fff'})`;
+const cityModel=list=>{const by={};list.forEach(s=>{const k=s.sub&&SUBJ.list.some(x=>x.id===s.sub)?s.sub:'_';by[k]=(by[k]||0)+s.d/60});
+  return Object.entries(by).map(([k,m])=>{const s=SUBJ.list.find(x=>x.id===k);return{k,n:s?s.n:t('c_free'),c:s?s.c:'#8A8F86',m,b:Math.floor(m/60),part:m%60>=10?(m%60)/60:0}}).filter(d=>d.b||d.part).sort((a,b)=>b.m-a.m)};
+const citySvg=ds=>{const items=[],ground=[];let cx=0,cy=0,rowH=0;const tot=ds.reduce((a,d)=>a+Math.max(2,Math.ceil(Math.sqrt(d.b+(d.part?1:0)+Math.ceil((d.b+1)*.35))))**2,0),W=Math.max(6,Math.ceil(Math.sqrt(tot)*1.35));
+  ds.forEach(d=>{const nb=d.b+(d.part?1:0),nt=Math.ceil((nb+1)*.35),k=Math.max(2,Math.ceil(Math.sqrt(nb+nt)));if(cx&&cx+k>W){cx=0;cy+=rowH+1;rowH=0}
+    const x0=cx,y0=cy;cx+=k+1;rowH=Math.max(rowH,k);
+    ground.push(`<polygon points="${pts([iso(x0-.15,y0-.15),iso(x0+k+.15,y0-.15),iso(x0+k+.15,y0+k+.15),iso(x0-.15,y0+k+.15)])}" fill="${d.c}" fill-opacity=".22" stroke="${d.c}" stroke-opacity=".5" stroke-width="1"/>`);
+    const cells=[];for(let i=0;i<k*k;i++)cells.push([x0+i%k,y0+Math.floor(i/k)]);
+    cells.sort((a,b)=>hsh(d.k+a)-hsh(d.k+b));
+    cells.forEach(([x,y],i)=>{const r=hsh(d.k+':'+x+':'+y);
+      if(i<d.b)items.push({o:x+y,svg:bld(x,y,d.c,r)});
+      else if(i===d.b&&d.part)items.push({o:x+y,svg:scaf(x,y,d.c,d.part)});
+      else if(i<nb+nt)items.push({o:x+y,svg:tree(x,y,r)})})});
+  const all=[...ground,...items.sort((a,b)=>a.o-b.o).map(i=>i.svg)].join('');
+  const H=cy+rowH,minX=-H*CTW/2-CTW,maxX=W*CTW/2+CTW,maxY=(W+H)*CTH/2+CTH;
+  const slab=`<polygon points="${pts([iso(-.8,-.8),iso(W+.3,-.8),iso(W+.3,H+.3),iso(-.8,H+.3)])}" fill="var(--fill)"/><polygon points="${pts([iso(-.8,H+.3),iso(W+.3,H+.3),iso(W+.3,H+.3,-10),iso(-.8,H+.3,-10)])}" fill="var(--line)"/><polygon points="${pts([iso(W+.3,-.8),iso(W+.3,H+.3),iso(W+.3,H+.3,-10),iso(W+.3,-.8,-10)])}" fill="var(--line)" opacity=".7"/>`;
+  return[`${minX} ${-110} ${maxX-minX} ${maxY+130}`,slab+all]};
+const bld=(x,y,c,r)=>{const ty=r%10,tower=ty>6,house=ty<3,ins=tower?.24:.14,h=house?16:tower?48+r%5*8:22+r%4*7;
+  const a=[x+ins,y+ins],b=[x+1-ins,y+ins],cc=[x+1-ins,y+1-ins],d=[x+ins,y+1-ins],P=(p,z)=>iso(p[0],p[1],z);
+  let s=`<polygon points="${pts([P(b,0),P(cc,0),P(cc,h),P(b,h)])}" fill="${cmix(c,-.42)}"/><polygon points="${pts([P(d,0),P(cc,0),P(cc,h),P(d,h)])}" fill="${cmix(c,-.2)}"/>`;
+  if(house){const m=[(a[0]+cc[0])/2,(a[1]+cc[1])/2];s+=`<polygon points="${pts([P(d,h),P(cc,h),P(m,h+12)])}" fill="${cmix(c,-.15)}"/><polygon points="${pts([P(b,h),P(cc,h),P(m,h+12)])}" fill="${cmix(c,-.5)}"/><polygon points="${pts([P(a,h),P(b,h),P(m,h+12)])}" fill="${cmix(c,.1)}"/><polygon points="${pts([P(a,h),P(d,h),P(m,h+12)])}" fill="${cmix(c,-.05)}"/>`}
+  else s+=`<polygon points="${pts([P(a,h),P(b,h),P(cc,h),P(d,h)])}" fill="${cmix(c,.14)}"/>`;
+  /* fenêtres */
+  const fl=Math.floor((h-6)/9);for(let f=0;f<fl;f++){const z=6+f*9;for(const[u,face]of[[0,'L'],[1,'L'],[0,'R'],[1,'R']]){if(hsh(r+':'+f+u+face)%10<4)continue;
+    const t0=.22+u*.36,t1=t0+.2,A=face==='L'?[d[0]+(cc[0]-d[0])*t0,d[1]]:[b[0],b[1]+(cc[1]-b[1])*t0],B=face==='L'?[d[0]+(cc[0]-d[0])*t1,d[1]]:[b[0],b[1]+(cc[1]-b[1])*t1];
+    s+=`<polygon points="${pts([P(A,z),P(B,z),P(B,z+4.5),P(A,z+4.5)])}" fill="#F4D58D" opacity="${face==='L'?.85:.6}"/>`}}
+  return`<g>${s}</g>`};
+const scaf=(x,y,c,p)=>{const h=8+p*30,ins=.16,b=[x+1-ins,y+ins],cc=[x+1-ins,y+1-ins],d=[x+ins,y+1-ins],a=[x+ins,y+ins],P=(q,z)=>iso(q[0],q[1],z);
+  return`<g fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="3 2" opacity=".9"><polygon points="${pts([P(b,0),P(cc,0),P(cc,h),P(b,h)])}"/><polygon points="${pts([P(d,0),P(cc,0),P(cc,h),P(d,h)])}"/><polygon points="${pts([P(a,h),P(b,h),P(cc,h),P(d,h)])}"/></g><polygon points="${pts([P(b,0),P(cc,0),P(cc,4),P(b,4)])}" fill="${cmix(c,-.5)}"/><polygon points="${pts([P(d,0),P(cc,0),P(cc,4),P(d,4)])}" fill="${cmix(c,-.3)}"/>`};
+const tree=(x,y,r)=>{const[px,py]=iso(x+.5,y+.5),s=.8+(r%5)/10,g=['#4E7A4F','#5D8A56','#3F6B46'][r%3];
+  return`<g><rect x="${(px-1.2).toFixed(1)}" y="${(py-8*s).toFixed(1)}" width="2.4" height="${(8*s).toFixed(1)}" fill="#6B5444"/><ellipse cx="${px.toFixed(1)}" cy="${(py-13*s).toFixed(1)}" rx="${(7*s).toFixed(1)}" ry="${(9*s).toFixed(1)}" fill="${g}"/><ellipse cx="${(px-2).toFixed(1)}" cy="${(py-15*s).toFixed(1)}" rx="${(3*s).toFixed(1)}" ry="${(4*s).toFixed(1)}" fill="#fff" opacity=".12"/></g>`};
+window.__city=list=>{const on=PG==='city',card=$('isl').parentNode;card.classList.toggle('citym',on);$('city').hidden=!on;$('isl').hidden=on;
+  if(!on){$('g3').hidden=false;return false}
+  ['g3t','g3k'].forEach(id=>$(id).hidden=true);$('g3').hidden=true;card.classList.remove('d3');
+  const ds=cityModel(list);if(ds.length){const[vb,svg]=citySvg(ds);$('city').setAttribute('viewBox',vb);$('city').innerHTML=svg}else $('city').innerHTML='';
+  $('gEmpty').hidden=ds.length>0;return true};
+window.__cityAfter=list=>{if(PG!=='city')return;const ds=cityModel(list);
+  $('gSub').textContent=t('total')+' · '+((n,q)=>n===1&&L[lang].c_sub1?t('c_sub1',{q}):t('c_sub',{b:n,q}))(ds.reduce((a,d)=>a+d.b,0),ds.length);
+  $('gLeg').innerHTML=ds.map(d=>`<span><i class="cdot" style="background:${d.c}"></i>${esc(d.n)} · ${esc(fmtDur(d.m))}${d.part?' · '+esc(t('c_build')):''}</span>`).join('')};
+window.__orgShow=(f=>v=>{f&&f(v);if(v==='goals')drawGoals()})(window.__orgShow);
+pgApply();
+/* ================= v6 lot 6 : fiches v2 — FSRS, source citée, écoute, signalement, carnet d'erreurs ================= */
+const LKV={
+  fr:{k_g1:'À revoir',k_g2:'Difficile',k_g3:'Bien',k_g4:'Facile',k_errt:'Erreurs',k_src:'Source : {d}',k_srcp:'Source : {d} · p. {p}',k_srcgo:'Voir dans le cours',k_srcnf:'Passage introuvable, le cours est ouvert au début.',k_listen:'Écouter',k_stop:'Arrêter',k_flag:'Signaler',k_flagd:'Fiche signalée : elle sort des révisions. Tu la retrouves dans Erreurs.',
+    k_min:'< 10 min',k_d:'{n} j',k_mo:'{n} mois',k_y:'{n} an',k_errh:'Carnet d’erreurs',k_errd:'Chaque mauvaise réponse en quiz et chaque fiche « À revoir » arrive ici, puis revient au bon moment grâce à la répétition espacée.',k_errgo:'Réviser le carnet',k_errnone:'Aucune erreur pour l’instant. Les mauvaises réponses apparaîtront ici.',k_errx:'Retirer du carnet',k_errn:'Oublis : {n}',k_flagh:'Fiches signalées',k_flagx:'Rétablir',k_edit:'Modifier',k_errdue:'{n} à revoir maintenant',k_fromq:'Quiz'},
+  en:{k_g1:'Again',k_g2:'Hard',k_g3:'Good',k_g4:'Easy',k_errt:'Mistakes',k_src:'Source: {d}',k_srcp:'Source: {d} · p. {p}',k_srcgo:'See in the course',k_srcnf:'Passage not found; the course is open at the start.',k_listen:'Listen',k_stop:'Stop',k_flag:'Report',k_flagd:'Card reported: it leaves your reviews. Find it under Mistakes.',
+    k_min:'< 10 min',k_d:'{n} d',k_mo:'{n} mo',k_y:'{n} y',k_errh:'Mistake notebook',k_errd:'Every wrong quiz answer and every “Again” card lands here, then comes back at the right time with spaced repetition.',k_errgo:'Review the notebook',k_errnone:'No mistakes yet. Wrong answers will show up here.',k_errx:'Remove from notebook',k_errn:'Lapses: {n}',k_flagh:'Reported cards',k_flagx:'Restore',k_edit:'Edit',k_errdue:'{n} due now',k_fromq:'Quiz'},
+  it:{k_g1:'Da rivedere',k_g2:'Difficile',k_g3:'Bene',k_g4:'Facile',k_errt:'Errori',k_src:'Fonte: {d}',k_srcp:'Fonte: {d} · p. {p}',k_srcgo:'Vedi nel corso',k_srcnf:'Passaggio non trovato, il corso è aperto all’inizio.',k_listen:'Ascolta',k_stop:'Ferma',k_flag:'Segnala',k_flagd:'Scheda segnalata: esce dai ripassi. La trovi in Errori.',
+    k_min:'< 10 min',k_d:'{n} g',k_mo:'{n} mesi',k_y:'{n} anno',k_errh:'Quaderno degli errori',k_errd:'Ogni risposta sbagliata nei quiz e ogni scheda «Da rivedere» arriva qui e torna al momento giusto con la ripetizione dilazionata.',k_errgo:'Ripassa il quaderno',k_errnone:'Nessun errore per ora.',k_errx:'Togli dal quaderno',k_errn:'Dimenticanze: {n}',k_flagh:'Schede segnalate',k_flagx:'Ripristina',k_edit:'Modifica',k_errdue:'{n} da rivedere ora',k_fromq:'Quiz'},
+  ar:{k_g1:'أعد',k_g2:'صعب',k_g3:'جيد',k_g4:'سهل',k_errt:'الأخطاء',k_src:'المصدر: {d}',k_srcp:'المصدر: {d} · ص {p}',k_srcgo:'عرض في الدرس',k_srcnf:'لم يُعثر على المقطع، فُتح الدرس من بدايته.',k_listen:'استمع',k_stop:'إيقاف',k_flag:'إبلاغ',k_flagd:'تم الإبلاغ عن البطاقة وإخراجها من المراجعة. تجدها في الأخطاء.',
+    k_min:'< 10 د',k_d:'{n} ي',k_mo:'{n} شهر',k_y:'{n} سنة',k_errh:'دفتر الأخطاء',k_errd:'كل إجابة خاطئة في الاختبار وكل بطاقة «أعد» تُضاف هنا، ثم تعود في الوقت المناسب بفضل التكرار المتباعد.',k_errgo:'راجع الدفتر',k_errnone:'لا أخطاء حتى الآن.',k_errx:'إزالة من الدفتر',k_errn:'{n} مرات نسيان',k_flagh:'البطاقات المبلّغ عنها',k_flagx:'استعادة',k_edit:'تعديل',k_errdue:'{n} للمراجعة الآن',k_fromq:'اختبار'},
+  ru:{k_g1:'Снова',k_g2:'Трудно',k_g3:'Хорошо',k_g4:'Легко',k_errt:'Ошибки',k_src:'Источник: {d}',k_srcp:'Источник: {d} · с. {p}',k_srcgo:'Открыть в курсе',k_srcnf:'Фрагмент не найден, курс открыт с начала.',k_listen:'Слушать',k_stop:'Стоп',k_flag:'Пожаловаться',k_flagd:'Карточка отмечена и убрана из повторений. Она в разделе «Ошибки».',
+    k_min:'< 10 мин',k_d:'{n} дн.',k_mo:'{n} мес.',k_y:'{n} г.',k_errh:'Тетрадь ошибок',k_errd:'Каждый неверный ответ в тесте и каждая карточка «Снова» попадают сюда и возвращаются в нужный момент.',k_errgo:'Повторить тетрадь',k_errnone:'Ошибок пока нет.',k_errx:'Убрать из тетради',k_errn:'Забыто: {n}',k_flagh:'Отмеченные карточки',k_flagx:'Вернуть',k_edit:'Изменить',k_errdue:'{n} к повторению',k_fromq:'Тест'},
+  zh:{k_g1:'重来',k_g2:'困难',k_g3:'良好',k_g4:'简单',k_errt:'错题',k_src:'来源：{d}',k_srcp:'来源：{d} · 第 {p} 页',k_srcgo:'在课程中查看',k_srcnf:'未找到对应段落，已从开头打开课程。',k_listen:'朗读',k_stop:'停止',k_flag:'报告',k_flagd:'已报告此卡片，它将移出复习，可在“错题”中找到。',
+    k_min:'< 10 分钟',k_d:'{n} 天',k_mo:'{n} 个月',k_y:'{n} 年',k_errh:'错题本',k_errd:'测验中的每个错误答案和每张“重来”卡片都会进入这里，并通过间隔重复在合适的时间再次出现。',k_errgo:'复习错题本',k_errnone:'暂无错题。',k_errx:'移出错题本',k_errn:'遗忘 {n} 次',k_flagh:'已报告的卡片',k_flagx:'恢复',k_edit:'编辑',k_errdue:'{n} 张待复习',k_fromq:'测验'},
+  ja:{k_g1:'もう一度',k_g2:'難しい',k_g3:'正解',k_g4:'簡単',k_errt:'ミス',k_src:'出典：{d}',k_srcp:'出典：{d} · {p} ページ',k_srcgo:'授業で見る',k_srcnf:'該当箇所が見つからないため、最初から開きました。',k_listen:'聞く',k_stop:'停止',k_flag:'報告',k_flagd:'カードを報告し、復習から外しました。「ミス」にあります。',
+    k_min:'< 10 分',k_d:'{n} 日',k_mo:'{n} か月',k_y:'{n} 年',k_errh:'ミスノート',k_errd:'クイズの誤答と「もう一度」のカードがここに集まり、間隔反復で適切なときに戻ってきます。',k_errgo:'ノートを復習',k_errnone:'まだミスはありません。',k_errx:'ノートから外す',k_errn:'{n} 回忘れた',k_flagh:'報告したカード',k_flagx:'戻す',k_edit:'編集',k_errdue:'今 {n} 枚',k_fromq:'クイズ'}
+};
+for(const k in LKV)if(L[k])Object.assign(L[k],LKV[k]);
+
+/* ---------- FSRS-5 (paramètres par défaut publiés, rétention visée 90 %) ---------- */
+const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const FDEC=-0.5,FFAC=19/81,FRET=0.9;
+const fClampD=d=>Math.min(10,Math.max(1,d));
+const fD0=g=>fClampD(FW[4]-Math.exp(FW[5]*(g-1))+1);
+const fR=(days,s)=>Math.pow(1+FFAC*days/s,FDEC);
+const fIvl=s=>Math.min(36500,Math.max(1,Math.round(s/FFAC*(Math.pow(FRET,1/FDEC)-1))));
+const fState=c=>{if(c.fs)return c.fs;if(c.b>1||c.n){const s=[.5,1,3,7,16][(c.b||1)-1];return{s,d:5,l:Math.min(Date.now(),(c.due||Date.now())-s*864e5),r:1,lp:0}}return null};
+const fNext=(st,g,now)=>{if(!st)return{s:FW[g-1],d:fD0(g),l:now,r:1,lp:g===1?1:0};
+  const days=Math.max(0,(now-st.l)/864e5),R=fR(days,st.s),d=st.d;
+  const dd=-FW[6]*(g-3),d1=d+dd*(10-d)/9,nd=fClampD(FW[7]*fD0(4)+(1-FW[7])*d1);
+  let s;if(days<1)s=st.s*Math.exp(FW[17]*(g-3+FW[18]));
+  else if(g===1)s=Math.min(st.s,FW[11]*Math.pow(d,-FW[12])*(Math.pow(st.s+1,FW[13])-1)*Math.exp(FW[14]*(1-R)));
+  else s=st.s*(Math.exp(FW[8])*(11-d)*Math.pow(st.s,-FW[9])*(Math.exp(FW[10]*(1-R))-1)*(g===2?FW[15]:1)*(g===4?FW[16]:1)+1);
+  return{s:Math.max(.1,s),d:nd,l:now,r:(st.r||0)+1,lp:(st.lp||0)+(g===1?1:0)}};
+const fBox=s=>s<1?1:s<3?2:s<7?3:s<21?4:5;
+const fIvls=c=>{const now=Date.now(),st=fState(c),i=[2,3,4].map(g=>fIvl(fNext(st,g,now).s));i[1]=Math.max(i[1],i[0]+1);i[2]=Math.max(i[2],i[1]+1);return{2:i[0],3:i[1],4:i[2]}};
+const fWhen=(c,g)=>{if(g===1)return t('k_min');const n=fIvls(c)[g];return n<30?t('k_d',{n}):n<365?t('k_mo',{n:Math.round(n/30)}):t('k_y',{n:Math.round(n/365*10)/10})};
+window.__fsrs=(c,g)=>{const now=Date.now(),iv=g>1?fIvls(c)[g]:0,st=fNext(fState(c),g,now);c.fs=st;c.b=fBox(st.s);
+  if(g===1){c.due=now;c.err=(c.err||0)+1;return true}
+  c.due=+dayStart(new Date())+iv*864e5;return false};
+
+/* ---------- carte en cours : intervalles, source, écoute, signalement ---------- */
+const kSrcLbl=c=>{const d=c.doc&&docById(c.doc);return d?t(c.pg?'k_srcp':'k_src',{d:d.name,p:c.pg}):''};
+window.__kCard=c=>{document.querySelectorAll('#kBtns [data-g]').forEach(b=>{b.querySelector('small').textContent=fWhen(c,+b.dataset.g)});
+  const src=kSrcLbl(c),speaking=window.speechSynthesis&&speechSynthesis.speaking;
+  $('kX').innerHTML=`${src?`<button class="lnk ksrc" data-kx="src" title="${esc(t('k_srcgo'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>${esc(src)}</button>`:'<span></span>'}
+   <span class="kxr">${window.speechSynthesis?`<button class="gh sm" data-kx="say" aria-pressed="${!!speaking}">${esc(t(speaking?'k_stop':'k_listen'))}</button>`:''}<button class="gh sm" data-kx="flag">${esc(t('k_flag'))}</button></span>`};
+const kVoice=()=>{const v=speechSynthesis.getVoices(),l=lang==='zh'?'zh':lang;return v.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l))||null};
+const kSay=c=>{const flip=$('kCard').classList.contains('flip'),parts=[c.q].concat(flip?[c.a]:[]);speechSynthesis.cancel();
+  parts.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);const v=kVoice();if(v)u.voice=v;u.lang=v?v.lang:lang;u.rate=.95;if(i===parts.length-1)u.onend=()=>{if(KS.cur)window.__kCard(KS.cur)};speechSynthesis.speak(u)});
+  window.__kCard(c);setTimeout(()=>KS.cur&&window.__kCard(KS.cur),150)};
+/* retrouver le passage source : la page dont le texte partage le plus de mots avec la fiche */
+const kWords=s=>new Set(fold(s).replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>=4));
+const kFindPage=(txt,c)=>{const W=kWords(c.q+' '+c.a);if(!W.size)return 0;let best=0,bs=0;
+  txt.split(/\n\n\[Page (\d+)\]\n/).forEach((chunk,i,arr)=>{if(i%2===0)return;const p=+chunk,body=kWords(arr[i+1]||'');let n=0;W.forEach(w=>{if(body.has(w))n++});if(n>bs){bs=n;best=p}});
+  return bs>=Math.min(2,W.size)?best:0};
+const kGoSrc=async c=>{const d=docById(c.doc);if(!d)return;if(window.speechSynthesis)speechSynthesis.cancel();show('docs');await dOpen(d.id);
+  try{let p=c.pg;if(!p&&D4.pdf){const s=await docText(d);p=kFindPage(s,c);if(p){c.pg=p;kSave()}}
+    if(p){const go=()=>{const el=pageEl(p);if(el){el.scrollIntoView({block:'start'});d.page=p;dSave();if(typeof thumbMark==='function')thumbMark();el.classList.add('ksrchl');setTimeout(()=>el.classList.remove('ksrchl'),2200);return true}return false};
+      if(!go())setTimeout(go,600)}else toast(t('k_srcnf'))}catch(e){toast(t('k_srcnf'))}};
+$('kX').onclick=e=>{const b=e.target.closest('[data-kx]'),c=KS.cur;if(!b||!c)return;const k=b.dataset.kx;
+  if(k==='src')kGoSrc(c);
+  else if(k==='say'){if(speechSynthesis.speaking){speechSynthesis.cancel();window.__kCard(c)}else kSay(c)}
+  else if(k==='flag'){c.fl=1;c.m=Date.now();kSave();buildNav();KS.q=KS.q.filter(id=>id!==c.id);toast(t('k_flagd'));kNext()}};
+
+/* ---------- quiz : une mauvaise réponse devient une fiche du carnet ---------- */
+window.__qWrong=x=>{const d=docById(x.doc),now=Date.now();let c=K.c.find(k=>k.from===x.id);
+  const a=x.type==='qcm'?x.opts[x.ans]+(x.exp?'\n\n'+x.exp:''):x.a;
+  if(c){c.due=now;c.err=(c.err||0)+1;c.fl=0}
+  else K.c.push(c={id:nid(),q:x.q,a:String(a||''),sub:d?d.sub||'':'',b:1,due:now,c:now,m:now,doc:x.doc||'',from:x.id,err:1});
+  kSave();buildNav()};
+
+/* ---------- onglet Erreurs ---------- */
+window.__kErr=()=>{const n=Date.now(),er=K.c.filter(c=>c.err&&!c.fl).sort((a,b)=>a.due-b.due||(b.err-a.err)),fl=K.c.filter(c=>c.fl),due=er.filter(c=>c.due<=n).length;
+  const row=(c,act)=>`<div class="kit kerrit" data-id="${c.id}"><b>${esc(c.q)}</b><span>${esc(c.a)}</span><div class="kr"><span class="stag" style="--c:${kSubCol(c.sub)}">${esc(kSubName(c.sub))}</span>${c.from?`<span class="lbl">${esc(t('k_fromq'))}</span>`:''}${c.err&&!c.fl?`<span class="lbl">${esc(t('k_errn',{n:c.err}))}</span>`:''}${kSrcLbl(c)?`<button class="lnk" data-ek="src">${esc(kSrcLbl(c))}</button>`:''}<span class="kgrow"></span>${act}</div></div>`;
+  $('kErr').innerHTML=`<div class="card kerrh"><div><h3>${esc(t('k_errh'))}</h3><p class="lbl">${esc(t('k_errd'))}</p></div>${er.length?`<button class="go" data-ek="go"${due?'':' disabled'}>${esc(t('k_errgo'))}${due?' · '+due:''}</button>`:''}</div>`+
+    (er.length?`<div class="klist">${er.map(c=>row(c,`<button class="gh sm" data-ek="x">${esc(t('k_errx'))}</button>`)).join('')}</div>`:`<p class="lbl kerr0">${esc(t('k_errnone'))}</p>`)+
+    (fl.length?`<h3 class="kerrh2">${esc(t('k_flagh'))}</h3><div class="klist">${fl.map(c=>row(c,`<button class="gh sm" data-ek="ed">${esc(t('k_edit'))}</button><button class="gh sm" data-ek="un">${esc(t('k_flagx'))}</button>`)).join('')}</div>`:'')};
+$('kErr').onclick=e=>{const b=e.target.closest('[data-ek]');if(!b)return;const k=b.dataset.ek;
+  if(k==='go'){KS.mode='rev';KS.sub='';KS.eo=true;drawCards();kQueue();kNext();return}
+  const c=K.c.find(x=>x.id===b.closest('[data-id]').dataset.id);if(!c)return;
+  if(k==='x'){c.err=0;kSave()}else if(k==='un'){c.fl=0;kSave();buildNav()}else if(k==='ed'){c.fl=0;kSave();KS.mode='all';KS.edit=c.id;drawCards();$('kfQ').focus();return}
+  else if(k==='src'){kGoSrc(c);return}
+  window.__kErr()};
+/* le mode « carnet seul » s'arrête quand on change de filtre de matière */
+$('kSub').addEventListener('click',()=>{KS.eo=false},true);
+/* ================= v6 lot 6 bis : modes de quiz — chrono, vrai/faux, texte à trous, examen blanc ================= */
+const LQM={
+  fr:{qm_l:'Mode',qm_std:'Classique',qm_chr:'Chrono',qm_tf:'Vrai ou faux',qm_gap:'Texte à trous',qm_exam:'Examen blanc',
+    qm_dstd:'QCM et questions ouvertes, avec la correction après chaque réponse.',qm_dchr:'QCM uniquement, {s} secondes par question.',qm_dtf:'Une réponse est proposée : vraie ou fausse ?',qm_dgap:'Retrouve le mot qui manque dans la réponse.',
+    qm_true:'Vrai',qm_false:'Faux',qm_prop:'Réponse proposée',qm_was:'La bonne réponse',qm_fill:'Le mot manquant',qm_check:'Vérifier',qm_ok:'Exact',qm_ko:'Pas tout à fait',qm_late:'Temps écoulé',
+    qm_examd:'Toutes les matières mélangées, {n} questions, {m} minutes, correction à la fin.',qm_left:'{t} restantes',qm_end:'Résultat de l’examen blanc',qm_rev:'À retravailler',qm_none:'Aucune erreur, bravo.',qm_time:'Temps : {t}',qm_skip:'Passer'},
+  en:{qm_l:'Mode',qm_std:'Classic',qm_chr:'Timed',qm_tf:'True or false',qm_gap:'Fill the gap',qm_exam:'Mock exam',
+    qm_dstd:'Multiple choice and open questions, corrected after each answer.',qm_dchr:'Multiple choice only, {s} seconds per question.',qm_dtf:'An answer is suggested: true or false?',qm_dgap:'Find the missing word in the answer.',
+    qm_true:'True',qm_false:'False',qm_prop:'Suggested answer',qm_was:'The right answer',qm_fill:'The missing word',qm_check:'Check',qm_ok:'Correct',qm_ko:'Not quite',qm_late:'Time’s up',
+    qm_examd:'All subjects mixed, {n} questions, {m} minutes, corrected at the end.',qm_left:'{t} left',qm_end:'Mock exam result',qm_rev:'To work on',qm_none:'No mistakes, well done.',qm_time:'Time: {t}',qm_skip:'Skip'},
+  it:{qm_l:'Modalità',qm_std:'Classica',qm_chr:'A tempo',qm_tf:'Vero o falso',qm_gap:'Completa',qm_exam:'Simulazione d’esame',
+    qm_dstd:'Domande a scelta multipla e aperte, corrette dopo ogni risposta.',qm_dchr:'Solo scelta multipla, {s} secondi per domanda.',qm_dtf:'Viene proposta una risposta: vera o falsa?',qm_dgap:'Trova la parola mancante nella risposta.',
+    qm_true:'Vero',qm_false:'Falso',qm_prop:'Risposta proposta',qm_was:'La risposta giusta',qm_fill:'La parola mancante',qm_check:'Verifica',qm_ok:'Esatto',qm_ko:'Non proprio',qm_late:'Tempo scaduto',
+    qm_examd:'Tutte le materie mescolate, {n} domande, {m} minuti, correzione alla fine.',qm_left:'{t} rimanenti',qm_end:'Risultato della simulazione',qm_rev:'Da rivedere',qm_none:'Nessun errore, bravo.',qm_time:'Tempo: {t}',qm_skip:'Salta'},
+  ar:{qm_l:'الوضع',qm_std:'عادي',qm_chr:'بالتوقيت',qm_tf:'صح أم خطأ',qm_gap:'املأ الفراغ',qm_exam:'امتحان تجريبي',
+    qm_dstd:'أسئلة اختيار متعدد ومفتوحة، مع التصحيح بعد كل إجابة.',qm_dchr:'اختيار متعدد فقط، {s} ثانية لكل سؤال.',qm_dtf:'تُقترح إجابة: صحيحة أم خاطئة؟',qm_dgap:'جد الكلمة الناقصة في الإجابة.',
+    qm_true:'صح',qm_false:'خطأ',qm_prop:'الإجابة المقترحة',qm_was:'الإجابة الصحيحة',qm_fill:'الكلمة الناقصة',qm_check:'تحقق',qm_ok:'صحيح',qm_ko:'ليس تمامًا',qm_late:'انتهى الوقت',
+    qm_examd:'كل المواد مختلطة، {n} سؤالًا، {m} دقيقة، والتصحيح في النهاية.',qm_left:'بقي {t}',qm_end:'نتيجة الامتحان التجريبي',qm_rev:'للمراجعة',qm_none:'لا أخطاء، أحسنت.',qm_time:'الوقت: {t}',qm_skip:'تخطَّ'},
+  ru:{qm_l:'Режим',qm_std:'Обычный',qm_chr:'На время',qm_tf:'Верно или нет',qm_gap:'Пропуск',qm_exam:'Пробный экзамен',
+    qm_dstd:'Тесты и открытые вопросы с проверкой после каждого ответа.',qm_dchr:'Только тесты, {s} секунд на вопрос.',qm_dtf:'Предложен ответ: верно или нет?',qm_dgap:'Найдите пропущенное слово в ответе.',
+    qm_true:'Верно',qm_false:'Неверно',qm_prop:'Предложенный ответ',qm_was:'Правильный ответ',qm_fill:'Пропущенное слово',qm_check:'Проверить',qm_ok:'Верно',qm_ko:'Не совсем',qm_late:'Время вышло',
+    qm_examd:'Все предметы вперемешку, {n} вопросов, {m} минут, проверка в конце.',qm_left:'осталось {t}',qm_end:'Итог пробного экзамена',qm_rev:'Повторить',qm_none:'Ошибок нет, отлично.',qm_time:'Время: {t}',qm_skip:'Пропустить'},
+  zh:{qm_l:'模式',qm_std:'经典',qm_chr:'限时',qm_tf:'判断对错',qm_gap:'填空',qm_exam:'模拟考试',
+    qm_dstd:'选择题和问答题，每题作答后立即批改。',qm_dchr:'仅选择题，每题 {s} 秒。',qm_dtf:'给出一个答案：对还是错？',qm_dgap:'找出答案中缺少的词。',
+    qm_true:'对',qm_false:'错',qm_prop:'给出的答案',qm_was:'正确答案',qm_fill:'缺少的词',qm_check:'检查',qm_ok:'正确',qm_ko:'不太对',qm_late:'时间到',
+    qm_examd:'所有科目混合，{n} 题，{m} 分钟，最后统一批改。',qm_left:'剩余 {t}',qm_end:'模拟考试结果',qm_rev:'需要加强',qm_none:'全部正确，真棒。',qm_time:'用时：{t}',qm_skip:'跳过'},
+  ja:{qm_l:'モード',qm_std:'通常',qm_chr:'時間制限',qm_tf:'正誤',qm_gap:'穴埋め',qm_exam:'模擬試験',
+    qm_dstd:'選択式と記述式。答えるたびに採点します。',qm_dchr:'選択式のみ、1問 {s} 秒。',qm_dtf:'示された答えは正しい？間違い？',qm_dgap:'答えの中の抜けた語を当てましょう。',
+    qm_true:'正しい',qm_false:'間違い',qm_prop:'示された答え',qm_was:'正しい答え',qm_fill:'抜けた語',qm_check:'確認',qm_ok:'正解',qm_ko:'惜しい',qm_late:'時間切れ',
+    qm_examd:'全科目ミックス、{n} 問、{m} 分、最後に採点。',qm_left:'残り {t}',qm_end:'模擬試験の結果',qm_rev:'復習する問題',qm_none:'ミスなし、すばらしい。',qm_time:'時間：{t}',qm_skip:'スキップ'}
+};
+for(const k in LQM)if(L[k])Object.assign(L[k],LQM[k]);
+
+const QMS=['std','chr','tf','gap'],QCHR=20,QEXN=20,QEXS=45;
+let QM=store.get('qm','std');if(!QMS.includes(QM))QM='std';
+window.__qMode=()=>QM;
+const drawQModes=()=>{$('qzMode').innerHTML=QMS.map(m=>`<button type="button" role="radio" data-qm="${m}" aria-checked="${QM===m}" class="${QM===m?'on':''}">${esc(t('qm_'+m))}</button>`).join('');
+  $('qmD').textContent=t('qm_d'+m2(QM),{s:QCHR});const has=QZ.q.length||K.c.some(c=>!c.fl);$('qzExam').hidden=!has;$('qzExam').title=t('qm_examd',{n:QEXN,m:Math.round(QEXN*QEXS/60)})};
+const m2=m=>m==='chr'?'chr':m;
+$('qzMode').onclick=e=>{const b=e.target.closest('[data-qm]');if(!b)return;QM=b.dataset.qm;store.set('qm',QM);drawQModes();$('qzMode').querySelector(`[data-qm="${QM}"]`).focus()};
+$('qzExam').onclick=()=>{show('docs');qStart('*','exam')};
+window.__orgShow=(f=>v=>{f&&f(v);if(v==='quiz')drawQModes()})(window.__orgShow);
+
+/* ---------- fabrication des questions à partir des QCM, questions ouvertes et fiches ---------- */
+const qPoolOf=id=>{const q=QZ.q.filter(x=>id==='*'||x.doc===id),c=K.c.filter(x=>!x.fl&&(id==='*'||x.doc===id)&&!(x.from&&QZ.q.some(y=>y.id===x.from)));
+  const qa=[...q.filter(x=>x.type==='qroc'&&x.a).map(x=>({q:x.q,a:x.a,src:{k:'q',id:x.id}})),...c.map(x=>({q:x.q,a:x.a,src:{k:'c',id:x.id}}))];return{qcm:q.filter(x=>x.type==='qcm'),qa}};
+const qTF=(P)=>{const out=[];
+  P.qcm.forEach(x=>{const ok=Math.random()<.5||x.opts.length<2,i=ok?x.ans:shuffle(x.opts.map((_,j)=>j).filter(j=>j!==x.ans))[0];out.push({type:'tf',q:x.q,p:x.opts[i],v:ok,a:x.opts[x.ans],exp:x.exp||'',src:{k:'q',id:x.id}})});
+  P.qa.forEach((x,i)=>{const others=P.qa.filter(y=>y!==x&&y.a!==x.a),ok=!others.length||Math.random()<.5;out.push({type:'tf',q:x.q,p:ok?x.a:shuffle(others.slice())[0].a,v:ok,a:x.a,src:x.src})});
+  return out};
+const STOP=new Set(['dans','pour','avec','sans','sont','être','avoir','cette','celle','leurs','entre','alors','ainsi','comme','plus','moins','tout','tous','toute','which','their','there','these','those','about','after','before','other','where','while','would','could','should','della','delle','sono','questo','questa']);
+const qGap=P=>P.qa.map(x=>{const words=[...x.a.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu)].map(m=>({w:m[0],i:m.index}));
+  const cand=words.filter(o=>o.w.length>=4&&!STOP.has(fold(o.w))).sort((a,b)=>b.w.length-a.w.length);if(!cand.length)return null;
+  const pick=cand[Math.floor(Math.random()*Math.min(3,cand.length))];return{type:'gap',q:x.q,pre:x.a.slice(0,pick.i),post:x.a.slice(pick.i+pick.w.length),w:pick.w,a:x.a,src:x.src}}).filter(Boolean);
+const qOrder=list=>{const last=x=>{const s=x.src;if(!s)return x.last;if(s.k==='q'){const o=QZ.q.find(y=>y.id===s.id);return o?o.last:null}const c=K.c.find(y=>y.id===s.id);return c&&c.err?0:null};
+  const w=list.filter(x=>last(x)===0),f=list.filter(x=>last(x)==null),r=list.filter(x=>last(x)===1);return[...shuffle(w),...shuffle(f),...shuffle(r)]};
+window.__qBuild=(id,mode)=>{const P=qPoolOf(id);
+  if(mode==='chr')return qOrder(P.qcm.map(x=>Object.assign({},x,{src:{k:'q',id:x.id}}))).slice(0,10);
+  if(mode==='tf')return qOrder(qTF(P)).slice(0,12);
+  if(mode==='gap')return qOrder(qGap(P)).slice(0,10);
+  if(mode==='exam'){const qc=shuffle(P.qcm.map(x=>Object.assign({},x,{src:{k:'q',id:x.id}}))),tf=shuffle(qTF(P)),gp=shuffle(qGap(P));const out=[],used=new Set();
+    for(let i=0;out.length<QEXN&&i<300;i++){const s=[qc,tf,gp][i%3];while(s.length){const x=s.shift(),k=fold(x.q).trim();if(!used.has(k)){used.add(k);out.push(x);break}}if(!qc.length&&!tf.length&&!gp.length)break}return shuffle(out)}
+  return[]};
+
+/* ---------- correction : on note la question ou la fiche d'origine ---------- */
+const qMarkSrc=(x,g)=>{const s=x.src;if(!s)return;if(s.k==='q'){const o=QZ.q.find(y=>y.id===s.id);if(o)qMark(o,g);return}
+  const c=K.c.find(y=>y.id===s.id);if(c&&!g){c.due=Date.now();c.err=(c.err||0)+1;kSave();buildNav()}};
+const near=(a,b)=>{a=fold(a).trim();b=fold(b).trim();if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1};
+const qAnswer=(Q,g,ans)=>{const x=Q.list[Q.i];if(Q.ans!=null)return;Q.ans=ans;x._g=g;if(g)Q.ok++;else Q.wr.push(x);qMarkSrc(x,g);
+  if(Q.mode==='exam'){qNext();return}Q.dl=0;qDraw()};
+
+/* ---------- minuterie (chrono par question, examen au total) ---------- */
+window.__qInit=Q=>{Q.wr=[];if(Q.mode==='exam')Q.end=Date.now()+Q.list.length*QEXS*1000;$('qTim').hidden=!(Q.mode==='chr'||Q.mode==='exam')};
+const qTick=()=>{const Q=D4.q;if(!Q||Q.done||!(Q.mode==='chr'||Q.mode==='exam')||$('qView').hidden)return;const now=Date.now(),bar=$('qTim').firstElementChild;
+  if(Q.mode==='chr'){if(Q.ans!=null||!Q.dl)return;const left=Q.dl-now;bar.style.width=Math.max(0,left/(QCHR*1000)*100)+'%';$('qTim').classList.toggle('low',left<5000);
+    if(left<=0){Q.late=true;qAnswer(Q,false,-1)}}
+  else{const left=Q.end-now;bar.style.width=Math.max(0,left/(Q.list.length*QEXS*1000)*100)+'%';$('qTim').classList.toggle('low',left<60000);$('qCount').textContent=`${Q.i+1} / ${Q.list.length} · ${t('qm_left',{t:fmt(Math.max(0,left)/1000)})}`;
+    if(left<=0){for(let i=Q.i;i<Q.list.length;i++)Q.wr.push(Q.list[i]);Q.i=Q.list.length-1;Q.ans=null;qNext()}}};
+setInterval(qTick,200);
+
+/* ---------- affichage ---------- */
+const qTag=x=>x.type==='tf'?t('qm_tf'):x.type==='gap'?t('qm_gap'):x.type==='qcm'?t('g_qcm'):t('g_qroc');
+window.__qDraw=(Q,w)=>{const exam=Q.mode==='exam';
+  if(Q.done){$('qTim').hidden=true;if(!exam)return false;const n=Q.list.length,p=Math.round(Q.ok/n*100),el=Math.round((Date.now()-Q.t0)/1000);
+    w.innerHTML=`<div class="qend"><h3>${esc(t('qm_end'))}</h3>${ringSvg(Q.ok/n,40,8)}<b class="big2">${Q.ok} / ${n}</b><p>${t(p>=80?'q_great':p>=50?'q_good':'q_keep')}</p><p class="lbl">${esc(t('qm_time',{t:fmtDur(el/60)}))}</p></div>
+      <div class="qrev"><h4>${esc(t('qm_rev'))}</h4>${Q.wr.length?`<ol>${Q.wr.map(x=>`<li><small>${esc(qTag(x))}</small><p>${esc(x.q)}</p><p class="qra">${esc(x.type==='qcm'?x.opts[x.ans]:x.a)}</p></li>`).join('')}</ol>`:`<p class="lbl">${esc(t('qm_none'))}</p>`}</div>
+      <div class="row2"><button class="gh" data-a="back">${t('close')}</button><button class="go" data-a="again">${t('q_again')}</button></div>`;return true}
+  const x=Q.list[Q.i],A=Q.ans;
+  if(Q.mode==='chr'&&A==null&&!Q.dl){Q.dl=Date.now()+QCHR*1000;Q.late=false}
+  if(x.type==='qcm'){
+    w.innerHTML=`<small class="qt">${esc(qTag(x))}</small><p class="qq">${esc(x.q)}</p><div class="qo">${x.opts.map((o,i)=>`<button data-qo="${i}" class="${A==null||exam?'':i===x.ans?'ok':i===A?'ko':'dim'}"${A==null?'':' disabled'}><i>${'ABCDEF'[i]}</i>${esc(o)}</button>`).join('')}</div>`+
+      (A!=null?`${Q.late?`<p class="qx qlate">${esc(t('qm_late'))}</p>`:''}${x.exp?`<p class="qx">${esc(x.exp)}</p>`:''}<button class="go" data-a="next">${t('q_next')}</button>`:'');return true}
+  if(x.type==='tf'){const res=A!=null?`<p class="qx ${x._g?'qgood':'qbad'}"><b>${esc(t(x._g?'qm_ok':'qm_ko'))}</b>${x.v?'':` · ${esc(t('qm_was'))} : ${esc(x.a)}`}${x.exp?'<br>'+esc(x.exp):''}</p><button class="go" data-a="next">${t('q_next')}</button>`:'';
+    w.innerHTML=`<small class="qt">${esc(qTag(x))}</small><p class="qq">${esc(x.q)}</p><div class="qy qprop"><small>${esc(t('qm_prop'))}</small><p>${esc(x.p)}</p></div>
+      <div class="qtf"><button class="${A==null||exam?'gh':x.v?'ok':A===true?'ko':'gh'}" data-tf="1"${A==null?'':' disabled'}>${esc(t('qm_true'))}</button><button class="${A==null||exam?'gh':!x.v?'ok':A===false?'ko':'gh'}" data-tf="0"${A==null?'':' disabled'}>${esc(t('qm_false'))}</button></div>${res}`;return true}
+  if(x.type==='gap'){const blank=A==null?`<input id="qGapIn" class="qgapin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${esc(t('qm_fill'))}" style="width:${Math.max(5,x.w.length+2)}ch">`:`<mark class="${x._g?'qgood':'qbad'}">${esc(x.w)}</mark>`;
+    w.innerHTML=`<small class="qt">${esc(qTag(x))}</small><p class="qq">${esc(x.q)}</p><div class="qy qgap"><p>${esc(x.pre)}${blank}${esc(x.post)}</p></div>`+
+      (A==null?`<div class="row2"><button class="gh" data-a="gskip">${esc(t('qm_skip'))}</button><button class="go" data-a="gchk">${esc(t('qm_check'))}</button></div>`:`<p class="qx ${x._g?'qgood':'qbad'}"><b>${esc(t(x._g?'qm_ok':'qm_ko'))}</b>${!x._g&&A?` · ${esc(A)}`:''}</p><button class="go" data-a="next">${t('q_next')}</button>`);
+    const i=$('qGapIn');if(i)i.focus();return true}
+  return false};
+/* clics et clavier pour les nouveaux types (avant le gestionnaire classique) */
+$('qCard').addEventListener('click',e=>{const Q=D4.q;if(!Q||!Q.mode||Q.mode==='std'||Q.done)return;const x=Q.list[Q.i];
+  const o=e.target.closest('[data-qo]');if(o&&Q.ans==null){e.stopImmediatePropagation();qAnswer(Q,+o.dataset.qo===x.ans,+o.dataset.qo);return}
+  const tf=e.target.closest('[data-tf]');if(tf&&Q.ans==null){e.stopImmediatePropagation();const v=tf.dataset.tf==='1';qAnswer(Q,v===x.v,v);return}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='gchk'){e.stopImmediatePropagation();const v=($('qGapIn').value||'').trim();if(!v){$('qGapIn').focus();return}qAnswer(Q,near(v,x.w),v)}
+  else if(a.dataset.a==='gskip'){e.stopImmediatePropagation();qAnswer(Q,false,'')}
+  else if(a.dataset.a==='next'){e.stopImmediatePropagation();Q.late=false;qNext()}},true);
+$('qCard').addEventListener('keydown',e=>{if(e.target.id==='qGapIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('qCard').querySelector('[data-a="gchk"]').click()}});
+document.addEventListener('keydown',e=>{const Q=D4.q;if(!Q||Q.done||$('qView').hidden||!Q.mode||Q.mode==='std'||e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey)return;const x=Q.list[Q.i];
+  if(Q.ans==null&&x.type==='qcm'&&/^[1-6]$/.test(e.key)){const b=$('qCard').querySelector(`[data-qo="${+e.key-1}"]`);if(b){e.preventDefault();b.click()}}
+  else if(Q.ans==null&&x.type==='tf'&&/^[vVtT1fF0]$/.test(e.key)){e.preventDefault();$('qCard').querySelector(`[data-tf="${/^[vVtT1]$/.test(e.key)?1:0}"]`).click()}
+  else if(Q.ans!=null&&e.key==='Enter'){const n=$('qCard').querySelector('[data-a="next"]');if(n){e.preventDefault();n.click()}}});
+drawQModes();
+/* ================= v6 lot 8 : connexion Google, onglet Facturation, export et suppression du compte ================= */
+const LBL={
+  fr:{sn_bill:'Facturation',oa_g:'Continuer avec Google',oa_or:'ou avec ton e-mail',oa_off:'La connexion Google n’est pas encore activée sur le serveur Kōro. Utilise ton e-mail pour l’instant.',
+    bl_free:'Gratuit',bl_cur:'Offre actuelle',bl_pm:'{p} / mois',bl_py:'{p} / an',bl_ren:'Renouvellement le {d}',bl_keep:'Résiliée : tu gardes {n} jusqu’au {d}, puis tu repasses en Gratuit. Rien n’est perdu.',bl_freed:'Tes fiches, ton agenda et ton chrono restent gratuits, sans limite de temps.',
+    bl_use:'Utilisation',bl_docs:'Cours PDF',bl_ai:'Créations IA ce mois-ci',bl_kb:'Messages à Kibo aujourd’hui',bl_inf:'illimité',
+    bl_change:'Changer d’offre',bl_pay:'Gérer le paiement',bl_inv:'Factures',bl_cancel:'Résilier',bl_see:'Voir les offres',bl_login:'Connecte-toi pour choisir une offre.',bl_open:'Ouverture du portail de paiement…',
+    bl_cq:'Résilier {n} ? Tu le gardes jusqu’au {d}, et aucun nouveau paiement ne sera prélevé.',bl_cok:'Continuer vers la résiliation',bl_soon:'Le paiement en ligne n’est pas encore ouvert. Les offres payantes arrivent bientôt.',bl_srv:'Le serveur de paiement ne répond pas. Réessaie dans un moment.',
+    bl_invh:'Tes factures',bl_inv0:'Aucune facture pour l’instant.',bl_paid:'Payée',bl_open2:'À payer',bl_dl:'PDF',bl_upd:'Mettre à jour',
+    dt_h:'Mes données',dt_d:'Tout ce que tu fais dans Kōro reste sur cet appareil, et sur ton compte si tu es connecté.',dt_exp:'Exporter mes données',dt_expd:'Fichier téléchargé : {f}',dt_del:'Supprimer mon compte',
+    dt_q1:'Supprimer ton compte Kōro ? Ton abonnement est résilié tout de suite, et tes données sont effacées du serveur. C’est définitif.',dt_q2:'Dernière vérification : supprimer le compte {e} ?',dt_ok:'Supprimer définitivement',dt_done:'Compte supprimé. Tes données restent sur cet appareil.',dt_fail:'La suppression n’a pas abouti. Réessaie ou écris-nous.',dt_hint:'Ton abonnement est résilié en même temps. Exporte tes données avant si tu veux les garder.'},
+  en:{sn_bill:'Billing',oa_g:'Continue with Google',oa_or:'or with your email',oa_off:'Google sign-in isn’t switched on on the Kōro server yet. Use your email for now.',
+    bl_free:'Free',bl_cur:'Current plan',bl_pm:'{p} / month',bl_py:'{p} / year',bl_ren:'Renews on {d}',bl_keep:'Cancelled: you keep {n} until {d}, then you go back to Free. Nothing is lost.',bl_freed:'Your cards, calendar and timer stay free, with no time limit.',
+    bl_use:'Usage',bl_docs:'PDF courses',bl_ai:'AI creations this month',bl_kb:'Messages to Kibo today',bl_inf:'unlimited',
+    bl_change:'Change plan',bl_pay:'Manage payment',bl_inv:'Invoices',bl_cancel:'Cancel',bl_see:'See plans',bl_login:'Sign in to choose a plan.',bl_open:'Opening the payment portal…',
+    bl_cq:'Cancel {n}? You keep it until {d}, and you won’t be charged again.',bl_cok:'Continue to cancel',bl_soon:'Online payment isn’t open yet. Paid plans are coming soon.',bl_srv:'The payment server isn’t answering. Try again in a moment.',
+    bl_invh:'Your invoices',bl_inv0:'No invoices yet.',bl_paid:'Paid',bl_open2:'Due',bl_dl:'PDF',bl_upd:'Refresh',
+    dt_h:'My data',dt_d:'Everything you do in Kōro stays on this device, and on your account if you’re signed in.',dt_exp:'Export my data',dt_expd:'File downloaded: {f}',dt_del:'Delete my account',
+    dt_q1:'Delete your Kōro account? Your subscription is cancelled right away and your data is erased from the server. This can’t be undone.',dt_q2:'Last check: delete the account {e}?',dt_ok:'Delete for good',dt_done:'Account deleted. Your data stays on this device.',dt_fail:'The deletion didn’t go through. Try again or write to us.',dt_hint:'Your subscription is cancelled at the same time. Export your data first if you want to keep it.'},
+  it:{sn_bill:'Fatturazione',oa_g:'Continua con Google',oa_or:'oppure con la tua email',oa_off:'L’accesso con Google non è ancora attivo sul server Kōro. Per ora usa la tua email.',
+    bl_free:'Gratis',bl_cur:'Piano attuale',bl_pm:'{p} / mese',bl_py:'{p} / anno',bl_ren:'Rinnovo il {d}',bl_keep:'Disdetto: tieni {n} fino al {d}, poi torni a Gratis. Non perdi nulla.',bl_freed:'Schede, agenda e timer restano gratis, senza limiti di tempo.',
+    bl_use:'Utilizzo',bl_docs:'Corsi PDF',bl_ai:'Creazioni IA questo mese',bl_kb:'Messaggi a Kibo oggi',bl_inf:'illimitato',
+    bl_change:'Cambia piano',bl_pay:'Gestisci pagamento',bl_inv:'Fatture',bl_cancel:'Disdici',bl_see:'Vedi i piani',bl_login:'Accedi per scegliere un piano.',bl_open:'Apertura del portale di pagamento…',
+    bl_cq:'Disdire {n}? Lo tieni fino al {d} e non ti verrà addebitato altro.',bl_cok:'Continua con la disdetta',bl_soon:'Il pagamento online non è ancora aperto. I piani a pagamento arrivano presto.',bl_srv:'Il server di pagamento non risponde. Riprova tra poco.',
+    bl_invh:'Le tue fatture',bl_inv0:'Nessuna fattura per ora.',bl_paid:'Pagata',bl_open2:'Da pagare',bl_dl:'PDF',bl_upd:'Aggiorna',
+    dt_h:'I miei dati',dt_d:'Tutto ciò che fai in Kōro resta su questo dispositivo, e sul tuo account se hai effettuato l’accesso.',dt_exp:'Esporta i miei dati',dt_expd:'File scaricato: {f}',dt_del:'Elimina il mio account',
+    dt_q1:'Eliminare il tuo account Kōro? L’abbonamento viene disdetto subito e i dati vengono cancellati dal server. È definitivo.',dt_q2:'Ultimo controllo: eliminare l’account {e}?',dt_ok:'Elimina definitivamente',dt_done:'Account eliminato. I tuoi dati restano su questo dispositivo.',dt_fail:'L’eliminazione non è riuscita. Riprova o scrivici.',dt_hint:'L’abbonamento viene disdetto allo stesso tempo. Esporta prima i dati se vuoi tenerli.'},
+  ar:{sn_bill:'الفوترة',oa_g:'المتابعة باستخدام Google',oa_or:'أو ببريدك الإلكتروني',oa_off:'تسجيل الدخول عبر Google غير مفعّل بعد على خادم Kōro. استخدم بريدك الإلكتروني حاليًا.',
+    bl_free:'مجاني',bl_cur:'الخطة الحالية',bl_pm:'{p} / شهر',bl_py:'{p} / سنة',bl_ren:'التجديد في {d}',bl_keep:'أُلغي الاشتراك: تحتفظ بـ {n} حتى {d}، ثم تعود إلى المجاني. لن تفقد شيئًا.',bl_freed:'بطاقاتك وجدولك والمؤقّت تبقى مجانية دون حدّ زمني.',
+    bl_use:'الاستخدام',bl_docs:'دروس PDF',bl_ai:'إنشاءات الذكاء الاصطناعي هذا الشهر',bl_kb:'رسائل إلى Kibo اليوم',bl_inf:'غير محدود',
+    bl_change:'تغيير الخطة',bl_pay:'إدارة الدفع',bl_inv:'الفواتير',bl_cancel:'إلغاء الاشتراك',bl_see:'عرض الخطط',bl_login:'سجّل الدخول لاختيار خطة.',bl_open:'جارٍ فتح بوابة الدفع…',
+    bl_cq:'إلغاء {n}؟ تحتفظ به حتى {d} ولن يُخصم أي مبلغ جديد.',bl_cok:'متابعة الإلغاء',bl_soon:'الدفع عبر الإنترنت غير متاح بعد. الخطط المدفوعة قريبًا.',bl_srv:'خادم الدفع لا يستجيب. حاول بعد قليل.',
+    bl_invh:'فواتيرك',bl_inv0:'لا فواتير حتى الآن.',bl_paid:'مدفوعة',bl_open2:'مستحقة',bl_dl:'PDF',bl_upd:'تحديث',
+    dt_h:'بياناتي',dt_d:'كل ما تفعله في Kōro يبقى على هذا الجهاز، وعلى حسابك إن كنت مسجّلًا.',dt_exp:'تصدير بياناتي',dt_expd:'تم تنزيل الملف: {f}',dt_del:'حذف حسابي',
+    dt_q1:'حذف حساب Kōro؟ يُلغى اشتراكك فورًا وتُمحى بياناتك من الخادم. لا يمكن التراجع.',dt_q2:'تحقق أخير: حذف الحساب {e}؟',dt_ok:'حذف نهائي',dt_done:'تم حذف الحساب. تبقى بياناتك على هذا الجهاز.',dt_fail:'لم يكتمل الحذف. أعد المحاولة أو راسلنا.',dt_hint:'يُلغى اشتراكك في الوقت نفسه. صدّر بياناتك أولًا إن أردت الاحتفاظ بها.'},
+  ru:{sn_bill:'Оплата',oa_g:'Продолжить с Google',oa_or:'или по эл. почте',oa_off:'Вход через Google ещё не включён на сервере Kōro. Пока используйте эл. почту.',
+    bl_free:'Бесплатно',bl_cur:'Текущий тариф',bl_pm:'{p} / мес.',bl_py:'{p} / год',bl_ren:'Продление {d}',bl_keep:'Подписка отменена: {n} остаётся до {d}, затем бесплатный тариф. Ничего не теряется.',bl_freed:'Карточки, расписание и таймер остаются бесплатными без ограничения по времени.',
+    bl_use:'Использование',bl_docs:'Курсы PDF',bl_ai:'Создано ИИ в этом месяце',bl_kb:'Сообщений Kibo сегодня',bl_inf:'без ограничений',
+    bl_change:'Сменить тариф',bl_pay:'Способ оплаты',bl_inv:'Счета',bl_cancel:'Отменить',bl_see:'Тарифы',bl_login:'Войдите, чтобы выбрать тариф.',bl_open:'Открываем платёжный портал…',
+    bl_cq:'Отменить {n}? Он остаётся до {d}, новых списаний не будет.',bl_cok:'Перейти к отмене',bl_soon:'Онлайн-оплата пока не открыта. Платные тарифы скоро появятся.',bl_srv:'Платёжный сервер не отвечает. Попробуйте позже.',
+    bl_invh:'Ваши счета',bl_inv0:'Счетов пока нет.',bl_paid:'Оплачен',bl_open2:'К оплате',bl_dl:'PDF',bl_upd:'Обновить',
+    dt_h:'Мои данные',dt_d:'Всё, что вы делаете в Kōro, хранится на этом устройстве и в вашем аккаунте, если вы вошли.',dt_exp:'Экспортировать данные',dt_expd:'Файл загружен: {f}',dt_del:'Удалить аккаунт',
+    dt_q1:'Удалить аккаунт Kōro? Подписка сразу отменяется, данные стираются с сервера. Это необратимо.',dt_q2:'Последняя проверка: удалить аккаунт {e}?',dt_ok:'Удалить навсегда',dt_done:'Аккаунт удалён. Данные остаются на этом устройстве.',dt_fail:'Удаление не удалось. Попробуйте ещё раз или напишите нам.',dt_hint:'Подписка отменяется одновременно. Сначала экспортируйте данные, если хотите их сохранить.'},
+  zh:{sn_bill:'账单',oa_g:'使用 Google 继续',oa_or:'或使用电子邮件',oa_off:'Kōro 服务器尚未开启 Google 登录。请先使用电子邮件。',
+    bl_free:'免费',bl_cur:'当前方案',bl_pm:'{p} / 月',bl_py:'{p} / 年',bl_ren:'{d} 续订',bl_keep:'已取消：{n} 保留到 {d}，之后回到免费版，不会丢失任何内容。',bl_freed:'卡片、日程和计时器始终免费，没有时间限制。',
+    bl_use:'用量',bl_docs:'PDF 课程',bl_ai:'本月 AI 生成',bl_kb:'今日 Kibo 消息',bl_inf:'无限',
+    bl_change:'更改方案',bl_pay:'管理付款方式',bl_inv:'发票',bl_cancel:'取消订阅',bl_see:'查看方案',bl_login:'登录后选择方案。',bl_open:'正在打开付款门户…',
+    bl_cq:'取消 {n}？可使用到 {d}，之后不再扣费。',bl_cok:'继续取消',bl_soon:'在线付款尚未开放，付费方案即将推出。',bl_srv:'付款服务器无响应，请稍后再试。',
+    bl_invh:'你的发票',bl_inv0:'暂无发票。',bl_paid:'已付',bl_open2:'待付',bl_dl:'PDF',bl_upd:'刷新',
+    dt_h:'我的数据',dt_d:'你在 Kōro 中的所有内容都保存在此设备上，登录后也保存在你的账户中。',dt_exp:'导出我的数据',dt_expd:'文件已下载：{f}',dt_del:'删除我的账户',
+    dt_q1:'删除你的 Kōro 账户？订阅会立即取消，服务器上的数据会被清除，无法恢复。',dt_q2:'最后确认：删除账户 {e}？',dt_ok:'永久删除',dt_done:'账户已删除。数据仍保留在此设备上。',dt_fail:'删除未完成，请重试或联系我们。',dt_hint:'订阅会同时取消。如需保留数据，请先导出。'},
+  ja:{sn_bill:'お支払い',oa_g:'Google で続ける',oa_or:'またはメールアドレスで',oa_off:'Kōro サーバーで Google ログインはまだ有効になっていません。今はメールをお使いください。',
+    bl_free:'無料',bl_cur:'現在のプラン',bl_pm:'{p} / 月',bl_py:'{p} / 年',bl_ren:'{d} に更新',bl_keep:'解約済み：{d} まで {n} を利用でき、その後は無料プランに戻ります。データは失われません。',bl_freed:'カード、予定、タイマーは期限なしで無料です。',
+    bl_use:'利用状況',bl_docs:'PDF の授業',bl_ai:'今月の AI 作成',bl_kb:'今日の Kibo メッセージ',bl_inf:'無制限',
+    bl_change:'プランを変更',bl_pay:'支払い方法',bl_inv:'請求書',bl_cancel:'解約',bl_see:'プランを見る',bl_login:'プランを選ぶにはログインしてください。',bl_open:'支払いポータルを開いています…',
+    bl_cq:'{n} を解約しますか？{d} まで利用でき、以降の請求はありません。',bl_cok:'解約に進む',bl_soon:'オンライン決済はまだ始まっていません。有料プランは近日公開です。',bl_srv:'支払いサーバーが応答しません。しばらくしてからお試しください。',
+    bl_invh:'請求書',bl_inv0:'請求書はまだありません。',bl_paid:'支払済み',bl_open2:'未払い',bl_dl:'PDF',bl_upd:'更新',
+    dt_h:'マイデータ',dt_d:'Kōro での記録はこの端末に保存され、ログイン中はアカウントにも保存されます。',dt_exp:'データを書き出す',dt_expd:'ファイルをダウンロードしました：{f}',dt_del:'アカウントを削除',
+    dt_q1:'Kōro アカウントを削除しますか？サブスクリプションはすぐに解約され、サーバーのデータは消去されます。元に戻せません。',dt_q2:'最終確認：アカウント {e} を削除しますか？',dt_ok:'完全に削除',dt_done:'アカウントを削除しました。データはこの端末に残ります。',dt_fail:'削除できませんでした。もう一度お試しいただくか、お問い合わせください。',dt_hint:'サブスクリプションも同時に解約されます。残したいデータは先に書き出してください。'}
+};
+for(const k in LBL)if(L[k])Object.assign(L[k],LBL[k]);
+
+/* ---------- Continuer avec Google (Supabase OAuth) ---------- */
+const G_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
+window.__oauthBtns=()=>`<div class="oauth"><button type="button" class="oab" data-oa="google">${G_SVG}<span>${esc(t('oa_g'))}</span></button></div><p class="oaor"><span>${esc(t('oa_or'))}</span></p>`;
+$('accDlg').addEventListener('click',async e=>{const b=e.target.closest('[data-oa]');if(!b)return;e.stopPropagation();b.disabled=true;SY.msg='';
+  try{const sb=await syLoad();localStorage.setItem('koro.welcomed','1');
+    const{data,error}=await sb.auth.signInWithOAuth({provider:b.dataset.oa,options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error)throw error;
+    /* on vérifie que Google est bien activé avant de quitter la page */
+    let ok=true;try{const r=await fetch(data.url,{method:'GET',redirect:'manual'});ok=r.type==='opaqueredirect'||r.status<400}catch(x){ok=true}
+    if(!ok)throw new Error('provider');location.assign(data.url)}
+  catch(x){SY.msg=/provider|not enabled|unsupported/i.test(String(x&&x.message||x))?t('oa_off'):errTx(x);drawAccDlg()}
+  finally{b.disabled=false}},true);
+
+/* ---------- appels au serveur (fonction « account ») ---------- */
+const BL={x:null,inv:null,invBusy:false};
+const accCall=async(action,extra={})=>{const sb=await syLoad();const{data,error}=await sb.functions.invoke('account',{body:{action,...extra}});
+  if(error){let code='';try{code=(await error.context.json()).error}catch(x){}const er=new Error(code||'server');er.code=code||'server';throw er}return data};
+/* détails d'abonnement : colonnes v6, lues à part pour ne rien casser si la base n'est pas encore à jour */
+const blLoad=async()=>{if(!SY.user||!SY.sb)return;try{const{data,error}=await SY.sb.from('profiles').select('plan_cancel,plan_interval,plan_amount,plan_currency,stripe_sub').eq('id',SY.user.id).maybeSingle();if(!error)BL.x=data||{}}catch(e){}if(setTabK==='bill')drawBill()};
+const blMoney=(a,c)=>{try{return new Intl.NumberFormat(lang==='zh'?'zh-CN':lang,{style:'currency',currency:(c||'eur').toUpperCase()}).format(a/100)}catch(e){return(a/100).toFixed(2)+' '+(c||'€')}};
+const blDate=d=>d?new Date(d).toLocaleDateString(lang==='zh'?'zh-CN':lang,{day:'numeric',month:'long',year:'numeric'}):'';
+const blName=p=>p==='max'?'Kōro Max':p==='plus'?'Kōro Plus':t('bl_free');
+const blPortal=async flow=>{const w=window.open('','_blank');toast(t('bl_open'));
+  const go=u=>{if(w&&!w.closed){w.location.href=u}else location.assign(u)};
+  try{const r=await accCall('portal',{flow,return_url:location.origin+location.pathname+'#bill'});if(!r||!r.url)throw new Error('server');go(r.url)}
+  catch(e){if(CFG.stripePortal)go(CFG.stripePortal);else{if(w)w.close();toast(e.code==='stripe_off'||e.code==='no_customer'?t('bl_soon'):t('bl_srv'))}}};
+
+/* ---------- onglet Facturation ---------- */
+const blBar=(lbl,used,lim)=>{const inf=lim===Infinity,p=inf?0:Math.min(100,Math.round(used/Math.max(1,lim)*100));
+  return`<div class="blu"><div><span>${esc(lbl)}</span><b>${inf?`${used} · ${esc(t('bl_inf'))}`:`${used} / ${lim}`}</b></div>${inf?'':`<span class="pb${p>=90?' hi':''}"><i style="width:${p}%"></i></span>`}</div>`};
+const drawBill=()=>{const w=$('billW');if(!w)return;const u=SY.user,paid=u&&isPro(),x=BL.x||{},until=PL.until,c=CFG;
+  if(!SY.on){w.innerHTML=`<div class="card blc"><p class="lbl">${esc(t('bl_soon'))}</p></div>`;return}
+  const per=x.plan_interval==='year'?'y':'m',price=x.plan_amount!=null?blMoney(x.plan_amount,x.plan_currency):PL.plan==='plus'?(per==='y'?c.pricePlusYearly:c.pricePlusMonthly):PL.plan==='max'?(per==='y'?c.priceMaxYearly:c.priceMaxMonthly):'';
+  const status=!paid?t('bl_freed'):x.plan_cancel&&until?t('bl_keep',{n:blName(PL.plan),d:blDate(until)}):until?t('bl_ren',{d:blDate(until)}):'';
+  qNow();const L2=QL(),ai=Math.max(QU.ai||0,PL.plan!=='free'?PL.used||0:0);
+  w.innerHTML=`<div class="card blc${paid?' paid':''}"><small class="lbl">${esc(t('bl_cur'))}</small><div class="blp"><b>${esc(blName(u?PL.plan:'free'))}</b>${paid&&price?`<span>${esc(t(per==='y'?'bl_py':'bl_pm',{p:price}))}</span>`:''}</div>
+      <p class="blst${paid&&x.plan_cancel?' warn':''}">${esc(status)}</p>
+      <div class="blb">${!u?`<p class="lbl">${esc(t('bl_login'))}</p><button class="go sm" data-bl="login">${esc(t('acc_in'))}</button>`
+        :paid?`<button class="gh sm" data-bl="plan">${esc(t('bl_change'))}</button><button class="gh sm" data-bl="pay">${esc(t('bl_pay'))}</button><button class="gh sm" data-bl="inv" aria-expanded="${!!BL.inv}">${esc(t('bl_inv'))}</button>${x.plan_cancel?'':`<button class="gh sm danger" data-bl="cancel">${esc(t('bl_cancel'))}</button>`}`
+        :`<button class="go sm" data-bl="see">${esc(t('bl_see'))}</button>${PL.loaded&&BL.x&&BL.x.stripe_sub?`<button class="gh sm" data-bl="inv">${esc(t('bl_inv'))}</button>`:''}`}</div></div>`+
+    (BL.inv?`<div class="card blinv"><h4>${esc(t('bl_invh'))}</h4>${BL.inv.length?`<ul>${BL.inv.map(i=>`<li><span>${esc(new Date(i.d*1000).toLocaleDateString(lang==='zh'?'zh-CN':lang))}</span><b>${esc(blMoney(i.a,i.c))}</b><em class="${i.st==='paid'?'ok':'ko'}">${esc(t(i.st==='paid'?'bl_paid':'bl_open2'))}</em>${i.url?`<a class="lnk" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.n||t('bl_inv'))}</a>`:''}${i.pdf?`<a class="lnk" href="${esc(i.pdf)}" target="_blank" rel="noopener">${esc(t('bl_dl'))}</a>`:''}</li>`).join('')}</ul>`:`<p class="lbl">${esc(t('bl_inv0'))}</p>`}</div>`:'')+
+    `<h4 class="blh">${esc(t('bl_use'))}</h4><div class="card blus">${blBar(t('bl_docs'),DOCS.d.length,L2.docs)}${blBar(t('bl_ai'),ai,L2.ai)}${blBar(t('bl_kb'),QU.kb||0,L2.kb)}</div>`};
+$('billW').addEventListener('click',async e=>{const b=e.target.closest('button[data-bl]');if(!b)return;const k=b.dataset.bl;
+  if(k==='login'){openSet(false);openAcc('in')}
+  else if(k==='see'){openSet(false);proOpen()}
+  else if(k==='plan')blPortal('plan');
+  else if(k==='pay')blPortal('pay');
+  else if(k==='cancel'){if(await ask(t('bl_cq',{n:blName(PL.plan),d:blDate(PL.until)}),t('bl_cok')))blPortal('cancel')}
+  else if(k==='inv'){if(BL.inv){BL.inv=null;drawBill();return}if(BL.invBusy)return;BL.invBusy=true;b.disabled=true;
+    try{const r=await accCall('invoices');BL.inv=(r&&r.invoices)||[]}catch(x){toast(x.code==='stripe_off'?t('bl_soon'):t('bl_srv'))}finally{BL.invBusy=false;drawBill()}}});
+
+/* date de fin d'abonnement : plLoad la lit déjà, on la garde pour l'onglet */
+window.__plUntil=async()=>{if(!SY.user||!SY.sb)return;try{const{data}=await SY.sb.from('profiles').select('plan_until').eq('id',SY.user.id).maybeSingle();PL.until=data&&data.plan_until}catch(e){}};
+
+/* ---------- Mes données : export et suppression ---------- */
+const drawData=()=>{const w=$('dataSet');if(!w)return;
+  w.innerHTML=`<p class="lbl">${esc(t('dt_d'))}</p><div class="dtb"><button class="gh sm" data-dt="exp">${esc(t('dt_exp'))}</button>${SY.user?`<button class="gh sm danger" data-dt="del">${esc(t('dt_del'))}</button>`:''}</div>${SY.user?`<p class="lbl dth">${esc(t('dt_hint'))}</p>`:''}`};
+const dtExport=()=>{const out={app:'Kōro',version:1,date:new Date().toISOString(),data:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^(pomo\.|koro\.)/.test(k)||/^koro\.(auth|aikey)/.test(k))continue;const v=localStorage.getItem(k);try{out.data[k]=JSON.parse(v)}catch(e){out.data[k]=v}}
+  const f=`koro-donnees-${ymd(new Date())}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t('dt_expd',{f}))};
+$('dataSet').addEventListener('click',async e=>{const b=e.target.closest('button[data-dt]');if(!b)return;
+  if(b.dataset.dt==='exp'){dtExport();return}
+  if(b.dataset.dt==='del'&&SY.user){const em=SY.user.email||'';if(!await ask(t('dt_q1'),t('dt_del')))return;if(!await ask(t('dt_q2',{e:em}),t('dt_ok')))return;b.disabled=true;
+    try{const r=await accCall('delete');if(!r||!r.deleted)throw new Error('x');try{await SY.sb.auth.signOut({scope:'local'})}catch(x){}SY.user=null;PL.plan='free';PL.loaded=false;BL.x=null;BL.inv=null;drawAcc();drawData();drawBill();toast(t('dt_done'))}
+    catch(x){toast(t('dt_fail'))}finally{b.disabled=false}}});
+
+/* ---------- branchements ---------- */
+const blRefresh=()=>{drawData();drawBill()};
+$('setNav').addEventListener('click',e=>{const b=e.target.closest('[data-s="bill"]');if(b&&SY.user){blLoad();window.__plUntil().then(drawBill)}});
+if(SY.on)syLoad().then(sb=>sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{if(s&&s.user){blLoad();window.__plUntil()}else{BL.x=null;BL.inv=null}blRefresh()},0)})).catch(()=>{});
+blRefresh();
+/* retour du portail Stripe : on rouvre l'onglet Facturation et on relit l'offre */
+if(location.hash==='#bill'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{openSet(true,'bill');plLoad();blLoad();window.__plUntil().then(drawBill)},1200)}
+/* ================= v6 lot 9 : onboarding (4 écrans passables) et bulles d'aide ================= */
+const LOB={
+  fr:{ob_skip:'Passer',ob_next:'Continuer',ob_back:'Retour',ob_step:'Étape {i} sur {n}',
+    ob1_t:'Tu es…',ob1_d:'Kōro adapte tes matières et ses exemples à tes études.',ob_l:'Collège|Lycée|Prépa|Université|BTS ou BUT|École (ingé, commerce…)|Autre',
+    ob2_t:'Ton Kōro, à ton goût',ob2_d:'Tu peux tout changer plus tard dans Réglages.',ob_thm:'Thème',ob_pg:'Ta progression',ob_pgg:'Jardin',ob_pgc:'Ville',ob_pggd:'Un arbre pousse à chaque session.',ob_pgcd:'Un bâtiment par heure de travail, un quartier par matière.',
+    ob3_t:'Tes matières',ob3_d:'Touche pour retirer ou ajouter. Tu les retrouves partout : agenda, cours, fiches, statistiques.',ob_add:'Ajouter une matière',ob_addb:'Ajouter',ob_min:'Garde au moins une matière.',
+    ob4_t:'Prêt ? Essaie 5 minutes',ob4_d:'Une première session courte, juste pour voir. Tu peux la mettre en pause à tout moment.',ob_go:'Lancer 5 minutes',ob_later:'Plus tard',ob_bye:'C’est parti. Bon travail !',
+    tip_ok:'Compris',
+    tip_home:'Ta journée en un coup d’œil : prochain cours, focus, révisions et 3 tâches du jour.',
+    tip_subj:'Chaque matière regroupe ses cours, fiches, examens et ton temps de travail.',
+    tip_docs:'Importe un PDF de cours : tu peux l’annoter, et Kōro peut en tirer des fiches et des quiz.',
+    tip_cards:'Note chaque fiche de « À revoir » à « Facile » : Kōro la reprogramme au bon moment.',
+    tip_quiz:'Choisis un mode en haut : Chrono, Vrai ou faux, Texte à trous, ou lance un Examen blanc.',
+    tip_cal:'Ajoute tes cours et tes examens. Un examen peut créer tout seul ses séances de révision.',
+    tip_todo:'Écris naturellement : « DM maths vendredi 18h #Maths !1 ». Kōro comprend la date, la matière et la priorité.',
+    tip_proj:'Un projet regroupe des tâches, une échéance et un cours lié, avec sa barre de progression.',
+    tip_pomo:'25 minutes de travail, 5 de pause. Les réglages des durées sont dans le menu Réglages.',
+    tip_garden:'Chaque session terminée fait pousser ta progression. Rien ne disparaît si tu rates un jour.',
+    tip_goals:'Fixe un objectif par jour ou par semaine, et même par matière.',
+    tip_hist:'Toutes tes sessions, jour par jour. Plus la case est foncée, plus tu as travaillé.',
+    tip_amb:'Choisis un fond sonore pour te concentrer : pluie, café, feu de bois…'},
+  en:{ob_skip:'Skip',ob_next:'Continue',ob_back:'Back',ob_step:'Step {i} of {n}',
+    ob1_t:'You’re in…',ob1_d:'Kōro fits your subjects and examples to your studies.',ob_l:'Middle school|High school|Prep class|University|Vocational / technical|Engineering or business school|Other',
+    ob2_t:'Make Kōro yours',ob2_d:'You can change all of this later in Settings.',ob_thm:'Theme',ob_pg:'Your progress',ob_pgg:'Garden',ob_pgc:'City',ob_pggd:'A tree grows with every session.',ob_pgcd:'One building per hour of work, one district per subject.',
+    ob3_t:'Your subjects',ob3_d:'Tap to remove or add. They show up everywhere: calendar, courses, cards, stats.',ob_add:'Add a subject',ob_addb:'Add',ob_min:'Keep at least one subject.',
+    ob4_t:'Ready? Try 5 minutes',ob4_d:'A short first session, just to see. You can pause any time.',ob_go:'Start 5 minutes',ob_later:'Later',ob_bye:'Off you go. Good work!',
+    tip_ok:'Got it',
+    tip_home:'Your day at a glance: next class, focus, reviews and 3 tasks for today.',
+    tip_subj:'Each subject gathers its courses, cards, exams and your study time.',
+    tip_docs:'Import a course PDF: you can annotate it, and Kōro can turn it into cards and quizzes.',
+    tip_cards:'Rate each card from “Again” to “Easy”: Kōro brings it back at the right time.',
+    tip_quiz:'Pick a mode at the top: Timed, True or false, Fill the gap, or start a Mock exam.',
+    tip_cal:'Add your classes and exams. An exam can create its own revision sessions.',
+    tip_todo:'Just type: “Maths homework friday 6pm #Maths !1”. Kōro gets the date, subject and priority.',
+    tip_proj:'A project groups tasks, a deadline and a linked course, with a progress bar.',
+    tip_pomo:'25 minutes of work, 5 of rest. Change the lengths in Settings.',
+    tip_garden:'Every finished session adds to your progress. Nothing disappears if you miss a day.',
+    tip_goals:'Set a daily or weekly goal, even one per subject.',
+    tip_hist:'All your sessions, day by day. The darker the square, the more you worked.',
+    tip_amb:'Pick a background sound to focus: rain, café, fireplace…'},
+  it:{ob_skip:'Salta',ob_next:'Continua',ob_back:'Indietro',ob_step:'Passo {i} di {n}',
+    ob1_t:'Frequenti…',ob1_d:'Kōro adatta materie ed esempi ai tuoi studi.',ob_l:'Scuola media|Liceo / superiori|Corso preparatorio|Università|ITS / istituto tecnico|Politecnico o business school|Altro',
+    ob2_t:'Kōro a modo tuo',ob2_d:'Puoi cambiare tutto più tardi nelle Impostazioni.',ob_thm:'Tema',ob_pg:'I tuoi progressi',ob_pgg:'Giardino',ob_pgc:'Città',ob_pggd:'Un albero cresce a ogni sessione.',ob_pgcd:'Un edificio per ora di studio, un quartiere per materia.',
+    ob3_t:'Le tue materie',ob3_d:'Tocca per togliere o aggiungere. Le ritrovi ovunque: agenda, corsi, schede, statistiche.',ob_add:'Aggiungi una materia',ob_addb:'Aggiungi',ob_min:'Tieni almeno una materia.',
+    ob4_t:'Pronto? Prova 5 minuti',ob4_d:'Una prima sessione breve, solo per provare. Puoi metterla in pausa quando vuoi.',ob_go:'Avvia 5 minuti',ob_later:'Più tardi',ob_bye:'Si parte. Buono studio!',
+    tip_ok:'Ho capito',
+    tip_home:'La tua giornata a colpo d’occhio: prossima lezione, focus, ripassi e 3 attività.',
+    tip_subj:'Ogni materia raccoglie corsi, schede, esami e il tuo tempo di studio.',
+    tip_docs:'Importa un PDF del corso: puoi annotarlo e Kōro può ricavarne schede e quiz.',
+    tip_cards:'Valuta ogni scheda da «Da rivedere» a «Facile»: Kōro la ripropone al momento giusto.',
+    tip_quiz:'Scegli una modalità in alto: A tempo, Vero o falso, Completa, o avvia una Simulazione d’esame.',
+    tip_cal:'Aggiungi lezioni ed esami. Un esame può creare da solo le sessioni di ripasso.',
+    tip_todo:'Scrivi come parli: «compito mate venerdì 18 #Maths !1». Kōro capisce data, materia e priorità.',
+    tip_proj:'Un progetto raccoglie attività, una scadenza e un corso collegato, con la barra di avanzamento.',
+    tip_pomo:'25 minuti di studio, 5 di pausa. Cambia le durate nelle Impostazioni.',
+    tip_garden:'Ogni sessione completata fa crescere i tuoi progressi. Niente sparisce se salti un giorno.',
+    tip_goals:'Fissa un obiettivo giornaliero o settimanale, anche per materia.',
+    tip_hist:'Tutte le sessioni, giorno per giorno. Più la casella è scura, più hai studiato.',
+    tip_amb:'Scegli un suono di sottofondo: pioggia, caffè, camino…'},
+  ar:{ob_skip:'تخطَّ',ob_next:'متابعة',ob_back:'رجوع',ob_step:'الخطوة {i} من {n}',
+    ob1_t:'أنت في…',ob1_d:'يكيّف Kōro موادك وأمثلته حسب دراستك.',ob_l:'المرحلة الإعدادية|المرحلة الثانوية|الأقسام التحضيرية|الجامعة|تكوين مهني أو تقني|مدرسة هندسة أو تجارة|أخرى',
+    ob2_t:'Kōro على ذوقك',ob2_d:'يمكنك تغيير كل شيء لاحقًا من الإعدادات.',ob_thm:'المظهر',ob_pg:'تقدّمك',ob_pgg:'حديقة',ob_pgc:'مدينة',ob_pggd:'تنمو شجرة مع كل جلسة.',ob_pgcd:'مبنى لكل ساعة عمل، وحيّ لكل مادة.',
+    ob3_t:'موادك',ob3_d:'المس للحذف أو الإضافة. تجدها في كل مكان: الجدول، الدروس، البطاقات، الإحصاءات.',ob_add:'أضف مادة',ob_addb:'إضافة',ob_min:'احتفظ بمادة واحدة على الأقل.',
+    ob4_t:'جاهز؟ جرّب 5 دقائق',ob4_d:'جلسة أولى قصيرة للتجربة فقط. يمكنك إيقافها مؤقتًا في أي وقت.',ob_go:'ابدأ 5 دقائق',ob_later:'لاحقًا',ob_bye:'هيا بنا. بالتوفيق!',
+    tip_ok:'فهمت',
+    tip_home:'يومك في لمحة: الحصة القادمة، التركيز، المراجعات و3 مهام لليوم.',
+    tip_subj:'كل مادة تجمع دروسها وبطاقاتها وامتحاناتها ووقت عملك.',
+    tip_docs:'استورد ملف PDF لدرس: يمكنك التعليق عليه، ويمكن لـ Kōro استخراج بطاقات واختبارات منه.',
+    tip_cards:'قيّم كل بطاقة من «أعد» إلى «سهل»: يعيدها Kōro في الوقت المناسب.',
+    tip_quiz:'اختر وضعًا في الأعلى: بالتوقيت، صح أم خطأ، املأ الفراغ، أو ابدأ امتحانًا تجريبيًا.',
+    tip_cal:'أضف حصصك وامتحاناتك. يمكن للامتحان أن ينشئ جلسات المراجعة تلقائيًا.',
+    tip_todo:'اكتب بشكل طبيعي مع التاريخ و#المادة و!الأولوية، ويفهمها Kōro.',
+    tip_proj:'يجمع المشروع مهام وموعدًا نهائيًا ودرسًا مرتبطًا، مع شريط تقدّم.',
+    tip_pomo:'25 دقيقة عمل و5 دقائق راحة. غيّر المدد من الإعدادات.',
+    tip_garden:'كل جلسة مكتملة تُنمّي تقدّمك. لا يختفي شيء إن فاتك يوم.',
+    tip_goals:'حدّد هدفًا يوميًا أو أسبوعيًا، وحتى لكل مادة.',
+    tip_hist:'كل جلساتك يومًا بيوم. كلما كان المربع أغمق، عملت أكثر.',
+    tip_amb:'اختر صوتًا في الخلفية للتركيز: مطر، مقهى، موقد…'},
+  ru:{ob_skip:'Пропустить',ob_next:'Далее',ob_back:'Назад',ob_step:'Шаг {i} из {n}',
+    ob1_t:'Где ты учишься?',ob1_d:'Kōro подберёт предметы и примеры под твою учёбу.',ob_l:'Средняя школа|Старшая школа|Подготовительные курсы|Университет|Колледж / техникум|Инженерная или бизнес-школа|Другое',
+    ob2_t:'Kōro на твой вкус',ob2_d:'Всё можно изменить позже в настройках.',ob_thm:'Тема',ob_pg:'Твой прогресс',ob_pgg:'Сад',ob_pgc:'Город',ob_pggd:'С каждой сессией растёт дерево.',ob_pgcd:'Здание за каждый час работы, район для каждого предмета.',
+    ob3_t:'Твои предметы',ob3_d:'Нажми, чтобы убрать или добавить. Они будут везде: расписание, курсы, карточки, статистика.',ob_add:'Добавить предмет',ob_addb:'Добавить',ob_min:'Оставь хотя бы один предмет.',
+    ob4_t:'Готов? Попробуй 5 минут',ob4_d:'Короткая первая сессия, просто попробовать. Можно поставить на паузу в любой момент.',ob_go:'Начать 5 минут',ob_later:'Позже',ob_bye:'Вперёд. Удачной работы!',
+    tip_ok:'Понятно',
+    tip_home:'Твой день одним взглядом: следующее занятие, фокус, повторение и 3 задачи.',
+    tip_subj:'В каждом предмете — его курсы, карточки, экзамены и твоё время работы.',
+    tip_docs:'Загрузи PDF курса: его можно размечать, а Kōro сделает из него карточки и тесты.',
+    tip_cards:'Оценивай карточку от «Снова» до «Легко»: Kōro вернёт её в нужный момент.',
+    tip_quiz:'Выбери режим сверху: На время, Верно или нет, Пропуск, или начни Пробный экзамен.',
+    tip_cal:'Добавь занятия и экзамены. Экзамен сам создаст сессии повторения.',
+    tip_todo:'Пиши как обычно: дата, #предмет и !приоритет — Kōro всё поймёт.',
+    tip_proj:'Проект объединяет задачи, срок и связанный курс, с полосой прогресса.',
+    tip_pomo:'25 минут работы, 5 отдыха. Длительность меняется в настройках.',
+    tip_garden:'Каждая завершённая сессия добавляет прогресс. Ничего не пропадает, если пропустишь день.',
+    tip_goals:'Поставь цель на день или неделю, даже для каждого предмета.',
+    tip_hist:'Все сессии по дням. Чем темнее клетка, тем больше ты работал.',
+    tip_amb:'Выбери фоновый звук: дождь, кафе, камин…'},
+  zh:{ob_skip:'跳过',ob_next:'继续',ob_back:'返回',ob_step:'第 {i} 步，共 {n} 步',
+    ob1_t:'你在读…',ob1_d:'Kōro 会根据你的学业调整科目和示例。',ob_l:'初中|高中|预科|大学|职业 / 技术院校|工程或商学院|其他',
+    ob2_t:'打造你的 Kōro',ob2_d:'之后都可以在设置中修改。',ob_thm:'主题',ob_pg:'你的进度',ob_pgg:'花园',ob_pgc:'城市',ob_pggd:'每完成一次专注就长出一棵树。',ob_pgcd:'每学习一小时建一栋楼，每个科目一个街区。',
+    ob3_t:'你的科目',ob3_d:'点按可移除或添加。它们会出现在日程、课程、卡片和统计中。',ob_add:'添加科目',ob_addb:'添加',ob_min:'至少保留一个科目。',
+    ob4_t:'准备好了吗？试试 5 分钟',ob4_d:'先来一次简短的专注，随时可以暂停。',ob_go:'开始 5 分钟',ob_later:'稍后',ob_bye:'开始吧，加油！',
+    tip_ok:'知道了',
+    tip_home:'一眼看到今天：下一节课、专注、复习和今天的 3 个任务。',
+    tip_subj:'每个科目汇集它的课程、卡片、考试和你的学习时间。',
+    tip_docs:'导入课程 PDF：可以批注，Kōro 还能生成卡片和测验。',
+    tip_cards:'从“重来”到“简单”为每张卡片评分：Kōro 会在合适的时间再次出现。',
+    tip_quiz:'在顶部选择模式：限时、判断对错、填空，或开始模拟考试。',
+    tip_cal:'添加课程和考试。考试可以自动生成复习时段。',
+    tip_todo:'自然地输入：日期、#科目、!优先级，Kōro 都能识别。',
+    tip_proj:'项目汇集任务、截止日期和相关课程，并显示进度条。',
+    tip_pomo:'学习 25 分钟，休息 5 分钟。时长可在设置中修改。',
+    tip_garden:'每完成一次专注都会增加进度。错过一天也不会失去任何东西。',
+    tip_goals:'设定每日或每周目标，也可以按科目设定。',
+    tip_hist:'按天查看所有专注。格子越深，学得越多。',
+    tip_amb:'选择背景声音帮助专注：雨声、咖啡馆、壁炉…'},
+  ja:{ob_skip:'スキップ',ob_next:'次へ',ob_back:'戻る',ob_step:'ステップ {i} / {n}',
+    ob1_t:'あなたは…',ob1_d:'Kōro が科目や例をあなたの学校に合わせます。',ob_l:'中学校|高校|予備校|大学|専門学校 / 高専|工学系・ビジネス系の学校|その他',
+    ob2_t:'自分好みの Kōro に',ob2_d:'あとから設定でいつでも変えられます。',ob_thm:'テーマ',ob_pg:'あなたの進み具合',ob_pgg:'庭',ob_pgc:'街',ob_pggd:'セッションごとに木が育ちます。',ob_pgcd:'1 時間ごとに建物がひとつ、科目ごとに街区がひとつ。',
+    ob3_t:'あなたの科目',ob3_d:'タップで外したり追加したりできます。予定、授業、カード、統計で使われます。',ob_add:'科目を追加',ob_addb:'追加',ob_min:'科目を 1 つ以上残してください。',
+    ob4_t:'準備はいい？ 5 分だけ試そう',ob4_d:'まずは短いセッションで。いつでも一時停止できます。',ob_go:'5 分スタート',ob_later:'あとで',ob_bye:'さあ始めよう。がんばって！',
+    tip_ok:'わかった',
+    tip_home:'今日をひと目で：次の授業、集中、復習、今日の 3 つのタスク。',
+    tip_subj:'科目ごとに授業、カード、試験、学習時間がまとまっています。',
+    tip_docs:'授業の PDF を読み込むと、書き込みができ、Kōro がカードやクイズを作れます。',
+    tip_cards:'各カードを「もう一度」から「簡単」で評価すると、Kōro がちょうどよい時に出します。',
+    tip_quiz:'上でモードを選択：時間制限、正誤、穴埋め、または模擬試験。',
+    tip_cal:'授業と試験を追加しましょう。試験から復習の時間を自動で作れます。',
+    tip_todo:'普段どおりに入力：日付、#科目、!優先度を Kōro が読み取ります。',
+    tip_proj:'プロジェクトはタスク、締め切り、関連する授業を進み具合のバーとともにまとめます。',
+    tip_pomo:'25 分集中、5 分休憩。時間は設定で変えられます。',
+    tip_garden:'セッションを終えるたびに進み具合が増えます。1 日休んでも何も消えません。',
+    tip_goals:'1 日または 1 週間の目標を、科目ごとにも設定できます。',
+    tip_hist:'すべてのセッションを日ごとに。濃いマスほどたくさん学習した日です。',
+    tip_amb:'集中のための環境音を選ぼう：雨、カフェ、暖炉…'}
+};
+for(const k in LOB)if(L[k])Object.assign(L[k],LOB[k]);
+
+/* niveaux et matières proposées (fr, en, it) ; sinon la liste par défaut de la langue */
+const OB_LV=['col','lyc','pre','uni','bts','eco','aut'];
+const OB_SUB={
+  fr:{col:'Maths|Français|Histoire-Géo|SVT|Physique-Chimie|Anglais|Espagnol|Technologie',lyc:'Maths|Physique-Chimie|SVT|Français|Philosophie|Histoire-Géo|Anglais|SES',pre:'Maths|Physique|Chimie|SI|Informatique|Français-Philo|Anglais',
+    uni:'UE 1|UE 2|UE 3|UE 4|Langue|Méthodologie',bts:'Enseignement pro|Culture générale|Anglais|Maths|Économie-Droit|Stage',eco:'Maths|Finance|Marketing|Informatique|Management|Langues|Projet'},
+  en:{col:'Maths|English|History|Geography|Science|French|Art',lyc:'Maths|Physics|Chemistry|Biology|English|History|Economics',pre:'Maths|Physics|Chemistry|Engineering|Computer science|Essay|English',
+    uni:'Module 1|Module 2|Module 3|Module 4|Language|Study skills',bts:'Core course|General studies|English|Maths|Business law|Internship',eco:'Maths|Finance|Marketing|Computer science|Management|Languages|Project'},
+  it:{col:'Matematica|Italiano|Storia|Geografia|Scienze|Inglese|Tecnologia',lyc:'Matematica|Fisica|Chimica|Biologia|Italiano|Storia|Filosofia|Inglese',pre:'Matematica|Fisica|Chimica|Informatica|Inglese|Logica',
+    uni:'Esame 1|Esame 2|Esame 3|Esame 4|Lingua|Metodo di studio',bts:'Materia professionale|Cultura generale|Inglese|Matematica|Economia|Tirocinio',eco:'Matematica|Finanza|Marketing|Informatica|Management|Lingue|Progetto'}};
+const obSubs=lv=>{const s=(OB_SUB[lang]||{})[lv];return(s||t('subj_def')).split('|').filter(Boolean)};
+
+/* qui voit l'onboarding : seulement une vraie première ouverture */
+const OB={i:0,lv:store.get('lvl',''),pick:[],extra:[]};
+const obDone=()=>store.get('ob',false)||!!localStorage.getItem('koro.welcomed')||!!localStorage.getItem('pomo.sess')||!!localStorage.getItem('pomo.subj');
+if(!obDone())window.__obPending=true;else if(!store.get('ob',false))store.set('ob',true);
+
+const obDlg=document.createElement('dialog');obDlg.id='obDlg';obDlg.className='obd';obDlg.setAttribute('aria-labelledby','obT');document.body.appendChild(obDlg);
+const OB_N=4;
+const obPrev=()=>`<div class="obprev" aria-hidden="true">${PG==='city'
+  ?'<svg viewBox="0 0 120 60"><path d="M0 52h120" class="g"/><rect x="14" y="26" width="16" height="26" rx="1.5"/><rect x="34" y="14" width="18" height="38" rx="1.5" class="b"/><rect x="56" y="32" width="14" height="20" rx="1.5"/><rect x="74" y="20" width="20" height="32" rx="1.5" class="b"/><rect x="98" y="36" width="12" height="16" rx="1.5"/></svg>'
+  :'<svg viewBox="0 0 120 60"><path d="M0 52h120" class="g"/><path d="M28 52V38" class="t"/><circle cx="28" cy="32" r="10" class="b"/><path d="M60 52V30" class="t"/><path d="M60 10l14 22H46z" class="b"/><path d="M92 52V40" class="t"/><circle cx="92" cy="35" r="7"/></svg>'}</div>`;
+const obDraw=()=>{const i=OB.i,dots=`<div class="obdots" role="img" aria-label="${esc(t('ob_step',{i:i+1,n:OB_N}))}">${Array.from({length:OB_N},(_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>`;
+  const head=`<div class="obtop">${dots}${i<OB_N-1?`<button class="lnk" data-ob="skip">${esc(t('ob_skip'))}</button>`:''}</div>`;
+  let body='',foot='';
+  if(i===0){const lv=t('ob_l').split('|');body=`<h2 id="obT">${esc(t('ob1_t'))}</h2><p class="lbl">${esc(t('ob1_d'))}</p><div class="oblv" role="radiogroup" aria-labelledby="obT">${OB_LV.map((k,j)=>`<button type="button" role="radio" aria-checked="${OB.lv===k}" data-lv="${k}">${esc(lv[j]||k)}</button>`).join('')}</div>`;
+    foot=`<span></span><button class="go" data-ob="next"${OB.lv?'':' disabled'}>${esc(t('ob_next'))}</button>`}
+  else if(i===1){body=`<h2 id="obT">${esc(t('ob2_t'))}</h2><p class="lbl">${esc(t('ob2_d'))}</p>
+      <h4>${esc(t('ob_thm'))}</h4><div class="seg obseg" role="radiogroup">${['dark','light','auto'].map(k=>`<button type="button" role="radio" data-th="${k}" aria-checked="${THM===k}" class="${THM===k?'on':''}">${esc(t('thm_'+k[0]))}</button>`).join('')}</div>
+      <h4>${esc(t('ob_pg'))}</h4><div class="obpg" role="radiogroup">${['garden','city'].map(k=>`<button type="button" role="radio" data-pgo="${k}" aria-checked="${PG===k}"><b>${esc(t(k==='city'?'ob_pgc':'ob_pgg'))}</b><small>${esc(t(k==='city'?'ob_pgcd':'ob_pggd'))}</small></button>`).join('')}</div>${obPrev()}`;
+    foot=`<button class="gh" data-ob="back">${esc(t('ob_back'))}</button><button class="go" data-ob="next">${esc(t('ob_next'))}</button>`}
+  else if(i===2){const all=[...obSubs(OB.lv||'aut'),...OB.extra];body=`<h2 id="obT">${esc(t('ob3_t'))}</h2><p class="lbl">${esc(t('ob3_d'))}</p>
+      <div class="obsub">${all.map((n,j)=>`<button type="button" aria-pressed="${OB.pick.includes(n)}" data-sb="${esc(n)}" style="--c:${SCOL[j%SCOL.length]}"><i></i>${esc(n)}</button>`).join('')}</div>
+      <form class="obadd" data-ob="add"><input id="obIn" maxlength="40" placeholder="${esc(t('ob_add'))}" aria-label="${esc(t('ob_add'))}" autocomplete="off"><button class="gh sm">${esc(t('ob_addb'))}</button></form>`;
+    foot=`<button class="gh" data-ob="back">${esc(t('ob_back'))}</button><button class="go" data-ob="next"${OB.pick.length?'':' disabled'}>${esc(t('ob_next'))}</button>`}
+  else{body=`<div class="obgo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M32 18v14l9 6"/></svg><h2 id="obT">${esc(t('ob4_t'))}</h2><p class="lbl">${esc(t('ob4_d'))}</p></div>`;
+    foot=`<button class="gh" data-ob="later">${esc(t('ob_later'))}</button><button class="go" data-ob="go">${esc(t('ob_go'))}</button>`}
+  obDlg.innerHTML=`<div class="obw">${head}<div class="obb">${body}</div><div class="obf">${foot}</div></div>`;
+  const f=obDlg.querySelector('[aria-checked="true"],.go:not([disabled])');if(f&&i!==2)f.focus({preventScroll:true})};
+/* enregistrer les matières choisies (seulement à l'étape 3 franchie) */
+const obSaveSubj=()=>{if(!OB.pick.length)return;const old=SUBJ.list;SUBJ.list=OB.pick.map((n,j)=>{const o=old.find(x=>x.n===n);return o||{id:'s'+Date.now().toString(36)+j,n,c:SCOL[j%SCOL.length]}});saveSubj();
+  try{buildSubjEd();buildSubj()}catch(e){}};
+const obEnd=go=>{store.set('ob',true);window.__obPending=false;if(obDlg.open)obDlg.close();
+  if(go){show('timer');setT(300);if(!T.run)$('tGo').click();toast(t('ob_bye'))}
+  else if(typeof drawHome==='function'){try{drawHome()}catch(e){}}
+  /* ensuite seulement, la proposition de compte (si le serveur est configuré) */
+  if(SY.on&&!SY.user&&!localStorage.getItem('koro.welcomed'))setTimeout(()=>{if(!SY.user&&!T.run)openAcc('up')},go?0:400);
+  setTimeout(tipShow,go?1500:900)};
+obDlg.addEventListener('click',e=>{const lv=e.target.closest('[data-lv]');
+  if(lv){OB.lv=lv.dataset.lv;store.set('lvl',OB.lv);OB.pick=obSubs(OB.lv).slice();OB.extra=[];obDraw();return}
+  const th=e.target.closest('[data-th]');if(th){const b=$('thmSeg').querySelector(`[data-t="${th.dataset.th}"]`);if(b)b.click();obDraw();return}
+  const pg=e.target.closest('[data-pgo]');if(pg){const b=$('pgSet').querySelector(`[data-pg="${pg.dataset.pgo}"]`);if(b)b.click();obDraw();return}
+  const sb=e.target.closest('[data-sb]');if(sb){const n=sb.dataset.sb;OB.pick=OB.pick.includes(n)?OB.pick.filter(x=>x!==n):[...OB.pick,n];if(!OB.pick.length)toast(t('ob_min'));obDraw();const nb=obDlg.querySelector(`[data-sb="${CSS.escape(n)}"]`);if(nb)nb.focus();return}
+  const a=e.target.closest('button[data-ob]');if(!a)return;const k=a.dataset.ob;
+  if(k==='next'){if(OB.i===2)obSaveSubj();OB.i=Math.min(OB_N-1,OB.i+1);obDraw()}
+  else if(k==='back'){OB.i=Math.max(0,OB.i-1);obDraw()}
+  else if(k==='skip'){if(OB.i>=2)obSaveSubj();obEnd(false)}
+  else if(k==='later')obEnd(false);else if(k==='go')obEnd(true)});
+obDlg.addEventListener('submit',e=>{e.preventDefault();const v=($('obIn').value||'').trim().replace(/\|/g,' ');if(!v)return;
+  if(!OB.extra.includes(v)&&!obSubs(OB.lv||'aut').includes(v))OB.extra.push(v);if(!OB.pick.includes(v))OB.pick.push(v);obDraw();$('obIn').focus()});
+obDlg.addEventListener('cancel',e=>{e.preventDefault();if(OB.i>=2)obSaveSubj();obEnd(false)});
+const obOpen=()=>{OB.i=0;OB.pick=OB.lv?obSubs(OB.lv).slice():[];obDraw();if(!obDlg.open)obDlg.showModal()};
+window.__obOpen=obOpen;
+if(window.__obPending)setTimeout(()=>{document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==obDlg)d.close()});obOpen()},700);
+
+/* ---------- bulles d'aide : une seule fois par onglet ---------- */
+const TIPV=['home','subj','docs','cards','quiz','cal','todo','proj','pomo','garden','goals','hist','amb'];
+const TIPS=store.get('tips',{});
+const tipEl=document.createElement('div');tipEl.className='tipb';tipEl.setAttribute('role','status');tipEl.hidden=true;document.body.appendChild(tipEl);
+let tipCur='';
+const tipHide=()=>{tipCur='';tipEl.hidden=true};
+const tipShow=()=>{if(!store.get('ob',false)||obDlg.open||document.querySelector('dialog[open]'))return;const v=view;
+  if(tipCur&&tipCur!==v)tipHide();if(!TIPV.includes(v)||TIPS[v])return;
+  tipCur=v;TIPS[v]=1;store.set('tips',TIPS);tipEl.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p>${esc(t('tip_'+v))}</p><button class="gh sm" data-tip="ok">${esc(t('tip_ok'))}</button>`;tipEl.hidden=false};
+tipEl.addEventListener('click',e=>{if(e.target.closest('[data-tip]'))tipHide()});
+window.__orgShow=(f=>v=>{f&&f(v);setTimeout(tipShow,350)})(window.__orgShow);
+if(!window.__obPending)setTimeout(tipShow,1500);
+/* ================= v6 lot 10 : Google Agenda dans les deux sens ================= */
+const LGC={
+  fr:{gc_btn:'Google Agenda',gc_t:'Google Agenda',gc_out:'Voir Kōro dans Google Agenda',gc_outd:'Ajoute ces liens privés dans Google Agenda : chacun devient un agenda séparé, avec sa propre couleur. Google les met à jour tout seul, en général en quelques heures.',
+    gc_make:'Créer mes liens',gc_k_all:'Tout Kōro',gc_k_class:'Cours',gc_k_exam:'Examens',gc_k_hw:'Devoirs et tâches',gc_k_other:'Révisions et perso',gc_copy:'Copier',gc_copied:'Lien copié. Dans Google Agenda : Autres agendas → + → À partir de l’URL, puis colle-le.',
+    gc_open:'Ouvrir Google Agenda',gc_rot:'Changer les liens',gc_rotq:'Changer tes liens ? Les anciens arrêtent de marcher, il faudra ajouter les nouveaux dans Google Agenda.',gc_rotok:'Changer',gc_priv:'Ces liens sont privés : ne les partage pas.',
+    gc_in:'Voir Google Agenda dans Kōro',gc_ind:'Dans Google Agenda : Paramètres → ton agenda → Intégrer l’agenda → « Adresse secrète au format iCal ». Copie-la ici.',gc_url:'Adresse secrète au format iCal',gc_sync:'Synchroniser',gc_stop:'Arrêter',
+    gc_last:'{n} événements · mis à jour {t}',gc_sort:'Triés : {s}',gc_none:'Aucun événement trouvé dans cet agenda.',gc_badurl:'Cette adresse n’est pas une adresse d’agenda Google, Outlook ou iCloud.',gc_fail:'Impossible de lire cet agenda. Vérifie l’adresse secrète.',
+    gc_ok:'{n} événements importés de Google Agenda.',gc_stopd:'Agenda Google retiré de Kōro.',gc_login:'Connecte-toi à ton compte Kōro pour relier Google Agenda.',gc_srv:'Le serveur Kōro n’est pas encore prêt pour Google Agenda.',gc_auto:'Kōro relit cet agenda à chaque ouverture, au plus toutes les 3 heures.',gc_src:'Google'},
+  en:{gc_btn:'Google Calendar',gc_t:'Google Calendar',gc_out:'See Kōro in Google Calendar',gc_outd:'Add these private links to Google Calendar: each one becomes a separate calendar with its own colour. Google refreshes them on its own, usually within a few hours.',
+    gc_make:'Create my links',gc_k_all:'All of Kōro',gc_k_class:'Classes',gc_k_exam:'Exams',gc_k_hw:'Homework and tasks',gc_k_other:'Revision and personal',gc_copy:'Copy',gc_copied:'Link copied. In Google Calendar: Other calendars → + → From URL, then paste it.',
+    gc_open:'Open Google Calendar',gc_rot:'Change my links',gc_rotq:'Change your links? The old ones stop working, and you’ll need to add the new ones in Google Calendar.',gc_rotok:'Change',gc_priv:'These links are private: don’t share them.',
+    gc_in:'See Google Calendar in Kōro',gc_ind:'In Google Calendar: Settings → your calendar → Integrate calendar → “Secret address in iCal format”. Paste it here.',gc_url:'Secret address in iCal format',gc_sync:'Sync',gc_stop:'Stop',
+    gc_last:'{n} events · updated {t}',gc_sort:'Sorted: {s}',gc_none:'No events found in this calendar.',gc_badurl:'This isn’t a Google, Outlook or iCloud calendar address.',gc_fail:'Couldn’t read this calendar. Check the secret address.',
+    gc_ok:'{n} events imported from Google Calendar.',gc_stopd:'Google calendar removed from Kōro.',gc_login:'Sign in to your Kōro account to connect Google Calendar.',gc_srv:'The Kōro server isn’t ready for Google Calendar yet.',gc_auto:'Kōro rereads this calendar each time it opens, at most every 3 hours.',gc_src:'Google'},
+  it:{gc_btn:'Google Calendar',gc_t:'Google Calendar',gc_out:'Vedi Kōro in Google Calendar',gc_outd:'Aggiungi questi link privati in Google Calendar: ognuno diventa un calendario separato, con il suo colore. Google li aggiorna da solo, di solito in poche ore.',
+    gc_make:'Crea i miei link',gc_k_all:'Tutto Kōro',gc_k_class:'Lezioni',gc_k_exam:'Esami',gc_k_hw:'Compiti e attività',gc_k_other:'Ripassi e personale',gc_copy:'Copia',gc_copied:'Link copiato. In Google Calendar: Altri calendari → + → Da URL, poi incollalo.',
+    gc_open:'Apri Google Calendar',gc_rot:'Cambia i link',gc_rotq:'Cambiare i link? I vecchi smettono di funzionare e dovrai aggiungere i nuovi in Google Calendar.',gc_rotok:'Cambia',gc_priv:'Questi link sono privati: non condividerli.',
+    gc_in:'Vedi Google Calendar in Kōro',gc_ind:'In Google Calendar: Impostazioni → il tuo calendario → Integra calendario → «Indirizzo segreto in formato iCal». Incollalo qui.',gc_url:'Indirizzo segreto in formato iCal',gc_sync:'Sincronizza',gc_stop:'Interrompi',
+    gc_last:'{n} eventi · aggiornato {t}',gc_sort:'Ordinati: {s}',gc_none:'Nessun evento trovato in questo calendario.',gc_badurl:'Non è un indirizzo di calendario Google, Outlook o iCloud.',gc_fail:'Impossibile leggere il calendario. Controlla l’indirizzo segreto.',
+    gc_ok:'{n} eventi importati da Google Calendar.',gc_stopd:'Calendario Google rimosso da Kōro.',gc_login:'Accedi al tuo account Kōro per collegare Google Calendar.',gc_srv:'Il server Kōro non è ancora pronto per Google Calendar.',gc_auto:'Kōro rilegge il calendario a ogni apertura, al massimo ogni 3 ore.',gc_src:'Google'},
+  ar:{gc_btn:'تقويم Google',gc_t:'تقويم Google',gc_out:'عرض Kōro في تقويم Google',gc_outd:'أضف هذه الروابط الخاصة إلى تقويم Google: يصبح كل رابط تقويمًا منفصلًا بلونه الخاص. يحدّثها Google تلقائيًا خلال بضع ساعات عادةً.',
+    gc_make:'أنشئ روابطي',gc_k_all:'كل Kōro',gc_k_class:'الحصص',gc_k_exam:'الامتحانات',gc_k_hw:'الواجبات والمهام',gc_k_other:'المراجعة والشخصي',gc_copy:'نسخ',gc_copied:'تم نسخ الرابط. في تقويم Google: تقويمات أخرى ← + ← من عنوان URL، ثم الصقه.',
+    gc_open:'فتح تقويم Google',gc_rot:'تغيير الروابط',gc_rotq:'تغيير روابطك؟ ستتوقف القديمة عن العمل وستحتاج إلى إضافة الجديدة في تقويم Google.',gc_rotok:'تغيير',gc_priv:'هذه الروابط خاصة: لا تشاركها.',
+    gc_in:'عرض تقويم Google في Kōro',gc_ind:'في تقويم Google: الإعدادات ← تقويمك ← دمج التقويم ← «العنوان السري بتنسيق iCal». الصقه هنا.',gc_url:'العنوان السري بتنسيق iCal',gc_sync:'مزامنة',gc_stop:'إيقاف',
+    gc_last:'{n} حدثًا · حُدّث {t}',gc_sort:'مصنّفة: {s}',gc_none:'لم يُعثر على أحداث في هذا التقويم.',gc_badurl:'هذا ليس عنوان تقويم Google أو Outlook أو iCloud.',gc_fail:'تعذّرت قراءة هذا التقويم. تحقّق من العنوان السري.',
+    gc_ok:'تم استيراد {n} حدثًا من تقويم Google.',gc_stopd:'أُزيل تقويم Google من Kōro.',gc_login:'سجّل الدخول إلى حسابك في Kōro لربط تقويم Google.',gc_srv:'خادم Kōro ليس جاهزًا بعد لتقويم Google.',gc_auto:'يعيد Kōro قراءة هذا التقويم عند كل فتح، مرة كل 3 ساعات على الأكثر.',gc_src:'Google'},
+  ru:{gc_btn:'Google Календарь',gc_t:'Google Календарь',gc_out:'Kōro в Google Календаре',gc_outd:'Добавь эти личные ссылки в Google Календарь: каждая станет отдельным календарём со своим цветом. Google обновляет их сам, обычно за несколько часов.',
+    gc_make:'Создать ссылки',gc_k_all:'Весь Kōro',gc_k_class:'Занятия',gc_k_exam:'Экзамены',gc_k_hw:'Домашка и задачи',gc_k_other:'Повторение и личное',gc_copy:'Копировать',gc_copied:'Ссылка скопирована. В Google Календаре: Другие календари → + → Добавить по URL, затем вставь.',
+    gc_open:'Открыть Google Календарь',gc_rot:'Сменить ссылки',gc_rotq:'Сменить ссылки? Старые перестанут работать, новые нужно будет добавить в Google Календарь.',gc_rotok:'Сменить',gc_priv:'Эти ссылки личные: не делись ими.',
+    gc_in:'Google Календарь в Kōro',gc_ind:'В Google Календаре: Настройки → твой календарь → Интеграция календаря → «Закрытый адрес в формате iCal». Вставь его сюда.',gc_url:'Закрытый адрес в формате iCal',gc_sync:'Синхронизировать',gc_stop:'Отключить',
+    gc_last:'Событий: {n} · обновлено {t}',gc_sort:'Разобрано: {s}',gc_none:'В этом календаре нет событий.',gc_badurl:'Это не адрес календаря Google, Outlook или iCloud.',gc_fail:'Не удалось прочитать календарь. Проверь закрытый адрес.',
+    gc_ok:'Импортировано событий из Google Календаря: {n}.',gc_stopd:'Google Календарь отключён от Kōro.',gc_login:'Войди в аккаунт Kōro, чтобы подключить Google Календарь.',gc_srv:'Сервер Kōro ещё не готов для Google Календаря.',gc_auto:'Kōro перечитывает календарь при каждом открытии, не чаще раза в 3 часа.',gc_src:'Google'},
+  zh:{gc_btn:'Google 日历',gc_t:'Google 日历',gc_out:'在 Google 日历中查看 Kōro',gc_outd:'将这些私人链接添加到 Google 日历：每个链接都会成为单独的日历，拥有自己的颜色。Google 会自动更新，通常几小时内完成。',
+    gc_make:'生成我的链接',gc_k_all:'全部 Kōro',gc_k_class:'课程',gc_k_exam:'考试',gc_k_hw:'作业和任务',gc_k_other:'复习和个人',gc_copy:'复制',gc_copied:'链接已复制。在 Google 日历中：其他日历 → + → 通过网址添加，然后粘贴。',
+    gc_open:'打开 Google 日历',gc_rot:'更换链接',gc_rotq:'更换链接？旧链接将失效，需要在 Google 日历中添加新链接。',gc_rotok:'更换',gc_priv:'这些链接是私人的，请勿分享。',
+    gc_in:'在 Kōro 中查看 Google 日历',gc_ind:'在 Google 日历中：设置 → 你的日历 → 集成日历 →“iCal 格式的私密地址”。粘贴到这里。',gc_url:'iCal 格式的私密地址',gc_sync:'同步',gc_stop:'停止',
+    gc_last:'{n} 个事件 · 更新于 {t}',gc_sort:'已分类：{s}',gc_none:'此日历中没有事件。',gc_badurl:'这不是 Google、Outlook 或 iCloud 日历地址。',gc_fail:'无法读取此日历，请检查私密地址。',
+    gc_ok:'已从 Google 日历导入 {n} 个事件。',gc_stopd:'已从 Kōro 移除 Google 日历。',gc_login:'登录 Kōro 账户以连接 Google 日历。',gc_srv:'Kōro 服务器尚未准备好连接 Google 日历。',gc_auto:'Kōro 每次打开时都会重新读取此日历，最多每 3 小时一次。',gc_src:'Google'},
+  ja:{gc_btn:'Google カレンダー',gc_t:'Google カレンダー',gc_out:'Google カレンダーで Kōro を見る',gc_outd:'この非公開リンクを Google カレンダーに追加すると、それぞれが色分けされた別のカレンダーになります。Google が自動で更新します（通常は数時間以内）。',
+    gc_make:'リンクを作成',gc_k_all:'Kōro すべて',gc_k_class:'授業',gc_k_exam:'試験',gc_k_hw:'宿題とタスク',gc_k_other:'復習と個人',gc_copy:'コピー',gc_copied:'リンクをコピーしました。Google カレンダーで「他のカレンダー」→「+」→「URL で追加」に貼り付けてください。',
+    gc_open:'Google カレンダーを開く',gc_rot:'リンクを変更',gc_rotq:'リンクを変更しますか？古いリンクは使えなくなり、新しいリンクを Google カレンダーに追加し直す必要があります。',gc_rotok:'変更',gc_priv:'このリンクは非公開です。共有しないでください。',
+    gc_in:'Kōro で Google カレンダーを見る',gc_ind:'Google カレンダーで「設定」→ あなたのカレンダー →「カレンダーの統合」→「iCal 形式の非公開 URL」をコピーして貼り付けてください。',gc_url:'iCal 形式の非公開 URL',gc_sync:'同期',gc_stop:'停止',
+    gc_last:'{n} 件 · {t} に更新',gc_sort:'分類：{s}',gc_none:'このカレンダーに予定はありません。',gc_badurl:'Google、Outlook、iCloud のカレンダーのアドレスではありません。',gc_fail:'カレンダーを読み込めませんでした。非公開 URL を確認してください。',
+    gc_ok:'Google カレンダーから {n} 件を取り込みました。',gc_stopd:'Google カレンダーを Kōro から外しました。',gc_login:'Google カレンダーと連携するには Kōro にログインしてください。',gc_srv:'Kōro サーバーはまだ Google カレンダーに対応していません。',gc_auto:'Kōro は起動のたびに（最大 3 時間ごと）このカレンダーを読み直します。',gc_src:'Google'}
+};
+for(const k in LGC)if(L[k])Object.assign(L[k],LGC[k]);
+
+/* ---------- tri automatique : type d'après les mots-clés, matière d'après le nom ---------- */
+const GC_KW=[
+  ['exam',/\b(ds|dst|devoir surveill[ée]|exam\w*|partiel\w*|contr[oô]le|interro\w*|colles?|bac blanc|concours|midterm|final|quiz|verifica|esame|compito in classe|test)\b/],
+  ['hw',/\b(dm|devoirs?|homework|rendu|[àa] rendre|deadline|assignment|exercices?|compiti)\b/],
+  ['rev',/\b(r[ée]vision\w*|r[ée]viser|revise|ripasso|study session)\b/],
+  ['proj',/\b(projets?|project|progetto|tipe|soutenance|presentation|expos[ée])\b/],
+  ['class',/\b(cours|td|tp|cm|amphi|lecture|seminar|séminaire|lezione|lab|tutorat|class)\b/]];
+/* une couleur par type (indices de la palette de l'Agenda) */
+const GC_COL={class:2,exam:5,hw:6,rev:8,proj:3};
+const gcType=s=>{const f=fold(s||'');for(const[k,r]of GC_KW)if(r.test(f))return k;return''};
+const gcSubj=s=>{const f=' '+fold(s||'').replace(/[^\p{L}\p{N}]+/gu,' ')+' ';let best=null;
+  for(const x of SUBJ.list){const n=fold(x.n).replace(/[^\p{L}\p{N}]+/gu,' ').trim();if(n.length<2)continue;
+    const alts=[n,n.replace(/s$/,''),n.split(' ')[0]].filter(a=>a.length>=3||a===n);
+    if(alts.some(a=>f.includes(' '+a+' ')||(a.length>=4&&f.includes(' '+a)))){if(!best||n.length>best.n.length)best={id:x.id,n}}}
+  return best?best.id:''};
+
+/* ---------- état ---------- */
+const GC=Object.assign({url:'',at:0,n:0,tok:''},store.get('gcal',{}));
+const gcSave=()=>store.set('gcal',GC);
+const gcFeed=k=>`${CFG.supabaseUrl}/functions/v1/calendar?t=${encodeURIComponent(GC.tok)}&k=${k}`;
+const gcCall=async body=>{const sb=await syLoad();const{data,error}=await sb.functions.invoke('calendar',{body});
+  if(error){let code='';try{code=(await error.context.json()).error}catch(x){}const er=new Error(code||'server');er.code=code||'server';throw er}return data};
+const gcHostOk=u=>{try{const x=new URL(String(u).trim().replace(/^webcal:/i,'https:'));return x.protocol==='https:'&&/(^calendar\.google\.com$)|(^outlook\.(live|office365)\.com$)|(icloud\.com$)/.test(x.hostname)}catch(e){return false}};
+
+/* importer : on remplace les événements Google précédents, on garde tout le reste */
+const gcApply=txt=>{const evs=parseICS(txt).map(e=>{const ty=gcType(e.t+' '+(e.l||'')),sj=gcSubj(e.t);return{...e,src:'gcal',ty,k:GC_COL[ty]||0,lk:sj?'s:'+sj:'',n:'',cl:[]}});
+  CAL.ev=CAL.ev.filter(x=>x.src!=='gcal').concat(evs);cSave();GC.at=Date.now();GC.n=evs.length;
+  const by={};evs.forEach(e=>{by[e.ty||'perso']=(by[e.ty||'perso']||0)+1});GC.by=by;gcSave();if(view==='cal')drawCal();return evs.length};
+const gcPull=async(quiet)=>{if(!GC.url)return;try{const r=await gcCall({action:'fetch',url:GC.url});const n=gcApply(r.ics||'');if(!quiet)toast(n?t('gc_ok',{n}):t('gc_none'))}
+  catch(e){if(!quiet)toast(e.code==='host'||e.code==='url'?t('gc_badurl'):e.code==='server'?t('gc_srv'):t('gc_fail'))}finally{if(gcDlg.open)gcDraw()}};
+
+/* ---------- fenêtre ---------- */
+const gcDlg=document.createElement('dialog');gcDlg.id='gcDlg';gcDlg.className='iosd gcd';gcDlg.setAttribute('aria-labelledby','gcT');document.body.appendChild(gcDlg);
+const GC_K=['all','class','exam','hw','other'];
+const gcSortTxt=()=>{const by=GC.by||{},n=t('ag_tys').split('|');return Object.entries(by).map(([k,v])=>{const i=EVTY.indexOf(k);return`${i<0?n[5]:n[i]} ${v}`}).join(' · ')};
+const gcDraw=()=>{const on=SY.on,u=SY.user;
+  const out=!on?`<p class="lbl">${esc(t('gc_srv'))}</p>`:!u?`<p class="lbl">${esc(t('gc_login'))}</p><button class="gh sm" data-gc="login">${esc(t('acc_in'))}</button>`
+    :GC.tok?`<ul class="gcl">${GC_K.map(k=>`<li><span>${esc(t('gc_k_'+k))}</span><button class="gh sm" data-gc="copy" data-k="${k}">${esc(t('gc_copy'))}</button></li>`).join('')}</ul>
+      <div class="gcr"><a class="go sm" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">${esc(t('gc_open'))}</a><button class="lnk" data-gc="rot">${esc(t('gc_rot'))}</button></div><p class="lbl gcsm">${esc(t('gc_priv'))}</p>`
+    :`<button class="go sm" data-gc="make">${esc(t('gc_make'))}</button>`;
+  const inn=!on?'':!u?`<p class="lbl">${esc(t('gc_login'))}</p>`
+    :`<form class="gcf" data-gc="sync"><label class="lbl" for="gcUrl">${esc(t('gc_url'))}</label><div><input id="gcUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" value="${esc(GC.url)}"><button class="go sm">${esc(t('gc_sync'))}</button></div></form>
+      ${GC.url&&GC.at?`<p class="gcst">${esc(t('gc_last',{n:GC.n,t:ago(GC.at)}))}${GC.n?`<br><span class="lbl">${esc(t('gc_sort',{s:gcSortTxt()}))}</span>`:''}</p><div class="gcr"><span class="lbl gcsm">${esc(t('gc_auto'))}</span><button class="gh sm danger" data-gc="stop">${esc(t('gc_stop'))}</button></div>`:''}`;
+  gcDlg.innerHTML=`<div class="gcw"><div class="gch"><h2 id="gcT">${esc(t('gc_t'))}</h2><button class="icb" data-gc="close" aria-label="${esc(t('close'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <section><h3>${esc(t('gc_out'))}</h3><p class="lbl">${esc(t('gc_outd'))}</p>${out}</section>
+    <section><h3>${esc(t('gc_in'))}</h3><p class="lbl">${esc(t('gc_ind'))}</p>${inn}</section></div>`};
+const gcOpen=()=>{gcDraw();if(!gcDlg.open)gcDlg.showModal()};
+const gcCopy=async s=>{try{await navigator.clipboard.writeText(s)}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}toast(t('gc_copied'))};
+gcDlg.addEventListener('click',async e=>{if(e.target===gcDlg){gcDlg.close();return}const b=e.target.closest('button[data-gc]');if(!b)return;const k=b.dataset.gc;
+  if(k==='close')gcDlg.close();
+  else if(k==='login'){gcDlg.close();openAcc('in')}
+  else if(k==='copy')gcCopy(gcFeed(b.dataset.k));
+  else if(k==='make'||k==='rot'){if(k==='rot'&&!await ask(t('gc_rotq'),t('gc_rotok')))return;b.disabled=true;
+    try{const r=await gcCall({action:'token',rotate:k==='rot',tz:Intl.DateTimeFormat().resolvedOptions().timeZone});GC.tok=r.token;gcSave();if(typeof syPush==='function')syPush(true)}
+    catch(x){toast(t('gc_srv'))}finally{gcDraw()}}
+  else if(k==='stop'){CAL.ev=CAL.ev.filter(x=>x.src!=='gcal');cSave();Object.assign(GC,{url:'',at:0,n:0,by:{}});gcSave();if(view==='cal')drawCal();toast(t('gc_stopd'));gcDraw()}});
+gcDlg.addEventListener('submit',async e=>{e.preventDefault();const v=$('gcUrl').value.trim();if(!gcHostOk(v)){toast(t('gc_badurl'));$('gcUrl').focus();return}
+  GC.url=v;gcSave();const btn=gcDlg.querySelector('.gcf .go');btn.disabled=true;await gcPull(false)});
+
+/* bouton dans l'en-tête de l'Agenda */
+{const bar=$('calImp').parentNode,b=document.createElement('button');b.className='gh';b.id='calG';
+  b.innerHTML=`<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg><span></span>`;b.querySelector('span').textContent=t('gc_btn');
+  bar.insertBefore(b,$('calImp'));b.onclick=gcOpen}
+/* nom du bouton à jour quand on change de langue */
+window.__orgShow=(f=>v=>{f&&f(v);const s=$('calG');if(s)s.querySelector('span').textContent=t('gc_btn')})(window.__orgShow);
+/* les événements venus de Google portent une petite étiquette */
+{const tag0=window.__evTag;window.__evTag=ev=>(ev.src==='gcal'?esc(t('gc_src'))+' · ':'')+(tag0?tag0(ev):'')}
+/* relecture automatique au lancement (au plus toutes les 3 h), une fois connecté */
+const gcAuto=()=>{if(GC.url&&SY.user&&Date.now()-GC.at>3*36e5)gcPull(true)};
+if(SY.on)syLoad().then(sb=>sb.auth.onAuthStateChange((ev,s)=>{if(s&&s.user)setTimeout(gcAuto,2500)})).catch(()=>{});
+/* ================= v6 lot 11 : blocage — sites sur Mac, sortie d'urgence, plein écran et rappel dans le navigateur ================= */
+const LBK={
+  fr:{bk_runw:'Session en cours jusqu’à {t}',bk_sites:'Sites bloqués',bk_sitesd:'Pendant la session, Kōro ferme les onglets de ces sites dans Safari, Chrome, Arc, Edge et Brave. La première fois, macOS te demande d’autoriser Kōro à contrôler chaque navigateur.',bk_add:'Ajouter un site',bk_addp:'exemple.com',bk_rm:'Retirer {s}',bk_tab:'Onglet fermé : {s}',
+    bk_exit:'Sortie d’urgence',bk_exitq:'Arrêter la session maintenant ?',bk_exitd:'Tes apps et tes sites seront débloqués et la session s’arrête. Prends une respiration : le bouton s’active dans quelques secondes.',bk_exitd2:'La session s’arrête. Prends une respiration : le bouton s’active dans quelques secondes.',bk_keep:'Continuer la session',bk_go:'Arrêter ({n})',bk_go0:'Arrêter maintenant',bk_exits:'Sorties d’urgence cette semaine : {n}',
+    bk_web:'Dans un navigateur, Kōro ne peut pas bloquer tes autres apps. Il passe en plein écran et te prévient doucement si tu changes d’onglet.',bk_ios:'Sur iPhone et iPad, active le mode Concentration d’Apple (Réglages → Concentration) : le blocage d’apps arrivera avec l’app Kōro de l’App Store.',bk_and:'Sur Android, utilise Bien-être numérique → Mode Concentration : le blocage d’apps arrivera avec l’app Kōro Android.',bk_mac:'Installe l’app Kōro pour Mac pour bloquer vraiment tes apps et tes sites.',
+    bk_full:'Plein écran pendant la session',bk_back:'Tu as quitté Kōro {t}. On reprend ?',bk_backok:'Je reprends',bk_away:'Aujourd’hui : {n} sorties de Kōro pendant tes sessions',bk_cleaned:'« Ne pas déranger » a été coupé : la session précédente s’était arrêtée avec l’app.'},
+  en:{bk_runw:'Session running until {t}',bk_sites:'Blocked sites',bk_sitesd:'During the session, Kōro closes tabs of these sites in Safari, Chrome, Arc, Edge and Brave. The first time, macOS asks you to let Kōro control each browser.',bk_add:'Add a site',bk_addp:'example.com',bk_rm:'Remove {s}',bk_tab:'Tab closed: {s}',
+    bk_exit:'Emergency exit',bk_exitq:'Stop the session now?',bk_exitd:'Your apps and sites will be unblocked and the session ends. Take a breath: the button turns on in a few seconds.',bk_exitd2:'The session ends. Take a breath: the button turns on in a few seconds.',bk_keep:'Keep going',bk_go:'Stop ({n})',bk_go0:'Stop now',bk_exits:'Emergency exits this week: {n}',
+    bk_web:'In a browser, Kōro can’t block your other apps. It goes full screen and gently lets you know if you switch tabs.',bk_ios:'On iPhone and iPad, turn on Apple’s Focus mode (Settings → Focus): app blocking will come with the Kōro App Store app.',bk_and:'On Android, use Digital Wellbeing → Focus mode: app blocking will come with the Kōro Android app.',bk_mac:'Install the Kōro Mac app to really block your apps and sites.',
+    bk_full:'Full screen during the session',bk_back:'You left Kōro for {t}. Back to it?',bk_backok:'I’m back',bk_away:'Today: {n} times you left Kōro during sessions',bk_cleaned:'“Do Not Disturb” was turned off: the last session stopped when the app closed.'},
+  it:{bk_runw:'Sessione in corso fino alle {t}',bk_sites:'Siti bloccati',bk_sitesd:'Durante la sessione, Kōro chiude le schede di questi siti in Safari, Chrome, Arc, Edge e Brave. La prima volta macOS ti chiede di autorizzare Kōro a controllare ogni browser.',bk_add:'Aggiungi un sito',bk_addp:'esempio.it',bk_rm:'Rimuovi {s}',bk_tab:'Scheda chiusa: {s}',
+    bk_exit:'Uscita di emergenza',bk_exitq:'Fermare la sessione adesso?',bk_exitd:'App e siti verranno sbloccati e la sessione finisce. Fai un respiro: il pulsante si attiva tra qualche secondo.',bk_exitd2:'La sessione finisce. Fai un respiro: il pulsante si attiva tra qualche secondo.',bk_keep:'Continua la sessione',bk_go:'Ferma ({n})',bk_go0:'Ferma adesso',bk_exits:'Uscite di emergenza questa settimana: {n}',
+    bk_web:'In un browser, Kōro non può bloccare le altre app. Passa a schermo intero e ti avvisa con calma se cambi scheda.',bk_ios:'Su iPhone e iPad attiva la modalità Full immersion di Apple (Impostazioni → Full immersion): il blocco delle app arriverà con l’app Kōro dell’App Store.',bk_and:'Su Android usa Benessere digitale → Modalità Concentrazione: il blocco delle app arriverà con l’app Kōro Android.',bk_mac:'Installa l’app Kōro per Mac per bloccare davvero app e siti.',
+    bk_full:'Schermo intero durante la sessione',bk_back:'Sei uscito da Kōro per {t}. Riprendiamo?',bk_backok:'Riprendo',bk_away:'Oggi: {n} uscite da Kōro durante le sessioni',bk_cleaned:'«Non disturbare» è stato disattivato: la sessione precedente si era fermata con l’app.'},
+  ar:{bk_runw:'الجلسة مستمرة حتى {t}',bk_sites:'المواقع المحظورة',bk_sitesd:'أثناء الجلسة، يغلق Kōro علامات تبويب هذه المواقع في Safari وChrome وArc وEdge وBrave. في المرة الأولى يطلب macOS السماح لـ Kōro بالتحكم في كل متصفح.',bk_add:'أضف موقعًا',bk_addp:'example.com',bk_rm:'إزالة {s}',bk_tab:'أُغلقت علامة تبويب: {s}',
+    bk_exit:'خروج طارئ',bk_exitq:'إيقاف الجلسة الآن؟',bk_exitd:'سيُرفع الحظر عن تطبيقاتك ومواقعك وتنتهي الجلسة. خذ نفسًا: يتفعّل الزر بعد ثوانٍ.',bk_exitd2:'تنتهي الجلسة. خذ نفسًا: يتفعّل الزر بعد ثوانٍ.',bk_keep:'متابعة الجلسة',bk_go:'إيقاف ({n})',bk_go0:'إيقاف الآن',bk_exits:'الخروج الطارئ هذا الأسبوع: {n}',
+    bk_web:'في المتصفح، لا يستطيع Kōro حظر تطبيقاتك الأخرى. ينتقل إلى ملء الشاشة وينبّهك بلطف إذا غيّرت علامة التبويب.',bk_ios:'على iPhone وiPad، فعّل وضع التركيز من Apple (الإعدادات ← التركيز): سيأتي حظر التطبيقات مع تطبيق Kōro في App Store.',bk_and:'على Android، استخدم الصحة الرقمية ← وضع التركيز: سيأتي حظر التطبيقات مع تطبيق Kōro لأندرويد.',bk_mac:'ثبّت تطبيق Kōro لنظام Mac لحظر تطبيقاتك ومواقعك فعليًا.',
+    bk_full:'ملء الشاشة أثناء الجلسة',bk_back:'غادرت Kōro لمدة {t}. نعود؟',bk_backok:'أعود',bk_away:'اليوم: غادرت Kōro {n} مرات أثناء جلساتك',bk_cleaned:'أُوقف «عدم الإزعاج»: توقفت الجلسة السابقة مع إغلاق التطبيق.'},
+  ru:{bk_runw:'Сессия идёт до {t}',bk_sites:'Заблокированные сайты',bk_sitesd:'Во время сессии Kōro закрывает вкладки этих сайтов в Safari, Chrome, Arc, Edge и Brave. В первый раз macOS попросит разрешить Kōro управлять каждым браузером.',bk_add:'Добавить сайт',bk_addp:'example.com',bk_rm:'Убрать {s}',bk_tab:'Вкладка закрыта: {s}',
+    bk_exit:'Экстренный выход',bk_exitq:'Остановить сессию сейчас?',bk_exitd:'Приложения и сайты разблокируются, сессия закончится. Сделай вдох: кнопка включится через несколько секунд.',bk_exitd2:'Сессия закончится. Сделай вдох: кнопка включится через несколько секунд.',bk_keep:'Продолжить',bk_go:'Остановить ({n})',bk_go0:'Остановить',bk_exits:'Экстренных выходов на этой неделе: {n}',
+    bk_web:'В браузере Kōro не может блокировать другие приложения. Он переходит в полноэкранный режим и мягко напоминает, если ты сменишь вкладку.',bk_ios:'На iPhone и iPad включи режим «Фокусирование» (Настройки → Фокусирование): блокировка приложений появится в приложении Kōro из App Store.',bk_and:'На Android используй «Цифровое благополучие» → «Режим фокусировки»: блокировка появится в приложении Kōro для Android.',bk_mac:'Установи приложение Kōro для Mac, чтобы по-настоящему блокировать приложения и сайты.',
+    bk_full:'Полный экран во время сессии',bk_back:'Ты отсутствовал {t}. Продолжим?',bk_backok:'Продолжаю',bk_away:'Сегодня: уходов из Kōro во время сессий — {n}',bk_cleaned:'«Не беспокоить» выключен: прошлая сессия остановилась вместе с приложением.'},
+  zh:{bk_runw:'专注进行到 {t}',bk_sites:'屏蔽的网站',bk_sitesd:'专注期间，Kōro 会在 Safari、Chrome、Arc、Edge 和 Brave 中关闭这些网站的标签页。第一次使用时，macOS 会请你允许 Kōro 控制每个浏览器。',bk_add:'添加网站',bk_addp:'example.com',bk_rm:'移除 {s}',bk_tab:'已关闭标签页：{s}',
+    bk_exit:'紧急退出',bk_exitq:'现在结束专注？',bk_exitd:'你的应用和网站将解除屏蔽，专注结束。先深呼吸：按钮几秒后可用。',bk_exitd2:'专注结束。先深呼吸：按钮几秒后可用。',bk_keep:'继续专注',bk_go:'结束（{n}）',bk_go0:'立即结束',bk_exits:'本周紧急退出：{n} 次',
+    bk_web:'在浏览器中，Kōro 无法屏蔽其他应用。它会切换到全屏，并在你切换标签页时温和提醒。',bk_ios:'在 iPhone 和 iPad 上，请开启 Apple 的专注模式（设置 → 专注模式）：应用屏蔽将随 App Store 版 Kōro 推出。',bk_and:'在 Android 上，请使用数字健康 → 专注模式：应用屏蔽将随 Kōro 安卓版推出。',bk_mac:'安装 Kōro Mac 应用，才能真正屏蔽应用和网站。',
+    bk_full:'专注期间全屏',bk_back:'你离开了 Kōro {t}。继续吗？',bk_backok:'继续',bk_away:'今天专注期间离开 Kōro {n} 次',bk_cleaned:'已关闭“勿扰模式”：上次专注随应用关闭而停止。'},
+  ja:{bk_runw:'{t} までセッション中',bk_sites:'ブロックするサイト',bk_sitesd:'セッション中、Kōro は Safari・Chrome・Arc・Edge・Brave でこれらのサイトのタブを閉じます。初回は各ブラウザの操作を Kōro に許可するよう macOS が確認します。',bk_add:'サイトを追加',bk_addp:'example.com',bk_rm:'{s} を外す',bk_tab:'タブを閉じました：{s}',
+    bk_exit:'緊急停止',bk_exitq:'今すぐセッションを止めますか？',bk_exitd:'アプリとサイトのブロックが解除され、セッションが終わります。ひと呼吸おいて：ボタンは数秒後に押せます。',bk_exitd2:'セッションが終わります。ひと呼吸おいて：ボタンは数秒後に押せます。',bk_keep:'続ける',bk_go:'止める（{n}）',bk_go0:'今すぐ止める',bk_exits:'今週の緊急停止：{n} 回',
+    bk_web:'ブラウザでは、Kōro は他のアプリをブロックできません。全画面になり、タブを切り替えたときにそっと知らせます。',bk_ios:'iPhone・iPad では Apple の集中モード（設定 → 集中モード）を使ってください。アプリのブロックは App Store 版 Kōro で対応予定です。',bk_and:'Android では Digital Wellbeing → 集中モードを使ってください。アプリのブロックは Kōro Android アプリで対応予定です。',bk_mac:'アプリやサイトを本当にブロックするには Kōro の Mac アプリを入れてください。',
+    bk_full:'セッション中は全画面',bk_back:'{t} Kōro を離れていました。再開しますか？',bk_backok:'再開する',bk_away:'今日：セッション中に Kōro を離れた回数 {n}',bk_cleaned:'「おやすみモード」をオフにしました：前回のセッションはアプリと一緒に止まっていました。'}
+};
+for(const k in LBK)if(L[k])Object.assign(L[k],LBK[k]);
+
+/* ---------- Mac : sites bloqués (onglets fermés dans les navigateurs ouverts) ---------- */
+const BK_DEF=['youtube.com','instagram.com','tiktok.com','x.com','twitter.com','reddit.com','facebook.com','netflix.com','twitch.tv','snapchat.com'];
+let BKS=store.get('fSites',null);if(!Array.isArray(BKS))BKS=BK_DEF.slice();
+const bkSave=()=>store.set('fSites',BKS);
+const bkClean=v=>{v=String(v||'').trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^www\./,'').split(/[/?#\s]/)[0];return/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v)?v:''};
+const BK_BR=[['Safari','safari'],['Google Chrome','chrome'],['Arc','chrome'],['Microsoft Edge','chrome'],['Brave Browser','chrome']];
+/* noms de domaine vérifiés par bkClean : ni guillemet ni apostrophe possible */
+/* « ://site » ou « .site/ » : x.com ne touche pas netflix.com */
+const bkCond=()=>BKS.map(d=>`URL contains "://${d}" or URL contains ".${d}/"`).join(' or ');
+const bkScript=app=>`tell application "${app}"
+set n to 0
+repeat with w in windows
+set ts to (every tab of w whose ${bkCond()})
+set n to n + (count of ts)
+repeat with i from (count of ts) to 1 by -1
+close item i of ts
+end repeat
+end repeat
+return n
+end tell`;
+let bkLast=0;
+window.__siteEnforce=async ps=>{if(!BKS.length||Date.now()-bkLast<4500)return;bkLast=Date.now();
+  for(const[app]of BK_BR){if(!ps.includes('/'+app+'.app/Contents/MacOS/'))continue;
+    try{const r=await D.childProcess.exec('osascript '+bkScript(app).split('\n').map(l=>`-e '${l}'`).join(' '));const n=parseInt(r.stdout,10)||0;if(n)toast(t('bk_tab',{s:app}))}catch(e){}}};
+
+/* ---------- fiabilité : « Ne pas déranger » jamais laissé allumé ---------- */
+const bkBoot=(tries=0)=>{if(!isApp()){if(tries<20)setTimeout(()=>bkBoot(tries+1),500);return}
+  const lv=store.get('fLive',null);if(!lv)return;
+  /* l'app s'est fermée pendant une session : si elle n'est plus en cours, on éteint et on nettoie */
+  setTimeout(()=>{if(FX.active)return;if(lv.dnd&&isFull()){runSc(FX.b);toast(t('bk_cleaned'))}store.set('fLive',null)},3500)};
+bkBoot();
+
+/* ---------- sortie d'urgence : confirmation + 10 s ---------- */
+let BKX=store.get('fExits',[]);if(!Array.isArray(BKX))BKX=[];
+const bkWeekN=()=>{const w=+weekStart(new Date());return BKX.filter(x=>x>=w).length};
+const bkDlg=document.createElement('dialog');bkDlg.id='bkDlg';bkDlg.className='iosd bkd';bkDlg.setAttribute('aria-labelledby','bkQ');document.body.appendChild(bkDlg);
+let bkTm=null;
+const bkExit=onStop=>{let n=10;const blocking=isFull()&&FX.active;
+  const draw=()=>{bkDlg.innerHTML=`<h2 id="bkQ">${esc(t('bk_exitq'))}</h2><p class="lbl">${esc(t(blocking?'bk_exitd':'bk_exitd2'))}</p><div class="bkb"><button class="go" data-bx="keep">${esc(t('bk_keep'))}</button><button class="gh" data-bx="stop"${n>0?' disabled':''}>${esc(n>0?t('bk_go',{n}):t('bk_go0'))}</button></div>`};
+  draw();bkDlg.showModal();bkDlg.querySelector('[data-bx=keep]').focus();clearInterval(bkTm);
+  bkTm=setInterval(()=>{n--;const b=bkDlg.querySelector('[data-bx=stop]');if(!b){clearInterval(bkTm);return}b.disabled=n>0;b.textContent=n>0?t('bk_go',{n}):t('bk_go0');if(n<=0)clearInterval(bkTm)},1000);
+  bkDlg.onclick=e=>{const b=e.target.closest('[data-bx]');if(!b)return;clearInterval(bkTm);bkDlg.close();
+    if(b.dataset.bx==='stop'){BKX.push(Date.now());BKX=BKX.filter(x=>x>Date.now()-60*864e5);store.set('fExits',BKX);onStop();drawFocus()}}};
+bkDlg.addEventListener('close',()=>clearInterval(bkTm));
+/* la session « Concentration » passe par la sortie d'urgence */
+$('dGo').onclick=()=>{unlock();if(DP.run){bkExit(()=>{if(DP.run)failDeep();bkFullOff()});return}
+  DP.start=Date.now();DP.end=DP.start+DP.dur*60e3;DP.run=true;saveD();askPerms();bkFullOn();drawD()};
+
+/* ---------- navigateur : plein écran et rappel doux ---------- */
+const bkPlat=()=>{const ua=navigator.userAgent;if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return'ios';if(/Android/i.test(ua))return'and';if(/Macintosh/.test(ua))return'mac';return'web'};
+let BKF=store.get('fFull',false);
+const bkFullOn=()=>{if(isApp()||!BKF||document.fullscreenElement)return;const el=document.documentElement;try{const p=el.requestFullscreen&&el.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+const bkFullOff=()=>{if(document.fullscreenElement&&!isApp()){try{document.exitFullscreen().catch(()=>{})}catch(e){}}};
+const bkRunning=()=>DP.run||(typeof EX!=='undefined'&&EX.run)||(P.run&&P.mode==='work');
+let bkAway=0;const BKA=store.get('fAway',{});
+const bkTodayN=()=>BKA[ymd(new Date())]||0;
+const bkBanner=document.createElement('div');bkBanner.className='bkback';bkBanner.setAttribute('role','status');bkBanner.hidden=true;document.body.appendChild(bkBanner);
+document.addEventListener('visibilitychange',()=>{if(isApp())return;
+  if(document.hidden){if(bkRunning())bkAway=Date.now();return}
+  if(!bkAway)return;const s=Math.round((Date.now()-bkAway)/1000);bkAway=0;if(s<8||!bkRunning())return;
+  const d=ymd(new Date());BKA[d]=(BKA[d]||0)+1;for(const k in BKA)if(k<ymd(new Date(Date.now()-14*864e5)))delete BKA[k];store.set('fAway',BKA);
+  bkBanner.innerHTML=`<p>${esc(t('bk_back',{t:s<60?s+' s':fmtDur(s/60)}))}</p><button class="go sm" data-bb="ok">${esc(t('bk_backok'))}</button>`;bkBanner.hidden=false;
+  if(view==='deep')drawFocus()});
+bkBanner.addEventListener('click',e=>{if(e.target.closest('[data-bb]')){bkBanner.hidden=true;bkFullOn()}});
+/* fin de session concentration : on sort du plein écran */
+{let was=DP.run;setInterval(()=>{if(was&&!DP.run)bkFullOff();was=DP.run},1000)}
+
+/* ---------- affichage dans la page Concentration ---------- */
+window.__fAfter=()=>{const box=$('fBox'),stat=$('fStat');
+  if(!isApp()){box.hidden=false;const p=bkPlat(),n=bkTodayN();
+    stat.textContent=[t('bk_web'),p==='ios'?t('bk_ios'):p==='and'?t('bk_and'):p==='mac'&&!(FX.inst==='available'||FX.inst==='installed')?t('bk_mac'):'',n?t('bk_away',{n}):''].filter(Boolean).join(' ')}
+  const w=bkWeekN();if(w)stat.textContent+=(stat.textContent?' · ':'')+t('bk_exits',{n:w})};
+window.__fSetAfter=box=>{let h='';
+  if(isFull())h+=`<div class="bksites"><b>${esc(t('bk_sites'))} (${BKS.length})</b><p class="how">${esc(t('bk_sitesd'))}</p><div class="bkchips">${BKS.map(s=>`<span class="bkchip">${esc(s)}<button type="button" data-rm="${esc(s)}" aria-label="${esc(t('bk_rm',{s}))}">×</button></span>`).join('')}</div>
+    <form class="bkadd"><input id="bkIn" placeholder="${esc(t('bk_addp'))}" aria-label="${esc(t('bk_add'))}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"><button class="gh sm">${esc(t('bk_add'))}</button></form></div>`;
+  if(!isApp()){const pm=$('fPomo');if(pm)pm.closest('label').hidden=true}
+  if(!isApp())h+=`<label class="chk"><input type="checkbox" id="bkFull"${BKF?' checked':''}><span>${esc(t('bk_full'))}</span></label>`;
+  if(!h)return;const d=document.createElement('div');d.className='bkx';d.innerHTML=h;box.appendChild(d);
+  const f=$('bkFull');if(f)f.onchange=e=>{BKF=e.target.checked;store.set('fFull',BKF)};
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;BKS=BKS.filter(x=>x!==b.dataset.rm);bkSave();buildFSet()});
+  const fm=d.querySelector('.bkadd');if(fm)fm.onsubmit=e=>{e.preventDefault();const v=bkClean($('bkIn').value);if(!v){$('bkIn').focus();return}if(!BKS.includes(v))BKS.push(v);bkSave();buildFSet();setTimeout(()=>{const i=$('bkIn');if(i)i.focus()},0)}};
+window.__bkFull=isFull;
+buildFSet();drawFocus();drawD();
+/* ================= v7 : Kibo — supprimer un message, schémas plus lisibles ================= */
+const LKB7={
+  fr:{kb_del:'Supprimer ce message',kb_deld:'Message supprimé.'},
+  en:{kb_del:'Delete this message',kb_deld:'Message deleted.'},
+  it:{kb_del:'Elimina questo messaggio',kb_deld:'Messaggio eliminato.'},
+  ar:{kb_del:'حذف هذه الرسالة',kb_deld:'تم حذف الرسالة.'},
+  ru:{kb_del:'Удалить сообщение',kb_deld:'Сообщение удалено.'},
+  zh:{kb_del:'删除这条消息',kb_deld:'消息已删除。'},
+  ja:{kb_del:'このメッセージを削除',kb_deld:'メッセージを削除しました。'}
+};
+for(const k in LKB7)if(L[k])Object.assign(L[k],LKB7[k]);
+
+/* une couleur par branche, lisible en clair comme en sombre */
+const KV_COL=['#4F7DF3','#E8833A','#2EA66B','#D9475B','#8E5BD8','#1F9BB8','#C9A227','#D45FA0'];
+const kvS=v=>esc(String(v==null?'':v)).slice(0,160);
+const kvTitle=j=>j.t?`<div class="kvt">${kvS(j.t)}</div>`:'';
+const kvKids=n=>Array.isArray(n&&n.c)?n.c.filter(x=>x&&x.t):[];
+
+/* carte mentale : idée centrale, puis une colonne colorée par grande partie */
+const kvTree=j=>{const br=kvKids(j).slice(0,8);if(!br.length)return'';
+  return`<figure class="kv kvmap">${j.t?`<div class="kvroot">${kvS(j.t)}</div>`:''}<div class="kvbr" style="--n:${Math.min(br.length,4)}">${br.map((b,i)=>{const c=KV_COL[i%KV_COL.length],k=kvKids(b).slice(0,8);
+    return`<section style="--c:${c}"><h4>${kvS(b.t)}</h4>${k.length?`<ul>${k.map(x=>{const g=kvKids(x).slice(0,6);return`<li><span>${kvS(x.t)}</span>${g.length?`<small>${g.map(y=>kvS(y.t)).join(' · ')}</small>`:''}</li>`}).join('')}</ul>`:''}</section>`}).join('')}</div></figure>`};
+
+/* étapes : pastilles numérotées reliées par un fil */
+const kvFlow=j=>{const st=(Array.isArray(j.steps)?j.steps:[]).filter(Boolean).slice(0,12);if(!st.length)return'';
+  return`<figure class="kv kvflow2">${kvTitle(j)}<ol>${st.map((s,i)=>`<li style="--c:${KV_COL[i%KV_COL.length]}"><i>${i+1}</i><span>${kvS(typeof s==='object'?s.t:s)}</span></li>`).join('')}</ol></figure>`};
+
+/* comparaison : tableau à colonnes colorées */
+const kvCmp=j=>{const cols=(Array.isArray(j.cols)?j.cols:[]).slice(0,4),rows=(Array.isArray(j.rows)?j.rows:[]).filter(Array.isArray).slice(0,8);if(cols.length<2||!rows.length)return'';
+  return`<figure class="kv kvcmp">${kvTitle(j)}<div class="kvscroll"><table><thead><tr><th></th>${cols.map((c,i)=>`<th style="--c:${KV_COL[i%KV_COL.length]}">${kvS(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${kvS(r[0])}</th>${cols.map((_,i)=>`<td>${kvS(r[i+1])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`};
+
+/* cycle : étapes posées sur un anneau fléché */
+const kvCycle=j=>{const st=(Array.isArray(j.steps)?j.steps:[]).filter(Boolean).slice(0,8);if(st.length<2)return'';const n=st.length;
+  const ring=`<svg class="kvring" viewBox="0 0 200 200" aria-hidden="true"><defs><marker id="kvar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>${st.map((_,i)=>{const a0=(i/n)*Math.PI*2-Math.PI/2+.32,a1=((i+1)/n)*Math.PI*2-Math.PI/2-.32,r=72,x0=100+r*Math.cos(a0),y0=100+r*Math.sin(a0),x1=100+r*Math.cos(a1),y1=100+r*Math.sin(a1);return`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" marker-end="url(#kvar)"/>`}).join('')}</svg>`;
+  return`<figure class="kv kvcyc">${kvTitle(j)}<div class="kvcw">${ring}${st.map((s,i)=>{const a=(i/n)*Math.PI*2-Math.PI/2;return`<span style="--c:${KV_COL[i%KV_COL.length]};left:${(50+38*Math.cos(a)).toFixed(1)}%;top:${(50+38*Math.sin(a)).toFixed(1)}%"><i>${i+1}</i>${kvS(typeof s==='object'?s.t:s)}</span>`}).join('')}</div></figure>`};
+
+/* frise chronologique */
+const kvTime=j=>{const it=(Array.isArray(j.items)?j.items:[]).filter(x=>x&&(x.t||x.d)).slice(0,12);if(!it.length)return'';
+  return`<figure class="kv kvtime">${kvTitle(j)}<ol>${it.map((x,i)=>`<li style="--c:${KV_COL[i%KV_COL.length]}"><b>${kvS(x.d)}</b><span>${kvS(x.t)}</span></li>`).join('')}</ol></figure>`};
+
+window.__kbSchema=j=>{if(!j||typeof j!=='object')return'';try{
+  if(j.type==='flow')return kvFlow(j);if(j.type==='compare')return kvCmp(j);if(j.type==='cycle')return kvCycle(j);if(j.type==='timeline')return kvTime(j);
+  return kvTree(j)}catch(e){return''}};
+/* ================= v7 : accueil — la journée en un coup d'œil ================= */
+const LHM7={
+  fr:{h7_streak:'{n} j de suite',h7_streak0:'Lance une session pour démarrer ta série',h7_week:'{t} cette semaine',h7_exam:'{e} dans {n} j',h7_exam0:'{e} aujourd’hui',h7_exam1:'{e} demain',h7_resume:'Reprendre : {d}',h7_aria:'Ta semaine en bref'},
+  en:{h7_streak:'{n}-day streak',h7_streak0:'Start a session to begin your streak',h7_week:'{t} this week',h7_exam:'{e} in {n} days',h7_exam0:'{e} today',h7_exam1:'{e} tomorrow',h7_resume:'Resume: {d}',h7_aria:'Your week at a glance'},
+  it:{h7_streak:'{n} giorni di fila',h7_streak0:'Avvia una sessione per iniziare la serie',h7_week:'{t} questa settimana',h7_exam:'{e} tra {n} giorni',h7_exam0:'{e} oggi',h7_exam1:'{e} domani',h7_resume:'Riprendi: {d}',h7_aria:'La tua settimana in breve'},
+  ar:{h7_streak:'{n} أيام متتالية',h7_streak0:'ابدأ جلسة لتبدأ سلسلتك',h7_week:'{t} هذا الأسبوع',h7_exam:'{e} بعد {n} أيام',h7_exam0:'{e} اليوم',h7_exam1:'{e} غدًا',h7_resume:'متابعة: {d}',h7_aria:'أسبوعك باختصار'},
+  ru:{h7_streak:'{n} дн. подряд',h7_streak0:'Запусти сессию, чтобы начать серию',h7_week:'{t} за неделю',h7_exam:'{e} через {n} дн.',h7_exam0:'{e} сегодня',h7_exam1:'{e} завтра',h7_resume:'Продолжить: {d}',h7_aria:'Твоя неделя кратко'},
+  zh:{h7_streak:'连续 {n} 天',h7_streak0:'开始一次专注，开启连续记录',h7_week:'本周 {t}',h7_exam:'{n} 天后：{e}',h7_exam0:'今天：{e}',h7_exam1:'明天：{e}',h7_resume:'继续：{d}',h7_aria:'本周概览'},
+  ja:{h7_streak:'{n} 日連続',h7_streak0:'セッションを始めて連続記録をスタート',h7_week:'今週 {t}',h7_exam:'{e} まであと {n} 日',h7_exam0:'今日：{e}',h7_exam1:'明日：{e}',h7_resume:'続きから：{d}',h7_aria:'今週のまとめ'}
+};
+for(const k in LHM7)if(L[k])Object.assign(L[k],LHM7[k]);
+
+const h7Bar=document.createElement('div');h7Bar.className='h7bar';h7Bar.setAttribute('role','list');
+$('home').querySelector('.hm-top').after(h7Bar);
+const H7I={fire:'<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.7 1.6-3.6.2 1.4.9 2.1 1.9 2.1C11 8 10.5 5.5 12 3Z"/><path d="M10 17.5a2 2 0 0 0 4 0c0-1.3-1-2-2-3-1 1-2 1.7-2 3Z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  exam:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  doc:'<path d="M14 3.5H7.5A2.5 2.5 0 0 0 5 6v12a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18V8.5z"/><path d="M14 3.5v5h5M9 13l2 2 4-4"/>'};
+const h7Chip=(ic,txt,act,tone)=>`<${act?'button type="button"':'span'} class="h7c${tone?' '+tone:''}" role="listitem"${act?` data-h7="${act}"`:''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${H7I[ic]}</svg><span>${esc(txt)}</span></${act?'button':'span'}>`;
+const h7Draw=()=>{if(view!=='home')return;let h='';const now=new Date();
+  try{const n=typeof streak==='function'?streak():0;h+=h7Chip('fire',n?t('h7_streak',{n}):t('h7_streak0'),n?'':'focus',n>=3?'hot':'')}catch(e){}
+  try{const dm=dayMap(),w0=weekStart(now);let m=0;for(let i=0;i<7;i++){const d=new Date(+w0+i*864e5);m+=dm[ymd(d)]||0}if(m>=1)h+=h7Chip('clock',t('h7_week',{t:fmtDur(Math.round(m))}),'prog')}catch(e){}
+  try{const a=dayStart(now),ex=calOcc(a,new Date(+a+31*864e5)).filter(o=>o.ev.ty==='exam'&&o.e>now).sort((x,y)=>x.s-y.s)[0];
+    if(ex){const n=Math.round((dayStart(ex.s)-a)/864e5),e=String(ex.ev.t).slice(0,40);h+=h7Chip('exam',n<=0?t('h7_exam0',{e}):n===1?t('h7_exam1',{e}):t('h7_exam',{e,n}),'cal',n<=3?'warn':'')}}catch(e){}
+  try{const d=DOCS.d.filter(x=>x.open).sort((x,y)=>y.open-x.open)[0];if(d)h+=h7Chip('doc',t('h7_resume',{d:String(d.name).slice(0,34)}),'doc:'+d.id)}catch(e){}
+  h7Bar.innerHTML=h;h7Bar.hidden=!h;h7Bar.setAttribute('aria-label',t('h7_aria'))};
+h7Bar.addEventListener('click',e=>{const b=e.target.closest('button[data-h7]');if(!b)return;const k=b.dataset.h7;
+  if(k==='focus')show('pomo');else if(k==='prog')show('hist');else if(k==='cal')show('cal');else if(k.startsWith('doc:')){show('docs');dOpen(k.slice(4))}});
+/* se redessine avec l'accueil */
+new MutationObserver(()=>h7Draw()).observe($('wNow'),{childList:true});
+h7Draw();
+/* ================= v7 : Windows, Linux, Mac, iPad et téléphone ================= */
+/* plateforme détectée une fois : sert aux styles (barres de défilement, cibles tactiles) et aux raccourcis affichés */
+const OS7=(()=>{const ua=navigator.userAgent,p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  if(/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(p)&&navigator.maxTouchPoints>1))return'ios';
+  if(/Android/i.test(ua))return'android';if(/Win/i.test(p)||/Windows/.test(ua))return'win';if(/Mac/i.test(p))return'mac';if(/CrOS/.test(ua))return'chromeos';if(/Linux/i.test(p+ua))return'linux';return'other'})();
+document.documentElement.classList.add('os-'+OS7);
+if(matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('touch');
+const MOD7=OS7==='mac'||OS7==='ios'?'⌘':'Ctrl+';
+/* raccourcis affichés avec la bonne touche */
+{const k=$('kbFab');if(k)k.title='Kibo ('+MOD7+'J)'}
+
+/* installer l'app : Chrome et Edge sur Windows, Linux, ChromeOS et Android */
+const LPL7={fr:{pl_inst:'Installer Kōro',pl_ok:'Kōro est installé. Tu le trouveras avec tes autres apps.'},en:{pl_inst:'Install Kōro',pl_ok:'Kōro is installed. You’ll find it with your other apps.'},
+  it:{pl_inst:'Installa Kōro',pl_ok:'Kōro è installato. Lo trovi tra le tue app.'},ar:{pl_inst:'تثبيت Kōro',pl_ok:'تم تثبيت Kōro. ستجده مع تطبيقاتك الأخرى.'},
+  ru:{pl_inst:'Установить Kōro',pl_ok:'Kōro установлен. Он появится среди твоих приложений.'},zh:{pl_inst:'安装 Kōro',pl_ok:'Kōro 已安装，可在你的应用中找到。'},ja:{pl_inst:'Kōro をインストール',pl_ok:'Kōro をインストールしました。ほかのアプリと一緒に見つかります。'}};
+for(const k in LPL7)if(L[k])Object.assign(L[k],LPL7[k]);
+let pl7Evt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pl7Evt=e;const b=$('instBtn');if(!b||isApp())return;
+  b.hidden=false;b.querySelector('span').textContent=t('pl_inst');
+  b.onclick=async()=>{if(!pl7Evt)return;pl7Evt.prompt();try{const r=await pl7Evt.userChoice;if(r&&r.outcome==='accepted')b.hidden=true}catch(x){}pl7Evt=null}});
+window.addEventListener('appinstalled',()=>{const b=$('instBtn');if(b&&!isApp())b.hidden=true;toast(t('pl_ok'))});
+/* ================= v8 : sonneries, méthode des J, planning par Kibo, ancrage ================= */
+const LK8={
+  fr:{k8_al:'Marimba|Harpe|Bol chantant|Oiseaux|Piano|Arcade',k8_sty:'Craie|Clairière|Solaire',
+    k8_j:'Méthode des J',k8_jh:'Ancrer une notion avec la méthode des J',k8_jd:'Tu apprends une notion, puis Kōro place les rappels dans ton agenda, de plus en plus espacés.',
+    k8_jn:'Notion à ancrer',k8_jnp:'Ex. : les fonctions dérivées',k8_jsub:'Matière',k8_jday:'Appris le',k8_jat:'À',k8_jdur:'Durée d’un rappel',k8_jr:'Rappels',
+    k8_jp1:'Classique',k8_jp2:'Intensif',k8_jp3:'Long terme',k8_jgo:'Ajouter les rappels',k8_jdone:'{n} rappels ajoutés à l’agenda',k8_jlist:'Tes notions en cours',k8_jprog:'{d}/{n} rappels faits',k8_jdel:'Supprimer ces rappels',k8_jnone:'Aucune notion pour l’instant.',k8_jneed:'Écris la notion à ancrer.',k8_jzero:'Choisis au moins un rappel.',k8_j0:'Jour J',
+    k8_p:'Planning avec Kibo',k8_ph:'Kibo prépare ton emploi du temps',k8_pd:'Réponds à quelques questions, Kibo place tes séances de révision autour de tes cours et de tes examens.',
+    k8_q1:'Sur quelle période ?',k8_from:'À partir du',k8_wk:'{n} sem.',k8_q2:'Quelles matières ?',k8_lvl:'Faible|Moyen|Fort',k8_lvlh:'Ton niveau : plus il est faible, plus Kibo prévoit de séances.',k8_ex:'Examen le {d}',k8_nosub:'Tu n’as pas encore de matière. Écris-les ici, séparées par des virgules :',k8_nosubp:'Maths, Anglais, Histoire',
+    k8_q3:'Quand es-tu disponible ?',k8_days:'Lu|Ma|Me|Je|Ve|Sa|Di',k8_wd:'En semaine',k8_we:'Le week-end',k8_to:'à',k8_max:'Au plus par jour',k8_h:'{n} h',k8_len:'Durée d’une séance',k8_brk:'Pause entre deux séances',k8_min:'{n} min',k8_avoid:'Éviter mes cours et mes événements',
+    k8_q4:'Comment veux-tu réviser ?',k8_m:'Alterner les matières|Une matière par jour|Priorité aux examens',k8_light:'Week-end plus léger',k8_ask:'Ta demande à Kibo (facultatif)',k8_askp:'Ex. : rien le mercredi après-midi, plus de maths avant le partiel…',k8_noai:'Sans clé IA, Kōro fait le planning lui-même. Ta demande sera suivie quand Kibo est connecté.',
+    k8_prev:'Retour',k8_next:'Suivant',k8_make:'Créer le planning',k8_thinking:'Kibo prépare ton planning…',k8_res:'{n} séances · {h}',k8_redo:'Refaire',k8_add:'Ajouter à l’agenda',k8_added:'{n} séances ajoutées à ton agenda',k8_empty:'Aucun créneau libre avec ces réglages. Élargis tes horaires ou ta période.',k8_undo:'Retirer le dernier planning',k8_undone:'Dernier planning retiré',k8_ses:'Révision · {s}',k8_rm:'Retirer',k8_aifail:'Kibo n’a pas pu répondre, Kōro a fait le planning lui-même.',k8_needsub:'Choisis au moins une matière.',k8_sug:'Organise ma semaine',
+    k8_anc:'Ancrage',k8_ancd:'Ce qu’il reste à revoir aujourd’hui et où en est ta mémorisation',k8_fc:'Fiches',k8_qcm:'QCM',k8_qroc:'QROC',k8_due:'{n} à revoir',k8_ok:'À jour',k8_go:'Réviser',k8_st:'Nouvelles|En apprentissage|En révision|Maîtrisées|À réapprendre',k8_z:'À travailler|En progression|Excellence',k8_x:'Nombre de révisions',k8_y:'Mémoire (jours)',k8_nocard:'Crée ou génère des fiches pour voir ta mémorisation.',k8_qs:'Réussies|Ratées|Pas encore faites',k8_noq:'Aucune question pour l’instant. Génère-en depuis un cours.',k8_today:'aujourd’hui',k8_rev:'rappels'},
+  en:{k8_al:'Marimba|Harp|Singing bowl|Birds|Piano|Arcade',k8_sty:'Chalk|Clearing|Solar',
+    k8_j:'J-method',k8_jh:'Anchor a topic with the J-method',k8_jd:'Learn a topic, then Kōro places reminders in your calendar, further and further apart.',
+    k8_jn:'Topic to anchor',k8_jnp:'E.g. derivatives',k8_jsub:'Subject',k8_jday:'Learned on',k8_jat:'At',k8_jdur:'Reminder length',k8_jr:'Reminders',
+    k8_jp1:'Classic',k8_jp2:'Intensive',k8_jp3:'Long term',k8_jgo:'Add reminders',k8_jdone:'{n} reminders added to your calendar',k8_jlist:'Topics in progress',k8_jprog:'{d}/{n} reminders done',k8_jdel:'Delete these reminders',k8_jnone:'No topics yet.',k8_jneed:'Type the topic to anchor.',k8_jzero:'Pick at least one reminder.',k8_j0:'Day J',
+    k8_p:'Plan with Kibo',k8_ph:'Kibo builds your timetable',k8_pd:'Answer a few questions and Kibo places your study sessions around your classes and exams.',
+    k8_q1:'Over what period?',k8_from:'Starting',k8_wk:'{n} wk',k8_q2:'Which subjects?',k8_lvl:'Weak|Average|Strong',k8_lvlh:'Your level: the weaker it is, the more sessions Kibo plans.',k8_ex:'Exam on {d}',k8_nosub:'You have no subjects yet. Type them here, separated by commas:',k8_nosubp:'Maths, English, History',
+    k8_q3:'When are you free?',k8_days:'Mo|Tu|We|Th|Fr|Sa|Su',k8_wd:'Weekdays',k8_we:'Weekend',k8_to:'to',k8_max:'At most per day',k8_h:'{n} h',k8_len:'Session length',k8_brk:'Break between sessions',k8_min:'{n} min',k8_avoid:'Avoid my classes and events',
+    k8_q4:'How do you want to study?',k8_m:'Mix subjects|One subject per day|Exams first',k8_light:'Lighter weekends',k8_ask:'Your request to Kibo (optional)',k8_askp:'E.g. nothing on Wednesday afternoon, more maths before the exam…',k8_noai:'Without an AI key, Kōro builds the plan itself. Your request is used when Kibo is connected.',
+    k8_prev:'Back',k8_next:'Next',k8_make:'Build the plan',k8_thinking:'Kibo is building your plan…',k8_res:'{n} sessions · {h}',k8_redo:'Redo',k8_add:'Add to calendar',k8_added:'{n} sessions added to your calendar',k8_empty:'No free slot with these settings. Widen your hours or period.',k8_undo:'Remove the last plan',k8_undone:'Last plan removed',k8_ses:'Study · {s}',k8_rm:'Remove',k8_aifail:'Kibo couldn’t answer, so Kōro built the plan itself.',k8_needsub:'Pick at least one subject.',k8_sug:'Plan my week',
+    k8_anc:'Anchoring',k8_ancd:'What is left to review today and how your memory is doing',k8_fc:'Cards',k8_qcm:'MCQ',k8_qroc:'Short answer',k8_due:'{n} to review',k8_ok:'Up to date',k8_go:'Review',k8_st:'New|Learning|Reviewing|Mastered|Relearning',k8_z:'Needs work|Improving|Excellent',k8_x:'Number of reviews',k8_y:'Memory (days)',k8_nocard:'Create or generate cards to see your memory.',k8_qs:'Right|Wrong|Not done yet',k8_noq:'No questions yet. Generate some from a course.',k8_today:'today',k8_rev:'reminders'},
+  it:{k8_al:'Marimba|Arpa|Campana tibetana|Uccelli|Pianoforte|Arcade',k8_sty:'Gesso|Radura|Solare',
+    k8_j:'Metodo dei J',k8_jh:'Fissa un argomento con il metodo dei J',k8_jd:'Impari un argomento, poi Kōro mette i promemoria nel calendario, sempre più distanziati.',
+    k8_jn:'Argomento da fissare',k8_jnp:'Es.: le derivate',k8_jsub:'Materia',k8_jday:'Imparato il',k8_jat:'Alle',k8_jdur:'Durata di un promemoria',k8_jr:'Promemoria',
+    k8_jp1:'Classico',k8_jp2:'Intensivo',k8_jp3:'Lungo termine',k8_jgo:'Aggiungi i promemoria',k8_jdone:'{n} promemoria aggiunti al calendario',k8_jlist:'Argomenti in corso',k8_jprog:'{d}/{n} promemoria fatti',k8_jdel:'Elimina questi promemoria',k8_jnone:'Nessun argomento per ora.',k8_jneed:'Scrivi l’argomento da fissare.',k8_jzero:'Scegli almeno un promemoria.',k8_j0:'Giorno J',
+    k8_p:'Piano con Kibo',k8_ph:'Kibo prepara il tuo orario',k8_pd:'Rispondi a qualche domanda e Kibo mette le sessioni di studio attorno alle lezioni e agli esami.',
+    k8_q1:'Su quale periodo?',k8_from:'Dal',k8_wk:'{n} sett.',k8_q2:'Quali materie?',k8_lvl:'Debole|Medio|Forte',k8_lvlh:'Il tuo livello: più è debole, più sessioni prevede Kibo.',k8_ex:'Esame il {d}',k8_nosub:'Non hai ancora materie. Scrivile qui, separate da virgole:',k8_nosubp:'Matematica, Inglese, Storia',
+    k8_q3:'Quando sei libero?',k8_days:'Lu|Ma|Me|Gi|Ve|Sa|Do',k8_wd:'In settimana',k8_we:'Nel weekend',k8_to:'alle',k8_max:'Al massimo al giorno',k8_h:'{n} h',k8_len:'Durata di una sessione',k8_brk:'Pausa tra due sessioni',k8_min:'{n} min',k8_avoid:'Evita lezioni ed eventi',
+    k8_q4:'Come vuoi studiare?',k8_m:'Alternare le materie|Una materia al giorno|Priorità agli esami',k8_light:'Weekend più leggero',k8_ask:'La tua richiesta a Kibo (facoltativa)',k8_askp:'Es.: niente mercoledì pomeriggio, più matematica prima dell’esame…',k8_noai:'Senza chiave IA, Kōro fa il piano da solo. La tua richiesta verrà seguita quando Kibo è connesso.',
+    k8_prev:'Indietro',k8_next:'Avanti',k8_make:'Crea il piano',k8_thinking:'Kibo prepara il piano…',k8_res:'{n} sessioni · {h}',k8_redo:'Rifai',k8_add:'Aggiungi al calendario',k8_added:'{n} sessioni aggiunte al calendario',k8_empty:'Nessuno spazio libero con queste impostazioni. Allarga orari o periodo.',k8_undo:'Togli l’ultimo piano',k8_undone:'Ultimo piano tolto',k8_ses:'Studio · {s}',k8_rm:'Togli',k8_aifail:'Kibo non ha risposto, Kōro ha fatto il piano da solo.',k8_needsub:'Scegli almeno una materia.',k8_sug:'Organizza la mia settimana',
+    k8_anc:'Ancoraggio',k8_ancd:'Cosa resta da ripassare oggi e come va la tua memoria',k8_fc:'Schede',k8_qcm:'Quiz',k8_qroc:'Risposta breve',k8_due:'{n} da ripassare',k8_ok:'In pari',k8_go:'Ripassa',k8_st:'Nuove|In apprendimento|In ripasso|Padroneggiate|Da riapprendere',k8_z:'Da lavorare|In progresso|Eccellente',k8_x:'Numero di ripassi',k8_y:'Memoria (giorni)',k8_nocard:'Crea o genera schede per vedere la tua memoria.',k8_qs:'Giuste|Sbagliate|Non ancora fatte',k8_noq:'Nessuna domanda per ora. Generane da un corso.',k8_today:'oggi',k8_rev:'promemoria'},
+  ar:{k8_al:'ماريمبا|قيثارة|وعاء رنّان|عصافير|بيانو|أركيد',k8_sty:'طباشير|فسحة|شمسي',
+    k8_j:'طريقة J',k8_jh:'ثبّت فكرة بطريقة J',k8_jd:'تتعلّم فكرة، ثم يضع Kōro تذكيرات في التقويم تتباعد شيئًا فشيئًا.',
+    k8_jn:'الفكرة المراد تثبيتها',k8_jnp:'مثال: المشتقات',k8_jsub:'المادة',k8_jday:'تعلّمتها يوم',k8_jat:'الساعة',k8_jdur:'مدة التذكير',k8_jr:'التذكيرات',
+    k8_jp1:'كلاسيكي',k8_jp2:'مكثّف',k8_jp3:'طويل المدى',k8_jgo:'أضف التذكيرات',k8_jdone:'أُضيف {n} تذكيرات إلى التقويم',k8_jlist:'أفكار قيد التثبيت',k8_jprog:'{d}/{n} تذكيرات منجزة',k8_jdel:'احذف هذه التذكيرات',k8_jnone:'لا أفكار بعد.',k8_jneed:'اكتب الفكرة المراد تثبيتها.',k8_jzero:'اختر تذكيرًا واحدًا على الأقل.',k8_j0:'اليوم J',
+    k8_p:'التخطيط مع Kibo',k8_ph:'Kibo يُعدّ جدولك',k8_pd:'أجب عن بعض الأسئلة، ويضع Kibo جلسات المراجعة حول دروسك وامتحاناتك.',
+    k8_q1:'على أي فترة؟',k8_from:'ابتداءً من',k8_wk:'{n} أسبوع',k8_q2:'أي مواد؟',k8_lvl:'ضعيف|متوسط|قوي',k8_lvlh:'مستواك: كلما كان أضعف، خطّط Kibo جلسات أكثر.',k8_ex:'امتحان يوم {d}',k8_nosub:'لا مواد لديك بعد. اكتبها هنا مفصولة بفواصل:',k8_nosubp:'رياضيات، إنجليزية، تاريخ',
+    k8_q3:'متى تكون متاحًا؟',k8_days:'ن|ث|ر|خ|ج|س|ح',k8_wd:'أيام الأسبوع',k8_we:'نهاية الأسبوع',k8_to:'إلى',k8_max:'الحد الأقصى يوميًا',k8_h:'{n} س',k8_len:'مدة الجلسة',k8_brk:'استراحة بين جلستين',k8_min:'{n} د',k8_avoid:'تجنّب دروسي وأحداثي',
+    k8_q4:'كيف تريد أن تراجع؟',k8_m:'التناوب بين المواد|مادة واحدة في اليوم|الأولوية للامتحانات',k8_light:'نهاية أسبوع أخف',k8_ask:'طلبك من Kibo (اختياري)',k8_askp:'مثال: لا شيء مساء الأربعاء، رياضيات أكثر قبل الامتحان…',k8_noai:'بدون مفتاح ذكاء اصطناعي، يُعدّ Kōro الخطة بنفسه. يُؤخذ طلبك عندما يكون Kibo متصلًا.',
+    k8_prev:'رجوع',k8_next:'التالي',k8_make:'أنشئ الخطة',k8_thinking:'Kibo يُعدّ خطتك…',k8_res:'{n} جلسات · {h}',k8_redo:'أعد',k8_add:'أضف إلى التقويم',k8_added:'أُضيفت {n} جلسات إلى تقويمك',k8_empty:'لا توجد أوقات فارغة بهذه الإعدادات. وسّع ساعاتك أو الفترة.',k8_undo:'أزل آخر خطة',k8_undone:'أُزيلت آخر خطة',k8_ses:'مراجعة · {s}',k8_rm:'إزالة',k8_aifail:'لم يتمكّن Kibo من الرد، فأعدّ Kōro الخطة بنفسه.',k8_needsub:'اختر مادة واحدة على الأقل.',k8_sug:'نظّم أسبوعي',
+    k8_anc:'التثبيت',k8_ancd:'ما تبقّى لمراجعته اليوم وحال ذاكرتك',k8_fc:'البطاقات',k8_qcm:'اختيار متعدد',k8_qroc:'إجابة قصيرة',k8_due:'{n} للمراجعة',k8_ok:'محدّث',k8_go:'راجع',k8_st:'جديدة|قيد التعلّم|قيد المراجعة|متقنة|لإعادة التعلّم',k8_z:'تحتاج عملًا|تتقدّم|ممتازة',k8_x:'عدد المراجعات',k8_y:'الذاكرة (أيام)',k8_nocard:'أنشئ بطاقات لترى حال ذاكرتك.',k8_qs:'صحيحة|خاطئة|لم تُحلّ بعد',k8_noq:'لا أسئلة بعد. ولّدها من درس.',k8_today:'اليوم',k8_rev:'تذكيرات'},
+  ru:{k8_al:'Маримба|Арфа|Поющая чаша|Птицы|Фортепиано|Аркада',k8_sty:'Мел|Поляна|Солнце',
+    k8_j:'Метод J',k8_jh:'Закрепить тему методом J',k8_jd:'Ты учишь тему, а Kōro ставит напоминания в календарь со всё большими промежутками.',
+    k8_jn:'Тема для закрепления',k8_jnp:'Напр.: производные',k8_jsub:'Предмет',k8_jday:'Выучено',k8_jat:'В',k8_jdur:'Длительность повторения',k8_jr:'Напоминания',
+    k8_jp1:'Классика',k8_jp2:'Интенсив',k8_jp3:'Надолго',k8_jgo:'Добавить напоминания',k8_jdone:'Добавлено напоминаний: {n}',k8_jlist:'Темы в работе',k8_jprog:'Выполнено {d}/{n}',k8_jdel:'Удалить эти напоминания',k8_jnone:'Пока нет тем.',k8_jneed:'Напиши тему для закрепления.',k8_jzero:'Выбери хотя бы одно напоминание.',k8_j0:'День J',
+    k8_p:'План с Kibo',k8_ph:'Kibo составит расписание',k8_pd:'Ответь на несколько вопросов, и Kibo расставит занятия вокруг пар и экзаменов.',
+    k8_q1:'На какой срок?',k8_from:'Начиная с',k8_wk:'{n} нед.',k8_q2:'Какие предметы?',k8_lvl:'Слабо|Средне|Хорошо',k8_lvlh:'Твой уровень: чем он ниже, тем больше занятий.',k8_ex:'Экзамен {d}',k8_nosub:'Предметов пока нет. Напиши их через запятую:',k8_nosubp:'Математика, Английский, История',
+    k8_q3:'Когда ты свободен?',k8_days:'Пн|Вт|Ср|Чт|Пт|Сб|Вс',k8_wd:'По будням',k8_we:'По выходным',k8_to:'до',k8_max:'Не больше в день',k8_h:'{n} ч',k8_len:'Длительность занятия',k8_brk:'Перерыв между занятиями',k8_min:'{n} мин',k8_avoid:'Не ставить на пары и события',
+    k8_q4:'Как ты хочешь заниматься?',k8_m:'Чередовать предметы|Один предмет в день|Сначала экзамены',k8_light:'Выходные полегче',k8_ask:'Твоя просьба к Kibo (необязательно)',k8_askp:'Напр.: в среду днём ничего, больше математики перед экзаменом…',k8_noai:'Без ключа ИИ Kōro составит план сам. Просьба учитывается, когда Kibo подключён.',
+    k8_prev:'Назад',k8_next:'Далее',k8_make:'Составить план',k8_thinking:'Kibo составляет план…',k8_res:'{n} занятий · {h}',k8_redo:'Заново',k8_add:'Добавить в календарь',k8_added:'Добавлено занятий: {n}',k8_empty:'Нет свободного времени с такими настройками. Расширь часы или срок.',k8_undo:'Убрать последний план',k8_undone:'Последний план убран',k8_ses:'Учёба · {s}',k8_rm:'Убрать',k8_aifail:'Kibo не ответил, Kōro составил план сам.',k8_needsub:'Выбери хотя бы один предмет.',k8_sug:'Спланируй мою неделю',
+    k8_anc:'Закрепление',k8_ancd:'Что осталось повторить сегодня и как твоя память',k8_fc:'Карточки',k8_qcm:'Тесты',k8_qroc:'Краткий ответ',k8_due:'{n} к повторению',k8_ok:'Всё сделано',k8_go:'Повторить',k8_st:'Новые|Изучаются|Повторяются|Освоены|Переучиваются',k8_z:'Нужна работа|Прогресс|Отлично',k8_x:'Число повторений',k8_y:'Память (дни)',k8_nocard:'Создай карточки, чтобы увидеть память.',k8_qs:'Верно|Неверно|Ещё не решено',k8_noq:'Вопросов пока нет. Создай их из курса.',k8_today:'сегодня',k8_rev:'напоминания'},
+  zh:{k8_al:'马林巴|竖琴|颂钵|鸟鸣|钢琴|街机',k8_sty:'粉笔|林间|日光',
+    k8_j:'J 日法',k8_jh:'用 J 日法巩固知识点',k8_jd:'学完一个知识点后，Kōro 会在日历里放入间隔越来越长的复习提醒。',
+    k8_jn:'要巩固的知识点',k8_jnp:'例如：导数',k8_jsub:'科目',k8_jday:'学习日期',k8_jat:'时间',k8_jdur:'每次复习时长',k8_jr:'提醒',
+    k8_jp1:'经典',k8_jp2:'密集',k8_jp3:'长期',k8_jgo:'添加提醒',k8_jdone:'已向日历添加 {n} 个提醒',k8_jlist:'进行中的知识点',k8_jprog:'已完成 {d}/{n}',k8_jdel:'删除这些提醒',k8_jnone:'暂无知识点。',k8_jneed:'请写下要巩固的知识点。',k8_jzero:'至少选择一个提醒。',k8_j0:'J 日',
+    k8_p:'与 Kibo 一起规划',k8_ph:'Kibo 帮你排课表',k8_pd:'回答几个问题，Kibo 会围绕你的课程和考试安排复习时段。',
+    k8_q1:'规划多长时间？',k8_from:'开始日期',k8_wk:'{n} 周',k8_q2:'哪些科目？',k8_lvl:'薄弱|一般|擅长',k8_lvlh:'你的水平越弱，Kibo 安排的时段越多。',k8_ex:'考试：{d}',k8_nosub:'你还没有科目。在这里输入，用逗号分隔：',k8_nosubp:'数学, 英语, 历史',
+    k8_q3:'你什么时候有空？',k8_days:'一|二|三|四|五|六|日',k8_wd:'工作日',k8_we:'周末',k8_to:'至',k8_max:'每天最多',k8_h:'{n} 小时',k8_len:'每次时长',k8_brk:'两次之间休息',k8_min:'{n} 分钟',k8_avoid:'避开我的课程和活动',
+    k8_q4:'你想怎么复习？',k8_m:'科目交替|每天一科|考试优先',k8_light:'周末轻松些',k8_ask:'给 Kibo 的要求（可选）',k8_askp:'例如：周三下午不安排，考前多复习数学…',k8_noai:'没有 AI 密钥时，Kōro 会自行规划。连接 Kibo 后会按你的要求安排。',
+    k8_prev:'返回',k8_next:'下一步',k8_make:'生成计划',k8_thinking:'Kibo 正在规划…',k8_res:'{n} 个时段 · {h}',k8_redo:'重新生成',k8_add:'添加到日历',k8_added:'已向日历添加 {n} 个时段',k8_empty:'按这些设置没有空闲时段。请放宽时间或周期。',k8_undo:'撤销上一个计划',k8_undone:'已撤销上一个计划',k8_ses:'复习 · {s}',k8_rm:'移除',k8_aifail:'Kibo 未能回答，Kōro 已自行规划。',k8_needsub:'至少选择一个科目。',k8_sug:'安排我的一周',
+    k8_anc:'巩固',k8_ancd:'今天还要复习什么，以及你的记忆情况',k8_fc:'卡片',k8_qcm:'选择题',k8_qroc:'简答题',k8_due:'{n} 待复习',k8_ok:'已完成',k8_go:'复习',k8_st:'新卡|学习中|复习中|已掌握|重新学习',k8_z:'需加强|进步中|优秀',k8_x:'复习次数',k8_y:'记忆（天）',k8_nocard:'创建卡片后即可查看记忆情况。',k8_qs:'答对|答错|尚未作答',k8_noq:'暂无题目。请从课程生成。',k8_today:'今天',k8_rev:'提醒'},
+  ja:{k8_al:'マリンバ|ハープ|シンギングボウル|小鳥|ピアノ|アーケード',k8_sty:'チョーク|森の空き地|ソーラー',
+    k8_j:'J法',k8_jh:'J法で知識を定着させる',k8_jd:'学んだあと、Kōro が間隔を広げながら復習リマインダーをカレンダーに入れます。',
+    k8_jn:'定着させる内容',k8_jnp:'例：導関数',k8_jsub:'科目',k8_jday:'学んだ日',k8_jat:'時刻',k8_jdur:'1回の復習時間',k8_jr:'リマインダー',
+    k8_jp1:'標準',k8_jp2:'集中',k8_jp3:'長期',k8_jgo:'リマインダーを追加',k8_jdone:'{n} 件のリマインダーを追加しました',k8_jlist:'進行中の内容',k8_jprog:'{d}/{n} 回済み',k8_jdel:'これらを削除',k8_jnone:'まだありません。',k8_jneed:'定着させる内容を書いてください。',k8_jzero:'少なくとも1つ選んでください。',k8_j0:'J日',
+    k8_p:'Kibo と計画',k8_ph:'Kibo が時間割を作ります',k8_pd:'いくつかの質問に答えると、Kibo が授業と試験の合間に勉強時間を入れます。',
+    k8_q1:'期間は？',k8_from:'開始日',k8_wk:'{n} 週',k8_q2:'どの科目？',k8_lvl:'苦手|普通|得意',k8_lvlh:'苦手なほど Kibo は多く時間を取ります。',k8_ex:'試験 {d}',k8_nosub:'科目がまだありません。カンマ区切りで入力してください：',k8_nosubp:'数学, 英語, 歴史',
+    k8_q3:'空いている時間は？',k8_days:'月|火|水|木|金|土|日',k8_wd:'平日',k8_we:'週末',k8_to:'〜',k8_max:'1日の上限',k8_h:'{n} 時間',k8_len:'1回の長さ',k8_brk:'休憩',k8_min:'{n} 分',k8_avoid:'授業や予定を避ける',
+    k8_q4:'どう勉強したい？',k8_m:'科目を交互に|1日1科目|試験を優先',k8_light:'週末は軽めに',k8_ask:'Kibo へのお願い（任意）',k8_askp:'例：水曜午後は空ける、試験前は数学多め…',k8_noai:'AI キーがない場合は Kōro が自動で作ります。Kibo 接続時にお願いが反映されます。',
+    k8_prev:'戻る',k8_next:'次へ',k8_make:'計画を作る',k8_thinking:'Kibo が計画中…',k8_res:'{n} 回 · {h}',k8_redo:'作り直す',k8_add:'カレンダーに追加',k8_added:'{n} 回分をカレンダーに追加しました',k8_empty:'この設定では空き時間がありません。時間か期間を広げてください。',k8_undo:'最後の計画を取り消す',k8_undone:'最後の計画を取り消しました',k8_ses:'勉強 · {s}',k8_rm:'外す',k8_aifail:'Kibo が応答できなかったため、Kōro が作成しました。',k8_needsub:'少なくとも1科目選んでください。',k8_sug:'今週を計画して',
+    k8_anc:'定着',k8_ancd:'今日の復習と記憶の状態',k8_fc:'カード',k8_qcm:'選択問題',k8_qroc:'記述問題',k8_due:'{n} 件復習',k8_ok:'完了',k8_go:'復習',k8_st:'新規|学習中|復習中|習得|再学習',k8_z:'要練習|上達中|優秀',k8_x:'復習回数',k8_y:'記憶（日）',k8_nocard:'カードを作ると記憶の状態が見られます。',k8_qs:'正解|不正解|未回答',k8_noq:'まだ問題がありません。講義から作成してください。',k8_today:'今日',k8_rev:'リマインダー'}
+};
+for(const k in LK8)if(L[k]){Object.assign(L[k],LK8[k]);
+  /* les nouvelles sonneries et les nouveaux styles s'ajoutent aux listes existantes */
+  if(L[k].al&&L[k].al.split('|').length===4)L[k].al+='|'+LK8[k].k8_al;
+  if(L[k].sty&&L[k].sty.split('|').length===10)L[k].sty+='|'+LK8[k].k8_sty;}
+const LK8b={
+  fr:{k8_jtick:'Coche un rappel quand tu l’as fait.',k8_jtoday:'À faire aujourd’hui : {n}',k8_jsee:'Voir',k8_late:'en retard',k8_evo:'Évolution de l’apprentissage',k8_lv:'À apprendre|Bien|Maîtrisé',k8_pers:'7 j|30 j|90 j',k8_since:'La courbe se remplit chaque jour où tu révises.',k8_mem:'Mémoire des fiches',k8_memd:'Chaque point est une fiche : plus elle est haute, plus tu la retiens longtemps.'},
+  en:{k8_jtick:'Tick a reminder once it’s done.',k8_jtoday:'Due today: {n}',k8_jsee:'Open',k8_late:'overdue',k8_evo:'Learning progress',k8_lv:'To learn|Good|Mastered',k8_pers:'7 d|30 d|90 d',k8_since:'The curve fills in each day you review.',k8_mem:'Card memory',k8_memd:'Each dot is a card: the higher it is, the longer you remember it.'},
+  it:{k8_jtick:'Spunta un promemoria quando l’hai fatto.',k8_jtoday:'{n} promemoria da fare oggi',k8_jsee:'Apri',k8_late:'in ritardo',k8_evo:'Andamento dell’apprendimento',k8_lv:'Da imparare|Bene|Padroneggiato',k8_pers:'7 g|30 g|90 g',k8_since:'La curva si riempie ogni giorno in cui ripassi.',k8_mem:'Memoria delle schede',k8_memd:'Ogni punto è una scheda: più è in alto, più a lungo la ricordi.'},
+  ar:{k8_jtick:'ضع علامة على التذكير عند إنجازه.',k8_jtoday:'{n} تذكيرات اليوم',k8_jsee:'عرض',k8_late:'متأخر',k8_evo:'تطوّر التعلّم',k8_lv:'للتعلّم|جيد|متقن',k8_pers:'7 أيام|30 يومًا|90 يومًا',k8_since:'يمتلئ المنحنى في كل يوم تراجع فيه.',k8_mem:'ذاكرة البطاقات',k8_memd:'كل نقطة بطاقة: كلما ارتفعت، تذكّرتها مدة أطول.'},
+  ru:{k8_jtick:'Отметь напоминание, когда выполнишь его.',k8_jtoday:'Напоминаний на сегодня: {n}',k8_jsee:'Открыть',k8_late:'просрочено',k8_evo:'Прогресс обучения',k8_lv:'Учить|Хорошо|Освоено',k8_pers:'7 дн.|30 дн.|90 дн.',k8_since:'Кривая заполняется в каждый день повторения.',k8_mem:'Память карточек',k8_memd:'Каждая точка — карточка: чем выше, тем дольше ты её помнишь.'},
+  zh:{k8_jtick:'完成提醒后请打勾。',k8_jtoday:'今天有 {n} 个提醒',k8_jsee:'查看',k8_late:'已逾期',k8_evo:'学习进度',k8_lv:'待学习|良好|已掌握',k8_pers:'7 天|30 天|90 天',k8_since:'每天复习后曲线都会更新。',k8_mem:'卡片记忆',k8_memd:'每个点是一张卡片：越高，记得越久。'},
+  ja:{k8_jtick:'終わったリマインダーにチェック。',k8_jtoday:'今日のリマインダー {n} 件',k8_jsee:'開く',k8_late:'期限切れ',k8_evo:'学習の推移',k8_lv:'要学習|良好|習得',k8_pers:'7日|30日|90日',k8_since:'復習した日ごとにグラフが伸びます。',k8_mem:'カードの記憶',k8_memd:'点はカード1枚：高いほど長く覚えています。'}
+};
+for(const k in LK8b)if(L[k])Object.assign(L[k],LK8b[k]);
+const k8t=(k,i)=>t(k).split('|')[i]||'';
+const K8D=['Mo','Tu','We','Th','Fr','Sa','Su'];
+
+/* ---------- 1. sonneries, toutes synthétisées (aucun fichier à télécharger) ---------- */
+const k8sweep=(f1,f2,tt,d,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,tt);o.frequency.exponentialRampToValueAtTime(f2,tt+d*.7);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(v,tt+.015);g.gain.exponentialRampToValueAtTime(.0001,tt+d);o.start(tt);o.stop(tt+d+.05)};
+Object.assign(sounds,{
+  marimba:tt=>[523.25,659.25,783.99,659.25,1046.5].forEach((f,i)=>{const x=tt+i*.16;tone(f,x,.55,'sine',.26);tone(f*4,x,.08,'sine',.05)}),
+  harpe:tt=>[392,493.88,587.33,739.99,880,1174.66].forEach((f,i)=>{tone(f,tt+i*.085,1.7,'triangle',.13);tone(f*2,tt+i*.085,.6,'sine',.03)}),
+  bol:tt=>{tone(220,tt,4.2,'sine',.22);tone(221.6,tt,4.2,'sine',.16);tone(596,tt,2.6,'sine',.05);tone(1188,tt,1.4,'sine',.025)},
+  oiseaux:tt=>[0,.14,.5,.62,.74,1.2].forEach((x,i)=>k8sweep(i%2?3600:2500,i%2?2400:4200,tt+x,.11,.09)),
+  piano:tt=>[[523.25,0],[659.25,.22],[783.99,.44],[1046.5,.66],[783.99,.98]].forEach(([f,x])=>{tone(f,tt+x,1.4,'triangle',.2);tone(f*2,tt+x,.5,'sine',.05);tone(f/2,tt+x,.9,'sine',.06)}),
+  arcade:tt=>[523.25,659.25,783.99,1046.5,1318.5,1046.5,1318.5,1568].forEach((f,i)=>tone(f,tt+i*.075,.09,'square',.07))
+});
+/* nouveaux styles de minuteur : craie (manuscrit), clairière et solaire (Fraunces, la police de Kōro) */
+Object.assign(CK,{craie:{fd:'Caveat',fw:600,cw:'.55em',sc:1.15,an:'fade',sh:'line'},clairiere:{fd:'Fraunces',fw:500,cw:'.58em',sc:1.05,an:'roll',sh:'liquid'},solaire:{fd:'Fraunces',fw:300,cw:'.56em',sc:1.1,an:'fade',sh:'gauge'}});
+['craie','clairiere','solaire'].forEach(k=>{if(!CKK.includes(k))CKK.push(k)});
+['marimba','harpe','bol','oiseaux','piano','arcade'].forEach(k=>{if(!SNDK.includes(k))SNDK.push(k)});
+if(!sounds[snd])snd='carillon';
+
+/* ---------- 2. petites fenêtres partagées ---------- */
+const k8dlg=(id,cls)=>{let d=$(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='iosd k8d '+(cls||'');document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d};
+const k8x=`<button type="button" class="icb k8close" data-k8="close" aria-label="×"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+const k8subs=()=>(SUBJ.list||[]);
+const k8subOpts=sel=>`<option value="">—</option>`+k8subs().map(s=>`<option value="${esc(s.id)}"${sel===s.id?' selected':''}>${esc(s.n)}</option>`).join('');
+const k8col=sid=>{const i=k8subs().findIndex(s=>s.id===sid);return i<0?3:1+(i%(ECOL.length-1))};
+const k8dur=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):'')):m+' min';
+const k8refresh=()=>{cSave();try{drawCal()}catch(e){}try{if(view==='home'&&typeof drawHome==='function')drawHome()}catch(e){}k8drawAnc()};
+
+/* ---------- 3. méthode des J ---------- */
+const K8J={days:store.get('k8jd',[1,3,7,15,30])};
+const K8JALL=[0,1,2,3,5,7,10,14,15,21,30,45,60,90,120];
+const K8JPRE=[[1,3,7,15,30,60,120],[1,2,5,10,20,45],[1,7,30,60,90,120]];
+const k8jGroups=()=>{const g={};CAL.ev.forEach(e=>{if(!e.jm)return;(g[e.jm]=g[e.jm]||{id:e.jm,n:e.jn||e.t,ev:[]}).ev.push(e)});return Object.values(g).sort((a,b)=>a.ev[0].s<b.ev[0].s?1:-1)};
+const k8jOpen=()=>{const d=k8dlg('k8J');const today=ymd(new Date());
+  d.innerHTML=`<form method="dialog" class="k8f">${k8x}<h2>${esc(t('k8_jh'))}</h2><p class="k8lead">${esc(t('k8_jd'))}</p>
+    <label class="k8l">${esc(t('k8_jn'))}<input id="k8jN" maxlength="80" placeholder="${esc(t('k8_jnp'))}" required></label>
+    <div class="k8row"><label class="k8l">${esc(t('k8_jsub'))}<select id="k8jS">${k8subOpts(SUBJ.cur||'')}</select></label>
+      <label class="k8l">${esc(t('k8_jday'))}<input type="date" id="k8jD" value="${today}"></label></div>
+    <div class="k8row"><label class="k8l">${esc(t('k8_jat'))}<input type="time" id="k8jT" value="${store.get('k8jt','18:00')}"></label>
+      <label class="k8l">${esc(t('k8_jdur'))}<select id="k8jL">${[10,15,20,30,45].map(m=>`<option value="${m}"${m===store.get('k8jl',20)?' selected':''}>${m} min</option>`).join('')}</select></label></div>
+    <div class="k8l">${esc(t('k8_jr'))}<div class="k8pre">${K8JPRE.map((p,i)=>`<button type="button" class="gh sm" data-pre="${i}">${esc(t('k8_jp'+(i+1)))}</button>`).join('')}</div>
+      <div class="k8chips" id="k8jC" role="group">${K8JALL.map(n=>`<button type="button" class="k8c" data-j="${n}" aria-pressed="${K8J.days.includes(n)}">${n?'J+'+n:esc(t('k8_j0'))}</button>`).join('')}</div></div>
+    <div class="k8acts"><button class="go" id="k8jGo" value="go">${esc(t('k8_jgo'))}</button></div>
+    <div class="k8nt"><label class="k8ck"><input type="checkbox" id="k8nOn"${K8N.on?' checked':''}>${esc(t('k8n_on'))}</label><label class="k8tt">${esc(t('k8n_at'))} <input type="time" id="k8nAt" value="${K8N.at}"></label><p class="k8hint" id="k8nHint">${esc(k8nHint())}</p></div><h3>${esc(t('k8_jlist'))}</h3><p class="k8hint">${esc(t('k8_jtick'))}</p><ul class="k8jl" id="k8jL2"></ul></form>`;
+  const drawList=()=>{const now=Date.now(),gs=k8jGroups();$('k8jL2').innerHTML=gs.length?gs.map(g=>{g.ev.sort((a,b)=>a.s<b.s?-1:1);const done=g.ev.filter(e=>e.dn).length;
+      return`<li><span><b>${esc(g.n)}</b><small>${esc(t('k8_jprog',{d:done,n:g.ev.length}))}</small></span><span class="k8bar"><i style="width:${Math.round(done/g.ev.length*100)}%"></i></span><button type="button" class="icb" data-del="${esc(g.id)}" aria-label="${esc(t('k8_jdel'))}" title="${esc(t('k8_jdel'))}"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <div class="k8jr">${g.ev.map(e=>{const late=!e.dn&&new Date(e.e)<now,today=e.s.slice(0,10)===ymd(new Date());return`<button type="button" class="k8jd${e.dn?' ok':late?' late':today?' now':''}" data-dn="${esc(e.id)}" aria-pressed="${!!e.dn}" title="${esc(new Date(e.s).toLocaleDateString(LOC[lang]||'fr-FR',{weekday:'short',day:'numeric',month:'short'}))}${late?' · '+t('k8_late'):''}">${esc((e.t.split(' · ')[0]))}</button>`}).join('')}</div></li>`}).join(''):`<li class="k8none">${esc(t('k8_jnone'))}</li>`};
+  drawList();
+  d.onclick=e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.k8==='close'){e.preventDefault();d.close();return}
+    if(b.dataset.j!=null){const n=+b.dataset.j,i=K8J.days.indexOf(n);i<0?K8J.days.push(n):K8J.days.splice(i,1);K8J.days.sort((a,b)=>a-b);b.setAttribute('aria-pressed',String(i<0));return}
+    if(b.dataset.pre!=null){K8J.days=[...K8JPRE[+b.dataset.pre]];d.querySelectorAll('[data-j]').forEach(x=>x.setAttribute('aria-pressed',String(K8J.days.includes(+x.dataset.j)))) ;return}
+    if(b.dataset.dn){const ev=CAL.ev.find(x=>x.id===b.dataset.dn);if(ev){ev.dn=ev.dn?0:1;k8refresh();drawList()}return}
+    if(b.dataset.del){CAL.ev=CAL.ev.filter(x=>x.jm!==b.dataset.del);k8refresh();drawList();return}
+    if(b.id==='k8jGo'){e.preventDefault();const n=$('k8jN').value.trim();if(!n){toast(t('k8_jneed'));$('k8jN').focus();return}
+      if(!K8J.days.length){toast(t('k8_jzero'));return}
+      const sid=$('k8jS').value,tm=$('k8jT').value||'18:00',len=+$('k8jL').value||20,base=new Date($('k8jD').value+'T00:00'),g=nid();
+      store.set('k8jd',K8J.days);store.set('k8jt',tm);store.set('k8jl',len);
+      K8J.days.forEach(j=>{const d0=new Date(base);d0.setDate(d0.getDate()+j);const[h,m]=tm.split(':').map(Number);d0.setHours(h,m,0,0);const d1=new Date(+d0+len*6e4);
+        CAL.ev.push({id:nid(),iv:1,ex:[],t:(j?'J+'+j:t('k8_j0'))+' · '+n,l:'',s:ymd(d0)+'T'+hm(d0),e:ymd(d1)+'T'+hm(d1),r:'',k:k8col(sid),ty:'rev',lk:sid?'s:'+sid:'',n:'',cl:[],jm:g,jn:n})});
+      k8refresh();toast(t('k8_jdone',{n:K8J.days.length}));$('k8jN').value='';drawList()}};
+  $('k8nOn').onchange=async e=>{if(e.target.checked){const ok=await k8nAsk();if(!ok){e.target.checked=false;toast(t('k8n_denied'));return}}K8N.on=e.target.checked;k8nSave();$('k8nHint').textContent=k8nHint();if(K8N.on)k8nTick(true)};
+  $('k8nAt').onchange=e=>{K8N.at=e.target.value||'08:00';k8nSave()};
+  d.showModal();setTimeout(()=>$('k8jN').focus(),60)};
+
+/* ---------- 4. planning construit avec Kibo ---------- */
+const K8P=Object.assign({wk:1,lvl:{},on:{},days:[1,1,1,1,1,1,0],wd:['17:00','21:00'],we:['10:00','17:00'],max:2,len:45,brk:10,avoid:1,mode:0,light:1,ask:'',extra:''},store.get('k8p',{}));
+let k8step=0,k8plan=null,k8busy=false;
+const k8mins=s=>{const[h,m]=String(s).split(':').map(Number);return h*60+(m||0)};
+const k8exams=()=>{const now=new Date(),out={};CAL.ev.forEach(e=>{if(e.ty!=='exam'||!e.lk||!e.lk.startsWith('s:'))return;const d=new Date(e.s);if(d<now)return;const s=e.lk.slice(2);if(!out[s]||d<out[s])out[s]=d});return out};
+const k8slots=(from)=>{const out=[],start=dayStart(from),now=Date.now();
+  for(let i=0;i<K8P.wk*7;i++){const day=new Date(start);day.setDate(day.getDate()+i);const wd=(day.getDay()+6)%7;if(!K8P.days[wd])continue;
+    const we=wd>=5,[a,b]=(we?K8P.we:K8P.wd).map(k8mins);let max=K8P.max*60*(we&&K8P.light?.5:1),used=0;
+    const de=new Date(+day+864e5),busy=K8P.avoid?calOcc(day,de).map(o=>[+o.s,+o.e]):[];
+    for(let m=a;m+K8P.len<=b&&used+K8P.len<=max;){const s=new Date(day);s.setHours(0,m,0,0);const e=new Date(+s+K8P.len*6e4);
+      if(+s<now+15*6e4||busy.some(([x,y])=>+s<y+K8P.brk*6e4&&+e>x-K8P.brk*6e4)){m+=15;continue}
+      out.push({s,e});used+=K8P.len;m+=K8P.len+K8P.brk}}
+  return out};
+const k8chosen=()=>{const list=k8subs().filter(s=>K8P.on[s.id]!==0).map(s=>({id:s.id,n:s.n,w:[3,2,1][K8P.lvl[s.id]??1]}));
+  if(!list.length&&K8P.extra.trim())return K8P.extra.split(/[,،、，]/).map(x=>x.trim()).filter(Boolean).slice(0,12).map((n,i)=>({id:'x'+i,n,w:2}));return list};
+const k8local=(slots,subs)=>{const ex=k8exams(),cnt={},span=Math.max(1,K8P.wk*7);let prev='',dayPick={};
+  return slots.map(sl=>{const score=s=>{let w=s.w;const e=ex[s.id];if(e){const dd=(e-sl.s)/864e5;if(dd<0)w*=.25;else if(K8P.mode===2)w*=1+3*Math.max(0,1-dd/span);else w*=1+Math.max(0,1-dd/span)}return w/(1+(cnt[s.id]||0))};
+    const key=ymd(sl.s);let pick;
+    if(K8P.mode===1&&dayPick[key])pick=dayPick[key];
+    else{const pool=subs.length>1&&K8P.mode!==1?subs.filter(s=>s.id!==prev):subs;pick=pool.reduce((a,b)=>score(b)>score(a)?b:a,pool[0]);if(K8P.mode===1)dayPick[key]=pick}
+    cnt[pick.id]=(cnt[pick.id]||0)+1;prev=pick.id;return{...sl,sub:pick,f:''}})};
+const k8ai=async(slots,subs)=>{const ex=k8exams(),loc=LOC[lang]||'fr-FR';
+  const sl=slots.map((s,i)=>[i,s.s.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'})+' '+hm(s.s)+'-'+hm(s.e)]);
+  const sb=subs.map(s=>({id:s.id,name:s.n,level:['weak','average','strong'][3-s.w],exam:ex[s.id]?ymd(ex[s.id]):null}));
+  const prompt=`You are Kibo, a study planner inside the Kōro app. Assign study subjects to the student's free time slots.
+Free slots (index, time): ${JSON.stringify(sl)}
+Subjects: ${JSON.stringify(sb)}
+Organisation wanted: ${['mix subjects, never the same subject twice in a row','one subject per day','prioritise subjects whose exam is near'][K8P.mode]}.
+Student request (may be empty, follow it when possible, you may leave slots empty to respect it): ${JSON.stringify(K8P.ask.slice(0,600))}
+Rules: weaker subjects get more slots; a subject whose exam has passed gets few slots; keep slots in their given times; use only the given ids.
+Answer ONLY with JSON: {"plan":[{"i":slot index,"s":"subject id","f":"short focus in ${glLang()}, max 5 words, or empty"}]}`;
+  const r=await CAI.s([{role:'user',content:prompt}],{modelTier:'default',effort:'low',cache:false});
+  const m=String(r.text||'').match(/\{[\s\S]*\}/);if(!m)throw 0;const j=JSON.parse(m[0]);const byId=Object.fromEntries(subs.map(s=>[s.id,s])),seen=new Set();
+  const out=(j.plan||[]).filter(p=>slots[p.i]&&byId[p.s]&&!seen.has(p.i)&&seen.add(p.i)).map(p=>({...slots[p.i],sub:byId[p.s],f:String(p.f||'').slice(0,40)}));
+  if(!out.length)throw 0;return out.sort((a,b)=>a.s-b.s)};
+const k8make=async()=>{const subs=k8chosen();if(!subs.length){toast(t('k8_needsub'));k8step=1;k8draw();return}
+  const from=new Date((K8P.from||ymd(new Date()))+'T00:00');const slots=k8slots(from);
+  if(!slots.length){k8plan=[];k8step=4;k8draw();return}
+  k8busy=true;k8step=4;k8draw();
+  try{if(CAI.on&&!qStop('kb','q_kb')){qUse('kb');k8plan=await k8ai(slots,subs)}else k8plan=k8local(slots,subs)}
+  catch(e){k8plan=k8local(slots,subs);toast(t('k8_aifail'))}
+  k8busy=false;k8draw()};
+const k8sec=(n,body)=>`<fieldset class="k8q"${k8step===n?'':' hidden'}><legend>${esc(t('k8_q'+(n+1)))}</legend>${body}</fieldset>`;
+const k8seg=(name,opts,cur)=>`<div class="k8seg" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join('')}</div>`;
+const k8draw=()=>{const d=k8dlg('k8P','k8wide'),ex=k8exams(),loc=LOC[lang]||'fr-FR';const subs=k8subs();
+  const steps=`<ol class="k8dots" aria-hidden="true">${[0,1,2,3,4].map(i=>`<li class="${i<k8step?'done':i===k8step?'on':''}"></li>`).join('')}</ol>`;
+  let res='';
+  if(k8step===4){if(k8busy)res=`<div class="k8wait"><span class="k8spin"></span>${esc(t('k8_thinking'))}</div>`;
+    else if(!k8plan||!k8plan.length)res=`<p class="k8none">${esc(t('k8_empty'))}</p>`;
+    else{const by={};k8plan.forEach((p,i)=>{(by[ymd(p.s)]=by[ymd(p.s)]||[]).push([p,i])});const mins=k8plan.length*K8P.len;
+      res=`<p class="k8sum">${esc(t('k8_res',{n:k8plan.length,h:k8dur(mins)}))}</p><div class="k8days">${Object.entries(by).map(([k,arr])=>`<section><h4>${esc(new Date(k+'T12:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'short'}))}</h4>${arr.map(([p,i])=>`<div class="k8it" style="--c:${ECOL[k8col(p.sub.id)]}"><time>${hm(p.s)}–${hm(p.e)}</time><b>${esc(p.sub.n)}</b>${p.f?`<small>${esc(p.f)}</small>`:''}<button type="button" class="icb" data-rm="${i}" aria-label="${esc(t('k8_rm'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</section>`).join('')}</div>`}}
+  const hasLast=CAL.ev.some(e=>e.pl&&e.pl===store.get('k8last',''));
+  d.innerHTML=`<form method="dialog" class="k8f">${k8x}<h2>${esc(t('k8_ph'))}</h2><p class="k8lead">${esc(t('k8_pd'))}</p>${steps}
+    ${k8sec(0,`<label class="k8l">${esc(t('k8_from'))}<input type="date" id="k8pF" value="${esc(K8P.from&&K8P.from>=ymd(new Date())?K8P.from:ymd(new Date()))}"></label>${k8seg('wk',[1,2,3,4].map(n=>[n,t('k8_wk',{n})]),K8P.wk)}${hasLast?`<button type="button" class="gh sm k8undo" data-k8="undo">${esc(t('k8_undo'))}</button>`:''}`)}
+    ${k8sec(1,subs.length?`<p class="k8hint">${esc(t('k8_lvlh'))}</p><ul class="k8subs">${subs.map(s=>`<li><label><input type="checkbox" data-on="${esc(s.id)}"${K8P.on[s.id]!==0?' checked':''}><i style="background:${esc(s.c||'#888')}"></i><span>${esc(s.n)}${ex[s.id]?`<small>${esc(t('k8_ex',{d:ex[s.id].toLocaleDateString(loc,{day:'numeric',month:'short'})}))}</small>`:''}</span></label>${k8seg('lvl:'+s.id,[0,1,2].map(i=>[i,k8t('k8_lvl',i)]),K8P.lvl[s.id]??1)}</li>`).join('')}</ul>`
+      :`<label class="k8l">${esc(t('k8_nosub'))}<input id="k8pX" value="${esc(K8P.extra)}" placeholder="${esc(t('k8_nosubp'))}"></label>`)}
+    ${k8sec(2,`<div class="k8chips" data-days>${[0,1,2,3,4,5,6].map(i=>`<button type="button" class="k8c" data-d="${i}" aria-pressed="${!!K8P.days[i]}">${esc(k8t('k8_days',i))}</button>`).join('')}</div>
+      <div class="k8row"><label class="k8l">${esc(t('k8_wd'))}<span class="k8tt"><input type="time" id="k8w0" value="${K8P.wd[0]}"> ${esc(t('k8_to'))} <input type="time" id="k8w1" value="${K8P.wd[1]}"></span></label>
+        <label class="k8l">${esc(t('k8_we'))}<span class="k8tt"><input type="time" id="k8e0" value="${K8P.we[0]}"> ${esc(t('k8_to'))} <input type="time" id="k8e1" value="${K8P.we[1]}"></span></label></div>
+      <span class="k8l">${esc(t('k8_max'))}</span>${k8seg('max',[1,2,3,4,5,6].map(n=>[n,t('k8_h',{n})]),K8P.max)}
+      <span class="k8l">${esc(t('k8_len'))}</span>${k8seg('len',[25,45,60,90].map(n=>[n,t('k8_min',{n})]),K8P.len)}
+      <span class="k8l">${esc(t('k8_brk'))}</span>${k8seg('brk',[5,10,15,20].map(n=>[n,t('k8_min',{n})]),K8P.brk)}
+      <label class="k8ck"><input type="checkbox" id="k8pA"${K8P.avoid?' checked':''}>${esc(t('k8_avoid'))}</label>`)}
+    ${k8sec(3,`${k8seg('mode',[0,1,2].map(i=>[i,k8t('k8_m',i)]),K8P.mode)}<label class="k8ck"><input type="checkbox" id="k8pL"${K8P.light?' checked':''}>${esc(t('k8_light'))}</label>
+      <label class="k8l">${esc(t('k8_ask'))}<textarea id="k8pQ" rows="3" maxlength="600" placeholder="${esc(t('k8_askp'))}">${esc(K8P.ask)}</textarea></label>${CAI.on?'':`<p class="k8hint">${esc(t('k8_noai'))}</p>`}`)}
+    ${k8step===4?`<div class="k8res">${res}</div>`:''}
+    <div class="k8acts">${k8step>0&&!k8busy?`<button type="button" class="gh" data-k8="prev">${esc(t('k8_prev'))}</button>`:''}
+      ${k8step<3?`<button type="button" class="go" data-k8="next">${esc(t('k8_next'))}</button>`:k8step===3?`<button type="button" class="go" data-k8="make">${esc(t('k8_make'))}</button>`
+        :!k8busy&&k8plan&&k8plan.length?`<button type="button" class="gh" data-k8="make">${esc(t('k8_redo'))}</button><button type="button" class="go" data-k8="add">${esc(t('k8_add'))}</button>`:''}</div></form>`};
+const k8read=()=>{const v=id=>$(id)&&$(id).value;if($('k8pF'))K8P.from=v('k8pF');if($('k8pX'))K8P.extra=v('k8pX');
+  if($('k8w0')){K8P.wd=[v('k8w0')||'17:00',v('k8w1')||'21:00'];K8P.we=[v('k8e0')||'10:00',v('k8e1')||'17:00'];K8P.avoid=$('k8pA').checked?1:0}
+  if($('k8pL'))K8P.light=$('k8pL').checked?1:0;if($('k8pQ'))K8P.ask=v('k8pQ');
+  document.querySelectorAll('#k8P [data-on]').forEach(c=>{K8P.on[c.dataset.on]=c.checked?1:0});store.set('k8p',K8P)};
+const k8pOpen=()=>{k8step=0;k8plan=null;k8busy=false;k8draw();const d=$('k8P');
+  d.onclick=e=>{if(e.target===d){k8read();d.close();return}const b=e.target.closest('button');if(!b)return;
+    const seg=b.closest('[data-seg]');if(seg){const n=seg.dataset.seg,val=+b.dataset.v;if(n.startsWith('lvl:'))K8P.lvl[n.slice(4)]=val;else K8P[n]=val;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+    if(b.dataset.d!=null){const i=+b.dataset.d;K8P.days[i]=K8P.days[i]?0:1;b.setAttribute('aria-pressed',String(!!K8P.days[i]));return}
+    if(b.dataset.rm!=null){k8plan.splice(+b.dataset.rm,1);k8draw();return}
+    const a=b.dataset.k8;if(!a)return;e.preventDefault();k8read();
+    if(a==='close'){d.close();return}
+    if(a==='next'){if(k8step===1&&!k8chosen().length){toast(t('k8_needsub'));return}k8step++;k8draw();return}
+    if(a==='prev'){k8step=Math.max(0,k8step===4?3:k8step-1);k8draw();return}
+    if(a==='make'){k8make();return}
+    if(a==='undo'){const g=store.get('k8last','');CAL.ev=CAL.ev.filter(x=>x.pl!==g);k8refresh();toast(t('k8_undone'));k8draw();return}
+    if(a==='add'){const g=nid();k8plan.forEach(p=>{const sid=p.sub.id.startsWith('x')?'':p.sub.id;CAL.ev.push({id:nid(),iv:1,ex:[],t:t('k8_ses',{s:p.sub.n})+(p.f?' · '+p.f:''),l:'',s:ymd(p.s)+'T'+hm(p.s),e:ymd(p.e)+'T'+hm(p.e),r:'',k:k8col(sid),ty:'rev',lk:sid?'s:'+sid:'',n:'',cl:[],pl:g})});
+      store.set('k8last',g);k8refresh();toast(t('k8_added',{n:k8plan.length}));d.close();
+      /* on montre la semaine où commence le planning */
+      if(view!=='cal')show('cal');CALS.w=Math.round((+weekStart(k8plan[0].s)-+weekStart(new Date()))/(7*864e5));try{drawCal()}catch(x){}}};
+  d.showModal()};
+
+/* boutons dans l'en-tête de l'agenda */
+(()=>{const act=document.querySelector('#v-cal .cal-act')||$('calAdd')&&$('calAdd').parentNode;if(!act||$('k8jBtn'))return;
+  const mk=(id,k,svg)=>{const b=document.createElement('button');b.className='gh';b.id=id;b.title=t(k);b.setAttribute('aria-label',t(k));b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${svg}</svg><span></span>`;b.querySelector('span').textContent=t(k);b.dataset.k8l=k;act.insertBefore(b,$('calAdd'));return b};
+  mk('k8jBtn','k8_j','<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/>').onclick=k8jOpen;
+  mk('k8pBtn','k8_p','<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M5 17l.8 2 2 .8-2 .8L5 23l-.8-2.4L2 19.8l2.2-.8z"/>').onclick=k8pOpen})();
+/* suggestion dans Kibo : « Organise ma semaine » ouvre le planning */
+(()=>{const watch=()=>{const s=$('kbSug');if(!s||s.querySelector('[data-k8s]')||s.querySelector('[data-kb="stop"]'))return;const b=document.createElement('button');b.className='chip';b.dataset.k8s='1';b.type='button';b.textContent=t('k8_sug');
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();const kd=$('kbDlg');kd&&kd.open&&kd.close();k8pOpen()};s.prepend(b)};
+  new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});})();
+
+/* ---------- 5. ancrage : ce qui est dû aujourd'hui + carte de la mémoire ---------- */
+const K8A={tab:store.get('k8tab','fc')};
+const k8endDay=()=>+dayStart(new Date())+864e5;
+const k8cardState=c=>{const f=fState(c);if(!f)return 0;if(f.lp>0&&f.s<3)return 4;if(f.s>=21)return 3;if((f.r||0)<=2&&f.s<7)return 1;return 2};
+const K8SC=['#8E96A3','#7C6CF2','#4F8FE8','#3FB37A','#E8833A'];
+const k8qStats=ty=>{const q=QZ.q.filter(x=>x.type===ty);return{all:q.length,ok:q.filter(x=>x.last===1).length,ko:q.filter(x=>x.last===0||x.last===-1).length,due:q.filter(x=>x.last!==1).length}};
+const k8chart=()=>{const cs=K.c.filter(c=>!c.del);if(!cs.length)return`<p class="k8none">${esc(t('k8_nocard'))}</p>`;
+  const W=640,H=260,P={l:44,r:12,t:12,b:34},X=r=>P.l+Math.min(r,10)/10*(W-P.l-P.r),Y=s=>{const v=Math.log10(Math.max(.5,Math.min(365,s)));return H-P.b-(v-Math.log10(.5))/(Math.log10(365)-Math.log10(.5))*(H-P.t-P.b)};
+  const z=[[.5,3,'#E5484D'],[3,21,'#8E96A3'],[21,365,'#3FB37A']];
+  const zones=z.map(([a,b,c],i)=>`<rect x="${P.l}" y="${Y(b)}" width="${W-P.l-P.r}" height="${Y(a)-Y(b)}" fill="${c}" opacity=".09"/><text x="${P.l+8}" y="${Y(b)+15}" class="k8zt">${esc(k8t('k8_z',i))}</text>`).join('');
+  const yt=[1,3,7,21,60,180].map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" class="k8g"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" class="k8at">${v}</text>`).join('');
+  const xt=[0,2,4,6,8,10].map(v=>`<text x="${X(v)}" y="${H-P.b+16}" text-anchor="middle" class="k8at">${v}${v===10?'+':''}</text>`).join('');
+  const pts=cs.slice(0,600).map((c,i)=>{const f=fState(c),st=k8cardState(c),r=f?f.r||1:0,s=f?f.s:.5,jx=((i*37)%11-5)*1.6,jy=((i*53)%9-4)*1.4;return`<circle cx="${(X(r)+jx).toFixed(1)}" cy="${(Y(s)+jy).toFixed(1)}" r="4.5" fill="${K8SC[st]}" fill-opacity=".85"><title>${esc(String(c.q||'').slice(0,60))}</title></circle>`}).join('');
+  const cnt=[0,0,0,0,0];cs.forEach(c=>cnt[k8cardState(c)]++);
+  return`<svg class="k8sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('k8_anc'))}">${zones}${yt}${xt}${pts}<text x="${(P.l+W-P.r)/2}" y="${H-2}" text-anchor="middle" class="k8at">${esc(t('k8_x'))}</text><text transform="translate(11 ${(H-P.b)/2}) rotate(-90)" text-anchor="middle" class="k8at">${esc(t('k8_y'))}</text></svg>
+    <ul class="k8lg">${K8SC.map((c,i)=>`<li><i style="background:${c}"></i>${esc(k8t('k8_st',i))} <b>${cnt[i]}</b></li>`).join('')}</ul>`};
+const k8qChart=ty=>{const s=k8qStats(ty);if(!s.all)return`<p class="k8none">${esc(t('k8_noq'))}</p>`;const no=s.all-s.ok-s.ko,seg=[[s.ok,'#3FB37A'],[s.ko,'#E5484D'],[no,'#8E96A3']];
+  return`<div class="k8stack">${seg.map(([n,c])=>n?`<i style="flex:${n};background:${c}"></i>`:'').join('')}</div><ul class="k8lg">${seg.map(([n,c],i)=>`<li><i style="background:${c}"></i>${esc(k8t('k8_qs',i))} <b>${n}</b></li>`).join('')}</ul>`};
+/* icônes maison : tuiles en deux tons, dans le style des icônes Kōro */
+const K8IC={
+  fc:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4.5" width="17" height="20" rx="4" transform="rotate(9 17.5 14.5)" fill="currentColor" opacity=".22"/><rect x="6" y="7.5" width="17" height="20" rx="4" fill="currentColor" opacity=".9"/><path d="M10.5 14h8M10.5 18h5.5" stroke="var(--k8ic-on,#fff)" stroke-width="2" stroke-linecap="round"/><circle cx="18.5" cy="22.5" r="1.6" fill="var(--k8ic-on,#fff)"/></svg>`,
+  qcm:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="6" fill="currentColor" opacity=".22"/><circle cx="10.5" cy="12" r="3.4" fill="currentColor"/><path d="M9 12l1.1 1.1L12.2 11" stroke="var(--k8ic-on,#fff)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="20.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 12h7M16.5 20.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  qroc:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8.5A4.5 4.5 0 0 1 10.5 4h11A4.5 4.5 0 0 1 26 8.5v8a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 4.6V21A4.5 4.5 0 0 1 6 16.5z" fill="currentColor" opacity=".22"/><path d="M11 10.5h10M11 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21.2 17.6l5.6-5.6 2.4 2.4-5.6 5.6-3.2.8z" fill="currentColor"/></svg>`
+};
+K8IC.j=`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="currentColor" opacity=".22"/><path d="M16 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 9.5V16l4.2 2.6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const K8COL={fc:'#7C6CF2',qcm:'#3F8FD8',qroc:'#3FA372'};
+/* score de maîtrise 0-100, par type, calculé chaque jour */
+const k8score=ty=>{if(ty==='fc'){const cs=K.c.filter(c=>!c.del);if(!cs.length)return null;return Math.round(cs.reduce((a,c)=>{const f=fState(c);return a+(f?Math.min(1,f.s/21):0)},0)/cs.length*100)}
+  const q=QZ.q.filter(x=>x.type===ty);if(!q.length)return null;return Math.round(q.reduce((a,x)=>a+(x.last===1?Math.min(1,.45+.18*(x.n||1)):x.last===0?.15:0),0)/q.length*100)};
+const K8EV=store.get('k8ev',{});
+let k8snapT=0;
+const k8snap=()=>{const d=ymd(new Date()),v={};['fc','qcm','qroc'].forEach(k=>{const s=k8score(k);if(s!=null)v[k]=s});if(!Object.keys(v).length)return;K8EV[d]=v;
+  const ks=Object.keys(K8EV).sort();while(ks.length>400)delete K8EV[ks.shift()];store.set('k8ev',K8EV)};
+(()=>{const ss=store.set.bind(store);store.set=(k,v)=>{const r=ss(k,v);if(k==='cards'||k==='quiz'){clearTimeout(k8snapT);k8snapT=setTimeout(()=>{k8snap();if(view==='home')k8drawAnc(true)},400)}return r}})();
+k8snap();
+const K8TH=[40,75];
+const k8lvl=p=>p>=K8TH[1]?2:p>=K8TH[0]?1:0;
+const k8evo=ty=>{const per=store.get('k8per',30),c=K8COL[ty];const days=[];const t0=dayStart(new Date());for(let i=per-1;i>=0;i--){const d=new Date(+t0-i*864e5);days.push(ymd(d))}
+  const pts=days.map((d,i)=>[i,K8EV[d]&&K8EV[d][ty]]).filter(p=>p[1]!=null);
+  if(!pts.length)return`<p class="k8none">${esc(t(ty==='fc'?'k8_nocard':'k8_noq'))}</p>`;
+  const W=640,H=230,P={l:8,r:118,t:12,b:30},X=i=>P.l+(per<2?0:i/(per-1))*(W-P.l-P.r),Y=v=>P.t+(1-v/100)*(H-P.t-P.b);
+  const bands=[[0,K8TH[0],'#E5484D'],[K8TH[0],K8TH[1],'#E8A33A'],[K8TH[1],100,'#3FB37A']];
+  const bg=bands.map(([a,b,col],i)=>`<rect x="${P.l}" y="${Y(b)}" width="${W-P.l-P.r}" height="${Y(a)-Y(b)}" fill="${col}" opacity=".07"/><line x1="${P.l}" x2="${W-P.r}" y1="${Y(b)}" y2="${Y(b)}" class="k8th"/><text x="${W-P.r+10}" y="${(Y(a)+Y(b))/2+4}" class="k8tl" fill="${col}">${esc(k8t('k8_lv',i))}</text>`).join('');
+  const sm=pts.length===1?[[0,pts[0][1]],[per-1,pts[0][1]]]:pts;
+  const line=sm.map(([i,v],k)=>(k?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+` L${X(sm[sm.length-1][0]).toFixed(1)} ${Y(0)} L${X(sm[0][0]).toFixed(1)} ${Y(0)} Z`;
+  const last=pts[pts.length-1],loc=LOC[lang]||'fr-FR';
+  const xt=[0,Math.floor((per-1)/2),per-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':i===per-1?'end':'middle'}" class="k8at">${esc(new Date(days[i]+'T12:00').toLocaleDateString(loc,{day:'numeric',month:'short'}))}</text>`).join('');
+  const lv=k8lvl(last[1]);
+  return`<div class="k8now"><b style="color:${c}">${last[1]}<small>%</small></b><span class="k8pill l${lv}">${esc(k8t('k8_lv',lv))}</span></div>
+  <svg class="k8evo" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('k8_evo'))} : ${last[1]} %"><defs><linearGradient id="k8g${ty}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${bg}
+  <path d="${area}" fill="url(#k8g${ty})" class="k8ar"/><path d="${line}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="k8ln" pathLength="1"/>
+  ${pts.map(([i,v])=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===last[0]?5:2.6}" fill="${i===last[0]?c:'var(--surface,#fff)'}" stroke="${c}" stroke-width="2"><title>${esc(new Date(days[i]+'T12:00').toLocaleDateString(loc,{day:'numeric',month:'short'}))} : ${v} %</title></circle>`).join('')}${xt}</svg>
+  ${pts.length<3?`<p class="k8hint">${esc(t('k8_since'))}</p>`:''}`};
+const k8drawAnc=(force)=>{const grid=document.querySelector('#home .hm-grid');if(!grid)return;let box=$('k8Anc');
+  if(!box){box=document.createElement('div');box.id='k8Anc';box.className='card k8anc';grid.after(box);
+    box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){K8A.tab=b.dataset.tab;store.set('k8tab',K8A.tab);k8drawAnc(true);return}
+      if(b.dataset.per){store.set('k8per',+b.dataset.per);k8drawAnc(true);return}
+      if(b.dataset.go==='j'){k8jOpen();return}if(b.dataset.go==='fc')show('cards');else if(b.dataset.go)show('docs')}}
+  const fcDue=K.c.filter(c=>!c.del&&(c.due||0)<k8endDay()).length,q1=k8qStats('qcm'),q2=k8qStats('qroc');
+  const sig=JSON.stringify([CAL.ev.filter(e=>e.jm&&!e.dn).length,lang,K8A.tab,store.get('k8per',30),fcDue,q1,q2,K8EV[ymd(new Date())]]);if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  const row=(k,n)=>`<div class="k8r" style="--c:${K8COL[k]}"><span class="k8ic">${K8IC[k]}</span><span><b>${esc(t('k8_'+k))}</b><small>${n?esc(t('k8_due',{n})):esc(t('k8_ok'))}</small></span><button class="${n?'go':'gh'} sm" data-go="${k}"${n?'':' disabled'}>${esc(n?t('k8_go'):'✓')}</button></div>`;
+  const per=store.get('k8per',30);
+  const jT=CAL.ev.filter(e=>e.jm&&!e.dn&&e.s.slice(0,10)<=ymd(new Date())),jRow=jT.length?`<div class="k8r" style="--c:#C08A2E"><span class="k8ic">${K8IC.j}</span><span><b>${esc(t('k8_j'))}</b><small>${esc(t('k8_jtoday',{n:jT.length}))}</small></span><button class="go sm" data-go="j">${esc(t('k8_jsee'))}</button></div>`:'';
+  box.innerHTML=`<header><div><h2>${esc(t('k8_anc'))}</h2><p>${esc(t('k8_ancd'))}</p></div></header>
+    <div class="k8grid"><div class="k8rows">${row('fc',fcDue)}${row('qcm',q1.due)}${row('qroc',q2.due)}${jRow}</div>
+    <div class="k8vis"><div class="k8vh"><h3>${esc(t('k8_evo'))}</h3><div class="k8tabs" role="tablist">${['fc','qcm','qroc'].map(k=>`<button role="tab" data-tab="${k}" aria-selected="${K8A.tab===k}">${esc(t('k8_'+k))}</button>`).join('')}</div>
+    <div class="k8tabs k8per">${[7,30,90].map((n,i)=>`<button data-per="${n}" aria-selected="${per===n}">${esc(k8t('k8_pers',i))}</button>`).join('')}</div></div>
+    <div class="k8chart" key="${K8A.tab}">${k8evo(K8A.tab)}</div></div></div>`;
+  box.classList.add('k8fresh');clearTimeout(box._fr);box._fr=setTimeout(()=>box.classList.remove('k8fresh'),1400);
+  k8drawMem()};
+/* la carte de la mémoire des fiches part dans Progrès > Historique */
+const k8drawMem=()=>{const h=$('hS');if(!h)return;let m=$('k8Mem');if(!m){m=document.createElement('div');m.id='k8Mem';m.className='card k8anc';h.prepend(m)}
+  m.innerHTML=`<header><div><h2>${esc(t('k8_mem'))}</h2><p>${esc(t('k8_memd'))}</p></div></header>${k8chart()}`};
+k8drawAnc();
+
+/* ligne « Ancrage » au-dessus de la semaine de l'agenda : fiches dues et rappels de chaque jour */
+const k8drawStrip=()=>{const w=$('calW');if(!w)return;let s=$('k8Strip');if(!s){s=document.createElement('div');s.id='k8Strip';s.className='k8strip';w.before(s);
+    s.onclick=e=>{const b=e.target.closest('[data-today]');if(b)show('cards')}}
+  const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),today=ymd(new Date()),loc=LOC[lang]||'fr-FR';let h=`<span class="k8sl">${esc(t('k8_anc'))}</span>`;
+  for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const a=+d,b=a+864e5,isT=ymd(d)===today;
+    const fc=K.c.filter(c=>!c.del&&(isT?(c.due||0)<b:(c.due||0)>=a&&(c.due||0)<b)).length,j=CAL.ev.filter(e=>e.jm&&e.s.slice(0,10)===ymd(d)).length;
+    h+=`<button type="button" class="k8cell${isT?' t':''}"${isT?' data-today="1"':''} title="${esc(d.toLocaleDateString(loc,{weekday:'long',day:'numeric'}))}"><small class="k8dl">${esc(k8t('k8_days',i))} ${d.getDate()}</small>${fc?`<span class="k8n" style="--c:#7C6CF2" title="${esc(t('k8_fc'))}">${fc}<small>${esc(t('k8_fc'))}</small></span>`:''}${j?`<span class="k8n" style="--c:#3FB37A">${j}<b>J</b></span>`:''}${fc||j?'':'<span class="k8z">·</span>'}</button>`}
+  s.innerHTML=h};
+new MutationObserver(k8drawStrip).observe($('calW'),{childList:true});
+k8drawStrip();
+
+/* tout redessiner quand la langue change */
+const k8lang=()=>{document.querySelectorAll('[data-k8l]').forEach(b=>{const s=b.querySelector('span');if(s)s.textContent=t(b.dataset.k8l);b.title=t(b.dataset.k8l);b.setAttribute('aria-label',t(b.dataset.k8l))});const s=document.querySelector('[data-k8s]');if(s)s.textContent=t('k8_sug');k8drawAnc();k8drawStrip()};
+new MutationObserver(k8lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+try{buildAlarm();buildStyles()}catch(e){}
+
+/* ---------- 6. accueil rangé : on garde l'essentiel ---------- */
+document.body.classList.add('k8home');
+/* ---------- 7. animations discrètes : changement d'onglet, boutons, Kibo ---------- */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)');const order=NAV.flatMap(g=>g[1]);let prev=store.get('tab','home');
+  const play=el=>{if(RM.matches)return;const a=order.indexOf(prev),b=order.indexOf(el.id);el.classList.remove('k8enter','k8back');void el.offsetWidth;el.classList.add(b<a?'k8back':'k8enter');prev=el.id};
+  VIEWS.forEach(id=>{const el=$(id);if(!el)return;new MutationObserver(()=>{if(!el.hidden){play(el);if(id==='home')k8drawAnc()}}).observe(el,{attributes:true,attributeFilter:['hidden']});
+    el.addEventListener('animationend',e=>{if(e.target===el)el.classList.remove('k8enter','k8back')})});
+  /* petit rebond de l'icône de l'onglet choisi */
+  let lastNb=null;document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b||RM.matches||b===lastNb)return;lastNb=b;b.classList.remove('k8pop');void b.offsetWidth;b.classList.add('k8pop');setTimeout(()=>b.classList.remove('k8pop'),500)},true);
+  /* toucher : le bouton s'enfonce un court instant, même sur un tap très rapide (le :active seul clignote sur mobile) */
+  const PRESS='button,.chip,[role="tab"],[role="button"]';let pb=null,pt=0;
+  const up=()=>{if(!pb)return;const b=pb;pb=null;setTimeout(()=>b.classList.remove('k8p'),Math.max(0,110-(performance.now()-pt)))};
+  document.addEventListener('pointerdown',e=>{if(RM.matches||e.button>0)return;const b=e.target.closest(PRESS);if(!b||b.disabled||b.closest('.k8nopress'))return;pb=b;pt=performance.now();b.classList.add('k8p')},{passive:true,capture:true});
+  ['pointerup','pointercancel','dragstart'].forEach(ev=>document.addEventListener(ev,up,{passive:true,capture:true}));
+  document.addEventListener('scroll',up,{passive:true,capture:true});
+  /* Kibo réfléchit : son petit visage le montre */
+  setInterval(()=>{try{document.body.classList.toggle('k8kbbusy',!!KIB.busy)}catch(e){}},400);
+  /* Kibo réagit quand on l'ouvre */
+  document.addEventListener('click',e=>{const f=e.target.closest('#kbFab');if(!f||RM.matches)return;f.classList.remove('k8hop');void f.offsetWidth;f.classList.add('k8hop')},true);
+  /* Kibo : la dernière bulle arrive en douceur */
+  const log=()=>$('kbLog');new MutationObserver(()=>{const l=log();if(!l||RM.matches)return;const n=l.children.length;if(n!==+(l.dataset.k8n||0)){const last=l.lastElementChild;if(last&&n>+(l.dataset.k8n||0))last.classList.add('k8msg');l.dataset.k8n=n}}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* ---------- 8. Kibo réagit à ce que tu fais (discret, rare, désactivable) ---------- */
+const LK8r={
+  fr:{k8r_on:'Kibo réagit à ce que tu fais',k8r_s:'Bravo, {m} min de concentration !|Belle séance de {m} min. Pause méritée.|{m} min de travail, ça pousse !',k8r_ab:'Pas grave, chaque minute compte. On reprend quand tu veux.|Ce n’est que partie remise. Tu y retournes ?',k8r_st:'{n} jours de suite ! Ta série grandit.|Série de {n} jours, continue comme ça !',k8r_fc:'Déjà {n} fiches révisées aujourd’hui !|{n} fiches aujourd’hui, ta mémoire te remercie.',k8r_qz:'{n} questions faites aujourd’hui, ça rentre !|{n} questions aujourd’hui. Joli rythme !',k8r_all:'Toutes tes fiches du jour sont faites. Bien joué !',k8r_j:'Rappel coché. Une notion de plus bien ancrée.|Et un rappel de plus ! Tu tiens le rythme.',k8r_pl:'Ton planning est prêt. On s’y tient ensemble ?',k8r_ex:'Plus que {n} jours avant « {e} ». Un peu de révision ?',k8r_ex1:'« {e} », c’est demain. Tu vas assurer !',k8r_hi:'Content de te revoir !|Prêt pour une séance ?'},
+  en:{k8r_on:'Kibo reacts to what you do',k8r_s:'Nice, {m} min of focus!|Great {m}-min session. Enjoy your break.|{m} min of work, it’s growing!',k8r_ab:'No worries, every minute counts. Pick it up when you like.|Just a pause. Back at it?',k8r_st:'{n} days in a row! Your streak is growing.|{n}-day streak, keep it up!',k8r_fc:'Already {n} cards reviewed today!|{n} cards today, your memory says thanks.',k8r_qz:'{n} questions done today, it’s sinking in!|{n} questions today. Nice pace!',k8r_all:'All of today’s cards are done. Well played!',k8r_j:'Reminder ticked. One more topic anchored.|Another reminder done! You’re keeping pace.',k8r_pl:'Your plan is ready. Shall we stick to it together?',k8r_ex:'Only {n} days until “{e}”. A little review?',k8r_ex1:'“{e}” is tomorrow. You’ve got this!',k8r_hi:'Good to see you!|Ready for a session?'},
+  it:{k8r_on:'Kibo reagisce a quello che fai',k8r_s:'Bravo, {m} min di concentrazione!|Bella sessione di {m} min. Pausa meritata.|{m} min di lavoro, si cresce!',k8r_ab:'Non importa, ogni minuto conta. Riprendi quando vuoi.|È solo rimandato. Ci torni?',k8r_st:'{n} giorni di fila! La tua serie cresce.|Serie di {n} giorni, continua così!',k8r_fc:'Già {n} schede ripassate oggi!|{n} schede oggi, la tua memoria ringrazia.',k8r_qz:'{n} domande fatte oggi, entra in testa!|{n} domande oggi. Bel ritmo!',k8r_all:'Tutte le schede di oggi sono fatte. Ben fatto!',k8r_j:'Promemoria spuntato. Un argomento in più fissato.|Un altro promemoria! Tieni il ritmo.',k8r_pl:'Il tuo piano è pronto. Lo seguiamo insieme?',k8r_ex:'Mancano {n} giorni a «{e}». Un po’ di ripasso?',k8r_ex1:'«{e}» è domani. Ce la farai!',k8r_hi:'Che bello rivederti!|Pronto per una sessione?'},
+  ar:{k8r_on:'Kibo يتفاعل مع ما تفعله',k8r_s:'أحسنت، {m} دقيقة من التركيز!|جلسة رائعة مدتها {m} دقيقة. استراحة مستحقة.',k8r_ab:'لا بأس، كل دقيقة مهمة. عد متى شئت.',k8r_st:'{n} أيام متتالية! سلسلتك تكبر.',k8r_fc:'راجعت {n} بطاقات اليوم!',k8r_qz:'أجبت عن {n} سؤالًا اليوم، أحسنت!',k8r_all:'أنهيت كل بطاقات اليوم. أحسنت!',k8r_j:'تم التذكير. فكرة أخرى ثابتة.',k8r_pl:'خطتك جاهزة. نلتزم بها معًا؟',k8r_ex:'بقي {n} أيام على «{e}». نراجع قليلًا؟',k8r_ex1:'«{e}» غدًا. ستنجح!',k8r_hi:'سعيد برؤيتك!|مستعد لجلسة؟'},
+  ru:{k8r_on:'Kibo реагирует на твои действия',k8r_s:'Отлично, {m} мин концентрации!|Хорошая сессия: {m} мин. Заслуженный перерыв.',k8r_ab:'Ничего страшного, каждая минута на счету. Вернёшься?',k8r_st:'{n} дней подряд! Серия растёт.',k8r_fc:'Уже {n} карточек повторено сегодня!',k8r_qz:'Сегодня {n} вопросов, всё запоминается!',k8r_all:'Все карточки на сегодня сделаны. Молодец!',k8r_j:'Напоминание отмечено. Ещё одна тема закреплена.',k8r_pl:'План готов. Будем следовать ему вместе?',k8r_ex:'До «{e}» осталось {n} дн. Немного повторим?',k8r_ex1:'«{e}» уже завтра. У тебя получится!',k8r_hi:'Рад тебя видеть!|Готов к сессии?'},
+  zh:{k8r_on:'Kibo 会对你的行动作出反应',k8r_s:'太棒了，专注了 {m} 分钟！|{m} 分钟的好时光，休息一下吧。',k8r_ab:'没关系，每一分钟都算数。随时再来。',k8r_st:'连续 {n} 天！你的连胜在增长。',k8r_fc:'今天已复习 {n} 张卡片！',k8r_qz:'今天做了 {n} 道题，记住啦！',k8r_all:'今天的卡片全部完成。干得好！',k8r_j:'提醒已完成，又巩固了一个知识点。',k8r_pl:'计划好了，我们一起坚持？',k8r_ex:'距离“{e}”还有 {n} 天，复习一下？',k8r_ex1:'“{e}”就在明天，你可以的！',k8r_hi:'很高兴见到你！|准备好开始了吗？'},
+  ja:{k8r_on:'Kibo があなたの行動に反応する',k8r_s:'すごい、{m} 分集中できたね！|{m} 分のいいセッション。休憩しよう。',k8r_ab:'大丈夫、1分1分が大事。また始めよう。',k8r_st:'{n} 日連続！記録が伸びてるよ。',k8r_fc:'今日はもう {n} 枚復習したね！',k8r_qz:'今日は {n} 問やったね、身についてる！',k8r_all:'今日のカードは全部終わり。よくできました！',k8r_j:'リマインダー完了。またひとつ定着したね。',k8r_pl:'計画ができたよ。一緒に続けよう？',k8r_ex:'「{e}」まであと {n} 日。少し復習する？',k8r_ex1:'「{e}」は明日。きっと大丈夫！',k8r_hi:'また会えてうれしい！|セッションを始める？'}
+};
+for(const k in LK8r)if(L[k])Object.assign(L[k],LK8r[k]);
+const K8R={on:store.get('k8rOn',true),last:0,q:null,day:store.get('k8rd',{})};
+const k8rDay=()=>{const d=ymd(new Date());if(K8R.day.d!==d)K8R.day={d,n:0,fc:0,qz:0,ms:[],hi:0};return K8R.day};
+const k8pick=(k,v)=>{const a=t(k,v).split('|');return a[Math.floor(Math.random()*a.length)]};
+const k8bubble=(msg,mood)=>{const f=$('kbFab');if(!f)return false;const r=f.getBoundingClientRect();if(!r.width||getComputedStyle(f).visibility==='hidden')return false;
+  let b=$('k8Bub');if(!b){b=document.createElement('div');b.id='k8Bub';b.className='k8bub';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b);b.onclick=()=>b.classList.remove('on')}
+  b.textContent=msg;b.style.right=Math.max(10,innerWidth-r.right)+'px';b.style.bottom=(innerHeight-r.top+10)+'px';
+  b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+  f.classList.remove('k8happy','k8soft','k8hop');void f.offsetWidth;f.classList.add(mood==='soft'?'k8soft':'k8happy','k8hop');
+  if(mood!=='soft'){for(let i=0;i<5;i++){const s=document.createElement('i');s.className='k8spark';s.style.left=(r.left+r.width*.3+Math.random()*r.width*.4)+'px';s.style.top=(r.top+6)+'px';s.style.setProperty('--dx',(Math.random()*40-20).toFixed(0)+'px');s.style.animationDelay=(i*.07)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+  clearTimeout(K8R.tm);K8R.tm=setTimeout(()=>{b.classList.remove('on');f.classList.remove('k8happy','k8soft')},5200);return true};
+/* une réaction attend que Kibo soit visible (il se cache pendant le focus), et jamais plus d'une toutes les 25 s */
+const k8react=(k,v,mood,force)=>{if(!K8R.on)return;const d=k8rDay();if(!force&&(Date.now()-K8R.last<25e3||d.n>=10))return;K8R.q={k,v,mood,at:Date.now()}};
+setInterval(()=>{const q=K8R.q;if(!q)return;if(Date.now()-q.at>12e4){K8R.q=null;return}if(document.hidden||document.querySelector('dialog[open]')||document.querySelector('#set.open'))return;if(k8bubble(k8pick(q.k,q.v),q.mood)){K8R.q=null;K8R.last=Date.now();const d=k8rDay();d.n++;store.set('k8rd',K8R.day)}},700);
+/* ce qui déclenche une réaction */
+const k8reps=()=>K.c.reduce((a,c)=>{const f=fState(c);return a+(f&&f.r||0)},0);
+const k8qn=()=>QZ.q.reduce((a,x)=>a+(x.n||0),0);
+let k8prev={s:S.length,reps:k8reps(),qn:k8qn(),due:K.c.filter(c=>!c.del&&(c.due||0)<k8endDay()).length};
+(()=>{const ss=store.set.bind(store);store.set=(k,v)=>{const r=ss(k,v);if(!K8R.on||(k!=='sess'&&k!=='cards'&&k!=='quiz'))return r;
+  try{const d=k8rDay();
+    if(k==='sess'&&S.length>k8prev.s){const o=S[S.length-1];
+      if(o.ok===false)k8react('k8r_ab',{},'soft');
+      else{const m=Math.round((o.d||0)/60);if(m>=5){const st=streak();if(st>=2&&!d.ms.includes('st'+st)){d.ms.push('st'+st);k8react('k8r_st',{n:st})}else k8react('k8r_s',{m})}}}
+    if(k==='cards'){const reps=k8reps(),due=K.c.filter(c=>!c.del&&(c.due||0)<k8endDay()).length;if(reps>k8prev.reps){d.fc+=reps-k8prev.reps;
+        if(due===0&&k8prev.due>0&&!d.ms.includes('all')){d.ms.push('all');k8react('k8r_all',{},null,true)}
+        else for(const m of [10,25,50,100])if(d.fc>=m&&!d.ms.includes('fc'+m)){d.ms.push('fc'+m);k8react('k8r_fc',{n:d.fc})}}
+      k8prev.reps=reps;k8prev.due=due}
+    if(k==='quiz'){const qn=k8qn();if(qn>k8prev.qn){d.qz+=qn-k8prev.qn;for(const m of [10,30,60])if(d.qz>=m&&!d.ms.includes('qz'+m)){d.ms.push('qz'+m);k8react('k8r_qz',{n:d.qz})}}k8prev.qn=qn}
+    k8prev.s=S.length;ss('k8rd',K8R.day)}catch(e){}
+  return r}})();
+/* rappel J coché, planning ajouté */
+document.addEventListener('click',e=>{const b=e.target.closest('#k8jL2 [data-dn]');if(b&&b.getAttribute('aria-pressed')==='false')setTimeout(()=>k8react('k8r_j',{}),50);
+  const a=e.target.closest('#k8P [data-k8="add"]');if(a)setTimeout(()=>k8react('k8r_pl',{},null,true),400)},true);
+/* un petit mot à l'ouverture, une fois par jour au plus */
+setTimeout(()=>{const d=k8rDay();if(d.hi)return;d.hi=1;store.set('k8rd',K8R.day);
+  const now=new Date(),ex=CAL.ev.filter(e=>e.ty==='exam'&&new Date(e.s)>now).sort((a,b)=>a.s<b.s?-1:1)[0];
+  const dd=ex?Math.round((dayStart(new Date(ex.s))-dayStart(now))/864e5):99;
+  if(dd===1)k8react('k8r_ex1',{e:ex.t},null,true);else if(dd<=7)k8react('k8r_ex',{n:dd,e:ex.t},null,true);
+  else{const st=streak();if(st>=2)k8react('k8r_st',{n:st},null,true)}},3500);
+/* le réglage, dans Réglages > Apparence, sous les animations */
+(()=>{const fx=$('fxOn');if(!fx||$('k8rOn'))return;const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox" id="k8rOn"${K8R.on?' checked':''}><span data-k8l2="k8r_on"></span>`;l.querySelector('span').textContent=t('k8r_on');fx.closest('label').after(l);
+  $('k8rOn').onchange=e=>{K8R.on=e.target.checked;store.set('k8rOn',K8R.on);if(!K8R.on){K8R.q=null;$('k8Bub')&&$('k8Bub').classList.remove('on')}};
+  new MutationObserver(()=>{const s=document.querySelector('[data-k8l2]');if(s)s.textContent=t('k8r_on')}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
+
+/* ---------- 9. notifications des rappels J : le matin, puis à l'heure de chaque rappel ---------- */
+const LK8n={
+  fr:{k8n_on:'Me prévenir des rappels',k8n_at:'Résumé du matin à',k8n_web:'Kōro te prévient tant qu’il est ouvert, même en arrière-plan. Pour être prévenu partout, même app fermée : dans l’agenda, bouton « Google Agenda » → « Voir Kōro dans Google Agenda ».',k8n_mac:'Sur Mac, Kōro te prévient tant qu’il tourne, même dans la barre de menus.',k8n_no:'Ce navigateur ne sait pas afficher de notifications. Relie Google Agenda pour être prévenu.',k8n_denied:'Les notifications sont refusées. Autorise-les dans les réglages du navigateur ou du Mac.',k8n_t:'Rappels du jour',k8n_m:'À faire aujourd’hui ({n}) : {l}',k8n_now:'C’est l’heure : {l}'},
+  en:{k8n_on:'Notify me about reminders',k8n_at:'Morning summary at',k8n_web:'Kōro notifies you while it’s open, even in the background. To be notified everywhere, even with the app closed: in the calendar, “Google Calendar” button → “See Kōro in Google Calendar”.',k8n_mac:'On Mac, Kōro notifies you while it runs, even in the menu bar.',k8n_no:'This browser can’t show notifications. Link Google Calendar to be notified.',k8n_denied:'Notifications are blocked. Allow them in your browser or Mac settings.',k8n_t:'Today’s reminders',k8n_m:'Due today ({n}): {l}',k8n_now:'Time for: {l}'},
+  it:{k8n_on:'Avvisami dei promemoria',k8n_at:'Riepilogo del mattino alle',k8n_web:'Kōro ti avvisa finché è aperto, anche in background. Per essere avvisato ovunque, anche ad app chiusa: nel calendario, pulsante «Google Calendar» → «Vedi Kōro in Google Calendar».',k8n_mac:'Su Mac, Kōro ti avvisa finché è in funzione, anche nella barra dei menu.',k8n_no:'Questo browser non mostra notifiche. Collega Google Calendar per essere avvisato.',k8n_denied:'Le notifiche sono bloccate. Consentile nelle impostazioni del browser o del Mac.',k8n_t:'Promemoria di oggi',k8n_m:'Da fare oggi ({n}): {l}',k8n_now:'È ora: {l}'},
+  ar:{k8n_on:'نبّهني بالتذكيرات',k8n_at:'ملخص الصباح الساعة',k8n_web:'ينبّهك Kōro ما دام مفتوحًا، حتى في الخلفية. لتصلك التنبيهات والتطبيق مغلق: التقويم ← تقويم Google ← «عرض Kōro في تقويم Google».',k8n_mac:'على Mac، ينبّهك Kōro ما دام يعمل، حتى في شريط القوائم.',k8n_no:'هذا المتصفح لا يعرض الإشعارات. اربط تقويم Google لتصلك التنبيهات.',k8n_denied:'الإشعارات مرفوضة. اسمح بها في إعدادات المتصفح أو Mac.',k8n_t:'تذكيرات اليوم',k8n_m:'{n} تذكيرات اليوم: {l}',k8n_now:'حان الوقت: {l}'},
+  ru:{k8n_on:'Уведомлять о напоминаниях',k8n_at:'Утренняя сводка в',k8n_web:'Kōro уведомляет, пока открыт, даже в фоне. Чтобы получать уведомления при закрытом приложении: календарь → Google Календарь → «Kōro в Google Календаре».',k8n_mac:'На Mac Kōro уведомляет, пока работает, даже в строке меню.',k8n_no:'Этот браузер не показывает уведомления. Подключи Google Календарь.',k8n_denied:'Уведомления запрещены. Разреши их в настройках браузера или Mac.',k8n_t:'Напоминания на сегодня',k8n_m:'Сегодня напоминаний: {n} — {l}',k8n_now:'Пора: {l}'},
+  zh:{k8n_on:'提醒我复习',k8n_at:'早间摘要时间',k8n_web:'Kōro 打开时（包括在后台）会提醒你。若想在应用关闭时也收到提醒：日历 → Google 日历 → “在 Google 日历中查看 Kōro”。',k8n_mac:'在 Mac 上，只要 Kōro 在运行（包括菜单栏），就会提醒你。',k8n_no:'此浏览器无法显示通知。请关联 Google 日历来接收提醒。',k8n_denied:'通知已被拒绝。请在浏览器或 Mac 设置中允许。',k8n_t:'今日提醒',k8n_m:'今天有 {n} 个提醒：{l}',k8n_now:'到时间了：{l}'},
+  ja:{k8n_on:'リマインダーを通知する',k8n_at:'朝のまとめの時刻',k8n_web:'Kōro が開いている間（バックグラウンドでも）通知します。閉じていても通知を受けるには：カレンダー → Google カレンダー →「Google カレンダーで Kōro を見る」。',k8n_mac:'Mac では、Kōro が動いている間（メニューバーでも）通知します。',k8n_no:'このブラウザは通知を表示できません。Google カレンダーを連携してください。',k8n_denied:'通知が拒否されています。ブラウザまたは Mac の設定で許可してください。',k8n_t:'今日のリマインダー',k8n_m:'今日のリマインダー {n} 件：{l}',k8n_now:'時間です：{l}'}
+};
+for(const k in LK8n)if(L[k])Object.assign(L[k],LK8n[k]);
+const K8N=Object.assign({on:false,at:'08:00',sent:{},day:''},store.get('k8n',{}));
+const k8nSave=()=>store.set('k8n',K8N);
+const k8nWeb=()=>'Notification' in window;
+const k8nHint=()=>isApp()?t('k8n_mac'):k8nWeb()?t('k8n_web'):t('k8n_no');
+const k8nAsk=async()=>{try{if(isApp()){if(FX.perm.notifications==='granted')return true;const p=await D.permissions.request(['notifications']);FX.perm=Object.assign(FX.perm||{},p);return p.notifications==='granted'}
+  if(!k8nWeb())return false;if(Notification.permission==='granted')return true;return (await Notification.requestPermission())==='granted'}catch(e){return false}};
+const k8nShow=async(title,body,tag)=>{try{if(isApp()){if(FX.perm.notifications==='granted')await D.notification.show({body:(title+' · '+body).slice(0,300)});return}
+  if(!k8nWeb()||Notification.permission!=='granted')return;
+  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration().catch(()=>null);
+  if(reg&&reg.showNotification)await reg.showNotification(title,{body,tag,icon:'icon-512.png',badge:'icon-180.png',data:{k8:'j'}});
+  else{const n=new Notification(title,{body,tag,icon:'icon-512.png'});n.onclick=()=>{window.focus();show('cal');k8jOpen();n.close()}}}catch(e){}};
+const k8nTick=(force)=>{if(!K8N.on)return;const now=new Date(),today=ymd(now),nm=now.getHours()*60+now.getMinutes();let ch=false;
+  if(K8N.day!==today){K8N.day=today;K8N.sent={};ch=true}
+  const todays=CAL.ev.filter(e=>e.jm&&!e.dn&&e.s.slice(0,10)===today).sort((a,b)=>a.s<b.s?-1:1);
+  const[h,m]=(K8N.at||'08:00').split(':').map(Number);
+  /* le résumé du matin : à l'heure choisie, ou dès l'ouverture si on l'a passée */
+  if(todays.length&&!K8N.sent.am&&nm>=h*60+m){K8N.sent.am=1;ch=true;const l=todays.map(e=>e.t).slice(0,4).join(', ')+(todays.length>4?'…':'');k8nShow(t('k8n_t'),t('k8n_m',{n:todays.length,l}),'k8am')}
+  /* à l'heure de chaque rappel (jusqu'à 30 min après, pas avant) */
+  todays.forEach(e=>{const st=new Date(e.s);if(!K8N.sent[e.id]&&now>=st&&now-st<30*6e4){K8N.sent[e.id]=1;ch=true;k8nShow(t('k8n_t'),t('k8n_now',{l:e.t}),'k8'+e.id)}});
+  if(ch)k8nSave()};
+setInterval(k8nTick,30e3);setTimeout(k8nTick,5e3);
+/* clic sur une notification (service worker) : on ouvre la méthode des J */
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.k8==='j'){show('cal');k8jOpen()}});
+if(new URLSearchParams(location.search).get('k8')==='j')setTimeout(()=>{show('cal');k8jOpen()},600);
 /* ================= boucle ================= */
 let lastSec=-1;
 const redrawAll=()=>{drawP();drawC();drawT();drawN();lastSec=-1};

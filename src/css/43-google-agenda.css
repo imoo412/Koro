@@ -1,0 +1,27 @@
+/* ==========================================================================
+   v6 lot 10 — Google Agenda (liens d'abonnement et import)
+   ========================================================================== */
+.gcd{width:min(560px,94vw);max-height:min(760px,92dvh);overflow:auto;padding:0}
+.gcw{padding:20px 22px 22px;display:flex;flex-direction:column;gap:18px;text-align:start}
+.gch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gch h2{margin:0;font-size:21px}
+.gcw section{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.gcw section:first-of-type{border-top:0;padding-top:0}
+.gcw h3{margin:0;font-size:16px}
+.gcw .lbl{margin:0;line-height:1.45;text-align:start}
+.gcl{list-style:none;margin:0;padding:0;border-radius:12px;background:var(--fill)}
+.gcl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:15px}
+.gcl li:first-child{border-top:0}
+.gcr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gcr a.go{text-decoration:none}
+.gcsm{font-size:12.5px}
+.gcf{display:flex;flex-direction:column;gap:6px}
+.gcf>div{display:flex;gap:8px}
+.gcf input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--fill);color:var(--ink)}
+.gcst{margin:0;font-size:14px;line-height:1.5}
+@media(max-width:600px){.gcf>div{flex-direction:column}}
+/* la fenêtre n'hérite pas du centrage des pages */
+.gcw section{align-items:stretch;justify-content:flex-start;width:100%;min-height:0;margin:0;text-align:start}
+.gcw h3,.gcw .gcst,.gcw label{text-align:start;align-self:stretch}
+.gcl,.gcf,.gcf input{width:100%}
+.gcr a.go{display:inline-flex;align-items:center;justify-content:center;width:auto;flex:none;min-height:36px}

@@ -1,0 +1,238 @@
+/* ================= v8 : police Kōro, méthode des J, planning Kibo, ancrage ================= */
+/* La police d'affichage de Kōro : Fraunces, une serif organique aux formes douces (axes SOFT et WONK),
+   comme des pierres polies par l'eau. Le texte courant reste en Hanken Grotesk. */
+:root{--font-display:"Fraunces","Iowan Old Style",Georgia,serif;--k8-soft:"SOFT" 100,"WONK" 1}
+h1,h2,h3,.hm-top h1,.k8anc h2,.k8d h2{font-family:var(--font-display);font-variation-settings:var(--k8-soft),"opsz" 96;letter-spacing:-.012em}
+h1{font-weight:560}
+h2,h3{font-weight:540;font-variation-settings:var(--k8-soft),"opsz" 36}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(zh) h1,:lang(zh) h2,:lang(ja) h1,:lang(ja) h2,:lang(ru) h1{font-family:var(--font-text);font-variation-settings:normal}
+
+/* ---- fenêtres v8 ---- */
+.k8d{width:min(520px,94vw);max-height:90vh;overflow:auto;padding:24px 24px 20px;background:var(--surface,var(--card));color:var(--ink)}
+.k8d.k8wide{width:min(640px,94vw)}
+.k8d::backdrop{background:rgba(10,16,12,.45)}
+.k8f{position:relative;display:flex;flex-direction:column;gap:14px;margin:0}
+.k8f h2{font-size:24px;line-height:1.15;margin:0 40px 0 0}
+.k8f h3{font-size:17px;margin:8px 0 0}
+.k8close{position:absolute;top:-6px;inset-inline-end:-8px}
+.k8lead{margin:-6px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.k8hint{margin:0;color:var(--mute);font-size:13px;line-height:1.4}
+.k8l{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2,var(--ink))}
+.k8l input,.k8l select,.k8l textarea{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk,transparent);color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
+.k8l textarea{resize:vertical;min-height:80px;line-height:1.4}
+.k8row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.k8row{grid-template-columns:1fr}}
+.k8tt{display:flex;align-items:center;gap:6px;font-weight:400}
+.k8tt input{flex:1;min-width:0}
+.k8pre{display:flex;gap:6px;flex-wrap:wrap;font-weight:400}
+.k8chips{display:flex;flex-wrap:wrap;gap:6px}
+.k8c{min-height:36px;min-width:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background var(--dur-hover,.15s),color var(--dur-hover,.15s),border-color var(--dur-hover,.15s)}
+.k8c[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--on-moss,#fff)}
+.k8seg{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:14px;background:var(--sunk,rgba(127,127,127,.1))}
+.k8seg button{flex:1 1 auto;min-height:36px;padding:6px 10px;border:0;border-radius:11px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;transition:background .18s var(--ease-out,ease),box-shadow .18s}
+.k8seg button[aria-pressed="true"]{background:var(--surface,#fff);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.k8ck{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;cursor:pointer}
+.k8ck input{width:18px;height:18px;accent-color:var(--moss)}
+.k8acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px;position:sticky;bottom:-20px;padding:12px 0 4px;background:linear-gradient(transparent,var(--surface,var(--card)) 30%)}
+.k8none{color:var(--mute);font-size:14px;margin:0;padding:10px 0}
+
+/* méthode des J : liste des notions */
+.k8jl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.k8jl li{display:grid;grid-template-columns:1fr 90px auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--sunk,rgba(127,127,127,.08))}
+.k8jl li.k8none{display:block;background:none;padding:4px 0}
+.k8jl b{display:block;font-weight:600;font-size:14px}
+.k8jl small{color:var(--mute);font-size:12px}
+.k8bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.k8bar i{display:block;height:100%;background:var(--moss);border-radius:inherit}
+
+/* planning : étapes */
+.k8dots{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.k8dots li{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.k8dots li.done{background:var(--moss-soft,var(--moss))}
+.k8dots li.on{background:var(--moss)}
+.k8q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;animation:k8in .32s var(--ease-out,ease) both}
+.k8q legend{font-family:var(--font-display);font-variation-settings:var(--k8-soft),"opsz" 36;font-size:19px;font-weight:540;margin-bottom:12px;padding:0}
+@keyframes k8in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.k8subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.k8subs li{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:var(--sunk,rgba(127,127,127,.08))}
+.k8subs label{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.k8subs label input{width:18px;height:18px;accent-color:var(--moss)}
+.k8subs label i{width:10px;height:10px;border-radius:50%;flex:none}
+.k8subs label small{display:block;font-weight:400;color:var(--amber-text,var(--mute));font-size:12px}
+.k8subs li:has(input:not(:checked)) .k8seg{opacity:.4;pointer-events:none}
+.k8undo{align-self:flex-start}
+.k8res{animation:k8in .32s var(--ease-out,ease) both}
+.k8wait{display:flex;align-items:center;gap:12px;padding:30px 0;color:var(--mute)}
+.k8spin{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--moss);animation:k8r .8s linear infinite}
+@keyframes k8r{to{transform:rotate(1turn)}}
+.k8sum{margin:0 0 8px;font-weight:600}
+.k8days{display:flex;flex-direction:column;gap:14px}
+.k8days h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute);text-transform:capitalize}
+.k8it{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:4px 10px;padding:8px 6px 8px 12px;border-inline-start:3px solid var(--c);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--c) 10%,transparent);margin-bottom:6px}
+.k8it time{font-family:var(--font-mono);font-size:12px;color:var(--ink-2,var(--ink))}
+.k8it b{font-weight:600;font-size:14px}
+.k8it small{grid-column:2;color:var(--mute);font-size:12px}
+.k8it .icb{grid-row:1/span 2;grid-column:3;width:36px;height:36px}
+
+/* ---- ancrage sur l'accueil ---- */
+.k8anc{padding:20px;display:flex;flex-direction:column;align-items:stretch;text-align:start;gap:16px}
+.k8grid,.k8rows,.k8vis{width:100%}
+.k8anc header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.k8anc h2{margin:0;font-size:22px}
+.k8anc header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.k8tabs{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--sunk,rgba(127,127,127,.1))}
+.k8tabs button{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;padding:6px 12px;min-height:32px;border-radius:9px;cursor:pointer}
+.k8tabs button[aria-selected="true"]{background:var(--surface,#fff);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.k8grid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start}
+@media (max-width:760px){.k8grid{grid-template-columns:1fr}}
+.k8rows{display:flex;flex-direction:column;gap:8px}
+.k8r{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent)}
+.k8ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.k8r b{display:block;font-size:14px}
+.k8r small{color:var(--mute);font-size:12px}
+.k8r button[disabled]{opacity:.6;cursor:default}
+.k8vis{min-width:0}
+.k8sc{width:100%;height:auto;display:block}
+.k8sc .k8g{stroke:var(--line);stroke-dasharray:2 4}
+.k8sc .k8at{fill:var(--mute);font-size:11px;font-family:var(--font-text)}
+.k8sc .k8zt{fill:var(--ink-2,var(--ink));font-size:11px;font-weight:600;opacity:.7;font-family:var(--font-text)}
+.k8sc circle{transition:r .15s}
+.k8sc circle:hover{r:7}
+.k8lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2,var(--ink))}
+.k8lg li{display:flex;align-items:center;gap:6px}
+.k8lg i{width:9px;height:9px;border-radius:50%}
+.k8stack{display:flex;height:16px;border-radius:9px;overflow:hidden;gap:2px;margin-top:10px}
+.k8stack i{display:block}
+
+/* ---- ligne ancrage au-dessus de la semaine ---- */
+.k8strip{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;align-items:stretch;margin:0 0 8px}
+.k8sl{align-self:center;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-inline-end:6px}
+.k8cell{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;padding:6px 4px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:default}
+.k8cell.t{border-color:var(--moss);cursor:pointer;background:color-mix(in srgb,var(--moss) 8%,transparent)}
+.k8n{font-weight:700;font-size:13px;color:var(--c);display:inline-flex;align-items:baseline;gap:3px}
+.k8n small{font-weight:500;font-size:10px;color:var(--mute)}
+@media (max-width:640px){.k8sl{display:none}.k8strip{grid-template-columns:repeat(7,1fr)}.k8n small{display:none}}
+
+@media (prefers-reduced-motion:reduce){.k8q,.k8res{animation:none}.k8spin{animation-duration:2.4s}}
+.k8cell{flex-direction:column;gap:2px}
+.k8dl{font-size:10px;color:var(--mute);font-weight:500;white-space:nowrap}
+.k8n b{font-size:10px;font-weight:700;color:var(--c)}
+.k8z{color:var(--line);font-weight:700}
+.k8days h4::first-letter{text-transform:uppercase}
+.k8days h4{text-transform:none}
+@media (max-width:640px){.k8n small{display:none}}
+
+/* ================= v8.1 : accueil rangé, évolution, icônes, animations ================= */
+/* accueil : on garde l'emploi du temps, le focus rapide et l'ancrage ; le reste vit dans son onglet */
+.k8home #home #wRev,.k8home #home #wTk,.k8home #home #wSubj,.k8home #home #wGoal{display:none!important}
+.k8home #home .hm-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-template-areas:none!important}
+.k8home #home .hm-grid > .card{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important}
+
+/* icônes Fiches / QCM / QROC */
+.k8ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--c);--k8ic-on:#fff;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 8%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.k8ic svg{width:32px;height:32px;display:block}
+.k8r{transition:transform .2s var(--ease-out,ease)}
+.k8r:hover .k8ic svg{transform:translateY(-1px) rotate(-4deg);transition:transform .25s var(--ease-out,ease)}
+
+/* évolution */
+.k8vh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:6px}
+.k8vh h3{margin:0;font-size:16px;flex:1 1 100%}
+.k8per{margin-inline-start:auto}
+.k8now{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.k8now b{font-family:var(--font-display);font-variation-settings:var(--k8-soft),"opsz" 96;font-size:38px;font-weight:600;line-height:1}
+.k8now b small{font-size:18px;margin-inline-start:2px}
+.k8pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.k8pill.l0{background:color-mix(in srgb,#E5484D 16%,transparent);color:#E5484D}
+.k8pill.l1{background:color-mix(in srgb,#E8A33A 18%,transparent);color:#C98316}
+.k8pill.l2{background:color-mix(in srgb,#3FB37A 18%,transparent);color:#2F9A64}
+.k8evo{width:100%;height:auto;display:block;overflow:visible}
+.k8evo .k8th{stroke:var(--line);stroke-dasharray:3 5}
+.k8evo .k8tl{font-size:15px;font-weight:700;font-family:var(--font-text)}
+.k8evo .k8at{fill:var(--mute);font-size:14px;font-family:var(--font-text)}
+.k8fresh .k8ln{stroke-dasharray:1;stroke-dashoffset:1;animation:k8draw .9s var(--ease-out,ease) .05s forwards}
+.k8fresh .k8ar{opacity:0;animation:k8fade .6s ease .35s forwards}
+.k8fresh .k8chart{animation:k8in .3s var(--ease-out,ease) both}
+@keyframes k8draw{to{stroke-dashoffset:0}}
+@keyframes k8fade{to{opacity:1}}
+#k8Mem{margin:0}
+
+/* changement d'onglet : glisse légèrement dans le sens de la navigation */
+/* une seule animation au changement d'onglet : celle de base est coupée */
+body.k8home section:not(.k8enter):not(.k8back){animation:none}
+#k8Anc{width:100%;box-sizing:border-box}
+section.k8enter{animation:k8secR .38s cubic-bezier(.2,.8,.2,1) both}
+section.k8back{animation:k8secL .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes k8secR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes k8secL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+#nav .nb.k8pop svg{animation:k8pop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes k8pop{0%{transform:scale(.82)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+/* boutons : on s'enfonce un peu (classe posée au toucher, retirée au relâchement) */
+button,.chip,[role="tab"],[role="button"]{-webkit-tap-highlight-color:transparent}
+button.go,button.gh,button.icb,.chip,.k8c,.seg button,.k8seg button,.k8tabs button,#nav .nb,.k8cell,.kbfab{transition:transform .16s cubic-bezier(.2,.8,.2,1),scale .16s cubic-bezier(.2,.8,.2,1),background-color .18s,color .18s,box-shadow .18s,opacity .15s}
+.go:active,.gh:active{transform:none}
+button,.chip,[role="tab"],[role="button"]{transition-property:transform,scale,background-color,color,box-shadow,opacity,border-color;transition-duration:.16s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.k8p{scale:.96}
+#nav .nb.k8p{scale:.92}
+.kbfab.k8p{scale:.94}
+/* fenêtres : entrée douce */
+dialog[open].iosd,dialog[open].k8d,dialog[open].kbdlg{animation:k8dlg .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes k8dlg{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Kibo : un petit compagnon vivant, mais calme */
+@media (hover:hover){.kbfab:hover{transform:translateY(-2px)}}
+.kbfab.k8hop svg{animation:k8hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes k8hop{0%{transform:none}35%{transform:translateY(-5px) scale(1.06,.96)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
+.kbav svg>*,.kbfab svg>*{transform-box:fill-box}
+/* respiration du corps */
+.kbav svg>rect,.kbfab svg>rect{transform-origin:50% 100%;animation:k8breath 3.6s ease-in-out infinite}
+@keyframes k8breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035) scaleX(.99)}}
+/* la pousse se balance */
+.kbav svg>path:nth-of-type(-n+3),.kbfab svg>path:nth-of-type(-n+3){transform-origin:50% 100%;animation:k8sway 4.2s ease-in-out infinite}
+.kbav svg>path:nth-of-type(2),.kbfab svg>path:nth-of-type(2){animation-delay:-.4s}
+@keyframes k8sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+/* les yeux clignent et regardent parfois de côté */
+.kbav svg>circle:nth-of-type(-n+2),.kbfab svg>circle:nth-of-type(-n+2){transform-origin:50% 50%;animation:k8blink 5.2s infinite,k8look 11s ease-in-out infinite}
+@keyframes k8blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.12)}}
+@keyframes k8look{0%,40%,100%{translate:0 0}46%,56%{translate:1.4px 0}62%,72%{translate:-1.4px 0}78%{translate:0 0}}
+/* le sourire bouge avec la respiration, les joues rosissent doucement */
+.kbav svg>path:nth-of-type(4),.kbfab svg>path:nth-of-type(4){transform-origin:50% 0;animation:k8breath 3.6s ease-in-out infinite}
+.kbav svg>circle:nth-of-type(n+3),.kbfab svg>circle:nth-of-type(n+3){animation:k8blush 3.6s ease-in-out infinite}
+@keyframes k8blush{0%,100%{opacity:.45}50%{opacity:.7}}
+/* quand Kibo réfléchit : il lève les yeux et sa pousse s'agite un peu */
+.k8kbbusy .kbav svg>circle:nth-of-type(-n+2),.k8kbbusy .kbfab svg>circle:nth-of-type(-n+2){animation:k8blink 5.2s infinite,k8think 1.6s ease-in-out infinite}
+@keyframes k8think{0%,100%{translate:-1px -1.2px}50%{translate:1px -1.2px}}
+.k8kbbusy .kbav svg>path:nth-of-type(-n+3),.k8kbbusy .kbfab svg>path:nth-of-type(-n+3){animation-duration:1.4s}
+.k8msg{animation:k8msg .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes k8msg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#kbSug .chip{animation:k8in .3s var(--ease-out,ease) both}
+#kbSug .chip:nth-child(2){animation-delay:.04s}#kbSug .chip:nth-child(3){animation-delay:.08s}#kbSug .chip:nth-child(4){animation-delay:.12s}#kbSug .chip:nth-child(5){animation-delay:.16s}
+
+@media (prefers-reduced-motion:reduce){section.k8enter,section.k8back,#nav .nb.k8pop svg,.k8ln,.k8ar,.k8chart,.k8msg,#kbSug .chip,dialog[open].iosd,dialog[open].k8d,dialog[open].kbdlg,.kbav svg>*,.kbfab svg>*,.kbfab.k8hop svg{animation:none!important}.k8ln{stroke-dashoffset:0}.k8ar{opacity:1}}
+/* méthode des J : rappels à cocher */
+.k8jl li{grid-template-columns:1fr 90px auto}
+.k8jr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
+.k8jd{min-height:30px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2,var(--ink));font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.k8jd.ok{background:var(--moss);border-color:var(--moss);color:var(--on-moss,#fff)}
+.k8jd.ok::before{content:"✓ "}
+.k8jd.late{border-color:#E8833A;color:#E8833A}
+.k8jd.now{border-color:var(--moss);color:var(--moss)}
+
+/* Kibo réagit : bulle, visage content, petites étincelles */
+.k8bub{position:fixed;z-index:41;max-width:min(260px,70vw);padding:10px 14px;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--surface,#fff) 86%,var(--ink) 14%);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-2,0 12px 30px rgba(0,0,0,.35));font-size:14px;line-height:1.35;font-weight:500;cursor:pointer;
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.k8bub.on{opacity:1;transform:none;pointer-events:auto}
+.kbfab.k8happy svg>circle:nth-of-type(-n+2){animation:none;transform:scaleY(.38) translateY(1px);transition:transform .2s}
+.kbfab.k8happy svg>path:nth-of-type(4){animation:none;transform:scale(1.25);transition:transform .2s}
+.kbfab.k8happy svg>circle:nth-of-type(n+3){animation:none;opacity:.85}
+.kbfab.k8soft svg>circle:nth-of-type(-n+2){animation:k8blink 2.6s infinite;translate:0 .8px}
+.k8spark{position:fixed;z-index:42;width:7px;height:7px;pointer-events:none;background:#30d158;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:k8spark 1.1s ease-out both}
+.k8spark:nth-of-type(2n){background:#ffb340;width:6px;height:6px}
+@keyframes k8spark{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-38px) scale(1) rotate(70deg)}}
+@media (prefers-reduced-motion:reduce){.k8bub{transition:opacity .2s}.k8spark{display:none}}
+/* méthode des J : notifications */
+.k8nt{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--sunk,rgba(127,127,127,.08))}
+.k8nt .k8tt{font-size:13px;font-weight:600;gap:10px}
+.k8nt .k8tt input{flex:0 0 auto;width:auto;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);min-height:36px}
+.k8nt .k8hint{font-size:12px}

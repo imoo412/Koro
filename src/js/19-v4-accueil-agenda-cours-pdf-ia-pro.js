@@ -31,7 +31,7 @@ const drawHome=()=>{const now=new Date(),h=now.getHours();
   // maintenant
   const a=dayStart(now),occ=calOcc(a,new Date(+a+864e5)).filter(o=>o.e>now),cur=occ.find(o=>o.s<=now),nx=occ.find(o=>o.s>now);
   const tm=calOcc(new Date(+a+864e5),new Date(+a+2*864e5))[0];
-  const row=o=>`<li style="--c:${ECOL[o.ev.k||0]}"><time>${hm(o.s)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></li>`;
+  const row=o=>`<li style="--c:${ECOL[o.ev.k||0]}"><time>${hm(o.s)}</time><div><b>${esc(o.ev.t)}</b>${window.__evSub?window.__evSub(o.ev):''}${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></li>`;
   let big='';
   if(cur)big=`<p class="nw"><span>${t('n_now')}</span><b>${esc(cur.ev.t)}</b><small>${t('n_until',{h:hm(cur.e)})}</small></p>`;
   else if(nx){const m=Math.round((nx.s-now)/6e4);big=`<p class="nw"><span>${t('n_next')}</span><b>${esc(nx.ev.t)}</b><small>${m<=90?t('n_in',{n:m}):t('n_at',{h:hm(nx.s)})}${nx.ev.l?' · '+esc(nx.ev.l):''}</small></p>`}
@@ -46,7 +46,7 @@ const drawHome=()=>{const now=new Date(),h=now.getHours();
   $('wRev').innerHTML=`<h4>${t('w_rev')}</h4>`+(tot?`<p class="nw"><b>${due+qn}</b><small>${t('r_left',{c:due,q:qn})}</small></p><span class="pb"><i style="width:${p}%"></i></span><small class="lbl">${t('r_mast',{p})}</small><div class="row2">${due||!qn?`<button class="go sm" data-go="cards"${due?'':' disabled'}>${t('w_revgo')}</button>`:''}${QZ.q.length?`<button class="${due||!qn?'gh':'go'} sm" data-go="quiz">${t('quiz')}</button>`:''}</div>`:`<p class="wempty">${t('r_none')}</p><div class="row2"><button class="go sm" data-go="docs">${t('d_up')}</button><button class="gh sm" data-go="cards">${t('k_new')}</button></div>`);
   // matières
   const sj=SUBJ.list.slice(0,6);
-  $('wSubj').innerHTML=`<h4>${t('subj_t')}<button class="lnk" data-go="subj">${t('see_all')}</button></h4>`+(sj.length?`<div class="sjc">${sj.map(s=>{const x=sjStats(s);return`<button data-sj="${s.id}" style="--c:${s.c}"><i></i><b>${esc(s.n)}</b><small>${x.docs?t('sj_docs',{n:x.docs})+' · ':''}${t('sj_cards',{n:x.cards})}</small><span class="pb"><i style="width:${x.p}%"></i></span></button>`}).join('')}</div>`:`<p class="wempty">${t('sj_none')}</p><button class="gh sm" data-go="subj">${t('sj_add')}</button>`);
+  $('wSubj').innerHTML=`<h4>${t('subj_t')}<button class="lnk" data-go="subj">${t('see_all')}</button></h4>`+(sj.length?`<div class="sjc">${sj.map(s=>{const x=sjStats(s);return`<button data-sj="${s.id}" style="--c:${s.c}"><i></i><b>${esc(s.n)}</b><small>${x.docs?t('sj_docs',{n:x.docs})+' · ':''}${t('sj_cards',{n:x.cards})}</small><span class="pb"><i style="width:${x.p}%"></i></span></button>`}).join('')}</div>`:`<p class="wempty">${t('sj_none')}</p><button class="gh sm" data-go="subj">${t('sj_add')}</button>`);;if(window.__home6)window.__home6()
 };
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
   const d=e.target.closest('[data-doc]');if(d){show('docs');dOpen(d.dataset.doc);return}
@@ -83,9 +83,9 @@ const drawCal=()=>{const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),we=n
   let h0=8,h1=19;occ.forEach(o=>{h0=Math.min(h0,o.s.getHours());h1=Math.max(h1,o.e.getHours()+(o.e.getMinutes()?1:0))});h0=Math.max(0,h0);h1=Math.min(24,Math.max(h1,h0+6));
   const H=h1-h0,days=[...Array(7)].map((_,i)=>new Date(+ws+i*864e5));
   let g=`<div class="cg" style="--h:${H}" data-h0="${h0}"><div class="ch"></div>${days.map(d=>`<div class="ch${ymd(d)===ymd(now)?' on':''}"><span>${fmtD(d,{weekday:'short'})}</span><b>${d.getDate()}</b></div>`).join('')}<div class="ct">${[...Array(H)].map((_,i)=>`<span>${pad(h0+i)}:00</span>`).join('')}</div>`;
-  days.forEach(d=>{const ds=ymd(d);g+=`<div class="cd" data-d="${ds}">`+occ.filter(o=>ymd(o.s)===ds).map(o=>{const top=((o.s.getHours()+o.s.getMinutes()/60)-h0)/H*100,ht=Math.max(2.2,(o.e-o.s)/36e5/H*100);return`<button class="ce" data-e="${o.ev.id}" data-day="${ds}" style="top:${top}%;height:${ht}%;${shade(o.ev.k)}"><b>${esc(o.ev.t)}</b><small>${hm(o.s)}–${hm(o.e)}${o.ev.l?' · '+esc(o.ev.l):''}</small><i class="rz" aria-hidden="true"></i></button>`}).join('')+(ds===ymd(now)&&now.getHours()>=h0&&now.getHours()<h1?`<i class="cn" style="top:${((now.getHours()+now.getMinutes()/60)-h0)/H*100}%"></i>`:'')+`</div>`});
+  days.forEach(d=>{const ds=ymd(d);g+=`<div class="cd" data-d="${ds}">`+occ.filter(o=>ymd(o.s)===ds).map(o=>{const top=((o.s.getHours()+o.s.getMinutes()/60)-h0)/H*100,ht=Math.max(2.2,(o.e-o.s)/36e5/H*100);return`<button class="ce" data-e="${o.ev.id}" data-day="${ds}" style="top:${top}%;height:${ht}%;${shade(o.ev.k)}"><b>${esc(o.ev.t)}</b><small>${window.__evTag?window.__evTag(o.ev):''}${hm(o.s)}–${hm(o.e)}${o.ev.l?' · '+esc(o.ev.l):''}</small><i class="rz" aria-hidden="true"></i></button>`}).join('')+(ds===ymd(now)&&now.getHours()>=h0&&now.getHours()<h1?`<i class="cn" style="top:${((now.getHours()+now.getMinutes()/60)-h0)/H*100}%"></i>`:'')+`</div>`});
   $('calW').innerHTML=g+'</div><p class="lbl ctip">'+t('c_tip')+'</p>';
-  $('calD').innerHTML=days.map(d=>{const ds=ymd(d),l=occ.filter(o=>ymd(o.s)===ds);return`<div class="card cdl${ds===ymd(now)?' on':''}"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'short'})}</h4>${l.length?l.map(o=>`<button class="cr" data-e="${o.ev.id}" data-day="${ds}" style="${shade(o.ev.k)}"><time>${hm(o.s)}<br>${hm(o.e)}</time><div><b>${esc(o.ev.t)}</b>${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></button>`).join(''):`<p class="lbl">${t('c_none')}</p>`}</div>`}).join('');
+  $('calD').innerHTML=days.map(d=>{const ds=ymd(d),l=occ.filter(o=>ymd(o.s)===ds);return`<div class="card cdl${ds===ymd(now)?' on':''}"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'short'})}</h4>${l.length?l.map(o=>`<button class="cr" data-e="${o.ev.id}" data-day="${ds}" style="${shade(o.ev.k)}"><time>${hm(o.s)}<br>${hm(o.e)}</time><div><b>${esc(o.ev.t)}</b>${window.__evSub?window.__evSub(o.ev):''}${o.ev.l?`<small>${esc(o.ev.l)}</small>`:''}</div></button>`).join(''):`<p class="lbl">${t('c_none')}</p>`}</div>`}).join('');
   $('calSrc').textContent=CAL.src?t('c_src',{n:CAL.src.n,f:CAL.src.name}):'';
 };
 $('calNav').onclick=e=>{const b=e.target.closest('[data-o]');if(b){CALS.w+=+b.dataset.o;drawCal()}};
@@ -100,14 +100,14 @@ const evOpen=(id,day)=>{const ev=id?CAL.ev.find(x=>x.id===id):null,d=$('evDlg');
   $('evH').textContent=t(ev?'c_edit':'c_add');$('evT').value=ev?ev.t:'';$('evL').value=ev?ev.l:'';$('evD').value=day||ymd(s);$('evS').value=hm(s);$('evE').value=hm(e);$('evR').value=ev?ev.r:'';
   if(ev&&ev.r==='w')$('evD').value=ymd(s);if(ev&&ev.r==='w'&&day){CALS.occ=day}else CALS.occ=null;
   $('evK').innerHTML=ECOL.map((_,k)=>k).map(k=>`<button type="button" data-k="${k}" style="${shade(k)}" class="${(ev?ev.k:0)===k?'on':''}" aria-label="${k+1}"></button>`).join('');
-  $('evDel').hidden=!ev;d.showModal();$('evT').focus()};
+  $('evDel').hidden=!ev;if(window.__evFill)window.__evFill(ev);d.showModal();$('evT').focus()};
 $('evK').onclick=e=>{const b=e.target.closest('[data-k]');if(b)$('evK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('evNo').onclick=()=>$('evDlg').close();
 $('evDel').onclick=()=>{const ev=CALS.sel;if(!ev)return;const one=CALS.occ;$('evDlg').close();ask(one?t('c_del1q',{t:ev.t,d:fmtD(new Date(one+'T12:00'),{weekday:'long',day:'numeric',month:'long'})}):t('c_delq')+'\n\n'+ev.t,t('c_del1')).then(ok=>{if(!ok)return;if(one){ev.ex=(ev.ex||[]).concat(one)}else CAL.ev=CAL.ev.filter(x=>x!==ev);cSave();drawCal();if(view==='home')drawHome();toast(t('c_deld'))})};
 $('evF').onsubmit=e=>{e.preventDefault();const d=$('evD').value,s=$('evS').value,en=$('evE').value;if(!d||!s||!en)return;
   if(en<=s){toast(t('c_badt'));return}
-  const k=+(($('evK').querySelector('.on')||{}).dataset||{}).k||0,o={t:$('evT').value.trim()||'—',l:$('evL').value.trim(),s:d+'T'+s,e:d+'T'+en,r:$('evR').value,k};
-  const ev=CALS.sel;if(ev)Object.assign(ev,o);else CAL.ev.push({id:nid(),iv:1,ex:[],...o});cSave();$('evDlg').close();drawCal()};
+  const k=+(($('evK').querySelector('.on')||{}).dataset||{}).k||0,o={t:$('evT').value.trim()||'—',l:$('evL').value.trim(),s:d+'T'+s,e:d+'T'+en,r:$('evR').value,k};if(window.__evExtra)Object.assign(o,window.__evExtra());
+  const ev=CALS.sel;if(ev)Object.assign(ev,o);else CAL.ev.push({id:nid(),iv:1,ex:[],...o});cSave();$('evDlg').close();drawCal();if(window.__evAfter)window.__evAfter(ev||CAL.ev[CAL.ev.length-1],!ev)};
 $('calAdd').onclick=()=>evOpen(null);
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){evOpen(b.dataset.e,b.dataset.day);return}
   const c=e.target.closest('.cd');if(c&&e.target===c&&matchMedia('(pointer:fine)').matches){const r=c.getBoundingClientRect(),cg=c.closest('.cg'),H=+getComputedStyle(cg).getPropertyValue('--h'),h0=+cg.querySelector('.ct span').textContent.slice(0,2),hh=Math.floor(h0+(e.clientY-r.top)/r.height*H);evOpen(null,c.dataset.d);$('evS').value=pad(hh)+':00';$('evE').value=pad(Math.min(23,hh+1))+':00'}});
@@ -482,14 +482,15 @@ const genRun=async()=>{if(CAI.on)return genRunL();const d=D4.doc;const f=clamp(+
   GEN.busy=false;genDraw()};
 
 /* ---------- Quiz (QCM + QROC) ---------- */
-const qStart=id=>{const pool=QZ.q.filter(x=>id==='*'||x.doc===id);if(!pool.length){toast(t('q_none'));return}
+const qStart=(id,mode='std')=>{let list;if(mode!=='std'&&window.__qBuild){list=window.__qBuild(id,mode);if(!list.length){toast(t('q_none'));return}}
+  else{const pool=QZ.q.filter(x=>id==='*'||x.doc===id);if(!pool.length){toast(t('q_none'));return}
   const fresh=pool.filter(x=>x.last==null),wrong=pool.filter(x=>x.last===0),rest=pool.filter(x=>x.last===1);
-  const list=[...shuffle(wrong),...shuffle(fresh),...shuffle(rest)].slice(0,10);
-  D4.q={id,list,i:0,ok:0,t0:Date.now(),done:false,ans:null};const d=id==='*'?null:docById(id);
+  list=[...shuffle(wrong),...shuffle(fresh),...shuffle(rest)].slice(0,10)}
+  D4.q={id,mode,list,i:0,ok:0,t0:Date.now(),done:false,ans:null,wr:[]};if(window.__qInit)window.__qInit(D4.q);const d=id==='*'?null:docById(id);
   if(D4.doc){if(D4.obs)D4.obs.disconnect();if(D4.pdf){D4.pdf.destroy();D4.pdf=null}D4.doc=null}
   $('dLib').hidden=true;$('dView').hidden=true;$('qView').hidden=false;$('qTitle').textContent=d?d.name:t('d_quiz');qDraw();scrollTo({top:0})};
-const qMark=(x,good)=>{x.last=good?1:0;x.n=(x.n||0)+1;x.m=Date.now();qSave()};
-const qDraw=()=>{const Q=D4.q,w=$('qCard');$('qCount').textContent=Q.done?'':`${Q.i+1} / ${Q.list.length}`;$('qBarI').style.width=(Q.done?100:Q.i/Q.list.length*100)+'%';
+const qMark=(x,good)=>{x.last=good?1:0;x.n=(x.n||0)+1;x.m=Date.now();qSave();if(!good&&window.__qWrong)window.__qWrong(x)};
+const qDraw=()=>{const Q=D4.q,w=$('qCard');$('qCount').textContent=Q.done?'':`${Q.i+1} / ${Q.list.length}`;$('qBarI').style.width=(Q.done?100:Q.i/Q.list.length*100)+'%';if(Q.mode&&Q.mode!=='std'&&window.__qDraw&&window.__qDraw(Q,w))return;
   if(Q.done){const el=Math.round((Date.now()-Q.t0)/1000),p=Math.round(Q.ok/Q.list.length*100);
     w.innerHTML=`<div class="qend">${ringSvg(Q.ok/Q.list.length,40,8)}<b class="big2">${Q.ok} / ${Q.list.length}</b><p>${t(p>=80?'q_great':p>=50?'q_good':'q_keep')}</p><div class="row2"><button class="gh" data-a="back">${t('close')}</button><button class="go" data-a="again">${t('q_again')}</button></div></div>`;return}
   const x=Q.list[Q.i],A=Q.ans;
@@ -502,7 +503,7 @@ $('qCard').onclick=e=>{const Q=D4.q;if(!Q)return;const x=Q.list[Q.i],o=e.target.
   if(!a)return;const k=a.dataset.a;
   if(k==='show'){Q.ans={txt:($('qIn').value||'').trim(),g:null};qDraw()}
   else if(k==='good'||k==='bad'){Q.ans.g=k==='good';if(Q.ans.g)Q.ok++;qMark(x,Q.ans.g);qNext()}
-  else if(k==='next')qNext();else if(k==='again')qStart(Q.id);else if(k==='back')qBack()};
+  else if(k==='next')qNext();else if(k==='again')qStart(Q.id,Q.mode);else if(k==='back')qBack()};
 const qBack=()=>{const id=D4.q&&D4.q.id;D4.q=null;$('qView').hidden=true;if(id&&id!=='*'&&docById(id))dOpen(id);else{$('dLib').hidden=false;drawDocs()}};
 $('qBack').onclick=qBack;
 document.addEventListener('keydown',e=>{if(view!=='docs'||!D4.q||D4.q.done||$('qView').hidden||e.target.closest('input,textarea,select,dialog'))return;const x=D4.q.list[D4.q.i];

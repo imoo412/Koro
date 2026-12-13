@@ -28,15 +28,15 @@ const doInstall=()=>{const f=FX.inst==='installed'&&D.install.open?D.install.ope
 const notify=b=>{if(isApp()&&FX.perm.notifications==='granted')D.notification.show({body:String(b).slice(0,300)}).catch(()=>{})};
 const runSc=n=>{try{const p=D.childProcess.spawn('shortcuts',['run',n]);p.on('error',()=>{})}catch(e){}};
 let fTimer=null;const lastQ={};
-const enforce=async()=>{if(!FX.active||!isFull())return;try{const r=await D.childProcess.exec('ps -axo comm=');for(const n of FX.apps||[]){if(/["\\]/.test(n))continue;if(r.stdout.includes('/'+n+'.app/Contents/MacOS/')){if(Date.now()-(lastQ[n]||0)<5000)continue;lastQ[n]=Date.now();const p=D.childProcess.spawn('osascript',['-e',`tell application "${n}" to quit`]);p.on('error',()=>{});toast(t('blocked',{a:n}))}}}catch(e){}};
-const startFocus=()=>{FX.active=true;if(isFull()){if(FX.dnd)runSc(FX.a);enforce();clearInterval(fTimer);fTimer=setInterval(enforce,2500)}drawFocus()};
-const stopFocus=()=>{FX.active=false;clearInterval(fTimer);if(isFull()&&FX.dnd)runSc(FX.b);drawFocus()};
+const enforce=async()=>{if(!FX.active||!isFull())return;try{const r=await D.childProcess.exec('ps -axo comm=');for(const n of FX.apps||[]){if(/["\\]/.test(n))continue;if(r.stdout.includes('/'+n+'.app/Contents/MacOS/')){if(Date.now()-(lastQ[n]||0)<5000)continue;lastQ[n]=Date.now();const p=D.childProcess.spawn('osascript',['-e',`tell application "${n}" to quit`]);p.on('error',()=>{});toast(t('blocked',{a:n}))}}if(window.__siteEnforce)window.__siteEnforce(r.stdout)}catch(e){}};
+const startFocus=()=>{FX.active=true;store.set('fLive',{dnd:!!(isFull()&&FX.dnd),at:Date.now()});if(isFull()){if(FX.dnd)runSc(FX.a);enforce();clearInterval(fTimer);fTimer=setInterval(enforce,2500)}drawFocus()};
+const stopFocus=()=>{FX.active=false;store.set('fLive',null);clearInterval(fTimer);if(isFull()&&FX.dnd)runSc(FX.b);drawFocus()};
 const drawFocus=()=>{$('fBox').classList.toggle('live',FX.active);const a=$('fAct');a.hidden=true;let s;
   const n=(FX.apps||[]).length;
   if(isFull())s=(FX.active?t('f_live',{n}):t('f_ready',{n}))+(FX.dnd?' · '+t('f_dnd'):'');
   else if(isApp()){s=t('f_allow');a.hidden=false;a.textContent=t('allow');a.onclick=allow}
   else{s="";if(FX.inst==='available'||FX.inst==='installed'){a.hidden=false;a.textContent=FX.inst==='installed'?t('open'):t('install');a.onclick=doInstall}}
-  $('fStat').textContent=s;$("fBox").hidden=!isApp()};
+  $('fStat').textContent=s;$("fBox").hidden=!isApp();if(window.__fAfter)window.__fAfter()};
 const buildFSet=()=>{const box=$('fSet');let h='';
   if(isFull()){const q=FX.q.toLowerCase(),sel=new Set(FX.apps||[]);
     h+=`<b style="font-weight:600">${t('f_apps')} (${sel.size})</b><input id="fQ" placeholder="${esc(t('f_search'))}" value="${esc(FX.q)}"><div class="applist" id="fList">${FX.all.filter(n=>!q||n.toLowerCase().includes(q)).map(n=>`<label><input type="checkbox" data-a="${esc(n)}"${sel.has(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>`;
@@ -54,7 +54,8 @@ const buildFSet=()=>{const box=$('fSet');let h='';
     $('fList').onchange=e=>{const n=e.target.dataset.a;if(!n)return;const s=new Set(FX.apps);e.target.checked?s.add(n):s.delete(n);FX.apps=[...s];store.set('fApps',FX.apps);drawFocus();box.querySelector('b').textContent=t('f_apps')+' ('+s.size+')'};
     $('fDnd').onchange=e=>{FX.dnd=e.target.checked;store.set('fDnd',FX.dnd);drawFocus()};
     $('fOpenSc').onclick=()=>{try{D.childProcess.spawn('open',['-a','Shortcuts']).on('error',()=>{})}catch(e){}};
-    $('fTest').onclick=async()=>{await checkSc();buildFSet();if(FX.sc){runSc(FX.a);setTimeout(()=>runSc(FX.b),4000)}}}};
+    $('fTest').onclick=async()=>{await checkSc();buildFSet();if(FX.sc){runSc(FX.a);setTimeout(()=>runSc(FX.b),4000)}}}
+  if(window.__fSetAfter)window.__fSetAfter(box)};
 let away=null,awayN=0;
 const leave=()=>{if(!(FX.strict&&(DP.run||(P.run&&P.mode==="work")))||away)return;awayN=15;away=setInterval(()=>{awayN-=5;if(awayN<=0){clearInterval(away);away=null;if(DP.run){failDeep();return}P.left=(P.end-Date.now())/1000;P.run=false;abandon();setMode('work')}else notify(t('strict_warn',{s:awayN}))},5000);notify(t('strict_warn',{s:15}))};
 const back=()=>{if(away){clearInterval(away);away=null}};

@@ -48,8 +48,8 @@ const drawQuizL=()=>{const ds=DOCS.d.filter(d=>QZ.q.some(q=>q.doc===d.id));$('qz
   $('qzList').innerHTML=ds.length?ds.map(d=>{const q=QZ.q.filter(x=>x.doc===d.id),ok=q.filter(x=>x.last===1).length,p=Math.round(ok/q.length*100),sj=SUBJ.list.find(s=>s.id===d.sub);
     return`<div class="card qzr"${sj?` style="--c:${sj.c}"`:''}><div><b>${esc(d.name)}</b><small class="lbl">${sj?esc(sj.n)+' · ':''}${t('qz_n',{n:q.length,m:q.filter(x=>x.type==='qcm').length})}</small><span class="pb"><i style="width:${p}%"></i></span></div><span class="qzp">${p} %</span><button class="go sm" data-quiz="${d.id}">${t('qz_go')}</button></div>`}).join('')
    :`<div class="card emp5"><h2>${t('qz_none')}</h2><p class="lbl">${t('qz_none2')}</p><button class="go sm" data-go="docs">${t('docs')}</button></div>`};
-$('quiz').addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz);return}const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
-$('qzAll').onclick=()=>{show('docs');qStart('*')};
+$('quiz').addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz,window.__qMode?window.__qMode():'std');return}const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+$('qzAll').onclick=()=>{show('docs');qStart('*',window.__qMode?window.__qMode():'std')};
 
 /* ---------- fiche de synthèse et questions au cours (Kōro Max) ---------- */
 const md=s=>esc(s).split('\n').map(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');if(/^###?\s/.test(l))return`<h5>${l.replace(/^###?\s/,'')}</h5>`;if(/^#\s/.test(l))return`<h4>${l.slice(2)}</h4>`;if(/^\s*[-•*]\s/.test(l))return`<li>${l.replace(/^\s*[-•*]\s/,'')}</li>`;return l.trim()?`<p>${l}</p>`:''}).join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
@@ -236,7 +236,19 @@ or
 \`\`\`schema
 {"type":"flow","t":"Title","steps":["Step 1","Step 2","Step 3"]}
 \`\`\`
-Labels are short (at most 8 words). At most 3 levels and 20 boxes.
+or a comparison table:
+\`\`\`schema
+{"type":"compare","t":"Title","cols":["A","B"],"rows":[["Criterion","for A","for B"]]}
+\`\`\`
+or a cycle (steps that loop back):
+\`\`\`schema
+{"type":"cycle","t":"Title","steps":["Step 1","Step 2","Step 3"]}
+\`\`\`
+or a timeline (dates or periods in order):
+\`\`\`schema
+{"type":"timeline","t":"Title","items":[{"d":"1789","t":"Event"}]}
+\`\`\`
+Pick the type that fits best: tree for a lesson map, flow for a method, compare for differences, cycle for loops, timeline for history. Labels are short (at most 8 words). At most 3 levels and 20 boxes; 2 to 4 columns and 8 rows for compare; 3 to 8 steps for cycle; 12 items for timeline.
 - Flashcards the student can save:
 \`\`\`cartes
 [{"q":"…","a":"…"}]
@@ -251,7 +263,7 @@ const kbCtx=async()=>{const d=D4.doc;if(!d)return null;let txt='';try{txt=D4.pdf
 const kbJson=s=>{try{return JSON.parse(s.trim())}catch(e){return null}};
 const kbTree=n=>`<li><span>${esc(String(n.t||''))}</span>${Array.isArray(n.c)&&n.c.length?`<ul>${n.c.slice(0,8).map(kbTree).join('')}</ul>`:''}</li>`;
 const kbBlock=(kind,raw,mi,bi)=>{const j=kbJson(raw);if(!j)return`<p class="lbl">${t('kb_bad')}</p>`;
-  if(kind==='schema'){if(j.type==='flow'&&Array.isArray(j.steps))return`<div class="kbflow">${j.t?`<b>${esc(String(j.t))}</b>`:''}${j.steps.slice(0,12).map((s,i)=>`<span><i>${i+1}</i>${esc(String(s))}</span>`).join('<em>↓</em>')}</div>`;
+  if(kind==='schema'){if(window.__kbSchema){const h=window.__kbSchema(j);if(h)return h}if(j.type==='flow'&&Array.isArray(j.steps))return`<div class="kbflow">${j.t?`<b>${esc(String(j.t))}</b>`:''}${j.steps.slice(0,12).map((s,i)=>`<span><i>${i+1}</i>${esc(String(s))}</span>`).join('<em>↓</em>')}</div>`;
     return`<div class="kbtree"><ul>${kbTree(j)}</ul></div>`}
   if(!Array.isArray(j))return'';
   if(kind==='cartes'){const ok=j.filter(x=>x&&x.q&&x.a).slice(0,30);return`<div class="kbcards">${ok.slice(0,6).map(x=>`<div><b>${esc(String(x.q))}</b><small>${esc(String(x.a))}</small></div>`).join('')}${ok.length>6?`<p class="lbl">+ ${ok.length-6}</p>`:''}<button class="go sm" data-kb="addc" data-m="${mi}" data-b="${bi}">${t('kb_addc',{n:ok.length})}</button></div>`}
@@ -269,7 +281,7 @@ document.body.append(...kbEl.children);
 const kbSug=()=>[t('kb_s1'),t('kb_s2'),t('kb_s3'),t('kb_s4')];
 const kbDraw=()=>{const L=$('kbLog'),d=D4.doc;
   $('kbSub').textContent=d?t('kb_on',{n:d.name}):t('kb_off');
-  const msgs=KIB.msgs.map((m,i)=>`<div class="msg ${m.r}">${m.r==='a'?kbRender(m.s,i):esc(m.s)}</div>`).join('');
+  const msgs=KIB.msgs.map((m,i)=>`<div class="msg ${m.r}">${m.r==='a'?kbRender(m.s,i):esc(m.s)}${m.r==='q'&&!KIB.busy?`<button type="button" class="kbdel" data-kb="del" data-m="${i}" aria-label="${esc(t('kb_del'))}" title="${esc(t('kb_del'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`:''}</div>`).join('');
   L.innerHTML=(KIB.msgs.length?'':`<div class="kbhi"><i class="kbav big">${KBFACE}</i><b>${t('kb_hi')}</b><p>${t(d?'kb_hi2':'kb_hi3')}</p></div>`)+msgs+
     (KIB.busy?`<div class="msg a" id="kbLive">${KIB.live?kbRender(KIB.live,-1,true):'<span class="dots3"><i></i><i></i><i></i></span>'}</div>`:'')+(KIB.err?`<p class="gerr">${esc(KIB.err)}</p>`:'');
   $('kbSug').innerHTML=KIB.busy?`<button class="gh sm" data-kb="stop">${t('gl_stop')}</button>`:kbSug().map(s=>`<button class="chip" data-kb="sug">${esc(s)}</button>`).join('');
@@ -299,6 +311,7 @@ $('kbDlg').addEventListener('click',e=>{if(e.target===$('kbDlg')){$('kbDlg').clo
   if(k==='stop'&&KIB.ctl)KIB.ctl.abort();
   if(k==='new'&&!KIB.busy){KIB.msgs=[];KIB.err='';kbSave();kbDraw()}
   if(k==='sug')kbAsk(b.textContent);
+  if(k==='del'&&!KIB.busy){const i=+b.dataset.m;if(KIB.msgs[i]&&KIB.msgs[i].r==='q'){const n=KIB.msgs[i+1]&&KIB.msgs[i+1].r==='a'?2:1;KIB.msgs.splice(i,n);kbSave();kbDraw();toast(t('kb_deld'))}}
   if(k==='opt'){const box=b.closest('.kbq');if(box.classList.contains('done'))return;box.classList.add('done');const ans=+box.dataset.ans;
     box.querySelectorAll('button').forEach((x,i)=>{if(i===ans)x.classList.add('ok');else if(x===b)x.classList.add('no')});box.querySelector('small').hidden=false}
   if(k==='addc'||k==='addq'){const m=KIB.msgs[+b.dataset.m];if(!m)return;const bl=kbBlocks(m.s)[+b.dataset.b];const j=bl&&kbJson(bl[2]);if(!Array.isArray(j))return;

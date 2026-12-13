@@ -294,20 +294,24 @@ export function createForest(container, opts = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   let modeName = opts.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dusk' : 'dawn');
   const rng = rngOf(opts.seed || 20261213);
+  /* mode léger (site sur appareil modeste) : moins de pixels, d’herbe et de pollen, pas d’ombres douces, 30 i/s */
+  const lite = !!opts.lite;
 
   /* Rendu net : MSAA, pixel ratio réel (max 2), couleurs sRGB, tone mapping AgX */
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: garden, powerPreference: 'high-performance' });
-  let dprCap = 2;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite || (devicePixelRatio || 1) < 1.5, alpha: garden, powerPreference: lite ? 'low-power' : 'high-performance' });
+  let dprCap = lite ? 1.25 : 2;
   renderer.setPixelRatio(opts.pixelRatio || Math.min(devicePixelRatio || 1, dprCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   canvas.className = 'k3d-canvas';
   container.appendChild(canvas);
+  /* si le GPU perd le contexte (veille, onglet lourd), on arrête proprement au lieu de planter */
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); renderer.setAnimationLoop(null); running = false; reduced_stop = true; container.classList.add('k3d-lost'); });
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(garden ? 32 : 38, 1, 0.1, 2200);
@@ -321,8 +325,8 @@ export function createForest(container, opts = {}) {
   const sun = new THREE.DirectionalLight('#fff', 2);
   const hemi = new THREE.HemisphereLight('#fff', '#333', 0.5);
   scene.add(sun, sun.target, hemi);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = !lite;
+  sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const sc = sun.shadow.camera; const span = garden ? 12 : 42;
   sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.near = 1; sc.far = 260;
@@ -412,7 +416,7 @@ export function createForest(container, opts = {}) {
   /* Herbe : un seul appel de dessin, vent dans le shader */
   const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, dithering: true });
   addWind(grassMat, uniforms, { amp: 0.12, height: 0.42, sway: 1.35 });
-  const grassMax = garden ? 5000 : (coarse ? 9000 : 26000);
+  const grassMax = garden ? 5000 : lite ? 4000 : (coarse ? 9000 : 26000);
   const grass = new THREE.InstancedMesh(buildBlade(), grassMat, grassMax);
   for (let i = 0; i < grassMax; i++) {
     let x, z;
@@ -439,7 +443,7 @@ export function createForest(container, opts = {}) {
   }
 
   /* Pollen dans la lumière */
-  const pollenN = garden ? 60 : 380;
+  const pollenN = garden ? 60 : lite ? 120 : 380;
   const pg = new THREE.BufferGeometry(), pp = new Float32Array(pollenN * 3);
   for (let i = 0; i < pollenN; i++) {
     if (garden) pp.set([(rng() - 0.5) * 16, 0.5 + rng() * 5, (rng() - 0.5) * 16], i * 3);
@@ -509,6 +513,7 @@ export function createForest(container, opts = {}) {
   const ro = new ResizeObserver(resize); ro.observe(container);
 
   /* ---------- Boucle : pause hors écran / onglet caché ---------- */
+  let reduced_stop = false;
   let visible = true, running = false, last = performance.now(), needsRender = true, frames = 0, acc = 0, tier = 0, firstFrame = true;
   let hud = null, hudAcc = 0, hudFrames = 0;
   if (opts.hud) { hud = document.createElement('div'); hud.className = 'k3d-hud'; container.appendChild(hud); }
@@ -516,7 +521,7 @@ export function createForest(container, opts = {}) {
   io.observe(container);
   const onVis = () => sync(); document.addEventListener('visibilitychange', onVis);
   function sync() {
-    const want = visible && !document.hidden && !reduced;
+    const want = visible && !document.hidden && !reduced && !reduced_stop;
     if (want && !running) { running = true; last = performance.now(); renderer.setAnimationLoop(loop); }
     else if (!want && running) { running = false; renderer.setAnimationLoop(null); }
     if (reduced) requestRender();
@@ -527,14 +532,17 @@ export function createForest(container, opts = {}) {
   function degrade() {
     tier++;
     if (tier === 1) { dprCap = 1.5; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); grass.count = Math.floor(grass.count * 0.6); }
+    if (tier === 3) { renderer.setAnimationLoop(null); running = false; reduced_stop = true; requestRender(); return; }
     if (tier === 2) { sun.castShadow = false; renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); dprCap = 1.25; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); }
     resize();
   }
 
+  let skip = false;
   function loop(now) {
+    if (lite) { skip = !skip; if (skip) return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     draw(dt);
-    if (tier < 2 && frames < 240) { frames++; if (frames > 30) { acc += dt; if (frames === 150 && acc / 120 > 1 / 42) { degrade(); frames = 0; acc = 0; } } }
+    if (tier < 3 && frames < 240) { frames++; if (frames > 30) { acc += dt; if (frames === 150 && acc / 120 > (lite ? 1 / 22 : 1 / 42)) { degrade(); frames = 0; acc = 0; } } }
     if (hud) { hudAcc += dt; hudFrames++; if (hudAcc > 0.5) { const i = renderer.info.render; hud.textContent = `${Math.round(hudFrames / hudAcc)} i/s · ${i.calls} appels · ${(i.triangles / 1000).toFixed(0)} k triangles · pixel ratio ${renderer.getPixelRatio().toFixed(2)} · niveau ${tier}`; hudAcc = 0; hudFrames = 0; } }
   }
 

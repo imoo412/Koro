@@ -35,11 +35,11 @@ const drawGarden=()=>{const[a,b,lb]=range(G.p,G.o),list=inRange(a,b),m=minsOf(li
   $('gNav').hidden=G.p==='all';$('gLbl').textContent=lb;$('gNav').querySelector('[data-o="1"]').disabled=G.o>=0;
   $('gBig').textContent=fmtDur(m);$('gBig').style.fontSize=Math.round(clamp(36+14*Math.log2(1+m/30),36,96))+'px';
   const dead=list.filter(s=>!s.ok).length;$('gSub').textContent=t('total')+' · '+t('trees',{n:list.length-dead})+(dead?' · '+t('withered',{n:dead}):'');
-  const[vb,svg]=island(list);$('isl').setAttribute('viewBox',vb);$('isl').innerHTML=svg;g3Draw(list);$('gEmpty').hidden=list.length>0;
+  const[vb,svg]=island(list);$('isl').setAttribute('viewBox',vb);$('isl').innerHTML=svg;if(window.__city&&window.__city(list))g3Stop();else g3Draw(list);$('gEmpty').hidden=list.length>0;
   let li=0;while(li<LVT.length-1&&all>=LVT[li+1])li++;
   $('lvName').textContent=ta('lv',li);$('lvTot').textContent=fmtDur(all*60);
   const nx=LVT[li+1];$('lvBar').style.width=(nx?((all-LVT[li])/(nx-LVT[li])*100):100)+'%';$('lvNext').textContent=nx?t('lv_next',{t:fmtDur((nx-all)*60),s:ta('lv',li+1)}):'';
-  drawWal();$('gLeg').innerHTML=SPK.map((k,i)=>`<span><svg viewBox="-16 -56 32 60">${TREE[k]}</svg>${ta('sp',i)}</span>`).join('');
+  drawWal();$('gLeg').innerHTML=SPK.map((k,i)=>`<span><svg viewBox="-16 -56 32 60">${TREE[k]}</svg>${ta('sp',i)}</span>`).join('');if(window.__cityAfter)window.__cityAfter(list);
 };
 $('gPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.p=b.dataset.p;G.o=0;store.set('gp',G.p);drawGarden()};
 $('gNav').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;G.o=Math.min(0,G.o+ +b.dataset.o);drawGarden()};

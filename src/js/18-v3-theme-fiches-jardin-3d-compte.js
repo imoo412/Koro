@@ -9,20 +9,21 @@ const KIV=[0,1,3,7,16];
 const K=Object.assign({c:[]},store.get('cards',{}));
 const kSave=()=>store.set('cards',K);
 const KS={mode:'rev',sub:'',q:[],cur:null,t0:0,n:0,good:0,edit:null};
-const kDueN=()=>{const n=Date.now();return K.c.filter(c=>c.due<=n).length};
+const kDueN=()=>{const n=Date.now();return K.c.filter(c=>c.due<=n&&!c.fl).length};
 const kSubName=id=>{const x=SUBJ.list.find(s=>s.id===id);return x?x.n:t('k_gen')};
 const kSubCol=id=>{const x=SUBJ.list.find(s=>s.id===id);return x?x.c:'var(--mid)'};
 const kBoxes=b=>`<span class="kbox" aria-label="${b}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'on':''}"></i>`).join('')}</span>`;
-const kQueue=()=>{const n=Date.now();KS.q=K.c.filter(c=>c.due<=n&&(!KS.sub||c.sub===KS.sub)).sort((a,b)=>a.b-b.b||a.due-b.due).map(c=>c.id)};
+const kQueue=()=>{const n=Date.now();KS.q=K.c.filter(c=>c.due<=n&&!c.fl&&(!KS.eo||c.err)&&(!KS.sub||c.sub===KS.sub)).sort((a,b)=>a.b-b.b||a.due-b.due).map(c=>c.id)};
 const kNext=()=>{KS.cur=KS.q.length?K.c.find(c=>c.id===KS.q[0])||null:null;$('kCard').classList.remove('flip');drawRev()};
 const kFinish=()=>{if(!KS.n)return;const el=Math.round((Date.now()-KS.t0)/1000);
   if(el>=60){addSess({s:KS.t0,d:el,ok:true,rv:true,note:t('k_sess',{n:KS.n})});plant();toast(t('k_done_t',{n:KS.n,g:KS.good}))}
   else toast(t('k_done_s',{n:KS.n,g:KS.good}));
   KS.n=0;KS.good=0;KS.t0=0};
 const kAnswer=good=>{const c=KS.cur;if(!c||!$('kCard').classList.contains('flip'))return;
-  if(!KS.t0)KS.t0=Date.now();KS.n++;if(good)KS.good++;
-  KS.q.shift();
-  if(good){c.b=Math.min(5,c.b+1);c.due=+dayStart(new Date())+KIV[c.b-1]*864e5;if(c.b===1)c.due=Date.now()}
+  const gr=good===true?3:good===false?1:+good;if(!KS.t0)KS.t0=Date.now();KS.n++;if(gr>1)KS.good++;
+  KS.q.shift();if(window.speechSynthesis)speechSynthesis.cancel();
+  if(window.__fsrs){if(window.__fsrs(c,gr))KS.q.push(c.id)}
+  else if(gr>1){c.b=Math.min(5,c.b+1);c.due=+dayStart(new Date())+KIV[c.b-1]*864e5;if(c.b===1)c.due=Date.now()}
   else{c.b=1;c.due=Date.now();KS.q.push(c.id)}
   c.m=Date.now();kSave();buildNav();
   if(!KS.q.length)kFinish();
@@ -37,7 +38,7 @@ const drawRev=()=>{drawStats();
   $('kCard').hidden=!has;$('kBtns').hidden=!has;$('kEmpty').hidden=has;
   if(has){$('kQ').textContent=c.q;$('kA').textContent=c.a;
     const tag=`<i style="width:8px;height:8px;border-radius:50%;background:${kSubCol(c.sub)}"></i>${esc(kSubName(c.sub))} · ${kBoxes(c.b)}`;
-    $('kfS').innerHTML=tag;$('kbS').innerHTML=tag;
+    $('kfS').innerHTML=tag;$('kbS').innerHTML=tag;if(window.__kCard)window.__kCard(c);
     $('kBtns').classList.toggle('wait',!$('kCard').classList.contains('flip'));
     $('kProg').textContent=t('k_left',{n:KS.q.length})}
   else{$('kProg').textContent='';
@@ -57,14 +58,15 @@ const kForm=()=>{const cur=KS.edit?K.c.find(c=>c.id===KS.edit):null;
   $('kfQ').value=cur?cur.q:'';$('kfA').value=cur?cur.a:'';
   $('kfGo').textContent=cur?t('k_save'):t('k_add');$('kfCancel').hidden=!cur;$('kfCancel').textContent=t('cancel')};
 const drawCards=()=>{document.querySelectorAll('#kMode button').forEach(b=>b.classList.toggle('on',b.dataset.k===KS.mode));
-  $('kRev').hidden=KS.mode!=='rev';$('kAll').hidden=KS.mode!=='all';
+  $('kRev').hidden=KS.mode!=='rev';$('kAll').hidden=KS.mode!=='all';$('kErr').hidden=KS.mode!=='err';if(KS.mode!=='rev')KS.eo=false;
   if(KS.mode==='rev'){if(!KS.cur||!KS.q.includes(KS.cur.id)){kQueue();kNext()}else drawRev()}
+  else if(KS.mode==='err'){drawStats();window.__kErr()}
   else{drawStats();kForm();drawList()}};
 $('kMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(KS.mode==='rev'&&b.dataset.k!=='rev'&&KS.n)kFinish();KS.mode=b.dataset.k;KS.edit=null;drawCards()};
 $('kSub').onclick=e=>{const b=e.target.closest('button');if(!b)return;KS.sub=b.dataset.s;kQueue();kNext()};
 $('kEmpty').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;KS.mode='all';drawCards();$('kfQ').focus()};
 $('kCard').onclick=()=>{$('kCard').classList.toggle('flip');$('kBtns').classList.toggle('wait',!$('kCard').classList.contains('flip'))};
-$('kNo').onclick=()=>kAnswer(false);$('kYes').onclick=()=>kAnswer(true);
+$('kBtns').onclick=e=>{const b=e.target.closest('[data-g]');if(b)kAnswer(+b.dataset.g)};
 $('kForm').onsubmit=e=>{e.preventDefault();const q=$('kfQ').value.trim(),a=$('kfA').value.trim();if(!q||!a)return;
   const sub=$('kfSub').value,now=Date.now();
   if(KS.edit){const c=K.c.find(x=>x.id===KS.edit);if(c){c.q=q;c.a=a;c.sub=sub;c.m=now}KS.edit=null;toast(t('k_saved'))}
@@ -77,8 +79,9 @@ $('kList').onclick=e=>{const x=e.target.closest('[data-x]');
   const it=e.target.closest('.kit');if(it){KS.edit=it.dataset.id;kForm();$('kfQ').focus();scrollTo({top:0,behavior:'smooth'})}};
 document.addEventListener('keydown',e=>{if(view!=='cards'||KS.mode!=='rev'||!KS.cur||e.target.closest('input,textarea,select,dialog,button')||e.metaKey||e.ctrlKey)return;
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();$('kCard').click()}
-  else if(e.key==='1'||e.key==='ArrowLeft')kAnswer(false);
-  else if(e.key==='2'||e.key==='ArrowRight')kAnswer(true)});
+  else if(/^[1-4]$/.test(e.key))kAnswer(+e.key);
+  else if(e.key==='ArrowLeft')kAnswer(1);
+  else if(e.key==='ArrowRight')kAnswer(3)});
 
 /* ---------- jardin 3D (three.js, chargé à la demande) ---------- */
 /* ---------- jardin 3D : la clairière (module partagé avec le site, src/3d/koro-forest.js) ---------- */
@@ -164,7 +167,7 @@ const drawAccDlg=()=>{const u=SY.user,w=$('accW');
   if(v==='newpw'){w.innerHTML=accHead(t('acc_newpw'))+`<form data-f="newpw"><input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${esc(t('acc_pw'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(t('k_save'))}</button></form>`;return}
   if(v==='reset'){w.innerHTML=accHead(t('acc_forgot'),t('acc_reset'))+`<form data-f="reset"><input type="email" name="em" autocomplete="email" required value="${esc(SY.em||'')}" placeholder="${esc(t('acc_mail'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(t('acc_send'))}</button></form><button class="lnk mid" data-a="v:in">${esc(t('cancel'))}</button>`;return}
   if(v==='mail'){w.innerHTML=accHead(t('acc_check'),SY.msg)+`<button class="go" data-a="v:in">${esc(t('acc_in'))}</button>`;return}
-  w.innerHTML=accHead(t('acc_wel'),t('acc_why'))+
+  w.innerHTML=accHead(t('acc_wel'),t('acc_why'))+(window.__oauthBtns?window.__oauthBtns():'')+
     `<div class="seg"><button data-a="v:up" class="${v==='up'?'on':''}">${esc(t('acc_up'))}</button><button data-a="v:in" class="${v==='in'?'on':''}">${esc(t('acc_in'))}</button></div>`+
     `<form data-f="${v}"><input type="email" name="em" autocomplete="email" required value="${esc(SY.em||'')}" placeholder="${esc(t('acc_mail'))}"><input type="password" name="pw" autocomplete="${v==='up'?'new-password':'current-password'}" minlength="${v==='up'?8:1}" required placeholder="${esc(v==='up'?t('acc_pw8'):t('acc_pw'))}"><p class="err">${esc(SY.msg)}</p><button class="go">${esc(v==='up'?t('acc_up'):t('acc_in'))}</button></form>`+
     (v==='in'?`<button class="lnk" data-a="v:reset">${esc(t('acc_forgot'))}</button>`:'')+`<button class="lnk mid" data-a="skip">${esc(t('acc_skip'))}</button>`};
@@ -195,7 +198,7 @@ const syStart=async()=>{drawAcc();if(sessionStorage.getItem('koro.synced')){sess
       if(ev==='PASSWORD_RECOVERY'){openAcc('newpw');return}
       drawAcc();if(nu&&nu.id!==was){setTimeout(()=>syPull(true),0);plLoad()}if(!nu){PL.plan='free';PL.loaded=false}});
     const{data}=await sb.auth.getSession();
-    if(!data.session&&!localStorage.getItem('koro.welcomed'))openAcc('up')}
+    if(!data.session&&!localStorage.getItem('koro.welcomed')&&!window.__obPending)openAcc('up')}
   catch(e){SY.st='err';SY.msg=String(e.message||e);drawAcc()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SY.user&&SY.dirty)syPush()});
 addEventListener('online',()=>{if(SY.user)syPull()});

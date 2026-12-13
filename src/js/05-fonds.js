@@ -22,12 +22,14 @@ const setVars=(top,bot,ink,acc,sch,kind,img)=>{const st=document.documentElement
   setLayer(img||(kind==='r'?`radial-gradient(120% 85% at 50% 108%,${top} 0,${bot} 70%)`:`linear-gradient(180deg,${top} 0,${bot} 100%)`))};
 /* ambiances « clairière » : la scène 3D est calculée une seule fois en image fixe,
    puis libérée. Pendant le minuteur, rien ne tourne : seule l'image dérive très lentement (CSS). */
-const STILL_OF={forest:'dawn',wind:'mist',rain:'rain',storm:'rain',night:'night'};
+/* chaque son a sa scène : forêt (moteur clairière) ou scène dédiée « s: » (koro-scenes) */
+const STILL_OF={forest:'dawn',wind:'mist',stream:'dusk',rain:'rain',storm:'storm',night:'night',ocean:'s:sea',fire:'s:fire',cafe:'s:cafe',sky:'s:plane',train:'s:train',
+  fan:'s:room',under:'s:under',aurora:'s:aurora',bowl:'s:temple',study:'s:study',brown:'s:dunes',pink:'s:pink',white:'s:snow',alpha:'s:cosmos'};
 const STILLS={},stillBusy={};let stillNext=false;
 const stillFor=k=>{const m=STILL_OF[k];if(!m)return null;if(STILLS[m])return STILLS[m];
   if(!stillBusy[m]&&window.__k3d){stillBusy[m]=1;const r=Math.min(devicePixelRatio||1,2);
     const w=Math.round(Math.min(2400,innerWidth*r)),h=Math.round(Math.min(1600,innerHeight*r));
-    window.__k3d().then(K=>K.renderStill({width:w,height:h,mode:m})).then(u=>{STILLS[m]=u;if(STILL_OF[scene]===m)paint()}).catch(()=>{stillBusy[m]=2})}
+    window.__k3d().then(K=>m.startsWith('s:')?K.renderScene({width:w,height:h,scene:m.slice(2)}):K.renderStill({width:w,height:h,mode:m})).then(u=>{STILLS[m]=u;if(STILL_OF[scene]===m)paint()}).catch(()=>{stillBusy[m]=2})}
   return null};
 window.__bgRepaint=()=>{if(STILL_OF[scene])paint()};
 const paint=()=>{const s=SC[scene],st=document.documentElement.style;

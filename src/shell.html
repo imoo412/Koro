@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script>/* thème choisi appliqué avant le premier affichage (évite le flash sombre en thème Jour) */try{var t=JSON.parse(localStorage.getItem('pomo.thm')||'"dark"');document.documentElement.style.colorScheme=t==='light'?'light':t==='auto'?'light dark':'dark'}catch(e){}</script>
+<script>/* thème choisi appliqué avant le premier affichage (évite le flash sombre en thème Jour) */try{var t=JSON.parse(localStorage.getItem('pomo.thm')||'"dark"');var p=JSON.parse(localStorage.getItem('pomo.pal')||'"mono"');document.documentElement.dataset.pal=p;document.documentElement.style.colorScheme=t==='light'?'light':t==='auto'?'light dark':'dark'}catch(e){}</script>
 <!--@pre--><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro</title>
 <meta name="claude:search" content="Kōro, app de concentration pour les révisions des étudiants : Pomodoro, mode concentration qui bloque les apps et les notifications sur Mac, épreuves blanches chronométrées comme le jour J, compte à rebours avant l’examen, objectif du jour et série, matières et intentions, jardin d’arbres et graines à dépenser, historique et stats par matière, chrono, minuteur, sieste, horloge, ambiances sonores, 7 langues.">
@@ -244,23 +244,20 @@
 <dialog id="aiDlg" class="iosd aid"><div id="aiW"></div></dialog>
 <dialog id="askDlg" class="iosd askd"><p id="askP"></p><div class="row2"><button type="button" class="gh" id="askNo" data-i="cancel"></button><button type="button" class="gh" id="askAlt" hidden></button><button type="button" class="go" id="askOk"></button></div></dialog>
 <dialog id="accDlg" class="iosd accd" aria-label="Kōro"><div class="aw" id="accW"></div></dialog>
-<aside id="set">
-  <div class="sh"><h2 data-i="settings"></h2><button class="icb" id="closeSet" aria-label="×"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<aside id="set" role="dialog" aria-modal="true" aria-labelledby="setH">
+  <div class="sh"><h2 id="setH" data-i="settings"></h2><button class="icb" id="closeSet" aria-label="×"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="setw"><nav class="setnav" id="setNav" role="tablist" aria-orientation="vertical"><button type="button" role="tab" id="st_acc" aria-controls="sp_acc" data-s="acc" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span data-i="sn_acc"></span></button><button type="button" role="tab" id="st_look" aria-controls="sp_look" data-s="look" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5c0-4.3-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg><span data-i="sn_look"></span></button><button type="button" role="tab" id="st_study" aria-controls="sp_study" data-s="study" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l9-3 9 3-9 3-9-3zM7 8v5c0 1.7 2.2 3 5 3s5-1.3 5-3V8M21 6v6"/></svg><span data-i="sn_study"></span></button><button type="button" role="tab" id="st_timer" aria-controls="sp_timer" data-s="timer" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span data-i="sn_timer"></span></button><button type="button" role="tab" id="st_lang" aria-controls="sp_lang" data-s="lang" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span data-i="sn_lang"></span></button></nav>
+  <div class="setc" id="setC">
+<section class="setp" role="tabpanel" id="sp_acc" aria-labelledby="st_acc" data-s="acc">
   <h3 data-i="acc"></h3>
   <div class="gl2" id="accSet"></div>
   <div class="gl2"><button class="gh" id="proBtn" data-i="pl_see"></button></div>
+</section>
+<section class="setp" role="tabpanel" id="sp_look" aria-labelledby="st_look" data-s="look" hidden>
   <h3 data-i="thm"></h3>
+  <div class="gl2"><div class="palg" id="palG" role="group"></div></div>
+  <h3 data-i="thm_m"></h3>
   <div class="gl2"><div class="seg" id="thmSeg"><button data-t="dark" data-i="thm_d"></button><button data-t="light" data-i="thm_l"></button><button data-t="auto" data-i="thm_a"></button></div></div>
-  <h3 data-i="conc"></h3>
-  <div class="gl2"><div class="set2"><label><span data-i="conc_n"></span><input id="cName" maxlength="30" placeholder="Bac, partiels, BTS…"></label><label><span data-i="conc_d"></span><input type="date" id="cDate"></label></div><label class="fld"><span data-i="goal"></span><input type="number" id="sGoal" min="0.5" max="16" step="0.5"></label></div>
-  <h3 data-i="subjects"></h3>
-  <div class="gl2"><div id="subjEd"></div></div>
-  <h3 data-i="lang"></h3>
-  <div class="gl2"><select id="lang"><option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
-  <h3 data-i="style"></h3>
-  <div class="gl2"><div class="styles" id="styles"></div></div>
-  <h3 data-i="tcol"></h3>
-  <div class="gl2"><div class="swr tcsw" id="tcSw"></div></div>
   <h3 data-i="bg"></h3>
   <div class="gl2">
     <div class="seg" id="bgMode"><button data-b="auto" data-i="bg_auto"></button><button data-b="grad" data-i="bg_grad"></button><button data-b="img" data-i="bg_img"></button></div>
@@ -269,6 +266,18 @@
     <label class="chk"><input type="checkbox" id="fxOn"><span data-i="fxanim"></span></label>
     <label class="chk"><input type="checkbox" id="calmOn"><span data-i="calmanim"></span></label>
   </div>
+</section>
+<section class="setp" role="tabpanel" id="sp_study" aria-labelledby="st_study" data-s="study" hidden>
+  <h3 data-i="conc"></h3>
+  <div class="gl2"><div class="set2"><label><span data-i="conc_n"></span><input id="cName" maxlength="30" placeholder="Bac, partiels, BTS…"></label><label><span data-i="conc_d"></span><input type="date" id="cDate"></label></div><label class="fld"><span data-i="goal"></span><input type="number" id="sGoal" min="0.5" max="16" step="0.5"></label></div>
+  <h3 data-i="subjects"></h3>
+  <div class="gl2"><div id="subjEd"></div></div>
+</section>
+<section class="setp" role="tabpanel" id="sp_timer" aria-labelledby="st_timer" data-s="timer" hidden>
+  <h3 data-i="style"></h3>
+  <div class="gl2"><div class="styles" id="styles"></div></div>
+  <h3 data-i="tcol"></h3>
+  <div class="gl2"><div class="swr tcsw" id="tcSw"></div></div>
   <h3 data-i="clockd"></h3>
   <div class="gl2"><div class="seg" id="ckMode"><button data-c="pill" data-i="c_pill"></button><button data-c="ring" data-i="c_in"></button><button data-c="off" data-i="c_off"></button></div></div>
   <h3>Pomodoro</h3>
@@ -283,6 +292,13 @@
   </div>
   <h3 data-i="alarm"></h3>
   <div class="gl2"><div class="chips sndc" style="justify-content:flex-start"></div></div>
+
+</section>
+<section class="setp" role="tabpanel" id="sp_lang" aria-labelledby="st_lang" data-s="lang" hidden>
+  <h3 data-i="lang"></h3>
+  <div class="gl2"><select id="lang"><option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+</section>
+  </div></div>
 </aside>
 
 <div id="ov" role="alertdialog" aria-labelledby="ovH">

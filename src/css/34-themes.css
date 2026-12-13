@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Thèmes de couleur (Réglages › Apparence)
+   « Nature » = les tokens d'origine (00-tokens.css). Les autres thèmes
+   remplacent les mêmes tokens ; Sombre / Clair / Auto reste un choix à part.
+   Contrastes AA vérifiés : texte ≥ 4,5:1, contrôles ≥ 3:1.
+   ========================================================================== */
+:root[data-pal]:not([data-pal="nature"]){
+  --garden-1:color-mix(in srgb,var(--moss) 22%,var(--surface));
+  --garden-2:color-mix(in srgb,var(--moss) 45%,var(--surface));
+  --garden-3:color-mix(in srgb,var(--moss) 70%,var(--surface));
+  --garden-4:var(--moss);
+  --shadow-2:0 12px 32px -12px light-dark(rgb(0 0 0 / .2),rgb(0 0 0 / .6)),0 2px 6px light-dark(rgb(0 0 0 / .06),rgb(0 0 0 / .35));
+  --fill:color-mix(in srgb,var(--ink) 6%,transparent);
+}
+/* Noir et blanc : noir pur en sombre, blanc pur en clair */
+:root[data-pal="mono"]{
+  --bg:light-dark(#FFFFFF,#000000);--surface:light-dark(#F6F6F6,#111111);--surface-2:light-dark(#EFEFEF,#1A1A1A);--sunk:light-dark(#EAEAEA,#0A0A0A);
+  --ink:light-dark(#111111,#F5F5F5);--ink-2:light-dark(#3F3F3F,#C9C9C9);--mute:light-dark(#5E5E5E,#9C9C9C);
+  --line:light-dark(#E3E3E3,#232323);--border:light-dark(#8A8A8A,#5C5C5C);--soft:light-dark(#D6D6D6,#333333);
+  --moss:light-dark(#111111,#F5F5F5);--moss-strong:light-dark(#000000,#FFFFFF);--moss-soft:light-dark(#EAEAEA,#222222);--on-moss:light-dark(#FFFFFF,#000000);
+  --mist:light-dark(#3F3F3F,#C9C9C9);--mist-soft:light-dark(#ECECEC,#1C1C1C);
+}
+/* Ardoise : gris bleuté doux */
+:root[data-pal="slate"]{
+  --bg:light-dark(#F1F3F5,#0D1014);--surface:light-dark(#FAFBFC,#151A20);--surface-2:light-dark(#F4F6F8,#1B2129);--sunk:light-dark(#E3E7EC,#090C0F);
+  --ink:light-dark(#171C22,#E9EDF2);--ink-2:light-dark(#3E4752,#BCC5D0);--mute:light-dark(#5B6470,#8F9AA7);
+  --line:light-dark(#D9DEE4,#232B34);--border:light-dark(#7C8591,#59636F);--soft:light-dark(#C8D0D9,#2C3540);
+  --moss:light-dark(#2F5577,#93BCE0);--moss-strong:light-dark(#244563,#B0D0EC);--moss-soft:light-dark(#DCE6EF,#18242F);--on-moss:light-dark(#FFFFFF,#0D1014);
+  --mist:light-dark(#2F5577,#93BCE0);--mist-soft:light-dark(#DCE6EF,#18242F);
+}
+/* Océan : bleu profond */
+:root[data-pal="ocean"]{
+  --bg:light-dark(#EEF4F7,#06121A);--surface:light-dark(#F8FBFC,#0C1B25);--surface-2:light-dark(#F1F7F9,#12232F);--sunk:light-dark(#DDE8EE,#040C12);
+  --ink:light-dark(#10202A,#E4F0F5);--ink-2:light-dark(#334B58,#B3CBD6);--mute:light-dark(#506875,#86A1AE);
+  --line:light-dark(#D3E1E8,#1A2C38);--border:light-dark(#728A96,#4F6876);--soft:light-dark(#C2D6E0,#213645);
+  --moss:light-dark(#0E6A8A,#6CCBE8);--moss-strong:light-dark(#0A5570,#94DBF0);--moss-soft:light-dark(#D6EBF2,#0F2A36);--on-moss:light-dark(#FFFFFF,#06121A);
+  --mist:light-dark(#0E6A8A,#6CCBE8);--mist-soft:light-dark(#D6EBF2,#0F2A36);
+}
+/* Sable : chaud, papier et terre */
+:root[data-pal="sand"]{
+  --bg:light-dark(#F6F0E7,#120E0A);--surface:light-dark(#FCF8F2,#1B1510);--surface-2:light-dark(#F8F2EA,#231B14);--sunk:light-dark(#EBE2D5,#0C0907);
+  --ink:light-dark(#241B12,#F2E9DE);--ink-2:light-dark(#4F4334,#CDBFAE);--mute:light-dark(#6C5F4E,#A29482);
+  --line:light-dark(#E3D8C8,#2C231A);--border:light-dark(#8D8070,#675A4A);--soft:light-dark(#D9CBB6,#3A2F24);
+  --moss:light-dark(#9A4F1E,#EBA56C);--moss-strong:light-dark(#7E3F15,#F2BE8F);--moss-soft:light-dark(#F2E0CF,#2E1F13);--on-moss:light-dark(#FFFFFF,#120E0A);
+  --mist:light-dark(#7A5A3A,#D8B48E);--mist-soft:light-dark(#EFE3D4,#261C13);
+}
+/* Lavande : violet calme */
+:root[data-pal="lav"]{
+  --bg:light-dark(#F3F1F8,#0E0C15);--surface:light-dark(#FBFAFD,#17141F);--surface-2:light-dark(#F5F3FA,#1E1A29);--sunk:light-dark(#E6E2F0,#09080E);
+  --ink:light-dark(#1C1828,#ECE8F6);--ink-2:light-dark(#433C57,#C3BCD8);--mute:light-dark(#625A78,#9890B0);
+  --line:light-dark(#DFDAEA,#262132);--border:light-dark(#837B9A,#5F5775);--soft:light-dark(#CFC8E0,#322B42);
+  --moss:light-dark(#5B47A8,#B6A6F2);--moss-strong:light-dark(#4A3890,#CABEF6);--moss-soft:light-dark(#E5E0F6,#221C36);--on-moss:light-dark(#FFFFFF,#0E0C15);
+  --mist:light-dark(#5B47A8,#B6A6F2);--mist-soft:light-dark(#E5E0F6,#221C36);
+}
+
+/* Sélecteur de thème dans les réglages */
+.palg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.palg button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:start;min-height:var(--tap)}
+.palg button:hover{background:var(--surface-2)}
+.palg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.palg i{display:flex;width:100%;height:30px;border-radius:7px;overflow:hidden;border:1px solid rgb(127 127 127 / .25)}
+.palg i b{flex:1}
+
+/* ==========================================================================
+   Réglages : fenêtre au centre (comme l'app Claude), sections à gauche
+   ========================================================================== */
+#scrim{z-index:79;background:rgb(0 0 0 / .45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#set,body.app #set,html[dir=rtl] #set{position:fixed;inset:0;margin:auto;top:0;bottom:0;left:0;right:0;width:min(880px,calc(100vw - 48px));height:min(660px,calc(100dvh - 64px));
+  z-index:80;padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 30px 80px -20px rgb(0 0 0 / .55),0 2px 8px rgb(0 0 0 / .2);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity var(--dur-panel) var(--ease-out),transform var(--dur-panel) var(--ease-out),visibility 0s linear var(--dur-panel)}
+#set.open,html[dir=rtl] #set.open{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-panel) var(--ease-out),transform var(--dur-panel) var(--ease-out),visibility 0s}
+#set .sh{padding:16px 16px 12px 22px;margin:0;border-bottom:1px solid var(--line);flex:none}
+#set h2{font-size:20px;font-weight:650;letter-spacing:-.01em}
+.setw{flex:1;display:flex;min-height:0}
+.setnav{flex:none;width:210px;padding:12px 10px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.setnav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;text-align:start}
+.setnav button:hover{background:var(--fill);color:var(--ink)}
+.setnav button[aria-selected="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.setnav .i{width:18px;height:18px;flex:none}
+.setc{flex:1;overflow-y:auto;padding:6px 24px 32px;overscroll-behavior:contain}
+#set .setp{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;max-width:600px;min-height:0;padding:0;margin:0}
+.setp[hidden]{display:none}
+#set .setp h3{margin:18px 0 2px}
+@media (max-width:720px){
+  #set,body.app #set,html[dir=rtl] #set{width:100%;height:100%;border-radius:0;border:0;padding-top:env(safe-area-inset-top)}
+  .setw{flex-direction:column}
+  .setnav{width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-bottom:1px solid var(--line);padding:8px 10px;scrollbar-width:none}
+  .setnav::-webkit-scrollbar{display:none}
+  .setnav button{flex:none;min-height:36px;border-radius:var(--radius-pill);padding:0 14px}
+  .setnav .i{display:none}
+  .setc{padding:4px 16px calc(32px + env(safe-area-inset-bottom))}
+}

@@ -11,3 +11,8 @@ Aucun modèle, aucune texture et aucune image téléchargés. Sapins, branches, 
 | GSAP 3.13.0 + ScrollTrigger (site) | cdn.jsdelivr.net/npm/gsap | Licence GSAP standard, gratuite même pour un produit payant (depuis la 3.13) |
 
 Pour tout futur modèle ou toute texture : noter ici le fichier, sa source, son auteur et sa licence (CC0 ou licence commerciale achetée uniquement).
+
+## Scènes d'ambiance (src/3d/koro-scenes.js)
+Café, cheminée, bureau, chambre, hublot, train, fond marin, aurore, bol chantant, nébuleuse, dunes, mer, mer rose, neige :
+tout est généré en code (formes, textures dessinées sur canvas, lumière). Aucune photo, aucun modèle, aucune texture téléchargée.
+Seule dépendance : three.js 0.170 (MIT), déjà listé.

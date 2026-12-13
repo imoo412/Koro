@@ -33,7 +33,7 @@ const drawSubj=()=>{const one=SJ.open&&SUBJ.list.find(x=>x.id===SJ.open);$('sjLi
    <div class="card w sjdocs"><h4>${t('docs')}</h4>${docs.length?`<ul class="dl">${docs.map(d=>{const s=docStats(d.id);return`<li><button class="lnk" data-doc="${d.id}"><b>${esc(d.name)}</b></button><span class="pb"><i style="width:${s.p}%"></i></span><small>${s.p} %</small>${QZ.q.some(q=>q.doc===d.id)?`<button class="gh sm" data-quiz="${d.id}">${t('quiz')}</button>`:''}</li>`}).join('')}</ul>`:`<p class="wempty">${t('sj_nodoc')}</p>`}</div>
   </div>`};
 $('subj').addEventListener('click',e=>{const s=e.target.closest('[data-sj]');if(s){SJ.open=s.dataset.sj;drawSubj();scrollTo({top:0});return}
-  if(e.target.closest('#sjAdd')||e.target.closest('#sjEdit')){openSet(true);setTimeout(()=>{const a=$('subjAdd');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})},350);return}
+  if(e.target.closest('#sjAdd')||e.target.closest('#sjEdit')){openSet(true,'study');setTimeout(()=>{const a=$('subjAdd');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})},350);return}
   const d=e.target.closest('[data-doc]');if(d){show('docs');dOpen(d.dataset.doc);return}
   const q=e.target.closest('[data-quiz]');if(q){show('docs');qStart(q.dataset.quiz);return}
   const a=e.target.closest('[data-a]');if(!a)return;const id=SJ.open;

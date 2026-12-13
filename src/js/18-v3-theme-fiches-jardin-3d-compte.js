@@ -1,7 +1,7 @@
 /* ================= v3 : thème, fiches, jardin 3D, compte ================= */
 let THM=store.get('thm','dark');
 const thmCS=()=>THM==='auto'?'light dark':THM;
-const drawThm=()=>{document.querySelectorAll('#thmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===THM));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=(THM==='light'||(THM==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))?'#f4f4f3':'#000000'};
+const drawThm=()=>{if(window.__drawPal)window.__drawPal();document.querySelectorAll('#thmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===THM));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=(THM==='light'||(THM==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))?'#f4f4f3':'#000000'};
 $('thmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;THM=b.dataset.t;window.__koroThm=THM;store.set('thm',THM);paint();drawThm();g3Theme()};
 
 /* ---------- fiches (boîtes de Leitner) ---------- */

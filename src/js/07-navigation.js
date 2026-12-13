@@ -11,7 +11,7 @@ const tabCount=g=>g==='rev'?navCount('cards'):g==='prog'?navCount('garden'):'';
 const buildNav=()=>{$('nav').innerHTML=NAV.map(([g,v],i)=>`<button class="nb pri" role="tab" data-v="${g}" aria-selected="${v.includes(view)}" title="${esc(t('t_'+g))+(KB?' (⌘'+(i+1)+')':'')}"><svg class="i" viewBox="0 0 24 24">${ICN[TICN[g]]}</svg><span class="lf">${t('t_'+g)}</span><span class="ls">${t('t_'+g)}</span><em>${tabCount(g)}</em></button>`).join('');if(window.__bs)window.__bs()};
 $('nav').onclick=e=>{const b=e.target.closest('.nb');if(b)show(b.dataset.v)};
 const show=v=>{const g0=NAV.find(x=>x[0]===v);if(g0&&!g0[1].includes(v))v=SUBL[v]&&g0[1].includes(SUBL[v])?SUBL[v]:g0[1][0];if(!VIEWS.includes(v))v='home';if(v!=='garden'&&window.g3Leave)window.g3Leave();view=v;document.querySelectorAll('#nav .nb').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tabOf(v)[0]));VIEWS.forEach(k=>$(k).hidden=k!==v);store.set('tab',v);if(v==='amb')vizSize();if(v==='garden')drawGarden();if(v==='hist')drawHist();if(v==="deep")drawD();if(v==='exam')drawEx();if(v==='cards')drawCards();v4Show(v);{const g=tabOf(v);if(g[1].length>1){SUBL[g[0]]=v;store.set('subl',SUBL)}}v5Show(v);lastSec=-1;scrollTo({top:0})};
-const openSet=o=>{$('set').classList.toggle('open',o);$('scrim').classList.toggle('show',o);if(o)$('closeSet').focus()};
+const openSet=(o,sec)=>{const was=$('set').classList.contains('open');if(!o&&!was)return;$('set').classList.toggle('open',o);$('scrim').classList.toggle('show',o);if(window.__setOpen)window.__setOpen(o,sec);if(o)$('closeSet').focus()};
 $('openSet').onclick=()=>openSet(true);$('closeSet').onclick=$('scrim').onclick=()=>openSet(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSet(false)});
 let ckMode=store.get('ck','pill');

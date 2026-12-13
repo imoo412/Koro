@@ -15,8 +15,10 @@ const css=order.css.map(f=>rd('css/'+f)).join('');
 // sous forme de fonction KORO3D() qui ne charge three.js qu'au premier appel (écran Jardin, ambiance)
 const k3d=rd('3d/koro-forest.js');
 const k3dBody=k3d.replace(/^import .*$/mg,'').replace(/^export /mg,'');
+// scènes d'ambiance (une par son) : même chargement, portée séparée
+const kscBody=rd('3d/koro-scenes.js').replace(/^import .*$/mg,'').replace(/^export /mg,'');
 const KORO3D='const KORO3D=()=>KORO3D.p||(KORO3D.p=Promise.all([import(THREE_URL),import(SKY_URL),import(BGU_URL)])'
-  +'.then(([THREE,{Sky},{mergeGeometries}])=>{'+k3dBody+'\nreturn{createForest,renderStill}})'
+  +'.then(([THREE,{Sky},{mergeGeometries}])=>{const F=(()=>{'+k3dBody+'\nreturn{createForest,renderStill}})();const SC=(()=>{'+kscBody+'\nreturn{renderScene}})();return{...F,...SC}})'
   +'.catch(e=>{KORO3D.p=null;throw e}));';
 const js0=order.js.map(f=>rd('js/'+f)).join('');
 if(js0.split('/*@KORO3D*/').length!==2)throw new Error('repère /*@KORO3D*/');

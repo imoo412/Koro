@@ -1,5 +1,6 @@
 
-:root{color-scheme:dark;--bg:light-dark(#f4f4f3,#000);--ink:light-dark(#0b0b0c,#f4f4f5);--mid:light-dark(#6b6b70,#8d8d93);--soft:light-dark(#d4d4d8,#2c2c30);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.09));--card:light-dark(#fff,#0e0e10);--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.07));--green:light-dark(#0b0b0c,#f4f4f5);--r:16px;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Geist","Segoe UI",system-ui,"Noto Sans","Helvetica Neue",sans-serif}
+/* anciens noms → tokens Kōro (00-tokens.css) */
+:root{color-scheme:dark;--mid:var(--mute);--soft:light-dark(#CFC8B8,#323B34);--card:var(--surface);--fill:light-dark(rgb(28 33 29 / .055),rgb(236 239 230 / .07));--green:var(--moss);--r:var(--radius-md);--sys:var(--font-text);--serif:var(--font-display)}
 *{box-sizing:border-box;min-width:0}
 ::selection{background:color-mix(in srgb,var(--green) 30%,transparent)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.47 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color 1.2s,color 1.2s;caret-color:var(--green)}

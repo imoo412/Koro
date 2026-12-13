@@ -30,6 +30,8 @@ fs.writeFileSync(path.join(APP,'koro.css'),css);
 fs.writeFileSync(path.join(APP,'koro.js'),webJs);
 fs.writeFileSync(path.join(APP,'index.html'),fill('',rd('head-web.html'),
   `<link rel="stylesheet" href="koro.css?v=${h(css)}">`,`<script src="koro.js?v=${h(webJs)}"></script>`));
+// le site vitrine lit la même source de couleurs
+fs.writeFileSync(path.join(ROOT,'koro-tokens.css'),rd('css/00-tokens.css'));
 // syntaxe
 new Function(webJs);
 console.log('site : app/index.html + koro.css ('+css.length+') + koro.js ('+webJs.length+')');

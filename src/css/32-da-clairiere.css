@@ -1,0 +1,88 @@
+/* ===== DA v6 « clairière au petit matin » : remplace le noir et blanc inversé ===== */
+/* Règle : vert mousse = action principale et progression ; fond mousse pâle = sélection ;
+   surface + ombre légère = onglet actif ; l'ambre reste réservé aux récompenses. */
+
+html{accent-color:var(--moss)}
+::selection{background:var(--moss-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+body{font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
+
+/* Titres : serif éditoriale */
+h1,.k-serif{font-family:var(--font-display);font-weight:400;font-variation-settings:"opsz" 48;letter-spacing:var(--tracking-display)}
+h1{font-size:clamp(30px,3.6vw,40px);line-height:var(--leading-tight)}
+:lang(ar) h1{font-family:var(--font-arabic);font-weight:700}
+:lang(zh) h1,:lang(ja) h1,:lang(ru) h1{font-family:var(--font-text);font-weight:700}
+
+/* Boutons principaux */
+.go,.nb.inst{background:var(--moss);color:var(--on-moss);transition:background-color var(--dur-hover) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast)}
+.go:hover,.nb.inst:hover{background:var(--moss-strong)}
+.go:active{transform:scale(.98)}
+#ov .go{background:var(--bg);color:var(--ink)}
+
+/* Puces et outils sélectionnés */
+.gh.on,.dtools button.on,.fc .act a.w{background:var(--moss-soft);color:var(--moss-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--moss) 45%,transparent)}
+
+/* Menu latéral et barre du bas */
+.side .nb[aria-selected=true],#nav .nb[aria-selected=true]{background:var(--moss-soft);color:var(--ink);font-weight:600}
+.side .nb[aria-selected=true] svg,#nav .nb[aria-selected=true] svg{color:var(--moss)}
+.side .nb[aria-selected=true] em,#nav .nb[aria-selected=true] em{color:var(--moss-strong);opacity:1}
+
+/* Onglets du haut et choix mensuel/annuel : segment façon « surface posée » */
+.subnav button[aria-selected=true],#proW .bill button[aria-selected=true]{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-1)}
+
+/* Progression */
+.pb i,.qbar i,.glb u,.wb .on i,.exbar i{background:var(--moss)}
+.qo .ok i{background:var(--moss);color:var(--on-moss)}
+
+/* Agenda : aujourd'hui et ligne de l'heure */
+.ch.on b{background:var(--moss);color:var(--on-moss)}
+.cn,.cn::before{background:var(--moss)}
+
+/* Fiches, offres, Kibo */
+.fbox .fic{background:var(--moss-soft);color:var(--moss-strong)}
+.pln em{background:var(--moss);color:var(--on-moss)}
+.msg.q{background:var(--moss-soft);color:var(--ink)}
+.kbtree>ul>li>span{background:var(--moss-soft);color:var(--ink);border-color:color-mix(in srgb,var(--moss) 40%,transparent)}
+.kbflow i{background:var(--moss-soft);color:var(--moss-strong)}
+.kbfab{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-2);border:1px solid var(--line)}
+
+/* Cartes : surface mate, ombre teintée légère */
+.card{box-shadow:var(--shadow-1)}
+
+/* Segments (Travail / Pause…) : surface posée, comme la maquette */
+.seg{background:var(--sunk)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+
+/* Kibo : icône lisible sur la surface claire, sans flottement en boucle */
+.kbfab svg{color:var(--moss);--kbeye:var(--surface);animation:none}
+
+/* Erreurs et validations : argile et mousse, plus de rouge/vert « système » */
+.ko,.gerr,.qo .ko,.danger,.glr.err em,.accd .err{color:var(--clay)}
+.qo .ko{border-color:var(--clay);background:var(--clay-soft)}
+.sdot.err{background:var(--clay)}
+.sdot.busy{background:var(--mist)}
+.kbq button.ok{color:var(--moss);border-color:var(--moss)}
+.kbq button.no{color:var(--clay);border-color:var(--clay)}
+
+/* Mode concentration : bleu brume (plus d'indigo) */
+.fbox .fic{background:var(--mist);color:var(--surface)}
+.fbox.live{border-color:var(--mist);box-shadow:0 0 0 1px var(--mist)}
+
+/* Série du jour : la flamme est une récompense → ambre */
+.today svg.fl{color:var(--amber)}
+
+/* Carte du jardin : fond de brume au lieu du bleu ciel / noir */
+.isl{background:linear-gradient(180deg,var(--mist-soft),var(--surface))}
+
+/* Interrupteurs */
+.tgl{background:var(--border)}
+.tgl[aria-checked=true]{background:var(--moss)}
+.tgl i{background:var(--surface);box-shadow:var(--shadow-1)}
+
+/* Dates : seule la première lettre en majuscule (« Dimanche 13 décembre ») */
+.hm-top .lbl,.cdl h4{text-transform:none}
+.hm-top .lbl::first-letter,.cdl h4::first-letter{text-transform:uppercase}
+.hm-top .lbl{display:block}
+
+/* Le fond ne fait plus de fondu de 1,2 s : au chargement il démarrait en sombre puis glissait vers le thème choisi */
+body{transition:none}

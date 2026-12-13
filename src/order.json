@@ -1,5 +1,6 @@
 {
  "css": [
+  "00-tokens.css",
   "01-base.css",
   "02-minuteur.css",
   "03-concentration.css",
@@ -30,7 +31,8 @@
   "28-agenda-interactif.css",
   "29-ia-integree.css",
   "30-kibo.css",
-  "31-cle-ia.css"
+  "31-cle-ia.css",
+  "32-da-clairiere.css"
  ],
  "js": [
   "01-outils.js",

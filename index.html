@@ -10,30 +10,30 @@
 <meta property="og:description" content="Minuteur, fiches, épreuves blanches et un jardin qui pousse avec ton travail. Gratuit, sans pub.">
 <meta property="og:image" content="app/icon-512.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=Geist+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="koro-tokens.css">
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <style>
-:root{color-scheme:dark;--bg:#000;--bg2:#0a0a0b;--card:#0f0f10;--ink:#f4f4f5;--mid:#8d8d93;--line:rgba(255,255,255,.09);--fill:rgba(255,255,255,.06);--green:#f4f4f5;--green2:#bdbdc2;--gold:#f2c14e;
-  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Geist","Segoe UI",system-ui,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;--max:1160px}
+:root{color-scheme:dark;/* couleurs : koro-tokens.css (partagé avec l'app), en version sombre */--bg2:var(--surface-2);--card:var(--surface);--mid:var(--mute);--fill:rgb(236 239 230 / .06);--green:var(--moss);--green2:var(--moss-strong);--gold:var(--amber);
+  --sys:var(--font-text);--mono:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;--max:1160px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1400px 800px at 50% -10%,rgba(255,255,255,.09),transparent 60%) no-repeat,var(--bg);color:var(--ink);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,svg,canvas{display:block}
-::selection{background:rgba(255,255,255,.3)}
+::selection{background:var(--moss-soft);color:var(--ink)}
 .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
-h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.05;font-weight:700;text-wrap:balance}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05;font-weight:650;text-wrap:balance}
+h1,h2{font-family:var(--font-display);font-weight:400;font-variation-settings:"opsz" 72}
 h2{font-size:clamp(34px,5.2vw,62px)}
 h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 p{margin:0}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mid);max-width:56ch;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--green);color:#000;box-shadow:0 10px 30px -10px rgba(255,255,255,.55)}
-.btn.pri:hover{background:#fff;transform:translateY(-1px)}
+.btn.pri{background:var(--moss);color:var(--on-moss);box-shadow:var(--shadow-2)}
+.btn.pri:hover{background:var(--moss-strong);transform:translateY(-1px)}
 .btn.sec{background:var(--fill);border:1px solid var(--line)}
 .btn.sec:hover{background:rgba(255,255,255,.1)}
 .btn svg{width:18px;height:18px}
@@ -195,7 +195,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .pdfm{position:relative;height:440px}
 .pdfm .pg{position:absolute;inset:0 18% 0 0;background:#f6f6f4;border-radius:10px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);color:#111;transform:rotate(-2deg)}
 .pdfm .pg b{font-size:20px}.pdfm .pg span{height:9px;border-radius:5px;background:#d7d7d4}.pdfm .pg span.s{width:62%}
-.pdfm .hl{position:absolute;top:84px;left:26px;width:58%;height:16px;background:#ffd60a;opacity:.55;border-radius:4px;transform-origin:left;transform:scaleX(var(--p,1))}
+.pdfm .hl{position:absolute;top:84px;left:26px;width:58%;height:16px;background:var(--amber);opacity:.45;border-radius:4px;transform-origin:left;transform:scaleX(var(--p,1))}
 .pdfm svg{width:70%;height:30px;fill:none;stroke:#1f5eff;stroke-width:2.6;stroke-linecap:round}
 .pdfm .qc{position:absolute;right:0;top:46%;width:46%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:6px}
 .pdfm .qc small{font:600 11px var(--sys);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}.pdfm .qc p{margin:0;font-weight:600}
@@ -236,7 +236,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <span class="eyebrow rv">Pour les étudiants</span>
       <h1 class="rv">Concentre-toi.<br>Révise.<br><em>Regarde ton travail pousser.</em></h1>
       <p class="lead rv">Kōro réunit un minuteur de concentration, des fiches qui reviennent au bon moment et des épreuves blanches chronométrées. Chaque minute de travail fait pousser ton jardin.</p>
       <div class="ctas rv"><a class="btn pri" href="app/">Commencer gratuitement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="#cycle">Voir comment ça marche</a></div>
@@ -248,7 +247,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="blk" id="cycle">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Le cycle Kōro</span><h2 class="rv">Trois gestes. Un seul rituel.</h2><p class="lead rv">Pas de tableau de bord à remplir. Tu lances une séance, tu révises ce qui doit l’être, et ta progression se voit d’elle-même.</p></div>
+    <div class="head"><h2 class="rv">Trois gestes. Un seul rituel.</h2><p class="lead rv">Pas de tableau de bord à remplir. Tu lances une séance, tu révises ce qui doit l’être, et ta progression se voit d’elle-même.</p></div>
     <div class="cycle">
       <article class="step rv"><span class="n">01</span><div class="art ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50" fill="none" stroke-width="6"/><circle class="pg" id="ringPg" cx="60" cy="60" r="50" fill="none" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/><text x="60" y="69" text-anchor="middle" id="ringTx">25:00</text></svg></div><h3>Concentre-toi</h3><p>Un Pomodoro, une séance longue ou une épreuve blanche. Sur Mac, Kōro ferme les apps qui te distraient le temps de la séance.</p></article>
       <article class="step rv"><span class="n">02</span><div class="art"><div class="mini" id="miniCard"><div class="in"><div class="f">Dérivée de ln(x) ?</div><div class="b">1/x, pour x &gt; 0</div></div></div></div><h3>Révise</h3><p>Tes fiches reviennent juste avant que tu les oublies : le jour même, puis à 1, 3, 7 et 16 jours.</p></article>
@@ -260,7 +259,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="blk" id="epreuve">
   <div class="wrap feat">
     <div class="txt">
-      <span class="eyebrow rv">Ce que les autres n’ont pas</span>
       <h2 class="rv">L’épreuve blanche, comme le jour J.</h2>
       <p class="lead rv">Choisis la durée de ton épreuve et Kōro la déroule exactement comme le jour de l’examen : lecture du sujet, rédaction, relecture.</p>
       <ul class="rv"><li><span><b>Annonces à 30, 15 et 5 minutes</b> pour apprendre à gérer ton temps.</span></li><li><span><b>Pas de pause possible.</b> Comme en vrai, tu rends ta copie ou le temps le fait pour toi.</span></li><li><span><b>Compte à rebours</b> jusqu’à la date de ton examen, toujours sous les yeux.</span></li></ul>
@@ -279,15 +277,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="blk" id="fiches">
   <div class="wrap feat rev">
     <div class="txt">
-      <span class="eyebrow rv">Fiches de révision</span>
       <h2 class="rv">Retiens plus, en révisant moins.</h2>
       <p class="lead rv">Écris une question au recto, la réponse au verso. Kōro classe chaque fiche dans cinq boîtes selon ce que tu sais, et ne te montre que ce qui en a besoin aujourd’hui.</p>
       <ul class="rv"><li><span><b>Par matière</b> : maths, physique, chimie, ou ce que tu veux.</span></li><li><span><b>Chaque révision compte</b> dans ton objectif du jour et fait pousser un arbre.</span></li><li><span><b>Sur tous tes appareils</b> avec ton compte : tes fiches te suivent dans le métro.</span></li></ul>
     </div>
     <div class="deck rv" id="deck" aria-hidden="true">
       <div class="c"><small><i style="background:#bf5af2"></i>Chimie</small><p>Définition d’un acide selon Brønsted</p><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-      <div class="c"><small><i style="background:#ff9f0a"></i>Physique</small><p>Unité de la constante de Planck</p><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-      <div class="c"><small><i style="background:#0a84ff"></i>Maths</small><p>Énoncé du théorème de Rolle</p><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="c"><small><i style="background:#C08A2E"></i>Physique</small><p>Unité de la constante de Planck</p><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="c"><small><i style="background:#6F86A0"></i>Maths</small><p>Énoncé du théorème de Rolle</p><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
     </div>
   </div>
 </section>
@@ -295,7 +292,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="blk" id="cours">
   <div class="wrap feat">
     <div class="txt">
-      <span class="eyebrow rv">Cours PDF et IA</span>
       <h2 class="rv">Ton cours devient un quiz.</h2>
       <p class="lead rv">Importe ton PDF, lis-le et annote-le au stylet comme sur papier. En un geste, Kōro en tire des fiches, des QROC et des QCM, et suit ce que tu maîtrises.</p>
       <ul class="rv"><li><span><b>Stylo, surligneur, gomme</b> : à l’Apple Pencil sur iPad, au doigt ou à la souris.</span></li><li><span><b>Fiches, QROC et QCM</b> rédigés à partir de ton cours, rien que ton cours.</span></li><li><span><b>Avec Kōro Max</b> : une fiche de synthèse et un tuteur qui répond à tes questions sur le cours.</span></li><li><span><b>Une progression par cours</b>, pour savoir ce qu’il reste à revoir avant le DS.</span></li></ul>
@@ -311,7 +307,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="blk" id="agenda" style="padding-top:0">
   <div class="wrap feat rev">
     <div class="txt">
-      <span class="eyebrow rv">Agenda</span>
       <h2 class="rv">Ton emploi du temps, au même endroit.</h2>
       <p class="lead rv">Importe le fichier .ics de ton ENT, de Google Agenda ou d’Hyperplanning : tes cours apparaissent dans la semaine et sur l’accueil. Ajoute tes colles et tes DS en deux secondes.</p>
     </div>
@@ -325,7 +320,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="blk" id="focus">
   <div class="wrap feat">
     <div class="txt">
-      <span class="eyebrow rv">Mode concentration sur Mac</span>
       <h2 class="rv">Les distractions attendront.</h2>
       <p class="lead rv">Pendant une séance, Kōro ferme les apps de ta liste dès qu’elles s’ouvrent, et le compte à rebours reste dans la barre des menus. Tu peux ajouter un raccourci macOS pour couper aussi les notifications.</p>
     </div>
@@ -338,7 +332,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="blk" id="appareils">
   <div class="wrap">
-    <div class="head" style="align-items:center;text-align:center;margin-inline:auto"><span class="eyebrow rv">Mac, iPad, iPhone</span><h2 class="rv">Commence sur Mac. Finis dans le métro.</h2><p class="lead rv">Crée ton compte une fois : tes séances, tes fiches et ton jardin te suivent sur chaque appareil. Sans compte, tout reste sur ton appareil.</p></div>
+    <div class="head" style="align-items:center;text-align:center;margin-inline:auto"><h2 class="rv">Commence sur Mac. Finis dans le métro.</h2><p class="lead rv">Crée ton compte une fois : tes séances, tes fiches et ton jardin te suivent sur chaque appareil. Sans compte, tout reste sur ton appareil.</p></div>
     <div class="devices" id="devices" aria-hidden="true">
       <div class="dev ipad rv"><div class="scr"><div class="mn"><svg viewBox="0 0 120 150"><text x="60" y="22" text-anchor="middle" font-size="9" fill="#8d8d93">Fiches</text><rect x="14" y="40" width="92" height="64" rx="10" fill="#141d17" stroke="rgba(255,255,255,.12)"/><text x="60" y="76" text-anchor="middle" font-size="8">Théorème de Rolle</text><rect x="14" y="116" width="44" height="16" rx="8" fill="rgba(255,255,255,.08)"/><rect x="62" y="116" width="44" height="16" rx="8" fill="#f4f4f5"/></svg></div></div></div>
       <div class="dev mac rv"><div class="scr"><div class="sb"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mn"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="60" cy="60" r="46" fill="none" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="19">18:24</text><text x="60" y="84" text-anchor="middle" font-size="6" fill="#8d8d93">Concentration</text></svg></div></div></div>
@@ -358,7 +352,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="blk" id="tarifs">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Tarifs</span><h2 class="rv">Gratuit pour travailler.<br>Plus ou Max pour aller plus vite.</h2></div>
+    <div class="head"><h2 class="rv">Gratuit pour travailler.<br>Plus ou Max pour aller plus vite.</h2></div>
     <div class="bill rv" role="tablist" aria-label="Facturation"><button role="tab" aria-selected="true" data-b="y">Annuel <em>−30 %</em></button><button role="tab" aria-selected="false" data-b="m">Mensuel</button></div>
     <div class="plans p3">
       <article class="plan rv"><h3>Gratuit</h3><p class="pr"><b>0 €</b><span>pour toujours</span></p><p class="ds">Tout pour te concentrer et t’organiser.</p>
@@ -377,7 +371,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="blk" id="installer">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Installer Kōro</span><h2 class="rv">Une vraie app, en trente secondes.</h2><p class="lead rv">Kōro s’installe depuis ton navigateur : icône sur l’écran d’accueil ou dans le Dock, plein écran, et ça marche même sans réseau.</p></div>
+    <div class="head"><h2 class="rv">Une vraie app, en trente secondes.</h2><p class="lead rv">Kōro s’installe depuis ton navigateur : icône sur l’écran d’accueil ou dans le Dock, plein écran, et ça marche même sans réseau.</p></div>
     <div class="tabs rv" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="ios">iPhone et iPad</button><button role="tab" aria-selected="false" data-t="mac">Mac</button><button role="tab" aria-selected="false" data-t="other">Windows et Android</button></div>
     <ol class="steps rv" data-p="ios"><li><b>Ouvre Kōro dans Safari</b>Bouton « Ouvrir Kōro » en haut de cette page.</li><li><b>Touche Partager</b>Le carré avec une flèche vers le haut.</li><li><b>« Sur l’écran d’accueil »</b>Puis Ajouter. Kōro s’ouvre comme une app.</li></ol>
     <ol class="steps" data-p="mac" hidden><li><b>Ouvre Kōro dans Safari</b>Ou dans Chrome, si c’est ton navigateur.</li><li><b>Fichier → Ajouter au Dock</b>Dans Chrome : le bouton d’installation dans la barre d’adresse.</li><li><b>Lance-le depuis le Dock</b>Kōro a sa propre fenêtre, comme une app.</li></ol>
@@ -387,7 +381,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="blk" id="faq" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Questions</span><h2 class="rv">Ce qu’on nous demande.</h2></div>
+    <div class="head"><h2 class="rv">Ce qu’on nous demande.</h2></div>
     <div class="faq rv">
       <details><summary>Kōro est vraiment gratuit ?</summary><p>Oui. Minuteurs, fiches, épreuves blanches, cours PDF, agenda, jardin et synchronisation sont gratuits, sans publicité. La version gratuite comprend 3 cours PDF, 10 créations IA par mois et 15 messages à Kibo par jour. Pour l’IA, il te suffit d’une clé gratuite Gemini (Google), à coller une fois dans l’app.</p></details>
       <details><summary>Quelle différence entre Plus et Max ?</summary><p>Kōro Plus (5,99 € par mois ou 49,99 € par an) va jusqu’à 30 cours PDF, 100 créations IA par mois et 100 messages à Kibo par jour. Kōro Max (11,99 € par mois ou 99,99 € par an) rend tout illimité : cours, créations et Kibo. Paiement par carte via Stripe, résiliable à tout moment depuis l’app.</p></details>

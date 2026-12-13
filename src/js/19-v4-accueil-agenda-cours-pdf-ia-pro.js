@@ -76,7 +76,7 @@ const parseICS=txt=>{const lines=txt.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g
 const calOcc=(a,b)=>{const out=[];CAL.ev.forEach(ev=>{const s0=new Date(ev.s),dur=new Date(ev.e)-s0;
   if(ev.r==='w'){const step=7*864e5*(ev.iv||1);let k=Math.max(0,Math.floor((a-s0)/step));for(;;k++){const s=new Date(s0);s.setDate(s.getDate()+k*7*(ev.iv||1));if(s>=b)break;if(ev.u&&ymd(s)>ev.u)break;if(new Date(+s+dur)<=a||(ev.ex||[]).includes(ymd(s)))continue;out.push({ev,s,e:new Date(+s+dur)})}}
   else if(s0<b&&new Date(+s0+dur)>a)out.push({ev,s:s0,e:new Date(+s0+dur)})});return out.sort((x,y)=>x.s-y.s)};
-const ECOL=['#8e8e93','#0a84ff','#5e5ce6','#bf5af2','#ff2d92','#ff453a','#ff9f0a','#ffd60a','#30d158','#64d2ff','#ac8e68'];
+const ECOL=['#8A8F86','#3F8F95','#6F86A0','#9A6A84','#C07A7A','#C0634A','#C08A2E','#C9A75A','#4E9A66','#8E9E45','#A08A64'];
 const shade=k=>`--c:${ECOL[k||0]||ECOL[0]}`;
 const drawCal=()=>{const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),we=new Date(+ws+7*864e5),occ=calOcc(ws,we),now=new Date();
   const last=new Date(+we-864e5);$('calLbl').textContent=fmtD(ws,{day:'numeric',month:'short'})+' – '+fmtD(last,{day:'numeric',month:'short',year:'numeric'});

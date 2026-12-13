@@ -64,8 +64,12 @@ const deskTick=()=>{if(!isApp())return;const dl=DP.run?(DP.end-Date.now())/1000:
   if(FX.perm['menu-bar']==='granted'){const tx=dl!=null?fmt(dl)+" · "+t(DP.run?"deep":"exam"):P.run?fmt(P.left)+" · "+modeLbl(P.mode):"Kōro";if(tx!==trayTx){trayTx=tx;D.tray.set({title:tx,toolTip:modeLbl(P.mode),click:()=>D.window.show()}).catch(()=>{})}}};
 
 /* ================= mise à jour 2 : matières, objectif, graines, épreuve blanche, menu ================= */
-const SCOL=['#0a84ff','#ff9f0a','#bf5af2','#ff375f','#64d2ff','#ffd60a','#30d158','#ac8e68','#8e8e93'];
+/* couleurs de matières tirées de la nature (ardoise, ocre, prune, argile, lac, sable doré, mousse, sable, pierre) */
+const SCOL=['#6F86A0','#C08A2E','#9A6A84','#C0634A','#3F8F95','#C9A75A','#4E9A66','#A08A64','#8A8F86'];
+const SCOL_OLD=['#0a84ff','#ff9f0a','#bf5af2','#ff375f','#64d2ff','#ffd60a','#30d158','#ac8e68','#8e8e93'];
 const SUBJ=store.get('subj',null)||{list:ta('subj_def',0)?t('subj_def').split('|').map((n,i)=>({id:'s'+i,n,c:SCOL[i%SCOL.length]})):[],cur:null};
+/* v6 : les anciennes couleurs vives deviennent leur équivalent nature */
+SUBJ.list.forEach(s=>{const i=SCOL_OLD.indexOf(String(s.c).toLowerCase());if(i>=0)s.c=SCOL[i]});
 const saveSubj=()=>store.set('subj',SUBJ);
 let INT='';
 const subOf=s=>SUBJ.list.find(x=>x.id===s.sub);

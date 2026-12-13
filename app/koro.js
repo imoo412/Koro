@@ -613,8 +613,12 @@ const deskTick=()=>{if(!isApp())return;const dl=DP.run?(DP.end-Date.now())/1000:
   if(FX.perm['menu-bar']==='granted'){const tx=dl!=null?fmt(dl)+" · "+t(DP.run?"deep":"exam"):P.run?fmt(P.left)+" · "+modeLbl(P.mode):"Kōro";if(tx!==trayTx){trayTx=tx;D.tray.set({title:tx,toolTip:modeLbl(P.mode),click:()=>D.window.show()}).catch(()=>{})}}};
 
 /* ================= mise à jour 2 : matières, objectif, graines, épreuve blanche, menu ================= */
-const SCOL=['#0a84ff','#ff9f0a','#bf5af2','#ff375f','#64d2ff','#ffd60a','#30d158','#ac8e68','#8e8e93'];
+/* couleurs de matières tirées de la nature (ardoise, ocre, prune, argile, lac, sable doré, mousse, sable, pierre) */
+const SCOL=['#6F86A0','#C08A2E','#9A6A84','#C0634A','#3F8F95','#C9A75A','#4E9A66','#A08A64','#8A8F86'];
+const SCOL_OLD=['#0a84ff','#ff9f0a','#bf5af2','#ff375f','#64d2ff','#ffd60a','#30d158','#ac8e68','#8e8e93'];
 const SUBJ=store.get('subj',null)||{list:ta('subj_def',0)?t('subj_def').split('|').map((n,i)=>({id:'s'+i,n,c:SCOL[i%SCOL.length]})):[],cur:null};
+/* v6 : les anciennes couleurs vives deviennent leur équivalent nature */
+SUBJ.list.forEach(s=>{const i=SCOL_OLD.indexOf(String(s.c).toLowerCase());if(i>=0)s.c=SCOL[i]});
 const saveSubj=()=>store.set('subj',SUBJ);
 let INT='';
 const subOf=s=>SUBJ.list.find(x=>x.id===s.sub);
@@ -1067,7 +1071,7 @@ const parseICS=txt=>{const lines=txt.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g
 const calOcc=(a,b)=>{const out=[];CAL.ev.forEach(ev=>{const s0=new Date(ev.s),dur=new Date(ev.e)-s0;
   if(ev.r==='w'){const step=7*864e5*(ev.iv||1);let k=Math.max(0,Math.floor((a-s0)/step));for(;;k++){const s=new Date(s0);s.setDate(s.getDate()+k*7*(ev.iv||1));if(s>=b)break;if(ev.u&&ymd(s)>ev.u)break;if(new Date(+s+dur)<=a||(ev.ex||[]).includes(ymd(s)))continue;out.push({ev,s,e:new Date(+s+dur)})}}
   else if(s0<b&&new Date(+s0+dur)>a)out.push({ev,s:s0,e:new Date(+s0+dur)})});return out.sort((x,y)=>x.s-y.s)};
-const ECOL=['#8e8e93','#0a84ff','#5e5ce6','#bf5af2','#ff2d92','#ff453a','#ff9f0a','#ffd60a','#30d158','#64d2ff','#ac8e68'];
+const ECOL=['#8A8F86','#3F8F95','#6F86A0','#9A6A84','#C07A7A','#C0634A','#C08A2E','#C9A75A','#4E9A66','#8E9E45','#A08A64'];
 const shade=k=>`--c:${ECOL[k||0]||ECOL[0]}`;
 const drawCal=()=>{const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),we=new Date(+ws+7*864e5),occ=calOcc(ws,we),now=new Date();
   const last=new Date(+we-864e5);$('calLbl').textContent=fmtD(ws,{day:'numeric',month:'short'})+' – '+fmtD(last,{day:'numeric',month:'short',year:'numeric'});

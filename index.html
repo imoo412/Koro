@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=Geist+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="koro-tokens.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <style>
@@ -54,7 +55,9 @@ p{margin:0}
 /* héros */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(900px 600px at 72% 45%,rgba(255,255,255,.13),transparent 65%),radial-gradient(700px 500px at 10% 110%,rgba(47,138,85,.18),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(14 19 16 / .6),rgb(14 19 16 / 0) 150px),linear-gradient(90deg,rgb(14 19 16 / .82) 0%,rgb(14 19 16 / .5) 38%,rgb(14 19 16 / 0) 68%)}
+@media (max-width:760px){.hero::before{background:linear-gradient(180deg,rgb(14 19 16 / .6),rgb(14 19 16 / 0) 120px),linear-gradient(180deg,rgb(14 19 16 / .35),rgb(14 19 16 / .78) 70%)}}
+#scene .k3d-canvas{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1)}#scene.k3d-ready .k3d-canvas{opacity:1}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;pointer-events:none}
 .hero .copy{max-width:560px;display:flex;flex-direction:column;gap:24px;pointer-events:auto}
@@ -233,7 +236,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <main>
 <section class="hero" aria-label="Présentation">
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="scene" aria-hidden="true"></div>
   <div class="wrap">
     <div class="copy">
       <h1 class="rv">Concentre-toi.<br>Révise.<br><em>Regarde ton travail pousser.</em></h1>
@@ -410,8 +413,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
 document.body.classList.remove('no-js');
 const calm=false;
@@ -458,64 +461,18 @@ else{
 }
 </script>
 <script type="module">
-// Héros 3D : un îlot flottant dont les arbres poussent pendant que tu défiles.
-const cv=document.getElementById('scene');
-const calm=false;
-let T;try{T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js')}catch(e){cv.remove()}
-if(T){
-  const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
-  rd.setPixelRatio(Math.min(devicePixelRatio||1,1.75));rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.outputColorSpace=T.SRGBColorSpace;
-  const sc=new T.Scene();sc.fog=new T.Fog('#000',14,30);
-  const cam=new T.PerspectiveCamera(32,1,.1,100);
-  sc.add(new T.HemisphereLight('#cfeedd','#132018',.9));
-  const sun=new T.DirectionalLight('#ffe2b0',1.7);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sc.add(sun);
-  const rim=new T.DirectionalLight('#ffffff',.45);rim.position.set(-6,2,-5);sc.add(rim);
-  const MT={};const m=c=>MT[c]||(MT[c]=new T.MeshStandardMaterial({color:c,flatShading:true,roughness:.92}));
-  const world=new T.Group();sc.add(world);
-  const R=3.2;
-  const top=new T.Mesh(new T.CylinderGeometry(R,R*.94,.42,14),m('#67b46f'));top.position.y=-.21;top.receiveShadow=true;world.add(top);
-  const dirt=new T.Mesh(new T.CylinderGeometry(R*.95,R*.9,.3,14),m('#7b5537'));dirt.position.y=-.55;world.add(dirt);
-  const rock=new T.Mesh(new T.ConeGeometry(R*.9,R*1.25,12,2),m('#4b3a2c'));rock.rotation.x=Math.PI;rock.position.y=-.7-R*.625;world.add(rock);
-  for(let i=0;i<9;i++){const a=i/9*6.28+.3,r=new T.Mesh(new T.DodecahedronGeometry(.13+(i%3)*.05,0),m(i%2?'#8d9a8f':'#6f7b72'));r.position.set(Math.cos(a)*(R-.3),.02,Math.sin(a)*(R-.3));r.castShadow=true;world.add(r)}
-  // ruisseau
-  const water=new T.Mesh(new T.CylinderGeometry(.75,.75,.05,16),new T.MeshStandardMaterial({color:'#3f8fa8',roughness:.2,metalness:.1,transparent:true,opacity:.85}));water.position.set(-1.2,.0,1.1);water.scale.set(1.4,1,.8);world.add(water);
-  const ico=r=>new T.IcosahedronGeometry(r,0);
-  const tree=(k)=>{const g=new T.Group(),add=(geo,c,x,y,z)=>{const s=new T.Mesh(geo,m(c));s.position.set(x,y,z);s.castShadow=true;g.add(s);return s};
-    const tr=(h,c='#7a4e33')=>add(new T.CylinderGeometry(.055,.075,h,6),c,0,h/2,0);
-    if(k===0){tr(.42);add(ico(.34),'#3aa05a',0,.66,0);add(ico(.2),'#2f8a4c',.16,.56,.12);add(ico(.14),'#7bd389',-.12,.86,.05)}
-    else if(k===1){tr(.25);add(new T.ConeGeometry(.38,.62,7),'#237247',0,.52,0);add(new T.ConeGeometry(.29,.5,7),'#2f8a57',0,.83,0);add(new T.ConeGeometry(.17,.34,7),'#4fae7b',0,1.08,0)}
-    else if(k===2){tr(.42,'#7a4e2c');add(ico(.27),'#e0a526',-.2,.64,0);add(ico(.27),'#d4951c',.2,.64,.05);add(ico(.31),'#f2c14e',0,.86,-.03)}
-    else if(k===3){tr(.45,'#7a4a3a');add(ico(.25),'#f4a3c0',-.17,.66,0);add(ico(.25),'#f19ab8',.17,.66,.04);add(ico(.27),'#f7bad0',0,.86,-.03)}
-    else{add(ico(.2),'#3e9b57',-.13,.16,0);add(ico(.2),'#3e9b57',.13,.16,.03);add(ico(.24),'#4fb46a',0,.27,-.02)}
-    return g};
-  const spots=[[.3,-.4,1],[1.2,.3,0],[-.6,-1.4,1],[1.6,-1.2,2],[-1.8,-.3,0],[.4,1.5,4],[-.2,.5,0],[2.1,.9,4],[-1.3,-1.8,2],[.9,-2.1,1],[-2.3,.8,4],[1.4,1.8,3],[-.9,2.3,0],[2.4,-.3,1],[-.3,-2.5,4],[.0,-1.2,3]];
-  const trees=spots.map(([x,z,k],i)=>{const t=tree(k);t.position.set(x,0,z);t.rotation.y=i*2.39;const s=1.15+(i%3)*.15;t.userData={s,at:i/spots.length};t.scale.setScalar(.0001);world.add(t);return t});
-  // lucioles
-  const N=90,pos=new Float32Array(N*3),seed=[...Array(N)].map(()=>[Math.random()*6.28,Math.random()*6.28,1+Math.random()*3.2,Math.random()]);
-  const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(pos,3));
-  const fly=new T.Points(fg,new T.PointsMaterial({color:'#d8f59a',size:.07,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}));sc.add(fly);
-  // taille
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
-  addEventListener('resize',fit);fit();
-  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-  const eob=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-  const t0=performance.now();let vis=true;
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)requestAnimationFrame(frame)}).observe(cv);
-  const frame=now=>{if(!vis)return;
-    const sp=Math.min(1,scrollY/(innerHeight*.9));           // progression du défilement dans le héros
-    const intro=calm?1:Math.min(1,(now-t0)/2600);             // les arbres poussent à l'arrivée
-    const grown=Math.max(intro*.55,.55+sp*.45);               // puis continuent avec le défilement
-    trees.forEach(t=>{const u=Math.max(0,Math.min(1,(grown-t.userData.at*.9)*4));t.scale.setScalar(Math.max(.0001,eob(u))*t.userData.s)});
-    const wide=cam.aspect>1.1;
-    world.rotation.y=(calm?0:now/9000)+sp*1.4;
-    world.position.set(wide?Math.min(3.6,1.2+cam.aspect*1.4):0,(calm?0:Math.sin(now/1700)*.08)+(wide?-.2:3.1),0);
-    const p=fg.attributes.position;seed.forEach((s,i)=>{const a=s[0]+now/6000*(i%2?1:-1);p.setXYZ(i,world.position.x+Math.cos(a)*s[2],.3+world.position.y+Math.abs(Math.sin(s[1]+now/2100))*2,Math.sin(a)*s[2])});p.needsUpdate=true;
-    fly.material.opacity=.5+.4*Math.sin(now/900);
-    const d=wide?15:(cam.aspect<.7?31:21);cam.position.set(mx*1.2,4.6-sp*2.2-my*.6,d);sc.fog.near=d-1;sc.fog.far=d+16;cam.lookAt(wide?1.2:0,wide?-.2:-.4,0);
-    rd.render(sc,cam);if(!calm||intro<1)requestAnimationFrame(frame)};
-  requestAnimationFrame(frame);
-  if(calm)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
-}
+// Héros 3D : la clairière au crépuscule (module partagé avec l'app : koro-forest.js).
+// Sans WebGL ou si three.js ne charge pas, le fond reste uni : le texte ne dépend pas de la 3D.
+const box=document.getElementById('scene');
+try{
+  // la forêt se calcule après l'apparition du texte, quand le navigateur est libre (sinon le titre attend)
+  await new Promise(r=>{const go=()=>('requestIdleCallback' in window?requestIdleCallback(()=>r(),{timeout:2500}):setTimeout(r,300));
+    document.readyState==='complete'?setTimeout(go,1300):addEventListener('load',()=>setTimeout(go,1300),{once:true})});
+  const {createForest}=await import('./koro-forest.js');
+  const f=createForest(box,{variant:'hero',mode:'dusk',reduced:false});
+  const onScroll=()=>f.setProgress(Math.min(1,scrollY/(innerHeight*1.3)));
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}catch(e){}
 </script>
 <script>document.querySelectorAll(".bill button").forEach(b=>b.onclick=()=>{const k=b.dataset.b;document.querySelectorAll(".bill button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".plan [data-y]").forEach(e=>e.textContent=e.dataset[k])})</script>
 </body>

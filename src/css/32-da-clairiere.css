@@ -86,3 +86,17 @@ h1{font-size:clamp(30px,3.6vw,40px);line-height:var(--leading-tight)}
 
 /* Le fond ne fait plus de fondu de 1,2 s : au chargement il démarrait en sombre puis glissait vers le thème choisi */
 body{transition:none}
+
+/* Jardin 3D (clairière) : la brume prend la couleur de ce fond, la page défile normalement au doigt */
+#g3{background:var(--surface);cursor:default;touch-action:auto;border-radius:var(--radius-md);position:relative;overflow:hidden}
+#g3 .k3d-canvas{opacity:0;transition:opacity var(--dur-screen,600ms) var(--ease-out,ease)}
+#g3.k3d-ready .k3d-canvas{opacity:1}
+.isl:has(#g3) .g3k{position:absolute;top:12px;inset-inline-start:12px;z-index:2;box-shadow:var(--shadow-1)}
+.isl .g3k button{min-height:32px}
+.isl.d3 .g3h{display:block}
+.isl.d3 .g3h{position:static;margin:10px 0 0;font-size:13px;color:var(--mute)}
+
+/* Ambiance « clairière » : image figée qui dérive très lentement (aucune animation si « Réduire les animations ») */
+.bgl.still{transform:scale(1.03);transform-origin:50% 60%}
+body:not(.calm) .bgl.still.on{animation:k3dDrift 90s ease-in-out infinite alternate;will-change:transform}
+@keyframes k3dDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,-.6%,0)}}

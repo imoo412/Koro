@@ -16,14 +16,24 @@ const BG=Object.assign({m:'auto',g:1,dim:.35},store.get('bg',{}));
 let bgImg=store.get('bgimg',null);
 let scene='',layer=0,lastLayer='',fxOn=store.get('fxOn',true),fxCol='#888';
 const readCol=()=>{fxCol=getComputedStyle($('probe')).color};
-const setLayer=bg=>{if(bg===lastLayer)return;lastLayer=bg;const nx=1-layer;$('bg'+nx).style.background=bg;$('bg'+nx).classList.add('on');$('bg'+layer).classList.remove('on');layer=nx};
+const setLayer=bg=>{const still=stillNext;stillNext=false;if(bg===lastLayer)return;lastLayer=bg;const nx=1-layer;$('bg'+nx).style.background=bg;$('bg'+nx).classList.toggle('still',still);$('bg'+nx).classList.add('on');$('bg'+layer).classList.remove('on');layer=nx};
 const setVars=(top,bot,ink,acc,sch,kind,img)=>{const st=document.documentElement.style,m=(p,b)=>`color-mix(in srgb,${ink} ${p}%,${b||bot})`;
   st.setProperty('--bg',bot);st.setProperty('--ink',ink);st.setProperty('--acc',acc);st.setProperty('--mid',m(64));st.setProperty('--soft',m(24));st.setProperty('--line',m(16,'transparent'));st.setProperty('--card',m(img?12:8,'transparent'));st.setProperty('--fill',m(14,'transparent'));st.colorScheme=sch||'dark';
   setLayer(img||(kind==='r'?`radial-gradient(120% 85% at 50% 108%,${top} 0,${bot} 70%)`:`linear-gradient(180deg,${top} 0,${bot} 100%)`))};
+/* ambiances « clairière » : la scène 3D est calculée une seule fois en image fixe,
+   puis libérée. Pendant le minuteur, rien ne tourne : seule l'image dérive très lentement (CSS). */
+const STILL_OF={forest:'dawn',wind:'mist',rain:'rain',storm:'rain',night:'night'};
+const STILLS={},stillBusy={};let stillNext=false;
+const stillFor=k=>{const m=STILL_OF[k];if(!m)return null;if(STILLS[m])return STILLS[m];
+  if(!stillBusy[m]&&window.__k3d){stillBusy[m]=1;const r=Math.min(devicePixelRatio||1,2);
+    const w=Math.round(Math.min(2400,innerWidth*r)),h=Math.round(Math.min(1600,innerHeight*r));
+    window.__k3d().then(K=>K.renderStill({width:w,height:h,mode:m})).then(u=>{STILLS[m]=u;if(STILL_OF[scene]===m)paint()}).catch(()=>{stillBusy[m]=2})}
+  return null};
+window.__bgRepaint=()=>{if(STILL_OF[scene])paint()};
 const paint=()=>{const s=SC[scene],st=document.documentElement.style;
   if(BG.m==='img'&&bgImg)setVars('#000','#0b0b0b','#f6f6f6',s?s[3]:'#ffffff','dark','',`linear-gradient(rgba(0,0,0,${BG.dim}),rgba(0,0,0,${BG.dim})),url(${bgImg}) center/cover no-repeat`);
   else if(BG.m==='grad'){const g=GR[BG.g]||GR[1];setVars(g[0],g[1],g[2],s?s[3]:g[3],g[4],'')}
-  else if(s)setVars(s[0],s[1],s[2],s[3],s[5],s[6]);
+  else if(s){const im=stillFor(scene);if(im){stillNext=true;setVars(s[0],s[1],'#eef1ea',s[3],'dark','',`linear-gradient(180deg,rgba(10,14,12,.16),rgba(10,14,12,.52)),url(${im}) center/cover no-repeat`)}else setVars(s[0],s[1],s[2],s[3],s[5],s[6])}
   else{['bg','ink','acc','mid','soft','line','card','fill'].forEach(x=>st.removeProperty('--'+x));st.colorScheme=(window.__koroThm==='auto'?'light dark':(window.__koroThm||'dark'));setLayer('transparent')}
   fxSet(s?s[4]:'');setTimeout(readCol,60);setTimeout(readCol,1400);drawBgUI()};
 const applyScene=k=>{if(k===scene)return;scene=k;paint()};

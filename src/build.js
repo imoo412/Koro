@@ -11,7 +11,16 @@ const SRC=__dirname,ROOT=path.join(SRC,'..'),APP=path.join(ROOT,'app');
 const rd=f=>fs.readFileSync(path.join(SRC,f),'utf8');
 const order=JSON.parse(rd('order.json'));
 const css=order.css.map(f=>rd('css/'+f)).join('');
-const js=order.js.map(f=>rd('js/'+f)).join('');
+// module 3D partagé (src/3d/koro-forest.js) : copié tel quel pour le site, et intégré à l'app
+// sous forme de fonction KORO3D() qui ne charge three.js qu'au premier appel (écran Jardin, ambiance)
+const k3d=rd('3d/koro-forest.js');
+const k3dBody=k3d.replace(/^import .*$/mg,'').replace(/^export /mg,'');
+const KORO3D='const KORO3D=()=>KORO3D.p||(KORO3D.p=Promise.all([import(THREE_URL),import(SKY_URL),import(BGU_URL)])'
+  +'.then(([THREE,{Sky},{mergeGeometries}])=>{'+k3dBody+'\nreturn{createForest,renderStill}})'
+  +'.catch(e=>{KORO3D.p=null;throw e}));';
+const js0=order.js.map(f=>rd('js/'+f)).join('');
+if(js0.split('/*@KORO3D*/').length!==2)throw new Error('repère /*@KORO3D*/');
+const js=js0.replace('/*@KORO3D*/',()=>KORO3D);
 const shell=rd('shell.html');
 const SW='\nif("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});';
 const fill=(pre,head,cssPart,jsPart)=>{let s=shell;
@@ -32,6 +41,7 @@ fs.writeFileSync(path.join(APP,'index.html'),fill('',rd('head-web.html'),
   `<link rel="stylesheet" href="koro.css?v=${h(css)}">`,`<script src="koro.js?v=${h(webJs)}"></script>`));
 // le site vitrine lit la même source de couleurs
 fs.writeFileSync(path.join(ROOT,'koro-tokens.css'),rd('css/00-tokens.css'));
+fs.writeFileSync(path.join(ROOT,'koro-forest.js'),k3d);
 // syntaxe
 new Function(webJs);
 console.log('site : app/index.html + koro.css ('+css.length+') + koro.js ('+webJs.length+')');

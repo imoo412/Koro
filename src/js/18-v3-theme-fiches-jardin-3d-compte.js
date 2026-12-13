@@ -2,7 +2,7 @@
 let THM=store.get('thm','dark');
 const thmCS=()=>THM==='auto'?'light dark':THM;
 const drawThm=()=>{document.querySelectorAll('#thmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===THM));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=(THM==='light'||(THM==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))?'#f4f4f3':'#000000'};
-$('thmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;THM=b.dataset.t;window.__koroThm=THM;store.set('thm',THM);paint();drawThm();if(G3.r)g3Theme()};
+$('thmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;THM=b.dataset.t;window.__koroThm=THM;store.set('thm',THM);paint();drawThm();g3Theme()};
 
 /* ---------- fiches (boîtes de Leitner) ---------- */
 const KIV=[0,1,3,7,16];
@@ -81,81 +81,46 @@ document.addEventListener('keydown',e=>{if(view!=='cards'||KS.mode!=='rev'||!KS.
   else if(e.key==='2'||e.key==='ArrowRight')kAnswer(true)});
 
 /* ---------- jardin 3D (three.js, chargé à la demande) ---------- */
-const G3={on:store.get('g3d',true),lib:null,fail:false,r:null,list:[],raf:0,yaw:.75,pitch:.42,dist:12,vy:0,drag:null,idle:0,t0:0,trees:[]};
+/* ---------- jardin 3D : la clairière (module partagé avec le site, src/3d/koro-forest.js) ---------- */
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-const g3Vis=()=>view==='garden'&&G3.on&&!G3.fail&&!document.hidden;
-const g3Btn=()=>{const b=$('g3t');b.hidden=G3.fail;b.textContent=G3.on?t('v2d'):t('v3d');$('isl').parentNode.classList.toggle('d3',G3.on&&!G3.fail);$('g3h').textContent=t('g3_hint')};
+const SKY_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Sky.js';
+const BGU_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
+/*@KORO3D*/
+window.__k3d=KORO3D;setTimeout(()=>window.__bgRepaint&&window.__bgRepaint(),1200);
+const LG3={
+fr:{g3k_l:'Style',g3k_f:'Forêt',g3k_v:'Village',g3_hint:'Chaque session terminée fait pousser un arbre.',g3_hint_v:'Chaque session terminée ajoute une maison ou un arbre au village.'},
+en:{g3k_l:'Style',g3k_f:'Forest',g3k_v:'Village',g3_hint:'Each finished session grows a tree.',g3_hint_v:'Each finished session adds a house or a tree to the village.'},
+it:{g3k_l:'Stile',g3k_f:'Foresta',g3k_v:'Villaggio',g3_hint:'Ogni sessione completata fa crescere un albero.',g3_hint_v:'Ogni sessione completata aggiunge una casa o un albero al villaggio.'},
+ar:{g3k_l:'النمط',g3k_f:'غابة',g3k_v:'قرية',g3_hint:'كل جلسة مكتملة تُنبت شجرة.',g3_hint_v:'كل جلسة مكتملة تضيف بيتًا أو شجرة إلى القرية.'},
+ru:{g3k_l:'Стиль',g3k_f:'Лес',g3k_v:'Деревня',g3_hint:'Каждая завершённая сессия выращивает дерево.',g3_hint_v:'Каждая завершённая сессия добавляет в деревню дом или дерево.'},
+zh:{g3k_l:'样式',g3k_f:'森林',g3k_v:'村庄',g3_hint:'每完成一次专注，就长出一棵树。',g3_hint_v:'每完成一次专注，村庄就多一座房子或一棵树。'},
+ja:{g3k_l:'スタイル',g3k_f:'森',g3k_v:'村',g3_hint:'セッションを終えるたびに木が育ちます。',g3_hint_v:'セッションを終えるたびに、村に家か木が増えます。'}
+};
+for(const k in LG3)Object.assign(L[k],LG3[k]);
+const G3={on:store.get('g3d',true),kind:store.get('g3k','forest'),fail:false,f:null,fk:'',list:[]};
+const G3MAX=48;
+const g3Vis=()=>view==='garden'&&G3.on&&!G3.fail;
+/* clair → aube, sombre → crépuscule (suit le thème de l'app, et le système en « Auto ») */
+const g3Mode=()=>{const cs=getComputedStyle(document.documentElement).colorScheme||'dark';
+  const light=cs==='light'||(cs.includes('light')&&cs.includes('dark')&&!matchMedia('(prefers-color-scheme: dark)').matches);return light?'dawn':'dusk'};
+const g3Btn=()=>{const b=$('g3t');b.hidden=G3.fail;b.textContent=G3.on?t('v2d'):t('v3d');$('isl').parentNode.classList.toggle('d3',G3.on&&!G3.fail);
+  const k=$('g3k');k.hidden=!G3.on||G3.fail;k.setAttribute('aria-label',t('g3k_l'));
+  k.innerHTML=['forest','village'].map(x=>`<button type="button" data-k="${x}" aria-pressed="${G3.kind===x}" class="${G3.kind===x?'on':''}">${esc(t(x==='forest'?'g3k_f':'g3k_v'))}</button>`).join('');
+  $('g3h').textContent=t(G3.kind==='village'?'g3_hint_v':'g3_hint')};
+/* libère la scène (mémoire du GPU) dès qu'on quitte l'écran Jardin */
+const g3Stop=()=>{if(G3.f){G3.f.destroy();G3.f=null;G3.fk=''}};
+window.g3Leave=g3Stop;
+const g3Theme=()=>{if(G3.f)G3.f.setMode(g3Mode())};
+const g3Draw=list=>{G3.list=list;g3Btn();if(!G3.on||G3.fail){g3Stop();return}
+  KORO3D().then(K=>{if(!g3Vis())return;
+    const variant=G3.kind==='village'?'village':'garden',key=variant+(calm.matches?'-calme':'');
+    if(G3.f&&G3.fk!==key)g3Stop();
+    if(!G3.f){G3.f=K.createForest($('g3'),{variant,mode:g3Mode(),reduced:calm.matches});G3.fk=key}
+    G3.f.setTrees(Math.min(list.length,G3MAX))})
+  .catch(()=>{G3.fail=true;g3Stop();g3Btn()})};
 $('g3t').onclick=()=>{G3.on=!G3.on;store.set('g3d',G3.on);g3Btn();if(G3.on)g3Draw(G3.list);else g3Stop()};
-const g3Theme=()=>{const R=G3.r;if(!R)return;const light=getComputedStyle(document.documentElement).colorScheme.startsWith('light')&&!matchMedia('(prefers-color-scheme: dark)').matches&&THM!=='dark';
-  R.hemi.intensity=light?1.5:.85;R.sun.intensity=light?2.4:1.5;R.sun.color.set(light?'#fff4df':'#ffe2b0');R.fly.material.opacity=light?.0:.95};
-const g3Init=T=>{const el=$('g3'),W=el.clientWidth||600,H=el.clientHeight||400;
-  const rd=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(W,H);rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.outputColorSpace=T.SRGBColorSpace;
-  el.appendChild(rd.domElement);
-  const sc=new T.Scene(),cam=new T.PerspectiveCamera(34,W/H,.1,200);
-  const hemi=new T.HemisphereLight('#cfeedd','#1b2a20',.85);sc.add(hemi);
-  const sun=new T.DirectionalLight('#ffe2b0',1.5);sun.position.set(6,11,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;
-  const sh=sun.shadow.camera;sh.left=sh.bottom=-9;sh.right=sh.top=9;sh.near=1;sh.far=40;sc.add(sun);
-  const rim=new T.DirectionalLight('#ffffff',.3);rim.position.set(-6,3,-6);sc.add(rim);
-  const world=new T.Group();sc.add(world);
-  const N=60,pos=new Float32Array(N*3),seed=[];for(let i=0;i<N;i++){seed.push([Math.random()*6.28,Math.random()*6.28,.6+Math.random()*1.4]);pos.set([0,0,0],i*3)}
-  const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(pos,3));
-  const fly=new T.Points(fg,new T.PointsMaterial({color:'#d8f59a',size:.09,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}));sc.add(fly);
-  const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(el);
-  const P=e=>({x:e.clientX,y:e.clientY});const pts=new Map();
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,P(e));G3.idle=performance.now();G3.vy=0});
-  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),q=P(e);
-    if(pts.size===1){G3.vy=(q.x-p.x)*-.006;G3.yaw+=G3.vy;G3.pitch=clamp(G3.pitch+(q.y-p.y)*.004,.22,1.15)}
-    else{const o=[...pts.values()].find(v=>v!==p);if(o){const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(q.x-o.x,q.y-o.y);G3.dist=clamp(G3.dist*(d0/d1||1),G3.dmin,G3.dmax)}}
-    pts.set(e.pointerId,q);G3.idle=performance.now()});
-  const up=e=>{pts.delete(e.pointerId)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  el.addEventListener('wheel',e=>{e.preventDefault();G3.dist=clamp(G3.dist*(1+e.deltaY*.0012),G3.dmin,G3.dmax);G3.idle=performance.now()},{passive:false});
-  G3.r={T,rd,sc,cam,hemi,sun,world,fly,seed};g3Theme()};
-const MAT={};const mt=(T,c)=>MAT[c]||(MAT[c]=new T.MeshStandardMaterial({color:c,flatShading:true,roughness:.92,metalness:0}));
-const GEO={};const gm=(k,f)=>GEO[k]||(GEO[k]=f());
-const g3Tree=(T,sp)=>{const g=new T.Group(),add=(geo,c,x,y,z,s)=>{const m=new T.Mesh(geo,mt(T,c));m.position.set(x,y,z);if(s)m.scale.set(...s);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
-  const trunk=(h,c='#7a4e33',r=.07)=>add(gm('tr'+h+r,()=>new T.CylinderGeometry(r*.75,r,h,6)),c,0,h/2,0);
-  const ico=(r,d=0)=>gm('ic'+r+d,()=>new T.IcosahedronGeometry(r,d));
-  const cone=(r,h)=>gm('co'+r+h,()=>new T.ConeGeometry(r,h,7));
-  switch(sp){
-    case'sprout':trunk(.22,'#5b8c3a',.025);add(ico(.09),'#7ccf68',-.07,.22,0,[1,.45,.7]);add(ico(.1),'#9be083',.08,.27,0,[1,.45,.7]);break;
-    case'bush':add(ico(.2),'#3e9b57',-.13,.16,0);add(ico(.2),'#3e9b57',.13,.16,.03);add(ico(.24),'#4fb46a',0,.27,-.02);break;
-    case'tree':trunk(.42);add(ico(.34),'#3aa05a',0,.66,0);add(ico(.2),'#2f8a4c',.16,.56,.12);add(ico(.14),'#6ccb86',-.12,.86,.05);break;
-    case'pine':trunk(.25);add(cone(.38,.62),'#237247',0,.52,0);add(cone(.29,.5),'#2f8a57',0,.83,0);add(cone(.17,.34),'#4fae7b',0,1.08,0);break;
-    case'blossom':trunk(.45,'#7a4a3a');add(ico(.25),'#f4a3c0',-.17,.66,0);add(ico(.25),'#f19ab8',.17,.66,.04);add(ico(.27),'#f7bad0',0,.86,-.03);break;
-    case'maple':trunk(.42,'#7a4a32');add(ico(.25),'#e4572e',-.17,.64,0);add(ico(.25),'#f0803c',.17,.64,.04);add(ico(.27),'#f4a259',0,.84,-.03);break;
-    case'oak':trunk(.42,'#7a4e2c',.09);add(ico(.27),'#e0a526',-.2,.64,0);add(ico(.27),'#d4951c',.2,.64,.05);add(ico(.31),'#f2c14e',0,.86,-.03);break;
-    case'cactus':add(gm('ca',()=>new T.CapsuleGeometry(.09,.55,3,7)),'#3f9b5a',0,.36,0);add(gm('cb',()=>new T.CapsuleGeometry(.055,.22,3,6)),'#4fb46a',-.16,.38,0);add(gm('cb',()=>0),'#4fb46a',.16,.48,0);add(ico(.05),'#ff6fa4',0,.72,0);break;
-    case'bamboo':[[-.09,.95],[.03,1.15],[.13,.8]].forEach(([x,h])=>{add(gm('bm'+h,()=>new T.CylinderGeometry(.035,.04,h,5)),'#8cc63f',x,h/2,0);add(ico(.08),'#a6d96a',x+.07,h-.05,0,[1.4,.35,.7])});break;
-    case'palm':{const tk=add(gm('pt',()=>new T.CylinderGeometry(.05,.08,.95,6)),'#9b6b43',0,.47,0);tk.rotation.z=.12;for(let i=0;i<6;i++){const l=add(gm('pl',()=>new T.BoxGeometry(.5,.02,.12)),'#2fa36b',-.06,.95,0);l.rotation.y=i*1.05;l.rotation.z=-.35;l.geometry.translate&&0;l.position.x+=Math.cos(i*1.05)*.2;l.position.z-=Math.sin(i*1.05)*.2}add(ico(.05),'#7a4a2a',-.05,.9,0);break}
-    case'dead':{trunk(.5,'#8a7461',.05);const b1=add(gm('db',()=>new T.CylinderGeometry(.02,.03,.28,5)),'#8a7461',-.08,.38,0);b1.rotation.z=.8;const b2=add(gm('db',()=>0),'#8a7461',.08,.45,0);b2.rotation.z=-.8;break}
-    default:trunk(.42);add(ico(.34),'#3aa05a',0,.66,0)}
-  return g};
-const g3Build=list=>{const R=G3.r,T=R.T;R.world.clear();G3.trees=[];
-  const n=Math.min(list.length,400),M=Math.max(4,Math.ceil(Math.sqrt(n))),cs=1,half=(M-1)/2,Rad=M*cs*.66+.35;
-  const top=new T.Mesh(new T.CylinderGeometry(Rad,Rad*.94,.42,Math.max(10,M*3),1),mt(T,'#67b46f'));top.position.y=-.21;top.receiveShadow=true;R.world.add(top);
-  const dirt=new T.Mesh(new T.CylinderGeometry(Rad*.95,Rad*.9,.3,Math.max(10,M*3)),mt(T,'#7b5537'));dirt.position.y=-.55;R.world.add(dirt);
-  const rock=new T.Mesh(new T.ConeGeometry(Rad*.9,Rad*1.15,Math.max(8,M*2),2),mt(T,'#4b3a2c'));rock.rotation.x=Math.PI;rock.position.y=-.7-Rad*.575;R.world.add(rock);
-  for(let i=0;i<7;i++){const a=i/7*6.28+.4,s=.12+((i*37)%5)*.04,r=new T.Mesh(gm('rk'+i,()=>new T.DodecahedronGeometry(s,0)),mt(T,i%2?'#8d9a8f':'#6f7b72'));r.position.set(Math.cos(a)*(Rad-.35),.02,Math.sin(a)*(Rad-.35));r.castShadow=true;R.world.add(r)}
-  const cells=[];for(let i=0;i<M;i++)for(let j=0;j<M;j++)cells.push([i,j,((i*7919+j*104729+i*j*31)%997)]);cells.sort((a,b)=>a[2]-b[2]);
-  list.slice(0,n).forEach((x,k)=>{const[i,j]=cells[k],tr=g3Tree(T,spOf(x));const jx=((k*53)%7-3)*.035,jz=((k*31)%7-3)*.035;
-    tr.position.set((i-half)*cs+jx,0,(j-half)*cs+jz);tr.rotation.y=(k*2.39)%6.28;tr.scale.setScalar(.0001);tr.userData={d:Math.min(k*45,900),s:1.25+((k*17)%5)*.09};R.world.add(tr);G3.trees.push(tr)});
-  G3.dmin=Rad*1.8;G3.dmax=Rad*4.6;G3.dist=Rad*3.1;G3.rad=Rad;G3.t0=performance.now();
-  const sh=R.sun.shadow.camera;sh.left=sh.bottom=-Rad-1;sh.right=sh.top=Rad+1;sh.updateProjectionMatrix();R.sun.position.set(Rad*.8,Rad*1.6,Rad*.6);
-  R.seed.forEach(s=>s[2]=(.4+Math.random())*Rad*.8)};
-const eob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-const g3Frame=tm=>{G3.raf=0;if(!g3Vis()||!G3.r)return;const R=G3.r,now=performance.now(),still=calm.matches;
-  if(!G3.drag){if(Math.abs(G3.vy)>.0004){G3.yaw+=G3.vy;G3.vy*=.94}else if(!still&&now-G3.idle>2500)G3.yaw+=.0016}
-  const e=(now-G3.t0);G3.trees.forEach(tr=>{const u=still?1:clamp((e-tr.userData.d)/650,0,1);tr.scale.setScalar(Math.max(.0001,eob(u))*tr.userData.s)});
-  R.world.position.y=still?0:Math.sin(now/1600)*.06;
-  const p=R.fly.geometry.attributes.position;R.seed.forEach((s,i)=>{const a=s[0]+now/5200*(i%2?1:-1),r=s[2];p.setXYZ(i,Math.cos(a)*r,.35+Math.abs(Math.sin(s[1]+now/1900))*1.4,Math.sin(a)*r)});p.needsUpdate=true;
-  const d=G3.dist*(R.cam.aspect<1.2?Math.min(1.9,1.2/Math.max(.5,R.cam.aspect)):1),c=Math.cos(G3.pitch);R.cam.position.set(Math.sin(G3.yaw)*c*d,Math.sin(G3.pitch)*d+.4,Math.cos(G3.yaw)*c*d);R.cam.lookAt(0,-.15,0);
-  R.rd.render(R.sc,R.cam);G3.raf=requestAnimationFrame(g3Frame)};
-const g3Stop=()=>{if(G3.raf)cancelAnimationFrame(G3.raf);G3.raf=0};
-const g3Draw=list=>{G3.list=list;g3Btn();if(!G3.on||G3.fail)return;
-  (G3.lib?Promise.resolve(G3.lib):import(THREE_URL)).then(T=>{G3.lib=T;if(!G3.r)g3Init(T);g3Build(list);g3Stop();if(g3Vis())G3.raf=requestAnimationFrame(g3Frame)})
-  .catch(()=>{G3.fail=true;g3Btn()})};
-document.addEventListener('visibilitychange',()=>{if(g3Vis()&&G3.r&&!G3.raf)G3.raf=requestAnimationFrame(g3Frame)});
+$('g3k').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.dataset.k===G3.kind)return;G3.kind=b.dataset.k;store.set('g3k',G3.kind);g3Draw(G3.list)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&g3Vis()&&!G3.f)g3Draw(G3.list)});
 
 /* ---------- compte et synchronisation (Supabase) ---------- */
 const CFG=window.KORO_CFG||{};

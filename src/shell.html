@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script>/* thème choisi appliqué avant le premier affichage (évite le flash sombre en thème Jour) */try{var t=JSON.parse(localStorage.getItem('pomo.thm')||'"dark"');document.documentElement.style.colorScheme=t==='light'?'light':t==='auto'?'light dark':'dark'}catch(e){}</script>
 <!--@pre--><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro</title>
@@ -172,7 +173,7 @@
     <div class="hd1"><h1 data-i="garden"></h1><div class="seg" id="gPer"><button data-p="day" data-i="day"></button><button data-p="week" data-i="week"></button><button data-p="month" data-i="month"></button><button data-p="all" data-i="all"></button></div></div>
     <div class="pnav" id="gNav"><button class="icb" data-o="-1" aria-label="‹"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="gLbl"></span><button class="icb" data-o="1" aria-label="›"><svg class="i flip" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="ginfo"><div class="big" id="gBig"></div><p class="lbl" id="gSub"></p></div>
-    <div class="card isl"><div id="g3"></div><svg id="isl"></svg><button class="gh sm g3t" id="g3t" hidden></button><p class="g3h" id="g3h"></p><p class="empty" id="gEmpty" data-i="g_empty"></p></div>
+    <div class="card isl"><div id="g3"></div><svg id="isl"></svg><button class="gh sm g3t" id="g3t" hidden></button><div class="seg g3k" id="g3k" role="group" hidden></div><p class="g3h" id="g3h"></p><p class="empty" id="gEmpty" data-i="g_empty"></p></div>
     <div class="card lvl"><div><b id="lvName"></b><small id="lvTot"></small></div><div class="bar"><i id="lvBar"></i></div><small id="lvNext"></small></div>
     <div class="card wal" id="wal"></div>
     <div class="legend" id="gLeg"></div>

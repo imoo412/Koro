@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script>/* thème choisi appliqué avant le premier affichage (évite le flash sombre en thème Jour) */try{var t=JSON.parse(localStorage.getItem('pomo.thm')||'"dark"');document.documentElement.style.colorScheme=t==='light'?'light':t==='auto'?'light dark':'dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro</title>
@@ -18,7 +19,7 @@
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=Geist+Mono:wght@200;400&family=Oswald:wght@500&family=Instrument+Serif&family=Tilt+Neon&family=Share+Tech+Mono&family=Fredoka:wght@500&family=Anton&family=Silkscreen&family=Special+Elite&family=Quicksand:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="koro.css?v=52b3386a">
+<link rel="stylesheet" href="koro.css?v=ff78bd23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -181,7 +182,7 @@
     <div class="hd1"><h1 data-i="garden"></h1><div class="seg" id="gPer"><button data-p="day" data-i="day"></button><button data-p="week" data-i="week"></button><button data-p="month" data-i="month"></button><button data-p="all" data-i="all"></button></div></div>
     <div class="pnav" id="gNav"><button class="icb" data-o="-1" aria-label="‹"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="gLbl"></span><button class="icb" data-o="1" aria-label="›"><svg class="i flip" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="ginfo"><div class="big" id="gBig"></div><p class="lbl" id="gSub"></p></div>
-    <div class="card isl"><div id="g3"></div><svg id="isl"></svg><button class="gh sm g3t" id="g3t" hidden></button><p class="g3h" id="g3h"></p><p class="empty" id="gEmpty" data-i="g_empty"></p></div>
+    <div class="card isl"><div id="g3"></div><svg id="isl"></svg><button class="gh sm g3t" id="g3t" hidden></button><div class="seg g3k" id="g3k" role="group" hidden></div><p class="g3h" id="g3h"></p><p class="empty" id="gEmpty" data-i="g_empty"></p></div>
     <div class="card lvl"><div><b id="lvName"></b><small id="lvTot"></small></div><div class="bar"><i id="lvBar"></i></div><small id="lvNext"></small></div>
     <div class="card wal" id="wal"></div>
     <div class="legend" id="gLeg"></div>
@@ -299,6 +300,6 @@
 </div>
 <span id="probe" style="color:var(--acc,var(--ink));display:none"></span>
 
-<script src="koro.js?v=168b28cb"></script>
+<script src="koro.js?v=0a619548"></script>
 </body>
 </html>

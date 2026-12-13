@@ -6,6 +6,8 @@ Aucun modèle, aucune texture et aucune image téléchargés. Sapins, branches, 
 |---|---|---|
 | `koro-forest.js` | écrit pour Kōro | propriété du projet |
 | three.js 0.170 (+ `Sky.js`, `BufferGeometryUtils.js`) | cdn.jsdelivr.net/npm/three | MIT : usage commercial autorisé |
+| pdf-lib 1.17.1 (export PDF des cours) | cdn.jsdelivr.net/npm/pdf-lib | MIT : usage commercial autorisé |
+| pdf.js 4.10 (lecture des cours) | cdn.jsdelivr.net/npm/pdfjs-dist | Apache 2.0 : usage commercial autorisé |
 | GSAP 3.13.0 + ScrollTrigger (site) | cdn.jsdelivr.net/npm/gsap | Licence GSAP standard, gratuite même pour un produit payant (depuis la 3.13) |
 
 Pour tout futur modèle ou toute texture : noter ici le fichier, sa source, son auteur et sa licence (CC0 ou licence commerciale achetée uniquement).

@@ -1,0 +1,79 @@
+/* Cours v6 : vignettes de pages, texte, gomme, menus, impression */
+.dbody{display:flex;align-items:flex-start;gap:14px;width:100%}
+.dbody .dpages{flex:1;min-width:0}
+.dside{position:sticky;top:calc(84px + env(safe-area-inset-top));flex:none;width:136px;max-height:calc(100dvh - 110px);display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.dside[hidden]{display:none}
+.dthumbs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px;scrollbar-width:thin}
+.th1{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border-radius:9px}
+.th1 .thb{display:block;width:100%;padding:0;border:0;background:#fff;border-radius:3px;line-height:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.th1 canvas{display:block;width:100%;height:auto;border-radius:3px}
+.th1.on .thb{box-shadow:0 0 0 2px var(--moss),0 1px 4px rgba(0,0,0,.22)}
+.thn{font-size:11px;color:var(--mid);font-variant-numeric:tabular-nums}
+.th1.on .thn{color:var(--ink);font-weight:600}
+.th1 .thm{position:absolute;top:9px;inset-inline-end:9px;width:28px;height:28px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}
+.th1:hover .thm,.th1:focus-within .thm,.th1.on .thm{opacity:1}
+@media (hover:none){.th1 .thm{opacity:1}}
+.th1 .thm .i{width:18px;height:18px;fill:currentColor}
+.th1.drag{opacity:.4}
+.th1.dropb{box-shadow:inset 0 3px 0 var(--moss)}.th1.dropa{box-shadow:inset 0 -3px 0 var(--moss)}
+.dadd{width:100%;justify-content:center;flex:none}
+.pw{scroll-margin-top:96px}
+@media (max-width:720px){
+  .dbody{flex-direction:column}
+  .dside{position:static;width:100%;max-height:none;flex-direction:row;align-items:center}
+  .dthumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden}
+  .th1{width:78px}.th1 .thm{top:7px;inset-inline-end:7px;width:24px;height:24px}
+  .dadd{width:auto;white-space:nowrap}
+}
+
+/* outils contextuels de la barre */
+.dcol{align-items:center;flex-wrap:wrap}
+.dcol .dsep{width:1px;height:20px;background:var(--line);margin:0 2px}
+.dcol .tz,.dcol .tb,.dcol .esz{min-width:32px;height:32px;padding:0 6px;border:0;border-radius:8px;display:inline-grid;place-items:center;background:var(--fill);color:var(--ink);font-weight:600;line-height:1;cursor:pointer}
+.dcol .tz.on,.dcol .tb.on,.dcol .esz.on{background:var(--moss-soft);color:var(--moss-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--moss) 45%,transparent)}
+.dcol .esz i{display:block;width:var(--d);height:var(--d);border-radius:50%;background:currentColor}
+.dcol .seg{display:inline-flex;padding:2px;border-radius:10px;background:var(--sunk,var(--fill))}
+.dcol .seg button{min-height:28px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer}
+.dcol .seg button.on{background:var(--surface,var(--card));box-shadow:var(--shadow-1,0 1px 2px rgba(0,0,0,.15))}
+.icb:disabled{opacity:.35;cursor:default}
+
+/* gomme : cercle sous le curseur */
+.ecur{position:fixed;z-index:40;pointer-events:none;border-radius:50%;border:1.5px solid rgba(20,24,22,.8);box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+.ecur[hidden]{display:none}
+.dpages.era .ik{cursor:none}
+.dpages.txt .ik{cursor:text}
+
+/* zone de texte */
+.tbox{position:absolute;z-index:3;outline:1.5px dashed var(--moss);outline-offset:5px;border-radius:2px}
+.tbox textarea{display:block;width:100%;margin:0;padding:0;border:0;outline:0;background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;caret-color:var(--moss-strong)}
+.tgrip,.trs{position:absolute;touch-action:none;border-radius:7px;background-color:var(--moss);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tgrip{top:-34px;left:-7px;width:24px;height:24px;cursor:move;background-image:radial-gradient(circle,#fff 1.3px,transparent 1.6px);background-size:6px 6px;background-position:center}
+.trs{top:50%;right:-19px;width:10px;height:30px;margin-top:-15px;cursor:ew-resize}
+.tgrip:focus-visible,.trs:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* petit menu */
+.dmenu{position:fixed;z-index:60;min-width:210px;padding:6px;border-radius:12px;display:flex;flex-direction:column;gap:2px;background:var(--surface,var(--card));box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 1px var(--line)}
+.dmenu[hidden]{display:none}
+.dmenu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.dmenu button:hover,.dmenu button:focus-visible{background:var(--fill);outline:0}
+.dmenu button:disabled{opacity:.4;cursor:default;background:none}
+.dmenu button.dg{color:var(--clay,#b4553f)}
+.dmenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+
+/* impression : seules les pages du cours sortent */
+#dPrintBox{display:none}
+@media print{
+  body.printing>*:not(#dPrintBox){display:none!important}
+  body.printing::before,body.printing::after{display:none!important}
+  html:has(body.printing),body.printing{background:#fff!important}
+  body.printing #dPrintBox{display:block}
+  #dPrintBox img{display:block;width:100%;height:auto;break-after:page;page-break-after:always}
+  #dPrintBox img:last-child{break-after:auto;page-break-after:auto}
+  @page{margin:0}
+}
+
+/* la barre reste collée en haut : la section ne doit pas rétrécir sous son contenu */
+section#docs,#dView,.dbody{flex-shrink:0}
+
+/* petit écran : Synthèse, Demander et Créer des fiches passent dans le menu ⤓ */
+@media (max-width:720px){#dView #dSheet,#dView #dAsk,#dView #dGen{display:none}}

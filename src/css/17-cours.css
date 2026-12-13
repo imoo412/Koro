@@ -13,7 +13,7 @@
 .dbar{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line)}
 .dbar>b{flex:1;min-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .dtools{display:inline-flex;padding:2px;border-radius:10px;background:var(--fill)}.dtools button{border:0;background:none;min-height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500}.dtools button.on{background:var(--ink);color:var(--bg)}
-.dcol{display:inline-flex;gap:6px}.dcol[hidden]{display:none}.dcol button{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--line)}.dcol button.on{box-shadow:0 0 0 2px var(--ink)}
+.dcol{display:inline-flex;gap:6px}.dcol[hidden]{display:none}.dcol button[data-c]{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--line)}.dcol button[data-c].on{box-shadow:0 0 0 2px var(--ink)}
 .dprog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.dprog .pb{width:120px}.dprog .lbl{margin:0}
 .dpages{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:40px}
 .pw{position:relative;width:calc(min(100%,860px)*var(--z,1));max-width:none;background:#fff;border-radius:4px;box-shadow:0 4px 30px rgba(0,0,0,.28)}

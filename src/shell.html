@@ -63,18 +63,19 @@
     <div id="dView" class="dview" hidden>
       <div class="dbar">
         <button class="icb" id="dBack" aria-label="‹"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="icb" id="dSideT" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><path d="M14 6.5h6.5M14 12h6.5M14 17.5h6.5"/></svg></button>
         <b id="dTitle"></b>
         <div class="dtools" id="dTools" role="toolbar">
-          <button data-tool="read" class="on" data-i="d_read"></button><button data-tool="pen" data-i="d_pen"></button><button data-tool="hl" data-i="d_hl"></button><button data-tool="erase" data-i="d_erase"></button>
+          <button data-tool="read" class="on" data-i="d_read"></button><button data-tool="pen" data-i="d_pen"></button><button data-tool="hl" data-i="d_hl"></button><button data-tool="text" data-i="dv_text"></button><button data-tool="erase" data-i="d_erase"></button>
         </div>
         <div class="dcol" id="dCol"></div>
-        <button class="icb" id="dUndo" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-        <button class="icb" id="dZo" aria-label="−"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="icb" id="dZi" aria-label="+"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+        <button class="icb" id="dUndo" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="icb" id="dRedo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+        <button class="icb" id="dZo" aria-label="−"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="icb" id="dZi" aria-label="+"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="icb" id="dMore" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg></button>
         <button class="gh sm" id="dSheet"><span data-i="d_sheet"></span></button><button class="gh sm" id="dAsk"><span data-i="d_ask"></span></button>
         <button class="go sm" id="dGen"><span data-i="d_gen"></span></button>
       </div>
       <div class="dprog" id="dProg"></div>
-      <div class="dpages" id="dPages"></div>
+      <div class="dbody"><aside class="dside" id="dSide" hidden><div class="dthumbs" id="dThumbs" role="list"></div><button class="gh sm dadd" id="dAddPg"></button></aside><div class="dpages" id="dPages"></div></div>
     </div>
     <div id="qView" class="qview" hidden>
       <div class="dbar"><button class="icb" id="qBack" aria-label="‹"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="qTitle"></b><span class="lbl" id="qCount"></span></div>

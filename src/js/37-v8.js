@@ -455,3 +455,26 @@ setInterval(k8nTick,30e3);setTimeout(k8nTick,5e3);
 /* clic sur une notification (service worker) : on ouvre la méthode des J */
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.k8==='j'){show('cal');k8jOpen()}});
 if(new URLSearchParams(location.search).get('k8')==='j')setTimeout(()=>{show('cal');k8jOpen()},600);
+
+/* ---------- 10. fenêtre d'offres : entrée en cascade, bascule annuel/mensuel, choix d'une offre ---------- */
+const K8PL={open:false,per:null,sel:null};
+const k8plPick=(card,burst)=>{const w=$('proW');K8PL.sel=card.dataset.id;
+  w.querySelectorAll('.pln').forEach(c=>{c.classList.toggle('k8sel',c===card);c.setAttribute('aria-pressed',c===card)});
+  if(!burst)return;card.classList.remove('k8pick');void card.offsetWidth;card.classList.add('k8pick');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<7;i++){const s=document.createElement('i');s.className='k8spark k8in';s.style.left=(12+Math.random()*76)+'%';s.style.top=(10+Math.random()*30)+'px';s.style.setProperty('--dx',(Math.random()*44-22).toFixed(0)+'px');s.style.animationDelay=(i*.05)+'s';card.appendChild(s);setTimeout(()=>s.remove(),1400)}};
+new MutationObserver(()=>{const w=$('proW');if(!w.querySelector('.plns'))return;
+  const fresh=!K8PL.open,old=K8PL.per,per=PL.per;K8PL.open=true;K8PL.per=per;
+  w.classList.toggle('k8plin',fresh);if(fresh)setTimeout(()=>w.classList.remove('k8plin'),900);
+  /* pastille qui glisse d'une durée à l'autre */
+  const bill=w.querySelector('.bill');if(bill){const bs=[...bill.querySelectorAll('button')],to=bs.find(b=>b.dataset.per===per),from=bs.find(b=>b.dataset.per===old)||to;
+    if(to){const i=document.createElement('span');i.className='k8bi';i.setAttribute('aria-hidden','true');bill.prepend(i);bill.classList.add('k8b');
+      const put=b=>{i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-4}px)`};
+      i.style.transition='none';put(from);void i.offsetWidth;i.style.transition='';put(to)}}
+  if(old&&old!==per)w.querySelectorAll('.pln .pr b').forEach((b,n)=>{b.classList.add('k8flip');b.style.animationDelay=(n*45)+'ms'});
+  const keep=K8PL.sel&&w.querySelector(`.pln[data-id="${K8PL.sel}"]`);if(keep)k8plPick(keep,false)}).observe($('proW'),{childList:true});
+$('proDlg').addEventListener('close',()=>{K8PL.open=false;K8PL.per=null;K8PL.sel=null});
+$('proW').addEventListener('click',e=>{const c=e.target.closest('.pln');if(!c)return;
+  if(e.target.closest('a,button')){c.classList.remove('k8go');void c.offsetWidth;c.classList.add('k8go');if(K8PL.sel!==c.dataset.id)k8plPick(c,true);return}
+  if(K8PL.sel!==c.dataset.id)k8plPick(c,true)});
+$('proW').addEventListener('keydown',e=>{const c=e.target.classList&&e.target.classList.contains('pln')?e.target:null;if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();k8plPick(c,true)}});

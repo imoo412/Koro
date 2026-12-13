@@ -2552,7 +2552,7 @@ const PLANS=()=>{const c=CFG;return[
 const proOpen=why=>{const w=$('proW'),c=CFG,per=PL.per;if(typeof why!=='string')why=PL.why||'';PL.why=why;
   const card=x=>{const mine=PL.plan===x.id,url=x.u&&x.u[per];
     const btn=mine?`<span class="pcur">${t('pl_cur')}</span>`:x.id==='free'?'':!SY.user?`<button class="gh sm" data-a="acc">${t('acc_in')}</button>`:isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pl_change')}</a>`:url?`<a class="${x.star?'go':'gh'} sm" href="${esc(payUrl(url))}" target="_blank" rel="noopener">${t('pl_take',{n:x.n})}</a>`:`<span class="lbl">${t('pro_soon')}</span>`;
-    return`<div class="pln${x.star?' star':''}${mine?' mine':''}">${x.star?`<em>${t('pl_pop')}</em>`:''}<h4>${x.n}</h4><p class="pr"><b>${esc(x.p[per])}</b><small>${x.id==='free'?t('pl_ever'):t(per==='y'?'pl_py':'pl_pm')}</small></p><ul>${x.f.map(f=>`<li>${t(f)}</li>`).join('')}</ul>${btn}</div>`};
+    return`<div class="pln${x.star?' star':''}${mine?' mine':''}" data-id="${x.id}" tabindex="0">${x.star?`<em>${t('pl_pop')}</em>`:''}<h4>${x.n}</h4><p class="pr"><b>${esc(x.p[per])}</b><small>${x.id==='free'?t('pl_ever'):t(per==='y'?'pl_py':'pl_pm')}</small></p><ul>${x.f.map(f=>`<li>${t(f)}</li>`).join('')}</ul>${btn}</div>`};
   w.innerHTML=`<h3>${t('pl_t')}</h3>${why?`<p class="pwhy">${esc(why)}</p>`:''}<div class="bill"><button data-per="y" aria-selected="${per==='y'}">${t('pl_year')} <em>−30 %</em></button><button data-per="m" aria-selected="${per==='m'}">${t('pl_month')}</button></div><div class="plns">${PLANS().map(card).join('')}</div>`+
   (SY.on?`<p class="lbl">${t('q_now',{d:DOCS.d.length,dm:QL().docs===Infinity?'∞':QL().docs,a:QU.ai||0,am:QL().ai===Infinity?'∞':QL().ai})}</p>`:'')+
   (isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pro_manage')}</a>`:'')+
@@ -4907,6 +4907,29 @@ setInterval(k8nTick,30e3);setTimeout(k8nTick,5e3);
 /* clic sur une notification (service worker) : on ouvre la méthode des J */
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.k8==='j'){show('cal');k8jOpen()}});
 if(new URLSearchParams(location.search).get('k8')==='j')setTimeout(()=>{show('cal');k8jOpen()},600);
+
+/* ---------- 10. fenêtre d'offres : entrée en cascade, bascule annuel/mensuel, choix d'une offre ---------- */
+const K8PL={open:false,per:null,sel:null};
+const k8plPick=(card,burst)=>{const w=$('proW');K8PL.sel=card.dataset.id;
+  w.querySelectorAll('.pln').forEach(c=>{c.classList.toggle('k8sel',c===card);c.setAttribute('aria-pressed',c===card)});
+  if(!burst)return;card.classList.remove('k8pick');void card.offsetWidth;card.classList.add('k8pick');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<7;i++){const s=document.createElement('i');s.className='k8spark k8in';s.style.left=(12+Math.random()*76)+'%';s.style.top=(10+Math.random()*30)+'px';s.style.setProperty('--dx',(Math.random()*44-22).toFixed(0)+'px');s.style.animationDelay=(i*.05)+'s';card.appendChild(s);setTimeout(()=>s.remove(),1400)}};
+new MutationObserver(()=>{const w=$('proW');if(!w.querySelector('.plns'))return;
+  const fresh=!K8PL.open,old=K8PL.per,per=PL.per;K8PL.open=true;K8PL.per=per;
+  w.classList.toggle('k8plin',fresh);if(fresh)setTimeout(()=>w.classList.remove('k8plin'),900);
+  /* pastille qui glisse d'une durée à l'autre */
+  const bill=w.querySelector('.bill');if(bill){const bs=[...bill.querySelectorAll('button')],to=bs.find(b=>b.dataset.per===per),from=bs.find(b=>b.dataset.per===old)||to;
+    if(to){const i=document.createElement('span');i.className='k8bi';i.setAttribute('aria-hidden','true');bill.prepend(i);bill.classList.add('k8b');
+      const put=b=>{i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-4}px)`};
+      i.style.transition='none';put(from);void i.offsetWidth;i.style.transition='';put(to)}}
+  if(old&&old!==per)w.querySelectorAll('.pln .pr b').forEach((b,n)=>{b.classList.add('k8flip');b.style.animationDelay=(n*45)+'ms'});
+  const keep=K8PL.sel&&w.querySelector(`.pln[data-id="${K8PL.sel}"]`);if(keep)k8plPick(keep,false)}).observe($('proW'),{childList:true});
+$('proDlg').addEventListener('close',()=>{K8PL.open=false;K8PL.per=null;K8PL.sel=null});
+$('proW').addEventListener('click',e=>{const c=e.target.closest('.pln');if(!c)return;
+  if(e.target.closest('a,button')){c.classList.remove('k8go');void c.offsetWidth;c.classList.add('k8go');if(K8PL.sel!==c.dataset.id)k8plPick(c,true);return}
+  if(K8PL.sel!==c.dataset.id)k8plPick(c,true)});
+$('proW').addEventListener('keydown',e=>{const c=e.target.classList&&e.target.classList.contains('pln')?e.target:null;if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();k8plPick(c,true)}});
 /* ================= boucle ================= */
 let lastSec=-1;
 const redrawAll=()=>{drawP();drawC();drawT();drawN();lastSec=-1};

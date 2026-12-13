@@ -236,3 +236,28 @@ dialog[open].iosd,dialog[open].k8d,dialog[open].kbdlg{animation:k8dlg .28s cubic
 .k8nt .k8tt{font-size:13px;font-weight:600;gap:10px}
 .k8nt .k8tt input{flex:0 0 auto;width:auto;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);min-height:36px}
 .k8nt .k8hint{font-size:12px}
+/* fenêtre d'offres */
+#proW .bill{position:relative;isolation:isolate}
+#proW .bill .k8bi{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--surface,var(--ink));border:1px solid var(--line);box-shadow:var(--shadow-1,none);box-sizing:border-box;z-index:-1;transition:transform .42s cubic-bezier(.3,1.25,.5,1),width .42s cubic-bezier(.3,1.25,.5,1)}
+#proW .bill.k8b button[aria-selected=true]{background:none;color:var(--ink);box-shadow:none;border-color:transparent}
+#proW .bill button{position:relative;transition:color .3s}
+.k8plin .pln{animation:k8plup .55s cubic-bezier(.2,.9,.25,1) both}
+.k8plin .pln:nth-child(2){animation-delay:.07s}.k8plin .pln:nth-child(3){animation-delay:.14s}
+@keyframes k8plup{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.pln .pr b.k8flip{display:inline-block;animation:k8flip .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes k8flip{from{opacity:0;transform:translateY(-.5em);filter:blur(4px)}}
+.pln{cursor:pointer;overflow:visible;transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .35s,border-color .35s}
+.pln:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.pln:not(.k8sel):hover{transform:translateY(-2px)}}
+.pln.k8sel{transform:translateY(-5px);border-color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 20px 44px rgba(0,0,0,.35)}
+.pln.k8sel::before{content:"";position:absolute;top:-11px;left:16px;width:22px;height:22px;border-radius:50%;background:var(--ink);animation:k8chk .45s cubic-bezier(.3,1.6,.5,1) both}
+.pln.k8sel::after{content:"";position:absolute;top:-6px;left:24px;width:5px;height:9px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:k8chk2 .45s cubic-bezier(.3,1.6,.5,1) .08s both}
+@keyframes k8chk2{from{opacity:0;transform:rotate(45deg) scale(0)}}
+@keyframes k8chk{from{transform:scale(0) rotate(-30deg)}}
+.pln.k8pick{animation:k8pick .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes k8pick{0%{scale:1}30%{scale:.965}100%{scale:1}}
+.pln.k8sel .go,.pln.k8sel .gh{animation:k8cta 1.4s ease-in-out .35s 2}
+@keyframes k8cta{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 18%,transparent)}}
+.pln.k8go{animation:k8pick .4s cubic-bezier(.3,1.4,.5,1)}
+.k8spark.k8in{position:absolute;z-index:3}
+@media (prefers-reduced-motion:reduce){#proW .bill .k8bi,.pln{transition:none}.k8plin .pln,.pln .pr b.k8flip,.pln.k8pick,.pln.k8go,.pln.k8sel::before,.pln.k8sel::after,.pln.k8sel .go,.pln.k8sel .gh{animation:none}.pln.k8sel{transform:none}}

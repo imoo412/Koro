@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>/* Windows coupe souvent les « effets d'animation » sans que l'élève le sache : on garde les mêmes animations que sur Mac. Seule la scène 3D reste immobile si l'ordinateur demande moins de mouvement. */
+(()=>{try{const mm=matchMedia.bind(window),R=/prefers-reduced-motion\s*:\s*reduce/;window.KSYSCALM=mm('(prefers-reduced-motion: reduce)').matches;
+window.matchMedia=q=>R.test(q)?mm('not all'):mm(q);
+const off=()=>{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.media&&R.test(r.media.mediaText))r.media.mediaText='not all'}};
+document.addEventListener('DOMContentLoaded',off);addEventListener('load',off)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro — concentre-toi, révise, regarde ton travail pousser</title>
@@ -603,7 +608,7 @@ else{
 <script type="module">
 // Héros 3D : un îlot flottant dont les arbres poussent pendant que tu défiles.
 const cv=document.getElementById('scene');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=!!window.KSYSCALM;
 /* Qualité selon l'appareil : pas de 3D sur un appareil très modeste ou sans vraie carte graphique (halo fixe à la place),
    version légère sur téléphone, tablette et petits PC, et baisse automatique si ça rame. */
 const P=window.KPERF||{low:false,lite:false};

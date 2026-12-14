@@ -2,7 +2,7 @@
 // Secrets à définir dans Supabase → Edge Functions → Secrets :
 //   ANTHROPIC_API_KEY  (console.anthropic.com → API Keys)
 //   KORO_MODEL         (facultatif, défaut claude-opus-5-5)
-//   FREE_LIMIT / PLUS_LIMIT / MAX_LIMIT  (facultatif, créations IA par mois : 5 / 40 / 300)
+//   FREE_LIMIT / PLUS_LIMIT / MAX_LIMIT  (facultatif, créations IA par mois : 10 / 100 / 1000)
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -16,9 +16,9 @@ const json = (body: unknown, status = 200) =>
 
 const MODEL = Deno.env.get("KORO_MODEL") || "claude-opus-5-5";
 const LIMITS: Record<string, number> = {
-  free: Number(Deno.env.get("FREE_LIMIT") || 5),
-  plus: Number(Deno.env.get("PLUS_LIMIT") || 40),
-  max: Number(Deno.env.get("MAX_LIMIT") || 300),
+  free: Number(Deno.env.get("FREE_LIMIT") || 10),
+  plus: Number(Deno.env.get("PLUS_LIMIT") || 100),
+  max: Number(Deno.env.get("MAX_LIMIT") || 1000),
 };
 const MAX_CHARS: Record<string, number> = { free: 200_000, plus: 200_000, max: 420_000 };
 const LANGS: Record<string, string> = { fr: "French", en: "English", it: "Italian", ar: "Arabic", ru: "Russian", zh: "Chinese", ja: "Japanese" };
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
   const mode = body.mode === "sheet" || body.mode === "ask" || body.mode === "kibo" ? body.mode : "deck";
   if (mode !== "kibo" && text.length < 200) return json({ error: "Le cours ne contient pas assez de texte." }, 400);
 
-  // Offre et quota du mois : Gratuit 5, Plus 40, Max 300 (« illimité » raisonnable)
+  // Offre et quota du mois : Gratuit 10, Plus 100, Max 1000 (« illimité » dans un usage normal, voir CGV)
   await admin.from("profiles").upsert({ id: uid }, { onConflict: "id", ignoreDuplicates: true });
   const { data: p } = await admin.from("profiles").select("plan,plan_until,ai_month,ai_month_used").eq("id", uid).single();
   const paid = p && p.plan !== "free" && (!p.plan_until || new Date(p.plan_until) > new Date());

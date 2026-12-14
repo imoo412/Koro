@@ -434,6 +434,7 @@ const proOpen=why=>{const w=$('proW'),c=CFG,per=PL.per;if(typeof why!=='string')
   (SY.on?`<p class="lbl">${t('q_now',{d:DOCS.d.length,dm:QL().docs===Infinity?'∞':QL().docs,a:QU.ai||0,am:QL().ai===Infinity?'∞':QL().ai})}</p>`:'')+
   (isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pro_manage')}</a>`:'')+
   (SY.user&&!isMax()?`<p class="lbl">${t('pro_after')}</p>`:'')+
+  (/\/app\//.test(location.pathname)?`<p class="lbl k8legal">${t('k8_legal')} <a href="../cgv.html" target="_blank" rel="noopener">${t('k8_cgv')}</a> · <a href="../confidentialite.html" target="_blank" rel="noopener">${t('k8_conf')}</a></p>`:'')+
   `<div class="row2">${SY.user?`<button class="gh sm" data-a="refresh">${t('pro_refresh')}</button>`:''}<button class="gh" data-a="close">${t('close')}</button></div>`;
   if(!$('proDlg').open)$('proDlg').showModal()};
 $('proW').onclick=async e=>{const p=e.target.closest('[data-per]');if(p){PL.per=p.dataset.per;proOpen();return}

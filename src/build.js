@@ -39,7 +39,7 @@ if(a[0]==='--check'){
 const h=t=>crypto.createHash('sha1').update(t).digest('hex').slice(0,8);
 fs.writeFileSync(path.join(APP,'koro.css'),css);
 fs.writeFileSync(path.join(APP,'koro.js'),webJs);
-fs.writeFileSync(path.join(APP,'index.html'),fill('',rd('head-web.html'),
+fs.writeFileSync(path.join(APP,'index.html'),fill('',rd('head-web.html').replace('src="config.js"',()=>'src="config.js?v='+h(fs.readFileSync(path.join(APP,'config.js'),'utf8'))+'"'),
   `<link rel="stylesheet" href="koro.css?v=${h(css)}">`,`<script src="koro.js?v=${h(webJs)}"></script>`));
 // le site vitrine lit la même source de couleurs
 fs.writeFileSync(path.join(ROOT,'koro-tokens.css'),rd('css/00-tokens.css'));

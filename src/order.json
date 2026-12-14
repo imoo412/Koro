@@ -34,7 +34,19 @@
   "31-cle-ia.css",
   "32-da-clairiere.css",
   "33-cours-v6.css",
-  "34-themes.css"
+  "34-themes.css",
+  "35-agenda-v6.css",
+  "36-taches-projets.css",
+  "37-accueil-v6.css",
+  "38-progres-v6.css",
+  "39-fiches-v6.css",
+  "40-quiz-modes.css",
+  "41-compte-facturation.css",
+  "42-onboarding.css",
+  "43-google-agenda.css",
+  "44-blocage.css",
+  "45-v7-finitions.css",
+  "46-v8.css"
  ],
  "js": [
   "01-outils.js",
@@ -59,6 +71,20 @@
   "20-koro-v5.js",
   "21-langue.js",
   "23-themes-reglages.js",
+  "24-agenda-v6.js",
+  "25-taches-projets.js",
+  "26-accueil-v6.js",
+  "27-progres-v6.js",
+  "28-fiches-v6.js",
+  "29-quiz-modes.js",
+  "30-compte-facturation.js",
+  "31-onboarding.js",
+  "32-google-agenda.js",
+  "33-blocage.js",
+  "34-kibo-v7.js",
+  "35-accueil-v7.js",
+  "36-plateformes.js",
+  "37-v8.js",
   "22-boucle.js"
  ]
 }

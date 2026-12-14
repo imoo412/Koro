@@ -503,3 +503,7 @@ k8motApply();
   if(store.get('calm',false)&&K8MO.mode!=='soft'){K8MO.mode='soft';store.set('motion','soft');k8motApply()}
   $('k8mSel').value=K8MO.mode;
   $('k8mSel').onchange=e=>{K8MO.mode=e.target.value;store.set('motion',K8MO.mode);const c=K8MO.mode==='soft';store.set('calm',c);document.body.classList.toggle('calm',c);if($('calmOn'))$('calmOn').checked=c;k8motApply()}})();
+
+/* ---------- 12. liens légaux dans la fenêtre des offres ---------- */
+const LK8l={fr:{k8_legal:'En t’abonnant, tu acceptes les',k8_cgv:'conditions de vente',k8_conf:'Confidentialité'},en:{k8_legal:'By subscribing, you accept the',k8_cgv:'terms of sale',k8_conf:'Privacy'},it:{k8_legal:'Abbonandoti accetti le',k8_cgv:'condizioni di vendita',k8_conf:'Privacy'},ar:{k8_legal:'باشتراكك، أنت توافق على',k8_cgv:'شروط البيع',k8_conf:'الخصوصية'},ru:{k8_legal:'Оформляя подписку, ты принимаешь',k8_cgv:'условия продажи',k8_conf:'Конфиденциальность'},zh:{k8_legal:'订阅即表示你接受',k8_cgv:'销售条款',k8_conf:'隐私'},ja:{k8_legal:'購読すると次に同意したことになります：',k8_cgv:'販売条件',k8_conf:'プライバシー'}};
+for(const k in LK8l)if(L[k])Object.assign(L[k],LK8l[k]);

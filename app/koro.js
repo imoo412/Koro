@@ -2557,6 +2557,7 @@ const proOpen=why=>{const w=$('proW'),c=CFG,per=PL.per;if(typeof why!=='string')
   (SY.on?`<p class="lbl">${t('q_now',{d:DOCS.d.length,dm:QL().docs===Infinity?'∞':QL().docs,a:QU.ai||0,am:QL().ai===Infinity?'∞':QL().ai})}</p>`:'')+
   (isPro()&&c.stripePortal?`<a class="gh sm" href="${esc(c.stripePortal)}" target="_blank" rel="noopener">${t('pro_manage')}</a>`:'')+
   (SY.user&&!isMax()?`<p class="lbl">${t('pro_after')}</p>`:'')+
+  (/\/app\//.test(location.pathname)?`<p class="lbl k8legal">${t('k8_legal')} <a href="../cgv.html" target="_blank" rel="noopener">${t('k8_cgv')}</a> · <a href="../confidentialite.html" target="_blank" rel="noopener">${t('k8_conf')}</a></p>`:'')+
   `<div class="row2">${SY.user?`<button class="gh sm" data-a="refresh">${t('pro_refresh')}</button>`:''}<button class="gh" data-a="close">${t('close')}</button></div>`;
   if(!$('proDlg').open)$('proDlg').showModal()};
 $('proW').onclick=async e=>{const p=e.target.closest('[data-per]');if(p){PL.per=p.dataset.per;proOpen();return}
@@ -4955,6 +4956,10 @@ k8motApply();
   if(store.get('calm',false)&&K8MO.mode!=='soft'){K8MO.mode='soft';store.set('motion','soft');k8motApply()}
   $('k8mSel').value=K8MO.mode;
   $('k8mSel').onchange=e=>{K8MO.mode=e.target.value;store.set('motion',K8MO.mode);const c=K8MO.mode==='soft';store.set('calm',c);document.body.classList.toggle('calm',c);if($('calmOn'))$('calmOn').checked=c;k8motApply()}})();
+
+/* ---------- 12. liens légaux dans la fenêtre des offres ---------- */
+const LK8l={fr:{k8_legal:'En t’abonnant, tu acceptes les',k8_cgv:'conditions de vente',k8_conf:'Confidentialité'},en:{k8_legal:'By subscribing, you accept the',k8_cgv:'terms of sale',k8_conf:'Privacy'},it:{k8_legal:'Abbonandoti accetti le',k8_cgv:'condizioni di vendita',k8_conf:'Privacy'},ar:{k8_legal:'باشتراكك، أنت توافق على',k8_cgv:'شروط البيع',k8_conf:'الخصوصية'},ru:{k8_legal:'Оформляя подписку, ты принимаешь',k8_cgv:'условия продажи',k8_conf:'Конфиденциальность'},zh:{k8_legal:'订阅即表示你接受',k8_cgv:'销售条款',k8_conf:'隐私'},ja:{k8_legal:'購読すると次に同意したことになります：',k8_cgv:'販売条件',k8_conf:'プライバシー'}};
+for(const k in LK8l)if(L[k])Object.assign(L[k],LK8l[k]);
 /* ================= boucle ================= */
 let lastSec=-1;
 const redrawAll=()=>{drawP();drawC();drawT();drawN();lastSec=-1};

@@ -1952,3 +1952,4 @@ main{overflow-x:hidden}@supports (overflow-x:clip){main{overflow-x:clip}}
 html.k8gentle section.k8enter,html.k8gentle section.k8back{animation-name:k8fadeonly}
 html.k8gentle .k8spark,html.k8gentle .kbfab.k8hop svg,html.k8gentle .isle-b{animation:none!important}
 html.k8gentle .k8plin .pln{animation-name:k8fadeonly}
+.k8legal{font-size:12px;opacity:.8}.k8legal a{color:inherit}

@@ -23,6 +23,14 @@ const planOf = (s: Stripe.Subscription): "plus" | "max" => {
   const amount = price?.unit_amount ?? 0, yearly = price?.recurring?.interval === "year";
   return amount >= (yearly ? 7500 : 900) ? "max" : "plus";
 };
+// Détails affichés dans Réglages → Facturation
+const details = (s: Stripe.Subscription) => {
+  const price = s.items?.data?.[0]?.price;
+  return {
+    stripe_sub: s.id, plan_cancel: !!(s.cancel_at_period_end || s.cancel_at),
+    plan_interval: price?.recurring?.interval ?? null, plan_amount: price?.unit_amount ?? null, plan_currency: price?.currency ?? null,
+  };
+};
 const active = (s: Stripe.Subscription) => s.status === "active" || s.status === "trialing" || s.status === "past_due";
 
 Deno.serve(async (req) => {
@@ -42,7 +50,7 @@ Deno.serve(async (req) => {
       const sub = await stripe.subscriptions.retrieve(String(s.subscription));
       await admin.from("profiles").upsert({
         id: uid, plan: active(sub) ? planOf(sub) : "free", plan_until: periodEnd(sub),
-        stripe_customer: String(s.customer), updated_at: new Date().toISOString(),
+        stripe_customer: String(s.customer), updated_at: new Date().toISOString(), ...details(sub),
       });
     }
   } else if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
@@ -50,6 +58,7 @@ Deno.serve(async (req) => {
     const on = ev.type === "customer.subscription.updated" && active(sub);
     await admin.from("profiles").update({
       plan: on ? planOf(sub) : "free", plan_until: on ? periodEnd(sub) : null, updated_at: new Date().toISOString(),
+      ...(on ? details(sub) : { stripe_sub: null, plan_cancel: false }),
     }).eq("stripe_customer", String(sub.customer));
   }
   return new Response(JSON.stringify({ received: true }), { headers: { "Content-Type": "application/json" } });

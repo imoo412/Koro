@@ -4,10 +4,10 @@ window.KORO_CFG = {
   supabaseUrl: "https://wrbxebpbzmbxfvszbgkp.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyYnhlYnBiem1ieGZ2c3piZ2twIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTIzMDYsImV4cCI6MjExMjY2ODMwNn0.nbPRD9e5ul4Vk_K2764pgtL0oPMVL53qaKbUgPjmuQQ",
   // Stripe → Payment Links : colle les 4 liens de paiement
-  stripePlusMonthly: "",
-  stripePlusYearly: "",
-  stripeMaxMonthly: "",
-  stripeMaxYearly: "",
+  stripePlusMonthly: "https://buy.stripe.com/6oUaEP23mbr19spb7b6EU00",
+  stripePlusYearly: "https://buy.stripe.com/bJe3cncI0dz9gURdfj6EU01",
+  stripeMaxMonthly: "https://buy.stripe.com/cNi9AL7nGcv58olejn6EU02",
+  stripeMaxYearly: "https://buy.stripe.com/bJe7sD7nGbr11ZXa376EU03",
   // Prix affichés dans l'app (garde-les identiques à Stripe)
   pricePlusMonthly: "5,99 €",
   pricePlusYearly: "49,99 €",

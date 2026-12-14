@@ -5,49 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Confidentialité — Kōro</title>
 <meta name="theme-color" content="#000">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <style>
 :root{color-scheme:dark}
-body{margin:0;background:#000;color:#f4f4f5;font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(720px,100% - 40px);margin:0 auto;padding:60px 0 90px}
+body{margin:0;background:#000;color:#f4f4f5;font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{width:min(720px,100% - 40px);margin:0 auto;padding:calc(60px + env(safe-area-inset-top)) 0 calc(90px + env(safe-area-inset-bottom))}
 a{color:#fff}
 h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.025em;line-height:1.05;margin:28px 0 10px}
 h2{font-size:21px;letter-spacing:-.01em;margin:40px 0 8px}
-p,li{color:#c2c2c7}
+p,li{color:#c2c2c7}li{margin:6px 0}
 .back{text-decoration:none;font-size:15px}
 small{color:#8d8d93}
+.todo{background:rgba(255,196,0,.16);color:#ffd45c;border-radius:6px;padding:0 5px;font-weight:600}
+.box{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;margin:16px 0;background:rgba(255,255,255,.04)}
+nav.legal{display:flex;gap:18px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="./">← Retour à Kōro</a>
   <h1>Confidentialité</h1>
-  <small>Dernière mise à jour : 12 décembre 2026</small>
+  <small>Dernière mise à jour : 14 décembre 2026</small>
 
-  <h2>En bref</h2>
-  <p>Kōro ne contient ni publicité ni traceur, et ne vend aucune donnée. Sans compte, tout reste sur ton appareil.</p>
+  <div class="box"><b>En bref</b><ul>
+    <li>Ni publicité, ni traceur, ni revente de données.</li>
+    <li>Sans compte, tout reste sur ton appareil.</li>
+    <li>Tes PDF, ton image de fond et ta clé IA ne quittent jamais ton appareil vers Kōro.</li>
+    <li>Tu peux exporter tes données et supprimer ton compte toi-même, depuis l’app.</li>
+  </ul></div>
+
+  <h2>Qui est responsable de tes données</h2>
+  <p>Kōro Sup, éditeur de Kōro (Nice (06000), France). Pour toute question sur tes données : <a href="mailto:imoo.prooo@gmail.com">imoo.prooo@gmail.com</a>.</p>
 
   <h2>Sans compte</h2>
-  <p>Tes séances, fiches, matières et réglages sont enregistrés uniquement dans le stockage local de ton navigateur, sur ton appareil. Personne d’autre n’y a accès. Effacer les données du site les supprime.</p>
+  <p>Tes séances, fiches, questions, matières, agenda, objectifs et réglages sont enregistrés uniquement dans le stockage local de ton navigateur ou de l’app, sur ton appareil. Personne d’autre n’y a accès. Effacer les données du site les supprime.</p>
+  <p>Kōro n’utilise pas de cookie publicitaire ni de mesure d’audience. Le stockage local sert seulement à faire marcher l’app : c’est pour ça qu’il n’y a pas de bandeau de cookies.</p>
 
   <h2>Avec un compte</h2>
   <ul>
-    <li><b>Ce qui est enregistré</b> : ton adresse e-mail, ton mot de passe sous forme chiffrée, et une copie de ta progression (séances, fiches, matières, réglages) pour la retrouver sur tes autres appareils.</li>
-    <li><b>Où</b> : chez Supabase, notre hébergeur de base de données. Chaque compte ne peut lire et modifier que ses propres données.</li>
-    <li><b>Pourquoi</b> : uniquement pour synchroniser ta progression. Ton e-mail ne sert qu’à la connexion et à la réinitialisation du mot de passe.</li>
-    <li><b>Ce qui ne l’est pas</b> : l’image de fond que tu choisis et l’état des minuteurs en cours restent sur l’appareil.</li>
+    <li><b>Ce qui est enregistré</b> : ton adresse e-mail, ton mot de passe sous forme chiffrée, et une copie de ta progression (séances, fiches et questions, matières, agenda, objectifs, réglages) pour la retrouver sur tes autres appareils.</li>
+    <li><b>Ce qui reste sur l’appareil</b> : tes cours PDF et leurs annotations, ton image de fond, ta clé IA et l’état des minuteurs en cours.</li>
+    <li><b>Où</b> : chez Supabase, hébergeur de la base de données, sur des serveurs situés en Irlande (Union européenne, région eu-west-1). Chaque compte ne peut lire et modifier que ses propres données. Les échanges sont chiffrés (HTTPS).</li>
+    <li><b>Pourquoi</b> : pour synchroniser ta progression et gérer ton compte (base légale : l’exécution du service que tu as demandé). Ton e-mail sert à la connexion et à la réinitialisation du mot de passe, jamais à de la publicité.</li>
+    <li><b>Combien de temps</b> : tant que tu gardes ton compte. Quand tu le supprimes, tes données sont effacées du serveur tout de suite.</li>
   </ul>
 
-  <h2>Services tiers</h2>
-  <p>Kōro charge ses bibliothèques (affichage 3D, animations, connexion) depuis le réseau de diffusion jsDelivr et des polices depuis Google Fonts. Comme pour tout site, ces services voient ton adresse IP au moment du chargement.</p>
+  <h2>Abonnement (Kōro Plus et Kōro Max)</h2>
+  <p>Les paiements sont traités par Stripe, qui reçoit ton e-mail et ta carte bancaire. Kōro n’a jamais accès à ton numéro de carte. Kōro conserve seulement ton identifiant client Stripe, ton offre, son prix, sa date de fin et le nombre de créations par IA utilisées ce mois-ci. Les factures sont gardées 10 ans, comme la loi l’impose pour la comptabilité.</p>
 
-  <h2>Supprimer tes données</h2>
-  <p>Déconnecte-toi et efface les données du site pour supprimer la copie locale. Pour supprimer ton compte et ta progression en ligne, écris-nous : nous le faisons sous 30 jours.</p>
+  <h2>Intelligence artificielle</h2>
+  <ul>
+    <li><b>Avec ta propre clé IA (Gemini ou Claude)</b> : le texte que tu choisis (pages de cours, messages à Kibo) part directement de ton appareil vers Google (Gemini) ou Anthropic (Claude), sans passer par Kōro. Ta clé reste sur ton appareil et n’est jamais envoyée à Kōro. Les conditions du service choisi s’appliquent. Attention : avec une clé Gemini gratuite, Google peut utiliser ce que tu envoies pour améliorer ses produits. N’y mets pas d’informations personnelles.</li>
+    <li><b>Créations incluses dans ton abonnement</b> : le texte des pages choisies est envoyé au serveur de Kōro puis à Anthropic (Claude) pour rédiger les fiches et les questions. Kōro ne le conserve pas.</li>
+    <li><b>Dans l’app Mac installée depuis Claude</b> : l’IA peut passer par ton propre compte Claude, selon les conditions d’Anthropic.</li>
+  </ul>
+  <p>Kibo fonctionne aussi sans IA : ses réactions, le planning automatique et la méthode des J sont calculés sur ton appareil.</p>
 
-  <h2>Contact</h2>
-  <p>Pour toute question sur tes données : <a href="mailto:contact@exemple.fr">contact@exemple.fr</a> (adresse à remplacer).</p>
-  <h2>Paiements et IA (Kōro Plus et Kōro Max)</h2>
-  <p>Les paiements sont traités par Stripe, qui reçoit ton e-mail et tes données de carte ; Kōro conserve seulement ton identifiant client Stripe et la date de fin de ton abonnement. Quand tu demandes des fiches par IA, le texte des pages choisies est envoyé à Anthropic (Claude) pour rédiger les questions, puis n’est pas conservé par Kōro. Tes PDF et tes annotations restent sur ton appareil.</p>
+  <h2>Google Agenda, Apple Calendrier, Outlook</h2>
+  <ul>
+    <li><b>Voir Kōro dans ton agenda</b> : Kōro crée des liens privés, avec un jeton secret. Ton agenda (par exemple Google) interroge ces liens, et le serveur de Kōro lui renvoie tes cours, examens et révisions. Tu peux changer ces liens à tout moment : les anciens cessent de marcher.</li>
+    <li><b>Voir ton agenda dans Kōro</b> : l’adresse secrète que tu colles est enregistrée avec ta progression, et le serveur de Kōro s’en sert seulement pour lire ton agenda.</li>
+  </ul>
+
+  <h2>Notifications et blocage sur Mac</h2>
+  <p>Les rappels de la méthode des J sont préparés sur ton appareil. Sur Mac, la liste des apps que tu choisis de fermer pendant une séance ne quitte jamais ton ordinateur.</p>
+
+  <h2>Services techniques</h2>
+  <p>Kōro charge ses bibliothèques (3D, animations, connexion) depuis jsDelivr et ses polices depuis Google Fonts. Comme pour tout site, ces services voient ton adresse IP au moment du chargement.</p>
+
+  <h2>Données envoyées hors de l’Union européenne</h2>
+  <p>Les comptes sont hébergés dans l’Union européenne (Irlande). Stripe, Anthropic, Google, GitHub et jsDelivr peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD (Data Privacy Framework ou clauses contractuelles types de la Commission européenne).</p>
+
+  <h2>Moins de 15 ans</h2>
+  <p>Sans compte, Kōro s’utilise à tout âge. Pour créer un compte avant 15 ans, il faut l’accord d’un parent.</p>
+
+  <h2>Tes droits</h2>
+  <ul>
+    <li><b>Récupérer tes données</b> : Réglages → Compte → Exporter mes données.</li>
+    <li><b>Supprimer ton compte</b> : Réglages → Compte → Supprimer mon compte. Ton abonnement est résilié et tes données sont effacées du serveur.</li>
+    <li><b>Accès, rectification, opposition, limitation</b> : écris à <a href="mailto:imoo.prooo@gmail.com">imoo.prooo@gmail.com</a>. Réponse sous un mois.</li>
+    <li>Si tu penses que tes droits ne sont pas respectés, tu peux te plaindre auprès de la CNIL (cnil.fr).</li>
+  </ul>
+
+  <nav class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">Conditions d’utilisation et de vente</a></nav>
 </main>
 </body>
 </html>

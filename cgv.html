@@ -3,42 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Conditions générales de vente — Kōro</title>
+<title>Conditions d’utilisation et de vente — Kōro</title>
 <meta name="theme-color" content="#000">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <style>
 :root{color-scheme:dark}
-body{margin:0;background:#000;color:#f4f4f5;font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(720px,100% - 40px);margin:0 auto;padding:60px 0 90px}
+body{margin:0;background:#000;color:#f4f4f5;font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{width:min(720px,100% - 40px);margin:0 auto;padding:calc(60px + env(safe-area-inset-top)) 0 calc(90px + env(safe-area-inset-bottom))}
 a{color:#fff}
 h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.025em;line-height:1.05;margin:28px 0 10px}
 h2{font-size:21px;letter-spacing:-.01em;margin:40px 0 8px}
-p,li{color:#c2c2c7}
+p,li{color:#c2c2c7}li{margin:6px 0}
 .back{text-decoration:none;font-size:15px}
 small{color:#8d8d93}
+.todo{background:rgba(255,196,0,.16);color:#ffd45c;border-radius:6px;padding:0 5px;font-weight:600}
+.box{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;margin:16px 0;background:rgba(255,255,255,.04)}
+nav.legal{display:flex;gap:18px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="./">← Retour à Kōro</a>
-  <h1>Conditions générales de vente</h1>
-  <p><small>Modèle à compléter avant d’encaisser le premier paiement. Mise à jour : 12 décembre 2026.</small></p>
-  <h2>1. Vendeur</h2>
-  <p>[Prénom Nom], entrepreneur individuel (micro-entreprise), SIRET [numéro], [adresse], contact : [e-mail de contact]. TVA non applicable, article 293 B du CGI.</p>
-  <h2>2. Service</h2>
-  <p>Kōro est une application de concentration et de révision. La version gratuite est utilisable sans limite de temps. La version gratuite comprend 3 cours PDF, 10 créations par intelligence artificielle (IA) par mois et 15 messages par jour à l’assistant Kibo. L’abonnement <b>Kōro Plus</b> porte ces limites à 30 cours PDF, 100 créations par mois et 100 messages par jour. L’abonnement <b>Kōro Max</b> les rend illimitées. Les fonctions d’IA passent par une clé IA personnelle que l’utilisateur ajoute dans l’app (par exemple une clé Gemini gratuite de Google) : le service d’IA choisi applique ses propres conditions et limites, indépendantes de Kōro.</p>
-  <h2>3. Prix et paiement</h2>
-  <p>Kōro Plus coûte 5,99 € par mois ou 49,99 € par an ; Kōro Max coûte 11,99 € par mois ou 99,99 € par an, toutes taxes comprises. Le paiement se fait par carte bancaire via Stripe, prestataire de paiement sécurisé. Kōro n’a jamais accès à tes numéros de carte.</p>
-  <h2>4. Durée et résiliation</h2>
-  <p>L’abonnement se renouvelle automatiquement à la fin de chaque période. Tu peux le résilier à tout moment depuis l’app (Réglages → Voir les offres → Gérer mon abonnement). L’offre reste active jusqu’à la fin de la période déjà payée ; aucune somme n’est due ensuite.</p>
-  <h2>5. Droit de rétractation</h2>
-  <p>Tu disposes de 14 jours pour te rétracter après la souscription. En utilisant la création par IA pendant ce délai, tu demandes expressément l’exécution immédiate du service et reconnais perdre ton droit de rétractation pour la partie déjà utilisée (article L221-28 du Code de la consommation). Pour une demande de remboursement : [e-mail de contact].</p>
-  <h2>6. Contenu de l’IA</h2>
-  <p>Les questions sont générées automatiquement à partir de tes documents et peuvent contenir des erreurs. Elles ne remplacent pas ton cours. Tu restes responsable des documents que tu importes et dois avoir le droit de les utiliser.</p>
-  <h2>7. Données personnelles</h2>
-  <p>Voir la <a href="confidentialite.html">page Confidentialité</a>.</p>
-  <h2>8. Litiges</h2>
-  <p>Droit français. En cas de litige, contacte-nous d’abord à [e-mail de contact]. Tu peux aussi recourir gratuitement à un médiateur de la consommation : [nom et site du médiateur].</p>
+  <h1>Conditions d’utilisation et de vente</h1>
+  <small>Dernière mise à jour : 14 décembre 2026</small>
+
+  <h2>1. Qui vend</h2>
+  <p>Kōro Sup, entreprise individuelle (micro-entreprise) en cours d’immatriculation, SIRET à venir, Nice (06000), France. Contact : <a href="mailto:imoo.prooo@gmail.com">imoo.prooo@gmail.com</a>. TVA non applicable, article 293 B du Code général des impôts.</p>
+
+  <h2>2. Le service</h2>
+  <p>Kōro est une application de concentration, d’organisation et de révision. La version gratuite est utilisable sans limite de temps, avec ou sans compte. Elle comprend 3 cours PDF, 10 créations par intelligence artificielle (IA) par mois et 15 messages par jour à Kibo.</p>
+  <p>Kōro Plus porte ces limites à 30 cours PDF, 100 créations par mois et 100 messages par jour. Kōro Max les rend illimitées. Si tu utilises ta propre clé IA (par exemple une clé Gemini gratuite), le service d’IA choisi applique ses propres conditions et limites, indépendantes de Kōro.</p>
+
+  <h2>3. Ton compte</h2>
+  <p>Tu es responsable de ton mot de passe et de ce que tu importes dans Kōro : tu dois avoir le droit d’utiliser tes documents. Il est interdit de détourner le service, de tenter d’accéder aux données d’autres comptes ou de surcharger les serveurs. En cas d’abus, le compte peut être suspendu, après un message d’avertissement sauf urgence.</p>
+
+  <h2>4. Prix et paiement</h2>
+  <p>Kōro Plus : 5,99 € par mois ou 49,99 € par an. Kōro Max : 11,99 € par mois ou 99,99 € par an. Prix toutes taxes comprises. Le paiement se fait par carte bancaire via Stripe, prestataire de paiement sécurisé.</p>
+
+  <h2>5. Durée et résiliation</h2>
+  <p>L’abonnement se renouvelle automatiquement à la fin de chaque période. Tu peux le résilier à tout moment, en quelques clics, depuis l’app : Réglages → Voir les offres → Gérer mon abonnement. L’offre reste active jusqu’à la fin de la période déjà payée, puis Kōro repasse en version gratuite. Rien n’est plus prélevé ensuite.</p>
+
+  <h2>6. Droit de rétractation</h2>
+  <p>Tu as 14 jours après la souscription pour changer d’avis, sans avoir à te justifier. Au moment du paiement, tu peux demander que l’abonnement commence tout de suite. Si tu te rétractes ensuite, tu es remboursé, moins la part correspondant aux jours déjà écoulés (article L221-25 du Code de la consommation). Le remboursement est fait sous 14 jours, sur la carte utilisée.</p>
+  <p>Pour te rétracter, écris à <a href="mailto:imoo.prooo@gmail.com">imoo.prooo@gmail.com</a>, par exemple avec ce message : « Je vous notifie par la présente ma rétractation du contrat portant sur l’abonnement Kōro [Plus ou Max], souscrit le [date], au nom de [nom], adresse e-mail du compte : [e-mail]. »</p>
+
+  <h2>7. Garanties</h2>
+  <p>Tu bénéficies de la garantie légale de conformité des contenus et services numériques (articles L224-25-12 et suivants du Code de la consommation). Si une fonction payante ne marche pas comme prévu, écris-nous : nous la corrigeons ou te remboursons la période concernée.</p>
+
+  <h2>8. Contenu créé par l’IA</h2>
+  <p>Les fiches, questions et réponses de Kibo sont générées automatiquement et peuvent contenir des erreurs. Elles ne remplacent pas ton cours ni tes professeurs.</p>
+
+  <h2>9. Responsabilité</h2>
+  <p>Kōro est fourni avec soin, mais une coupure peut arriver. Garde une copie de tes cours importants : l’export de tes données est disponible dans Réglages → Compte. Sur Mac, le blocage des apps t’aide à te concentrer mais ne remplace pas un contrôle parental.</p>
+
+  <h2>10. Données personnelles</h2>
+  <p>Voir la page <a href="confidentialite.html">Confidentialité</a>.</p>
+
+  <h2>11. Changements</h2>
+  <p>Ces conditions peuvent évoluer. En cas de changement important, tu es prévenu dans l’app au moins 30 jours avant. Si tu n’es pas d’accord, tu peux résilier sans frais.</p>
+
+  <h2>12. Litiges</h2>
+  <p>Droit français. En cas de problème, écris d’abord à <a href="mailto:imoo.prooo@gmail.com">imoo.prooo@gmail.com</a>. Si aucune solution n’est trouvée, tu peux recourir gratuitement au médiateur de la consommation : <span class="todo">[médiateur choisi à l’ouverture des abonnements payants]</span>.</p>
+
+  <nav class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">Conditions d’utilisation et de vente</a></nav>
 </main>
 </body>
 </html>

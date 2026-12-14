@@ -57,3 +57,17 @@ grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.progress to authenticated;
 grant select on public.profiles to authenticated;
 grant all on public.progress, public.profiles to service_role;
+
+-- ============ v6 : onglet Facturation ============
+-- À relancer sans risque. Le webhook Stripe remplit ces colonnes ; l'élève ne peut que les lire.
+alter table public.profiles add column if not exists stripe_sub    text;     -- abonnement Stripe en cours
+alter table public.profiles add column if not exists plan_cancel   boolean not null default false; -- résilié, actif jusqu'à plan_until
+alter table public.profiles add column if not exists plan_interval text;     -- month ou year
+alter table public.profiles add column if not exists plan_amount   int;      -- prix en centimes
+alter table public.profiles add column if not exists plan_currency text;     -- eur
+
+-- ============ v6 : liens d'abonnement agenda (Google Agenda, Apple Calendrier) ============
+-- Un jeton secret par élève, créé et changé uniquement par la fonction « calendar ».
+alter table public.profiles add column if not exists ics_token text;
+alter table public.profiles add column if not exists ics_tz    text;   -- fuseau horaire, ex. Europe/Paris
+create unique index if not exists profiles_ics_token on public.profiles (ics_token);

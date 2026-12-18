@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="Kōro">
+  <!-- Icône Kōro v2 (18/12/2026) : carré plein bord (iOS et Android arrondissent eux-mêmes).
+       Anneau papier = la session (270°), lumière ambre = la récompense, pousse = la progression.
+       Couleurs = tokens : forêt #1C3A29→#132A1D, papier #F3F0E8, mousse #86C597 / #A3D6B0, ambre #E7B866. -->
+  <defs>
+    <linearGradient id="k-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22432F"/>
+      <stop offset="1" stop-color="#11261A"/>
+    </linearGradient>
+    <radialGradient id="k-glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#2E5A40" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#2E5A40" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#k-bg)"/>
+  <rect width="100" height="100" fill="url(#k-glow)"/>
+  <!-- anneau : 270° depuis midi, dans le sens des aiguilles -->
+  <circle cx="50" cy="52" r="30" fill="none" stroke="#F3F0E8" stroke-opacity=".16" stroke-width="10"/>
+  <circle cx="50" cy="52" r="30" fill="none" stroke="#F3F0E8" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="141.37 200" transform="rotate(-90 50 52)"/>
+  <!-- lumière de fin de session -->
+  <circle cx="20" cy="52" r="7.6" fill="#E7B866"/>
+  <!-- pousse -->
+  <path d="M50 68 V59" stroke="#A3D6B0" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+  <path d="M50 56 C50 45 57 38 68 37 C68 48 61 55 50 56 Z" fill="#86C597"/>
+  <path d="M50 58 C49 51 44 46 36 46 C36 53 41 58 50 58 Z" fill="#A3D6B0"/>
+</svg>

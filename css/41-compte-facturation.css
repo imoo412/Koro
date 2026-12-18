@@ -1,0 +1,36 @@
+/* ==========================================================================
+   v6 lot 8 — Connexion Google, Facturation, Mes données
+   ========================================================================== */
+.oauth{display:flex;flex-direction:column;gap:8px;width:100%}
+.oab{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.oab:hover:not(:disabled){border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.oab:disabled{opacity:.6;cursor:progress}
+.oab svg{flex:none}
+.oaor{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0;color:var(--mid);font-size:13px}
+.oaor::before,.oaor::after{content:"";flex:1;height:1px;background:var(--line)}
+.billw{display:flex;flex-direction:column;gap:12px}
+.blc{padding:16px;display:flex;flex-direction:column;gap:6px;text-align:start}
+.blc.paid{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.blc .lbl{margin:0;text-align:start}
+.blp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.blp b{font-size:20px;font-weight:650}
+.blp span{font:500 14px 'Geist Mono',ui-monospace,monospace;color:var(--mid)}
+.blst{margin:0;font-size:14px;line-height:1.45;color:var(--mid)}
+.blst.warn{color:var(--ink);background:color-mix(in srgb,var(--clay,#c4704f) 16%,transparent);padding:8px 10px;border-radius:10px}
+.blb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.blh{margin:8px 0 0;font-size:14px}
+.blus{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.blu>div{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+.blu b{font:500 13px 'Geist Mono',ui-monospace,monospace;color:var(--mid)}
+.blu .pb.hi>i{background:var(--clay,#c4704f)}
+.blinv{padding:14px 16px;text-align:start}
+.blinv h4{margin:0 0 8px;font-size:14px}
+.blinv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.blinv li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.blinv li:first-child{border-top:0}
+.blinv li b{font:500 13px 'Geist Mono',ui-monospace,monospace;margin-inline-start:auto}
+.blinv li em{font-style:normal;font-size:12px}
+.blinv .lbl{margin:0}
+.dtw .lbl{margin:0;text-align:start}
+.dtb{display:flex;flex-wrap:wrap;gap:8px}
+.dth{font-size:12px}

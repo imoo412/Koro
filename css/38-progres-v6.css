@@ -1,0 +1,41 @@
+/* ==========================================================================
+   v6 lot 5 — Progrès : objectifs, historique, Ville
+   ========================================================================== */
+section#goals{width:min(760px,100%);align-items:stretch;gap:14px}
+#goals>*{width:100%}
+.ogc{display:flex;flex-direction:column;gap:8px;padding:18px}
+.ogc h4{margin:0;font-size:15px}
+.ogtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ogset{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
+.ogset label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mid)}
+.ogset input,.ogset select,.ogsi input{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.ogrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin-top:4px}
+.ogrow b{font-weight:600;font-variant-numeric:tabular-nums}
+.ogrow span{display:inline-flex;align-items:center;gap:8px}
+.ogb{display:block;height:8px;border-radius:4px}
+.ogb i{border-radius:4px}
+.ogmsg{margin:8px 0 0;font-size:15px;line-height:1.45}
+.ogreg{margin:0}
+.ogsub{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.ogs .ogrow span i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ogs .ogrow b{margin-inline-start:auto}
+.ogsi{display:inline-flex;align-items:center;gap:6px;flex:none}
+.ogsi input{width:74px;min-height:36px;padding:0 8px;text-align:center}
+.ogsi small{color:var(--mid);font-size:12px}
+.oghist{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.oghist li{display:grid;grid-template-columns:minmax(120px,auto) 1fr 92px;align-items:center;gap:10px;font-size:13px;color:var(--mid)}
+.oghist b{color:var(--ink);font-weight:600;text-align:end;display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;font-variant-numeric:tabular-nums}
+.oghist b .i{width:15px;height:15px}
+.ogbar{position:relative;height:10px;border-radius:5px;background:var(--fill)}
+.ogbar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.oghist li.ok .ogbar i{background:var(--ink)}
+.ogbar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mid);opacity:.6}
+@media(max-width:520px){.ogset{grid-template-columns:1fr}.oghist li{grid-template-columns:96px 1fr 70px}}
+/* Ville */
+#city{width:100%;height:auto;max-height:520px;display:block}
+.isl.citym{min-height:0}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.pgseg button[aria-checked="true"]{background:light-dark(#fff,#636366);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.isl.citym #g3,.isl.citym #isl,.isl.citym .g3t,.isl.citym .g3k,.isl.citym .g3h{display:none!important}
+.isl.citym #city{display:block!important;position:static;aspect-ratio:auto}
+@media(max-width:520px){.ogs .ogrow{display:grid;grid-template-columns:1fr auto;row-gap:6px}.ogs .ogrow b{grid-column:1;grid-row:2;margin:0;font-weight:500;color:var(--mid);font-size:13px}.ogs .ogsi{grid-column:2;grid-row:1/3}}

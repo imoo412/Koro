@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Thèmes de couleur (Réglages › Apparence)
+   Les valeurs des thèmes sont dans 00-tokens.css (section 3) ;
+   ce fichier ne garde que le sélecteur et la fenêtre des réglages.
+   Contrastes AA vérifiés : texte ≥ 4,5:1, contrôles ≥ 3:1.
+   ========================================================================== */
+/* Sélecteur de thème dans les réglages */
+.palg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.palg button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:start;min-height:var(--tap)}
+.palg button:hover{background:var(--surface-2)}
+.palg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.palg i{display:flex;width:100%;height:30px;border-radius:7px;overflow:hidden;border:1px solid rgb(127 127 127 / .25)}
+.palg i b{flex:1}
+
+/* ==========================================================================
+   Réglages : fenêtre au centre (comme l'app Claude), sections à gauche
+   ========================================================================== */
+#scrim{z-index:79;background:rgb(0 0 0 / .45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#set,body.app #set,html[dir=rtl] #set{position:fixed;inset:0;margin:auto;top:0;bottom:0;left:0;right:0;width:min(880px,calc(100vw - 48px));height:min(660px,calc(100dvh - 64px));
+  z-index:80;padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 30px 80px -20px rgb(0 0 0 / .55),0 2px 8px rgb(0 0 0 / .2);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity var(--dur-panel) var(--ease-out),transform var(--dur-panel) var(--ease-out),visibility 0s linear var(--dur-panel)}
+#set.open,html[dir=rtl] #set.open{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-panel) var(--ease-out),transform var(--dur-panel) var(--ease-out),visibility 0s}
+#set .sh{padding:16px 16px 12px 22px;margin:0;border-bottom:1px solid var(--line);flex:none}
+#set h2{font-size:20px;font-weight:650;letter-spacing:-.01em}
+.setw{flex:1;display:flex;min-height:0}
+.setnav{flex:none;width:210px;padding:12px 10px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.setnav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;text-align:start}
+.setnav button:hover{background:var(--fill);color:var(--ink)}
+.setnav button[aria-selected="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.setnav .i{width:18px;height:18px;flex:none}
+.setc{flex:1;overflow-y:auto;padding:6px 24px 32px;overscroll-behavior:contain}
+#set .setp{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;max-width:600px;min-height:0;padding:0;margin:0}
+.setp[hidden]{display:none}
+#set .setp h3{margin:18px 0 2px}
+@media (max-width:720px){
+  #set,body.app #set,html[dir=rtl] #set{width:100%;height:100%;border-radius:0;border:0;padding-top:env(safe-area-inset-top)}
+  .setw{flex-direction:column}
+  .setnav{width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-bottom:1px solid var(--line);padding:8px 10px;scrollbar-width:none}
+  .setnav::-webkit-scrollbar{display:none}
+  .setnav button{flex:none;min-height:36px;border-radius:var(--radius-pill);padding:0 14px}
+  .setnav .i{display:none}
+  .setc{padding:4px 16px calc(32px + env(safe-area-inset-bottom))}
+}

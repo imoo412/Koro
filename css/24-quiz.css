@@ -1,0 +1,6 @@
+/* quiz */
+.qzl{display:flex;flex-direction:column;gap:10px;width:100%}
+.qzr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;padding:16px 18px;border-inline-start:4px solid var(--c,var(--line))}
+.qzr>div{display:flex;flex-direction:column;gap:5px}.qzr b{font-size:16px}.qzr .pb{max-width:280px}
+.qzp{font-size:20px;font-weight:700}
+.emp5{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 20px;text-align:center}.emp5 h2{margin:0}

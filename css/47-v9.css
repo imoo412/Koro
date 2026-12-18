@@ -1,0 +1,103 @@
+/* ==========================================================================
+   v9 · refonte phase 3 : navigation à 6 onglets, Session plein écran,
+   pastille de session, nouvel Accueil. Uniquement des tokens (00-tokens.css).
+   ========================================================================== */
+.n9num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ---------- bouton « Commencer une session » ---------- */
+.n9go{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 14px;margin:2px 0 8px;border:0;border-radius:var(--radius-sm);
+  background:var(--moss);color:var(--on-moss);font:600 14px/1.2 var(--font-text);cursor:pointer;text-align:start;
+  transition:background-color var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-out)}
+.n9go:hover{background:var(--moss-strong)}
+.n9go:active{transform:scale(.98)}
+.n9go:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.n9go .i,.n9start .i,.n9dot .i{width:16px;height:16px;fill:currentColor;stroke:none;flex:none}
+@media(min-width:601px) and (max-width:1099px){.n9go{justify-content:center;padding:0}.n9go span{display:none}}
+.n9ses{display:none}
+@media(max-width:600px){
+  .n9go{display:none}
+  .n9ses{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:50px;padding:0 0 2px;border:0;background:none;
+    color:var(--ink);font:600 10px/1.1 var(--font-text);cursor:pointer}
+  .n9dot{width:42px;height:42px;margin-top:-16px;border-radius:50%;display:grid;place-items:center;background:var(--moss);color:var(--on-moss);box-shadow:var(--shadow-2)}
+  .n9dot .i{width:18px;height:18px}
+  .n9ses:active .n9dot{transform:scale(.94)}
+}
+
+/* ---------- Session plein écran ---------- */
+.n9bar[hidden]{display:none!important}
+.n9bar{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:12px;padding:10px 0;margin-bottom:6px}
+body.n9s .side{display:none!important}
+body.n9s .shell{grid-template-columns:minmax(0,1fr)!important}
+body.n9s #subnav,body.n9s #dayM{display:none!important}
+.n9seg{display:inline-flex;gap:2px;padding:3px;margin-inline:auto;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--sunk) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.n9seg button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:calc(var(--radius-sm) - 3px);background:transparent;color:var(--ink-2);
+  font:600 14px var(--font-text);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.n9seg button:hover{color:var(--ink)}
+.n9seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.n9seg .i{width:17px;height:17px}
+.n9opt{display:flex;gap:2px}
+.n9opt .icb[aria-pressed="true"]{background:var(--moss-soft);color:var(--moss)}
+.n9x{flex:none}
+@media(max-width:600px){
+  .n9bar{flex-wrap:wrap;gap:8px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .n9seg{margin-inline:0;flex:1;justify-content:space-between}
+  .n9seg button{flex:1;justify-content:center;padding:0 8px}
+  .n9seg button:not([aria-selected="true"]) span{display:none}
+  .n9opt{width:100%;justify-content:center;gap:10px}
+  body.n9s main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- pastille de session ---------- */
+.n9pill{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:var(--z-toast);
+  display:flex;align-items:center;gap:10px;min-height:var(--tap);max-width:calc(100vw - 32px);padding:0 18px;border:0;border-radius:var(--radius-pill);
+  background:var(--ink);color:var(--bg);font:600 14px var(--font-text);box-shadow:var(--shadow-2);cursor:pointer;
+  animation:n9in var(--dur-panel) var(--ease-out)}
+.n9pill[hidden]{display:none}
+.n9pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;animation:n9beat 2.4s var(--ease-in-out) infinite}
+.n9pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n9pill:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media(min-width:601px){.n9pill{left:calc(50% + 116px)}html[dir="rtl"] .n9pill{left:calc(50% - 116px)}}
+@media(min-width:601px) and (max-width:1099px){.n9pill{left:calc(50% + 48px)}html[dir="rtl"] .n9pill{left:calc(50% - 48px)}}
+@media(max-width:600px){.n9pill{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@keyframes n9beat{50%{opacity:.35}}
+@keyframes n9in{from{opacity:0;transform:translate(-50%,8px)}}
+
+/* ---------- Accueil ---------- */
+.n9 #home #wFoc{display:none!important}
+.n9 #home .hm-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.n9 #home #wNext{grid-column:1/-1!important}
+@media(max-width:860px){.n9 #home .hm-grid{grid-template-columns:minmax(0,1fr)!important}}
+.n9next{display:grid;gap:14px;padding:22px 24px}
+.n9kick{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.n9next h2{margin:0;font-size:clamp(24px,3.2vw,32px);line-height:1.1;overflow-wrap:anywhere}
+.n9big{display:block;font-size:clamp(44px,7vw,68px);font-weight:600;line-height:1}
+.n9meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--ink-2);font-size:14px}
+.n9chip{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border:1px solid var(--line);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--ink)}
+.n9chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.n9modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.n9modes button{display:grid;justify-items:start;gap:2px;min-height:var(--tap);padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface-2);color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.n9modes button:hover{border-color:var(--border)}
+.n9modes button[aria-checked="true"]{border-color:var(--moss);background:var(--moss-soft);box-shadow:inset 0 0 0 1px var(--moss)}
+.n9modes .i{width:18px;height:18px;margin-bottom:4px}
+.n9modes b{font-size:14px}
+.n9modes small{font-size:12px;color:var(--mute)}
+.n9act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.n9act .go{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:420px){.n9modes{gap:6px}.n9modes button{padding:10px 8px}.n9act .go{flex:1;justify-content:center}}
+.n9sc h4{margin-bottom:4px}
+.n9list{display:grid}
+.n9list button{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);
+  font:inherit;font-size:15px;text-align:start;cursor:pointer;border-radius:0;transition:background-color var(--dur-hover) var(--ease-out)}
+.n9list button:last-child{border-bottom:0}
+.n9list button:hover{background:var(--fill)}
+.n9list button>span{flex:1;overflow-wrap:anywhere}
+.n9list .i{width:20px;height:20px;flex:none;color:var(--moss)}
+.n9list .n9chev{width:16px;height:16px;color:var(--mute)}
+html[dir="rtl"] .n9chev{transform:scaleX(-1)}
+
+/* l'ancrage vit maintenant dans Révisions › Fiches */
+#cards > .k8anc{margin:4px 0 18px}
+
+@media(prefers-reduced-motion:reduce){.n9pill,.n9pill i{animation:none}}
+.n9 #home > .k8anc,.n9 #home .hm-grid ~ .k8anc{display:none!important}

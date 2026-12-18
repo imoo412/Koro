@@ -1,0 +1,8 @@
+/* sous-onglets */
+.subnav{position:sticky;top:0;z-index:5;width:min(1120px,100%);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:-6px 0 4px;background:linear-gradient(var(--bg) 70%,transparent)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mid);font:600 14px var(--sys,inherit);cursor:pointer;transition:background .15s,color .15s}
+.subnav button svg{width:17px;height:17px}
+.subnav button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.subnav button em{font-style:normal;font-size:12px;opacity:.7}
+.subnav button:not([aria-selected=true]):hover{color:var(--ink);background:var(--fill)}

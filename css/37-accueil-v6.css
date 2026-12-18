@@ -1,0 +1,27 @@
+/* ==========================================================================
+   v6 lot 4 — Accueil : emploi du temps · Focus en un geste · révisions · tâches
+   ========================================================================== */
+.hm-grid.h6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h6 .w-now{grid-column:span 2}
+.h6 .w-subj{grid-column:span 3}
+.h6 .w-foc,.h6 .w-rev,.h6 .w-tk,.h6 .w-goal{grid-column:span 1}
+.h6 .w h4{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.h6 .w h4 .lbl{font-size:13px;font-weight:500;margin:0 auto 0 0}
+.hfopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+.hfopts button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink-2);font:inherit;cursor:pointer;text-align:center;min-height:88px;justify-content:center}
+.hfopts button:hover{background:var(--fill)}
+.hfopts button .i{width:22px;height:22px}
+.hfopts button b{font-size:13px;font-weight:600;line-height:1.2}
+.hfopts button small{font:500 12px 'Geist Mono',ui-monospace,monospace;color:var(--mid)}
+.hfopts button[aria-checked="true"]{border-color:var(--ink);background:var(--fill);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hfgo{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto}
+.hfgo .i{width:18px;height:18px;fill:currentColor;stroke:none}
+.hflive{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--fill);margin:2px 0 10px;cursor:pointer}
+.hflive .lbl{margin:0;font-size:13px}
+.hfv{font:600 26px 'Geist Mono',ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.w-foc{display:flex;flex-direction:column}
+.w-tk .tkl{margin-top:2px}
+.w-tk .tk{padding:7px 2px}
+.w-tk .tk:last-child{border-bottom:0}
+.hmmore{margin-top:6px;font-size:13px;color:var(--mid);text-decoration:none}
+@media(max-width:900px){.hm-grid.h6{grid-template-columns:1fr}.h6 .w-now,.h6 .w-foc,.h6 .w-rev,.h6 .w-tk,.h6 .w-goal,.h6 .w-subj{grid-column:auto}}

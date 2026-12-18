@@ -1,0 +1,5 @@
+/* agenda : vraies couleurs */
+.ce{background:color-mix(in srgb,var(--c) 24%,var(--card));border-inline-start:3px solid var(--c)}
+.cr{background:color-mix(in srgb,var(--c) 18%,var(--card));border-inline-start:3px solid var(--c)}
+.evk{flex-wrap:wrap}.evk button{background:var(--c);box-shadow:none;cursor:pointer}.evk button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.danger{color:#ff453a}

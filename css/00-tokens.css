@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Kōro — tokens de design (SOURCE UNIQUE, site + app) · v2 · 18/12/2026
+   Le build copie ce fichier en /koro-tokens.css pour le site.
+   Aucune couleur, police, taille, rayon, ombre, durée ni courbe n'est écrite
+   en dur ailleurs. Clair/sombre via light-dark().
+   Contrastes vérifiés (WCAG 2.2 AA) : texte ≥ 4,5:1, contrôles ≥ 3:1.
+   Spécimen : lab/styleguide.html
+   Ordre : 1. fondations  2. anciens noms (alias)  3. thèmes  4. réglages
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Neutres (papier · pierre · écorce) ---------- */
+  --bg:          light-dark(#F3F0E8, #0E1310);   /* fond de page */
+  --surface:     light-dark(#FBFAF6, #151B17);   /* cartes, panneaux */
+  --surface-2:   light-dark(#F7F5EF, #1A211C);   /* survol, carte imbriquée */
+  --sunk:        light-dark(#E9E4D8, #0A0E0B);   /* champs, pistes de segments */
+  --ink:         light-dark(#1C211D, #ECEFE6);   /* texte principal   14:1 / 16:1 */
+  --ink-2:       light-dark(#434B44, #C2C8BC);   /* texte secondaire   7,9:1 / 11:1 */
+  --mute:        light-dark(#5F6760, #959E92);   /* légendes           ≥ 4,6:1 */
+  --line:        light-dark(#DDD7CA, #252D27);   /* séparateurs décoratifs */
+  --border:      light-dark(#7F857B, #5E6860);   /* bordure de champ   ≥ 3:1 */
+
+  /* ---------- Accents ---------- */
+  --moss:        light-dark(#2E6A45, #86C597);   /* action + progression  5,6:1 / 9,3:1 */
+  --moss-strong: light-dark(#23553A, #A3D6B0);   /* appui */
+  --moss-soft:   light-dark(#DCE8DD, #1C2D22);   /* fond de sélection */
+  --on-moss:     light-dark(#FFFFFF, #0E1310);   /* texte sur vert        6,4:1 / 9,3:1 */
+  --amber:       light-dark(#B8791C, #E7B866);   /* récompense (forme)    3,2:1 / 10:1 */
+  --amber-text:  light-dark(#8C5A14, #E7B866);   /* récompense (texte)    5,1:1 / 10:1 */
+  --amber-soft:  light-dark(#F5E6CC, #2B2314);
+  --mist:        light-dark(#3F6470, #A3C0C8);   /* concentration, info   5,6:1 / 9,8:1 */
+  --mist-soft:   light-dark(#E1E9EB, #18242A);
+  --clay:        light-dark(#9C3D2B, #E59379);   /* erreur                5,9:1 / 7,9:1 */
+  --clay-soft:   light-dark(#F3DED7, #2E1A15);
+
+  /* ---------- Matières (pastilles, barres) — ≥ 3:1 sur --surface ---------- */
+  --subj-1: light-dark(#3E7A52, #7DBE8E);  /* mousse */
+  --subj-2: light-dark(#7A8A3A, #B9C76E);  /* lichen */
+  --subj-3: light-dark(#4F6478, #9DB2C8);  /* ardoise */
+  --subj-4: light-dark(#B0563F, #E39880);  /* argile */
+  --subj-5: light-dark(#A9781F, #E2B75E);  /* ocre */
+  --subj-6: light-dark(#7A4B62, #C99AB2);  /* prune d'écorce */
+  --subj-7: light-dark(#2F7A80, #7CC4C9);  /* lac */
+  --subj-8: light-dark(#8C7651, #CDB78F);  /* sable */
+
+  /* ---------- Jardin (historique, 5 niveaux) ---------- */
+  --garden-0: var(--sunk);
+  --garden-1: light-dark(#CFE0CF, #1F3426);
+  --garden-2: light-dark(#9CC5A3, #2F5A3C);
+  --garden-3: light-dark(#5E9A6E, #4F8A5E);
+  --garden-4: light-dark(#2E6A45, #86C597);
+
+  /* ---------- Typographie ---------- */
+  /* Familjen Grotesk (titres) et Atkinson Hyperlegible Next (texte) ne couvrent
+     que l'alphabet latin : Onest prend le relais pour le russe, le système pour
+     le chinois et le japonais, Noto Sans Arabic pour l'arabe.
+     Tant que les écrans ne sont pas refaits (phase 3), 46-v8.css garde
+     l'ancienne paire Fraunces + Hanken Grotesk. */
+  --font-display: "Familjen Grotesk", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-num: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* minuteurs, chiffres */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-arabic: "Noto Sans Arabic", var(--font-text);
+  --font-cjk: "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", var(--font-text);
+
+  --text-12: 0.75rem;   --text-14: 0.875rem;  --text-16: 1rem;
+  --text-18: 1.125rem;  --text-22: 1.375rem;  --text-28: 1.75rem;
+  --text-36: 2.25rem;   --text-48: 3rem;      --text-64: 4rem;
+  --text-88: 5.5rem;
+  --leading-tight: 1.08;  --leading-snug: 1.3;  --leading-body: 1.55;
+  --tracking-display: -0.02em;  --tracking-tight: -0.01em;
+
+  /* ---------- Espacement (base 4) ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 144px;
+  --measure: 66ch;            /* longueur de ligne max pour lire */
+  --page-max: 1200px;
+  --tap: 44px;                /* cible tactile minimale */
+
+  /* ---------- Rayons ---------- */
+  --radius-xs: 6px;  --radius-sm: 10px;  --radius-md: 16px;
+  --radius-lg: 24px; --radius-pill: 999px;
+
+  /* ---------- Ombres (teintées vert, deux niveaux seulement) ---------- */
+  --shadow-1: 0 1px 2px light-dark(rgb(28 33 29 / .06), rgb(0 0 0 / .4)),
+              0 1px 1px light-dark(rgb(28 33 29 / .04), rgb(0 0 0 / .3));
+  --shadow-2: 0 12px 32px -12px light-dark(rgb(28 50 36 / .22), rgb(0 0 0 / .6)),
+              0 2px 6px light-dark(rgb(28 33 29 / .06), rgb(0 0 0 / .35));
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 5px var(--moss);
+
+  /* ---------- Grain (2 %) pour les grands fonds ---------- */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- Mouvement ---------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);      /* arrivée qui ralentit */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);   /* déplacements */
+  --ease-in: cubic-bezier(.55, 0, 1, .45);       /* sorties */
+  --dur-hover: 120ms;  --dur-fast: 200ms;  --dur-panel: 320ms;
+  --dur-screen: 560ms; --dur-reward: 600ms; --dur-grow: 900ms;
+  --ease-spring: linear(0, .25 8%, .65 18%, .92 30%, 1.03 42%, 1.01 58%, 1); /* feuilles, sans rebond visible */
+
+  /* ---------- Couches ---------- */
+  --z-nav: 20;  --z-sheet: 40;  --z-toast: 60;  --z-modal: 80;
+}
+
+/* ---------- 2. Anciens noms → tokens (à supprimer écran par écran en phase 3) ---------- */
+:root{color-scheme:dark;--mid:var(--mute);--soft:light-dark(#CFC8B8,#323B34);--card:var(--surface);--fill:light-dark(rgb(28 33 29 / .055),rgb(236 239 230 / .07));--green:var(--moss);--r:var(--radius-md);--sys:var(--font-text);--serif:var(--font-display)}
+
+/* ---------- 3. Thèmes de couleur (Réglages › Apparence) ----------
+   « Nature » = les valeurs ci-dessus. Chaque thème remplace les mêmes tokens. */
+:root[data-pal]:not([data-pal="nature"]){
+  --garden-1:color-mix(in srgb,var(--moss) 22%,var(--surface));
+  --garden-2:color-mix(in srgb,var(--moss) 45%,var(--surface));
+  --garden-3:color-mix(in srgb,var(--moss) 70%,var(--surface));
+  --garden-4:var(--moss);
+  --shadow-2:0 12px 32px -12px light-dark(rgb(0 0 0 / .2),rgb(0 0 0 / .6)),0 2px 6px light-dark(rgb(0 0 0 / .06),rgb(0 0 0 / .35));
+  --fill:color-mix(in srgb,var(--ink) 6%,transparent);
+}
+/* Noir et blanc : noir pur en sombre, blanc pur en clair */
+:root[data-pal="mono"]{
+  --bg:light-dark(#FFFFFF,#000000);--surface:light-dark(#F6F6F6,#111111);--surface-2:light-dark(#EFEFEF,#1A1A1A);--sunk:light-dark(#EAEAEA,#0A0A0A);
+  --ink:light-dark(#111111,#F5F5F5);--ink-2:light-dark(#3F3F3F,#C9C9C9);--mute:light-dark(#5E5E5E,#9C9C9C);
+  --line:light-dark(#E3E3E3,#232323);--border:light-dark(#8A8A8A,#5C5C5C);--soft:light-dark(#D6D6D6,#333333);
+  --moss:light-dark(#111111,#F5F5F5);--moss-strong:light-dark(#000000,#FFFFFF);--moss-soft:light-dark(#EAEAEA,#222222);--on-moss:light-dark(#FFFFFF,#000000);
+  --mist:light-dark(#3F3F3F,#C9C9C9);--mist-soft:light-dark(#ECECEC,#1C1C1C);
+}
+/* Ardoise : gris bleuté doux */
+:root[data-pal="slate"]{
+  --bg:light-dark(#F1F3F5,#0D1014);--surface:light-dark(#FAFBFC,#151A20);--surface-2:light-dark(#F4F6F8,#1B2129);--sunk:light-dark(#E3E7EC,#090C0F);
+  --ink:light-dark(#171C22,#E9EDF2);--ink-2:light-dark(#3E4752,#BCC5D0);--mute:light-dark(#5B6470,#8F9AA7);
+  --line:light-dark(#D9DEE4,#232B34);--border:light-dark(#7C8591,#59636F);--soft:light-dark(#C8D0D9,#2C3540);
+  --moss:light-dark(#2F5577,#93BCE0);--moss-strong:light-dark(#244563,#B0D0EC);--moss-soft:light-dark(#DCE6EF,#18242F);--on-moss:light-dark(#FFFFFF,#0D1014);
+  --mist:light-dark(#2F5577,#93BCE0);--mist-soft:light-dark(#DCE6EF,#18242F);
+}
+/* Océan : bleu profond */
+:root[data-pal="ocean"]{
+  --bg:light-dark(#EEF4F7,#06121A);--surface:light-dark(#F8FBFC,#0C1B25);--surface-2:light-dark(#F1F7F9,#12232F);--sunk:light-dark(#DDE8EE,#040C12);
+  --ink:light-dark(#10202A,#E4F0F5);--ink-2:light-dark(#334B58,#B3CBD6);--mute:light-dark(#506875,#86A1AE);
+  --line:light-dark(#D3E1E8,#1A2C38);--border:light-dark(#728A96,#4F6876);--soft:light-dark(#C2D6E0,#213645);
+  --moss:light-dark(#0E6A8A,#6CCBE8);--moss-strong:light-dark(#0A5570,#94DBF0);--moss-soft:light-dark(#D6EBF2,#0F2A36);--on-moss:light-dark(#FFFFFF,#06121A);
+  --mist:light-dark(#0E6A8A,#6CCBE8);--mist-soft:light-dark(#D6EBF2,#0F2A36);
+}
+/* Sable : chaud, papier et terre */
+:root[data-pal="sand"]{
+  --bg:light-dark(#F6F0E7,#120E0A);--surface:light-dark(#FCF8F2,#1B1510);--surface-2:light-dark(#F8F2EA,#231B14);--sunk:light-dark(#EBE2D5,#0C0907);
+  --ink:light-dark(#241B12,#F2E9DE);--ink-2:light-dark(#4F4334,#CDBFAE);--mute:light-dark(#6C5F4E,#A29482);
+  --line:light-dark(#E3D8C8,#2C231A);--border:light-dark(#8D8070,#726453);--soft:light-dark(#D9CBB6,#3A2F24);
+  --moss:light-dark(#9A4F1E,#EBA56C);--moss-strong:light-dark(#7E3F15,#F2BE8F);--moss-soft:light-dark(#F2E0CF,#2E1F13);--on-moss:light-dark(#FFFFFF,#120E0A);
+  --mist:light-dark(#7A5A3A,#D8B48E);--mist-soft:light-dark(#EFE3D4,#261C13);
+}
+/* Lavande : violet calme */
+:root[data-pal="lav"]{
+  --bg:light-dark(#F3F1F8,#0E0C15);--surface:light-dark(#FBFAFD,#17141F);--surface-2:light-dark(#F5F3FA,#1E1A29);--sunk:light-dark(#E6E2F0,#09080E);
+  --ink:light-dark(#1C1828,#ECE8F6);--ink-2:light-dark(#433C57,#C3BCD8);--mute:light-dark(#625A78,#9890B0);
+  --line:light-dark(#DFDAEA,#262132);--border:light-dark(#837B9A,#6A6281);--soft:light-dark(#CFC8E0,#322B42);
+  --moss:light-dark(#5B47A8,#B6A6F2);--moss-strong:light-dark(#4A3890,#CABEF6);--moss-soft:light-dark(#E5E0F6,#221C36);--on-moss:light-dark(#FFFFFF,#0E0C15);
+  --mist:light-dark(#5B47A8,#B6A6F2);--mist-soft:light-dark(#E5E0F6,#221C36);
+}
+
+
+/* ---------- 4. Réglages de l'utilisateur ---------- */
+/* Thème forcé par l'utilisateur (sinon : réglage du système) */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* « Réduire les animations » : réglage de l'app (body.calm), pas celui du système,
+   pour que Windows garde ses animations même si l'option système est cochée par défaut */
+body.calm {
+  --dur-hover: 0ms; --dur-fast: 0ms; --dur-panel: 0ms; --dur-screen: 0ms; --dur-grow: 0ms;
+}

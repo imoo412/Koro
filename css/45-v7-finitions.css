@@ -1,0 +1,92 @@
+/* ==========================================================================
+   v7 — finitions : fenêtres toujours opaques, même avec une ambiance colorée
+   (les ambiances rendent --card translucide pour l'effet verre des cartes)
+   ========================================================================== */
+:root{--pop:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+dialog.iosd,dialog.obd,dialog.kbdlg,.tipb,.bkback,.dmenu{background:var(--pop)!important;color:var(--ink)}
+dialog.iosd::backdrop,dialog.obd::backdrop,dialog.kbdlg::backdrop{background:rgba(0,0,0,.55)}
+
+/* ---------- Kibo : supprimer un message ---------- */
+.kblog .msg.q{position:relative}
+.kbdel{position:absolute;top:50%;inset-inline-start:-36px;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--mute,var(--ink));opacity:0;cursor:pointer;transition:opacity .15s}
+.kbdel svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kblog .msg.q:hover .kbdel,.kbdel:focus-visible{opacity:.75}.kbdel:hover{opacity:1;background:var(--fill);color:#D9475B}
+@media(hover:none){.kbdel{opacity:.55}}
+
+/* ---------- Kibo : schémas ---------- */
+.kv{margin:10px 0;padding:14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,var(--pop));font-size:13.5px;line-height:1.35}
+.kvt{font-weight:700;font-size:14.5px;margin:0 0 12px}
+.kvmap{display:flex;flex-direction:column;align-items:center;gap:0}
+.kvroot{padding:9px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;text-align:center;max-width:90%}
+.kvbr{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;width:100%;margin-top:18px}
+.kvbr::before{content:"";position:absolute;top:-18px;left:50%;height:10px;border-left:1.5px solid var(--line)}
+.kvbr section{position:relative;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);padding:10px 10px 8px;min-width:0}
+.kvbr h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:color-mix(in srgb,var(--c) 70%,var(--ink));display:flex;align-items:center;gap:7px}
+.kvbr h4::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.kvbr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.kvbr li{padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--pop) 70%,transparent);border-inline-start:3px solid var(--c)}
+.kvbr li small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+.kvflow2 ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.kvflow2 li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:0 0 14px}
+.kvflow2 li:last-child{padding-bottom:0}
+.kvflow2 li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:13px;top:28px;bottom:2px;border-inline-start:2px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.kvflow2 i,.kvcyc i{font-style:normal;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:12.5px}
+.kvflow2 span{padding-top:4px}
+.kvscroll{overflow-x:auto}
+.kvcmp table{border-collapse:separate;border-spacing:0;width:100%;min-width:320px}
+.kvcmp th,.kvcmp td{padding:8px 10px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.kvcmp thead th{font-weight:700;color:color-mix(in srgb,var(--c) 75%,var(--ink));border-bottom:2px solid var(--c)}
+.kvcmp tbody th{font-weight:600;opacity:.8;white-space:nowrap}
+.kvcmp tr:last-child>*{border-bottom:0}
+.kvcw{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.kvring{position:absolute;inset:0;width:100%;height:100%;color:var(--mute,var(--ink));fill:none;stroke:currentColor;stroke-width:1.6;opacity:.6}
+.kvcyc .kvcw>span{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:30%;text-align:center;font-size:12.5px}
+.kvtime ol{list-style:none;margin:0;padding:0 0 0 4px;display:flex;flex-direction:column;gap:12px;border-inline-start:2px solid var(--line)}
+.kvtime li{position:relative;padding-inline-start:16px;display:flex;flex-direction:column;gap:1px}
+.kvtime li::before{content:"";position:absolute;inset-inline-start:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--pop)}
+.kvtime b{color:color-mix(in srgb,var(--c) 75%,var(--ink));font-size:13px}
+.kblog .msg.a:has(.kv){width:100%;max-width:100%}
+.kv,.kv *{text-align:start}.kv .kvroot,.kvcyc .kvcw>span{text-align:center}
+.kv ul,.kv ol{margin:0}.kv h4{justify-content:flex-start}
+.kvbr section{display:block;min-height:0;margin:0;gap:0}.kvbr h4{width:auto}
+
+/* ---------- accueil : la semaine en un coup d'œil ---------- */
+.h7bar{width:100%;display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 2px}
+.h7bar[hidden]{display:none}
+.h7c{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 13px 6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.2;max-width:100%}
+.h7c span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h7c .i{width:16px;height:16px;flex:none;opacity:.75}
+button.h7c{cursor:pointer;transition:background .15s,border-color .15s}
+button.h7c:hover{background:var(--fill);border-color:var(--border,var(--line))}
+.h7c.hot .i{color:#E8833A;opacity:1}
+.h7c.warn{border-color:color-mix(in srgb,#D9475B 45%,var(--line))}.h7c.warn .i{color:#D9475B;opacity:1}
+@media(max-width:600px){.h7bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.h7bar::-webkit-scrollbar{display:none}.h7c{flex:none}}
+
+/* ---------- plateformes ---------- */
+/* iPad portrait et petites fenêtres : 2 colonnes plutôt qu'une seule longue */
+@media(min-width:601px) and (max-width:900px){
+  .hm-grid.h6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h6 .w-now,.h6 .w-subj{grid-column:span 2}
+  .h6 .w-foc,.h6 .w-rev,.h6 .w-tk,.h6 .w-goal{grid-column:span 1}
+}
+/* écrans tactiles (téléphone, iPad, PC tactile) : cibles d'au moins 44 px */
+@media(pointer:coarse){
+  .gh.sm,.go.sm,.icb,.chip,.h7c,.bkchip button{min-height:44px}
+  .icb{min-width:44px}
+  .kbdel{width:36px;height:36px;inset-inline-start:-40px}
+}
+/* Windows, Linux, ChromeOS : barres de défilement fines et discrètes partout */
+html:is(.os-win,.os-linux,.os-chromeos,.os-other) *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent}
+html:is(.os-win,.os-linux,.os-chromeos,.os-other) ::-webkit-scrollbar{width:10px;height:10px}
+html:is(.os-win,.os-linux,.os-chromeos,.os-other) ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+html:is(.os-win,.os-linux,.os-chromeos,.os-other) ::-webkit-scrollbar-track{background:transparent}
+/* texte net sur Mac, rendu natif ailleurs */
+html.os-mac,html.os-ios{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* Windows : mode Contraste élevé */
+@media(forced-colors:active){.card,.gh,.go,.chip,.h7c,dialog,.kv,.kvbr section{border:1px solid CanvasText}.go{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* Android et iPhone : pas de surlignage bleu au toucher, pas de zoom sur les champs */
+html.touch{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){html.touch :is(input,textarea,select){font-size:max(16px,1em)}}
+/* moins d'effets si l'appareil le demande */
+@media(prefers-reduced-transparency:reduce){:root{--card:var(--surface)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

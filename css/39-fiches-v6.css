@@ -1,0 +1,25 @@
+/* ==========================================================================
+   v6 lot 6 — Fiches v2 : 4 notes FSRS, source, écoute, carnet d'erreurs
+   ========================================================================== */
+#kBtns.kg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(620px,100%)}
+#kBtns.kg4 button{min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px}
+#kBtns.kg4 b{font-size:14px;font-weight:600}
+#kBtns.kg4 small{font:500 12px 'Geist Mono',ui-monospace,monospace;opacity:.7}
+#kBtns.kg4 [data-g="1"]{color:#D0453A}
+.kx{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(620px,100%);flex-wrap:wrap;min-height:36px}
+.kxr{display:flex;gap:6px;margin-inline-start:auto}
+.ksrc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mid);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ksrc:hover{color:var(--ink);text-decoration:underline}
+.ksrc .i{width:16px;height:16px;flex:none}
+.kerr{width:min(760px,100%);display:flex;flex-direction:column;gap:12px}
+.kerrh{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;flex-wrap:wrap}
+.kerrh h3{margin:0 0 4px;font-size:17px}
+.kerrh p{margin:0;max-width:52ch}
+.kerrh2{font-size:15px;margin:14px 0 0}
+.kerr0{text-align:center;padding:24px 0}
+.kerrit .kr{flex-wrap:wrap;gap:6px 10px}
+.kerrit .kr .lbl{margin:0;font-size:12px}
+.kerrit .kr .lnk{font-size:12px;color:var(--mid)}
+.kgrow{flex:1}
+.ksrchl{outline:3px solid var(--ink);outline-offset:4px;transition:outline-color 1.5s}
+@media(max-width:600px){#kBtns.kg4{gap:6px}#kBtns.kg4 button{min-height:54px}#kBtns.kg4 b{font-size:13px}}

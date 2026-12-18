@@ -1,0 +1,10 @@
+/* ===== Kōro v5 : noir et blanc affiné ===== */
+#moreBtn{display:none!important}
+.card{border-radius:18px}
+.lbl{line-height:1.45}
+#nav{gap:4px}
+#nav .nb{min-height:44px;font-size:15px;font-weight:550}
+#nav .nb[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#nav .nb[aria-selected=true] em{color:var(--bg);opacity:.7}
+@media(max-width:600px){#nav .nb[aria-selected=true]{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}#nav .nb{font-size:10px}}
+@media(min-width:601px) and (max-width:1099px){#nav .nb{font-size:11px}}

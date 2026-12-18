@@ -1,0 +1,74 @@
+/* ==========================================================================
+   v9 · Révisions › Aperçu. Uniquement des tokens.
+   ========================================================================== */
+#revs{gap:14px}
+#revs > *{width:100%}
+.rvhd{flex-wrap:wrap;gap:10px}
+.rvact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rvact .i{width:16px;height:16px}
+.rvact .sm{display:inline-flex;align-items:center;gap:6px}
+.rvhero{display:grid;gap:8px;padding:22px 24px}
+.rvbig{margin:0;font:700 clamp(22px,3vw,30px)/1.15 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.rvsub{margin:0;color:var(--ink-2)}
+.rvhero .rvact{margin-top:8px}
+.rvh{margin:14px 0 0;font-size:var(--text-18)}
+#revs .rvp{margin:-6px 0 0;max-width:none;align-self:stretch;text-align:start}
+.rvdecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rvdk{display:grid;gap:6px;padding:16px;border-top:3px solid var(--c)}
+.rvdkh{display:flex;align-items:center;gap:8px}
+.rvdkh i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.rvdkh b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvdk small{color:var(--mute)}
+.rvdue{color:var(--moss);font-weight:600}
+.rvdk .rvact{margin-top:4px}
+.rvsrc{display:grid;padding:4px 14px}
+.rvrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rvrow:last-child{border-bottom:0}
+.rvrow > .i{width:22px;height:22px;flex:none;color:var(--moss)}
+.rvrow span{flex:1;display:grid;gap:2px;min-width:0}
+.rvrow b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvrow small{color:var(--mute);font-size:12.5px}
+.rvrow .sm{display:inline-flex;align-items:center;gap:6px;flex:none}
+.rvrow .sm .i{width:15px;height:15px}
+.rvnone{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px}
+.rvnone p{margin:0;color:var(--ink-2)}
+#rvMem .k8anc{margin:0}
+.rvj{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.rvj p{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+@media(max-width:600px){.rvdecks{grid-template-columns:minmax(0,1fr)}.rvrow .sm{padding:0 10px}}
+
+/* ==========================================================================
+   v9 · Agenda (tâches à venir, session depuis un bloc) et Réglages
+   ========================================================================== */
+.artk{width:100%;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:12px 14px}
+.artk[hidden]{display:none}
+.artkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.artkh b{font-size:14px}
+.artk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.artk li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;flex:1 1 240px;min-width:0}
+.artk li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artk li small{color:var(--mute);font-size:12px;flex:none}
+.artk li.late small{color:var(--clay);font-weight:600}
+.arck{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--border);background:none;cursor:pointer;padding:0;transition:background-color var(--dur-fast) var(--ease-out)}
+.arck:hover{border-color:var(--moss)}
+.arck.on{background:var(--moss);border-color:var(--moss)}
+#evDlg .row2:has(#evOk){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#evDlg .row2:has(#evOk) > button{width:100%;justify-content:center;text-align:center}
+#evDlg #evDel{grid-column:1/-1}
+.arses{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 10px}
+.arses .i{width:15px;height:15px;fill:currentColor;stroke:none}
+.arses[hidden]{display:none}
+.arp{max-width:var(--measure);line-height:1.5}
+.ardg{color:var(--clay)}
+.arlg{display:flex;flex-wrap:wrap;gap:8px}
+.arlg a{text-decoration:none;color:var(--ink)}
+
+/* v9 · finitions : interrupteur des vibrations (Réglages › Minuteur) */
+.fnhap{margin-top:8px}
+.fnrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fnrow p{margin:0;max-width:var(--measure)}
+.fnsw{width:51px;height:31px;border-radius:var(--radius-pill);background:var(--border);position:relative;border:0;cursor:pointer;flex:none;padding:0}
+.fnsw::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1);transition:transform var(--dur-fast) var(--ease-out)}
+.fnsw[aria-checked="true"]{background:var(--moss)}
+.fnsw[aria-checked="true"]::after{transform:translateX(20px)}
+html[dir="rtl"] .fnsw[aria-checked="true"]::after{transform:translateX(-20px)}

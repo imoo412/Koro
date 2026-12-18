@@ -1,0 +1,49 @@
+/* ==========================================================================
+   v6 lot 9 — Onboarding (4 écrans) et bulles d'aide
+   ========================================================================== */
+.obd{border:0;padding:0;border-radius:22px;width:min(520px,94vw);max-height:min(720px,92dvh);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
+.obd::backdrop{background:rgba(0,0,0,.55)}
+.obw{display:flex;flex-direction:column;max-height:inherit}
+.obtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 0;min-height:40px}
+.obdots{display:flex;gap:6px}
+.obdots i{width:22px;height:4px;border-radius:2px;background:var(--line)}
+.obdots i.done{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.obdots i.on{background:var(--ink)}
+.obb{padding:14px 22px 8px;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:start}
+.obb h2{margin:4px 0 0;font-size:24px;line-height:1.2}
+.obb h4{margin:10px 0 0;font-size:14px;color:var(--mid);font-weight:600}
+.obb>.lbl{margin:0 0 6px;line-height:1.45}
+.obf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line)}
+.obf .go{min-width:140px}
+.obf .go:disabled{opacity:.45}
+.oblv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oblv button,.obpg button{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--fill);color:var(--ink);text-align:start;font:inherit;font-size:15px;cursor:pointer;line-height:1.3}
+.oblv button[aria-checked="true"],.obpg button[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.obseg{align-self:flex-start}
+.obpg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.obpg button{display:flex;flex-direction:column;gap:4px}
+.obpg b{font-size:15px}
+.obpg small{font-size:12.5px;color:var(--mid);line-height:1.35}
+.obprev{border-radius:14px;background:var(--fill);padding:10px 14px;margin-top:4px}
+.obprev svg{display:block;width:100%;height:70px;fill:color-mix(in srgb,var(--ink) 28%,transparent);stroke:none}
+.obprev .b{fill:color-mix(in srgb,var(--ink) 55%,transparent)}
+.obprev .g,.obprev .t{stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:2;fill:none;stroke-linecap:round}
+.obsub{display:flex;flex-wrap:wrap;gap:8px}
+.obsub button{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mid);font:inherit;font-size:14px;cursor:pointer}
+.obsub button i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.35}
+.obsub button[aria-pressed="true"]{background:var(--fill);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.obsub button[aria-pressed="true"] i{opacity:1}
+.obadd{display:flex;gap:8px;margin-top:4px}
+.obadd input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--fill);color:var(--ink)}
+.obgo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 0 8px}
+.obgo svg{width:72px;height:72px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.obgo .lbl{max-width:36ch}
+.tipb{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));margin-inline:auto;width:min(460px,calc(100vw - 24px));z-index:60;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.28);animation:tipIn .28s ease-out}
+.tipb[hidden]{display:none}
+.tipb .i{width:20px;height:20px;flex:none;color:var(--mid)}
+.tipb p{margin:0;flex:1;font-size:14px;line-height:1.4}
+.tipb .gh{flex:none}
+@media(min-width:900px){.tipb{bottom:24px}}
+@keyframes tipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tipb{animation:none}}
+@media(max-width:600px){.obb h2{font-size:21px}.oblv{grid-template-columns:1fr}.obf .go{min-width:0;flex:1}}

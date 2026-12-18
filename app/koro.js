@@ -536,7 +536,7 @@ const A={lv:Object.assign({},store.get('ambLv2',{})),vol:store.get('ambVol2',.5)
 const pickScene=()=>applyScene(A.order.length?TR[A.order[A.order.length-1]].sc:'');
 const startTr=k=>{ensure();const o=gn(0);o.connect(mix);const ks=[];TR[k].b(o,ks);o.gain.setTargetAtTime(A.lv[k]??.5,ac.currentTime,1.2);A.live[k]={o,ks};A.order=A.order.filter(x=>x!==k);A.order.push(k)};
 const stopTr=k=>{const Lv=A.live[k];if(!Lv)return;delete A.live[k];A.order=A.order.filter(x=>x!==k);Lv.o.gain.setTargetAtTime(0,ac.currentTime,.5);setTimeout(()=>{Lv.ks.forEach(n=>{try{n.stop()}catch(e){}});Lv.o.disconnect()},2500)};
-const buildSounds=()=>{$('aGroups').innerHTML=[0,1,2,3,4].map(g=>`<div class="grp"><h3>${ta('grp',g)}</h3><div class="grid">${TRK.filter(k=>TR[k].g===g).map(k=>`<div class="snd${A.live[k]?' on':''}" data-k="${k}"><button class="tg" aria-pressed="${!!A.live[k]}"><svg class="i" viewBox="0 0 24 24">${IC[TR[k].i]}</svg><span>${ta('snd',TRK.indexOf(k))}</span></button><input type="range" min="0" max="1" step="0.01" value="${A.lv[k]??.5}" aria-label="${esc(ta('snd',TRK.indexOf(k)))}"></div>`).join('')}</div></div>`).join('');
+const buildSounds=()=>{$('aGroups').innerHTML=[5,0,1,2,3,4].filter(g=>TRK.some(k=>TR[k].g===g)).map(g=>`<div class="grp"><h3>${ta('grp',g)}</h3><div class="grid">${TRK.filter(k=>TR[k].g===g).map(k=>`<div class="snd${A.live[k]?' on':''}" data-k="${k}"><button class="tg" aria-pressed="${!!A.live[k]}"><svg class="i" viewBox="0 0 24 24">${IC[TR[k].i]}</svg><span>${ta('snd',TRK.indexOf(k))}</span></button><input type="range" min="0" max="1" step="0.01" value="${A.lv[k]??.5}" aria-label="${esc(ta('snd',TRK.indexOf(k)))}"></div>`).join('')}</div></div>`).join('');
   document.querySelectorAll('.snd').forEach(c=>{const k=c.dataset.k;
     c.querySelector('.tg').onclick=()=>{A.live[k]?stopTr(k):startTr(k);drawA()};
     c.querySelector('input').oninput=e=>{A.lv[k]=+e.target.value;store.set('ambLv2',A.lv);if(A.live[k])A.live[k].o.gain.setTargetAtTime(A.lv[k],ac.currentTime,.15)}})};
@@ -2244,7 +2244,7 @@ const dAdd=async files=>{let n=0;for(const f of files){if(!/pdf$/i.test(f.type)&
       const pg=await doc.getPage(1),vp=pg.getViewport({scale:1}),sc=360/vp.width,v2=pg.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;
       await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;
       await IDB.put('pdf',id,new Blob([buf],{type:'application/pdf'}));await IDB.put('thumb',id,cv.toDataURL('image/jpeg',.7));
-      DOCS.d.push({id,sub:D4.upSub||null,name:f.name.replace(/\.pdf$/i,''),pages:doc.numPages,added:Date.now(),open:0,page:1,sub:null});n++;doc.destroy()}
+      DOCS.d.push({id,sub:D4.upSub||null,name:f.name.replace(/\.pdf$/i,''),pages:doc.numPages,added:Date.now(),open:0,page:1});n++;doc.destroy()}
     catch(e){console.error(e);toast(t('d_bad',{f:f.name}))}}
   D4.upSub=null;if(n){dSave();drawDocs();if(view==='home')drawHome();toast(t('d_added',{n}))}};
 $('dUp').onclick=()=>$('dFile').click();
@@ -2538,7 +2538,7 @@ addEventListener('scroll',(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout
 addEventListener('resize',(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{if(D4.doc&&!$('dView').hidden)$('dPages').querySelectorAll('.pw').forEach(w=>{w.dataset.r='0'});if(D4.obs&&D4.doc){D4.obs.disconnect();$('dPages').querySelectorAll('.pw').forEach(el=>D4.obs.observe(el))}},300)}})());
 
 /* ---------- Abonnement Pro ---------- */
-const LIM={free:5,plus:40,max:300};
+const LIM={free:10,plus:100,max:1000};
 const PL={plan:'free',used:0,lim:LIM.free,loaded:false,per:'y'};
 const isPro=()=>PL.plan!=='free';const isMax=()=>PL.plan==='max';
 const plLoad=async()=>{if(!SY.user||!SY.sb)return;try{const{data}=await SY.sb.from('profiles').select('plan,plan_until,ai_month,ai_month_used').eq('id',SY.user.id).maybeSingle();
@@ -3095,7 +3095,7 @@ for(const k in LTH)if(L[k])Object.assign(L[k],LTH[k]);
 /* ---------- thèmes de couleur ---------- */
 const PALS=[['mono',['#000000','#F5F5F5','#8a8a8a']],['nature',['#0E1310','#2E6A45','#86C597']],['slate',['#0D1014','#2F5577','#93BCE0']],
   ['ocean',['#06121A','#0E6A8A','#6CCBE8']],['sand',['#F6F0E7','#9A4F1E','#EBA56C']],['lav',['#0E0C15','#5B47A8','#B6A6F2']]];
-let PAL=store.get('pal','mono');if(!PALS.some(p=>p[0]===PAL))PAL='mono';
+let PAL=store.get('pal','nature');if(!PALS.some(p=>p[0]===PAL))PAL='mono';
 const palApply=()=>{document.documentElement.dataset.pal=PAL};
 const drawPal=()=>{const g=$('palG');if(!g)return;const n=t('pals').split('|');
   g.setAttribute('aria-label',t('thm'));
@@ -4708,7 +4708,7 @@ const k8pOpen=()=>{k8step=0;k8plan=null;k8busy=false;k8draw();const d=$('k8P');
 const K8A={tab:store.get('k8tab','fc')};
 const k8endDay=()=>+dayStart(new Date())+864e5;
 const k8cardState=c=>{const f=fState(c);if(!f)return 0;if(f.lp>0&&f.s<3)return 4;if(f.s>=21)return 3;if((f.r||0)<=2&&f.s<7)return 1;return 2};
-const K8SC=['#8E96A3','#7C6CF2','#4F8FE8','#3FB37A','#E8833A'];
+const K8SC=['#8E96A3','#5E9A6E','#4F8FE8','#3FB37A','#E8833A'];
 const k8qStats=ty=>{const q=QZ.q.filter(x=>x.type===ty);return{all:q.length,ok:q.filter(x=>x.last===1).length,ko:q.filter(x=>x.last===0||x.last===-1).length,due:q.filter(x=>x.last!==1).length}};
 const k8chart=()=>{const cs=K.c.filter(c=>!c.del);if(!cs.length)return`<p class="k8none">${esc(t('k8_nocard'))}</p>`;
   const W=640,H=260,P={l:44,r:12,t:12,b:34},X=r=>P.l+Math.min(r,10)/10*(W-P.l-P.r),Y=s=>{const v=Math.log10(Math.max(.5,Math.min(365,s)));return H-P.b-(v-Math.log10(.5))/(Math.log10(365)-Math.log10(.5))*(H-P.t-P.b)};
@@ -4729,7 +4729,7 @@ const K8IC={
   qroc:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8.5A4.5 4.5 0 0 1 10.5 4h11A4.5 4.5 0 0 1 26 8.5v8a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 4.6V21A4.5 4.5 0 0 1 6 16.5z" fill="currentColor" opacity=".22"/><path d="M11 10.5h10M11 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21.2 17.6l5.6-5.6 2.4 2.4-5.6 5.6-3.2.8z" fill="currentColor"/></svg>`
 };
 K8IC.j=`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="currentColor" opacity=".22"/><path d="M16 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 9.5V16l4.2 2.6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const K8COL={fc:'#7C6CF2',qcm:'#3F8FD8',qroc:'#3FA372'};
+const K8COL={fc:'#5E9A6E',qcm:'#5B8DA0',qroc:'#8E9E45'};
 /* score de maîtrise 0-100, par type, calculé chaque jour */
 const k8score=ty=>{if(ty==='fc'){const cs=K.c.filter(c=>!c.del);if(!cs.length)return null;return Math.round(cs.reduce((a,c)=>{const f=fState(c);return a+(f?Math.min(1,f.s/21):0)},0)/cs.length*100)}
   const q=QZ.q.filter(x=>x.type===ty);if(!q.length)return null;return Math.round(q.reduce((a,x)=>a+(x.last===1?Math.min(1,.45+.18*(x.n||1)):x.last===0?.15:0),0)/q.length*100)};
@@ -4786,7 +4786,7 @@ const k8drawStrip=()=>{const w=$('calW');if(!w)return;let s=$('k8Strip');if(!s){
   const ws=new Date(+weekStart(new Date())+CALS.w*7*864e5),today=ymd(new Date()),loc=LOC[lang]||'fr-FR';let h=`<span class="k8sl">${esc(t('k8_anc'))}</span>`;
   for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const a=+d,b=a+864e5,isT=ymd(d)===today;
     const fc=K.c.filter(c=>!c.del&&(isT?(c.due||0)<b:(c.due||0)>=a&&(c.due||0)<b)).length,j=CAL.ev.filter(e=>e.jm&&e.s.slice(0,10)===ymd(d)).length;
-    h+=`<button type="button" class="k8cell${isT?' t':''}"${isT?' data-today="1"':''} title="${esc(d.toLocaleDateString(loc,{weekday:'long',day:'numeric'}))}"><small class="k8dl">${esc(k8t('k8_days',i))} ${d.getDate()}</small>${fc?`<span class="k8n" style="--c:#7C6CF2" title="${esc(t('k8_fc'))}">${fc}<small>${esc(t('k8_fc'))}</small></span>`:''}${j?`<span class="k8n" style="--c:#3FB37A">${j}<b>J</b></span>`:''}${fc||j?'':'<span class="k8z">·</span>'}</button>`}
+    h+=`<button type="button" class="k8cell${isT?' t':''}"${isT?' data-today="1"':''} title="${esc(d.toLocaleDateString(loc,{weekday:'long',day:'numeric'}))}"><small class="k8dl">${esc(k8t('k8_days',i))} ${d.getDate()}</small>${fc?`<span class="k8n" style="--c:#5E9A6E" title="${esc(t('k8_fc'))}">${fc}<small>${esc(t('k8_fc'))}</small></span>`:''}${j?`<span class="k8n" style="--c:#3FB37A">${j}<b>J</b></span>`:''}${fc||j?'':'<span class="k8z">·</span>'}</button>`}
   s.innerHTML=h};
 new MutationObserver(k8drawStrip).observe($('calW'),{childList:true});
 k8drawStrip();
@@ -4960,6 +4960,463 @@ k8motApply();
 /* ---------- 12. liens légaux dans la fenêtre des offres ---------- */
 const LK8l={fr:{k8_legal:'En t’abonnant, tu acceptes les',k8_cgv:'conditions de vente',k8_conf:'Confidentialité'},en:{k8_legal:'By subscribing, you accept the',k8_cgv:'terms of sale',k8_conf:'Privacy'},it:{k8_legal:'Abbonandoti accetti le',k8_cgv:'condizioni di vendita',k8_conf:'Privacy'},ar:{k8_legal:'باشتراكك، أنت توافق على',k8_cgv:'شروط البيع',k8_conf:'الخصوصية'},ru:{k8_legal:'Оформляя подписку, ты принимаешь',k8_cgv:'условия продажи',k8_conf:'Конфиденциальность'},zh:{k8_legal:'订阅即表示你接受',k8_cgv:'销售条款',k8_conf:'隐私'},ja:{k8_legal:'購読すると次に同意したことになります：',k8_cgv:'販売条件',k8_conf:'プライバシー'}};
 for(const k in LK8l)if(L[k])Object.assign(L[k],LK8l[k]);
+/* ================= v9 · refonte phase 3 : 6 onglets, Session plein écran, nouvel Accueil =================
+   Navigation : Accueil · Cours · Révisions · Agenda · Tâches · Progrès (sur téléphone, Tâches passe dans Agenda).
+   La concentration n'est plus un onglet : c'est une Session plein écran (Pomodoro, Minuteur, Chrono, Épreuve,
+   plus Ambiance, Concentration stricte, Horloge et Sieste en options). Une pastille la garde visible ailleurs.
+   Aucune donnée n'est déplacée : seules la navigation et l'Accueil changent. */
+const L9={
+ fr:{t_home:'Accueil',t_cours:'Cours',t_rev:'Révisions',t_cal:'Agenda',t_todo:'Tâches',t_prog:'Progrès',n9_go:'Lancer une session',n9_ses:'Session',n9_quit:'Quitter la session',n9_opts:'Options',n9_next:'Prochaine session',n9_free:'Session libre',n9_at:'à {h}',n9_stat0:'Aucune session pour l’instant aujourd’hui',n9_stat1:'1 session · {m} aujourd’hui',n9_stat:'{n} sessions · {m} aujourd’hui',n9_start:'Commencer',n9_resume:'Reprendre',n9_all:'Toutes les options',n9_run:'En cours',n9_pause:'En pause',n9_sc:'Raccourcis',n9_cards:'{n} fiches à revoir',n9_cards1:'1 fiche à revoir',n9_tasks:'{n} tâches pour aujourd’hui',n9_tasks1:'1 tâche pour aujourd’hui',n9_doc:'Reprendre « {d} »',n9_tom:'Demain : {t}',n9_none:'Rien d’urgent. Avance sur un cours ou planifie ta semaine.',n9_plan:'Planifier',n9_back:'Revenir à la session',n9_min:'{n} min'},
+ en:{t_home:'Home',t_cours:'Courses',t_rev:'Review',t_cal:'Calendar',t_todo:'Tasks',t_prog:'Progress',n9_go:'Start a session',n9_ses:'Session',n9_quit:'Leave session',n9_opts:'Options',n9_next:'Next session',n9_free:'Free session',n9_at:'at {h}',n9_stat0:'No session yet today',n9_stat1:'1 session · {m} today',n9_stat:'{n} sessions · {m} today',n9_start:'Start',n9_resume:'Resume',n9_all:'All options',n9_run:'Running',n9_pause:'Paused',n9_sc:'Shortcuts',n9_cards:'{n} cards to review',n9_cards1:'1 card to review',n9_tasks:'{n} tasks for today',n9_tasks1:'1 task for today',n9_doc:'Continue “{d}”',n9_tom:'Tomorrow: {t}',n9_none:'Nothing urgent. Move a course forward or plan your week.',n9_plan:'Plan',n9_back:'Back to the session',n9_min:'{n} min'},
+ it:{t_home:'Home',t_cours:'Corsi',t_rev:'Ripasso',t_cal:'Agenda',t_todo:'Attività',t_prog:'Progressi',n9_go:'Avvia una sessione',n9_ses:'Sessione',n9_quit:'Esci dalla sessione',n9_opts:'Opzioni',n9_next:'Prossima sessione',n9_free:'Sessione libera',n9_at:'alle {h}',n9_stat0:'Ancora nessuna sessione oggi',n9_stat1:'1 sessione · {m} oggi',n9_stat:'{n} sessioni · {m} oggi',n9_start:'Inizia',n9_resume:'Riprendi',n9_all:'Tutte le opzioni',n9_run:'In corso',n9_pause:'In pausa',n9_sc:'Scorciatoie',n9_cards:'{n} schede da ripassare',n9_cards1:'1 scheda da ripassare',n9_tasks:'{n} attività per oggi',n9_tasks1:'1 attività per oggi',n9_doc:'Riprendi «{d}»',n9_tom:'Domani: {t}',n9_none:'Niente di urgente. Porta avanti un corso o pianifica la settimana.',n9_plan:'Pianifica',n9_back:'Torna alla sessione',n9_min:'{n} min'},
+ ar:{t_home:'الرئيسية',t_cours:'الدروس',t_rev:'المراجعة',t_cal:'التقويم',t_todo:'المهام',t_prog:'التقدم',n9_go:'ابدأ جلسة',n9_ses:'جلسة',n9_quit:'الخروج من الجلسة',n9_opts:'خيارات',n9_next:'الجلسة التالية',n9_free:'جلسة حرة',n9_at:'الساعة {h}',n9_stat0:'لا توجد جلسات اليوم بعد',n9_stat1:'جلسة واحدة · {m} اليوم',n9_stat:'{n} جلسات · {m} اليوم',n9_start:'ابدأ',n9_resume:'استئناف',n9_all:'كل الخيارات',n9_run:'قيد التشغيل',n9_pause:'متوقف مؤقتًا',n9_sc:'اختصارات',n9_cards:'{n} بطاقات للمراجعة',n9_cards1:'بطاقة واحدة للمراجعة',n9_tasks:'{n} مهام لليوم',n9_tasks1:'مهمة واحدة لليوم',n9_doc:'متابعة «{d}»',n9_tom:'غدًا: {t}',n9_none:'لا شيء عاجل. تقدّم في درس أو خطّط لأسبوعك.',n9_plan:'خطّط',n9_back:'العودة إلى الجلسة',n9_min:'{n} د'},
+ ru:{t_home:'Главная',t_cours:'Курсы',t_rev:'Повторение',t_cal:'Календарь',t_todo:'Задачи',t_prog:'Прогресс',n9_go:'Начать сессию',n9_ses:'Сессия',n9_quit:'Выйти из сессии',n9_opts:'Параметры',n9_next:'Следующая сессия',n9_free:'Свободная сессия',n9_at:'в {h}',n9_stat0:'Сегодня ещё нет сессий',n9_stat1:'1 сессия · {m} сегодня',n9_stat:'Сессий: {n} · {m} сегодня',n9_start:'Начать',n9_resume:'Продолжить',n9_all:'Все параметры',n9_run:'Идёт',n9_pause:'Пауза',n9_sc:'Быстрые действия',n9_cards:'Карточек к повторению: {n}',n9_cards1:'1 карточка к повторению',n9_tasks:'Задач на сегодня: {n}',n9_tasks1:'1 задача на сегодня',n9_doc:'Продолжить «{d}»',n9_tom:'Завтра: {t}',n9_none:'Ничего срочного. Продвинься в курсе или спланируй неделю.',n9_plan:'Спланировать',n9_back:'Вернуться к сессии',n9_min:'{n} мин'},
+ zh:{t_home:'首页',t_cours:'课程',t_rev:'复习',t_cal:'日程',t_todo:'任务',t_prog:'进度',n9_go:'开始专注',n9_ses:'专注',n9_quit:'退出专注',n9_opts:'选项',n9_next:'下一次专注',n9_free:'自由专注',n9_at:'{h}',n9_stat0:'今天还没有专注',n9_stat1:'今天 1 次 · {m}',n9_stat:'今天 {n} 次 · {m}',n9_start:'开始',n9_resume:'继续',n9_all:'全部选项',n9_run:'进行中',n9_pause:'已暂停',n9_sc:'快捷方式',n9_cards:'{n} 张卡片待复习',n9_cards1:'1 张卡片待复习',n9_tasks:'今天 {n} 个任务',n9_tasks1:'今天 1 个任务',n9_doc:'继续“{d}”',n9_tom:'明天：{t}',n9_none:'没有紧急的事。推进一门课程，或规划你的一周。',n9_plan:'规划',n9_back:'回到专注',n9_min:'{n} 分钟'},
+ ja:{t_home:'ホーム',t_cours:'授業',t_rev:'復習',t_cal:'カレンダー',t_todo:'タスク',t_prog:'進捗',n9_go:'セッションを始める',n9_ses:'セッション',n9_quit:'セッションを閉じる',n9_opts:'オプション',n9_next:'次のセッション',n9_free:'フリーセッション',n9_at:'{h}',n9_stat0:'今日はまだセッションがありません',n9_stat1:'今日 1 回 · {m}',n9_stat:'今日 {n} 回 · {m}',n9_start:'始める',n9_resume:'再開',n9_all:'すべてのオプション',n9_run:'実行中',n9_pause:'一時停止中',n9_sc:'ショートカット',n9_cards:'復習するカード {n} 枚',n9_cards1:'復習するカード 1 枚',n9_tasks:'今日のタスク {n} 件',n9_tasks1:'今日のタスク 1 件',n9_doc:'「{d}」の続き',n9_tom:'明日：{t}',n9_none:'急ぎのことはありません。授業を進めるか、1週間の計画を立てよう。',n9_plan:'計画する',n9_back:'セッションに戻る',n9_min:'{n} 分'}
+};
+for(const k in L9)if(L[k])Object.assign(L[k],L9[k]);
+
+ICN.book='<path d="M5 4.5h9a4 4 0 0 1 4 4V20H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h9"/>';
+ICN.todo='<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.7 2.7L16 9.6"/>';
+ICN.play='<path d="M8 5.5v13l11-6.5z"/>';
+
+/* ---------- navigation ---------- */
+const SESS=['pomo','timer','chrono','exam','deep','nap','clock','amb'],SESS_MAIN=['pomo','timer','chrono','exam'],SESS_OPT=['amb','deep','clock','nap'];
+const N9_DESK=[['home',['home']],['cours',['docs','subj']],['rev',['cards','quiz']],['cal',['cal']],['todo',['todo','proj']],['prog',['garden','goals','hist']]];
+const N9_MOB=[['home',['home']],['cours',['docs','subj']],['rev',['cards','quiz']],['cal',['cal','todo','proj']],['prog',['garden','goals','hist']]];
+const n9mq=matchMedia('(max-width:600px)');
+const n9set=()=>{const src=n9mq.matches?N9_MOB:N9_DESK;NAV.splice(0,NAV.length,...src.map(g=>[g[0],g[1].slice()]));PRI.splice(0,PRI.length,...NAV.map(g=>g[0]));
+  Object.assign(TICN,{home:'home',cours:'book',rev:'cards',cal:'cal',todo:'todo',prog:'garden'})};
+n9set();
+n9mq.addEventListener('change',()=>{n9set();try{buildNav()}catch(e){}if(typeof show==='function')show(view)});
+
+const N9={last:store.get('n9last','home'),mode:store.get('n9mode','pomo')};
+if(SESS.includes(N9.last))N9.last='home';
+const n9run=()=>P.run?'pomo':T.run?'timer':C.run?'chrono':EX.run?'exam':DP.run?'deep':N.run?'nap':'';
+const n9open=m=>show(m||n9run()||N9.mode||'pomo');
+const n9close=()=>show(N9.last&&!SESS.includes(N9.last)?N9.last:'home');
+
+/* bouton « Commencer une session » : barre latérale (ordinateur) et bouton central (téléphone) */
+{const b=document.createElement('button');b.id='n9Go';b.className='n9go';b.type='button';$('nav').before(b);b.onclick=()=>n9open()}
+const n9navExtra=()=>{const g=$('n9Go');g.innerHTML=`<svg class="i" viewBox="0 0 24 24">${ICN.play}</svg><span>${esc(t('n9_go'))}</span>`;g.title=t('n9_go');
+  const nav=$('nav');let s=nav.querySelector('.n9ses');if(!n9mq.matches){if(s)s.remove();return}
+  if(!s){s=document.createElement('button');s.type='button';s.className='n9ses';s.onclick=e=>{e.stopPropagation();n9open()}}
+  s.innerHTML=`<span class="n9dot"><svg class="i" viewBox="0 0 24 24">${ICN.play}</svg></span><span>${esc(t('n9_ses'))}</span>`;s.setAttribute('aria-label',t('n9_go'));
+  const tabs=nav.querySelectorAll('.nb');if(tabs[2])tabs[2].after(s);else nav.append(s)};
+window.__bs=(f=>()=>{f&&f();n9navExtra()})(window.__bs);
+
+/* ---------- barre de session ---------- */
+{const bar=document.createElement('div');bar.id='n9bar';bar.className='n9bar';bar.hidden=true;$('subnav').before(bar)}
+const n9bar=()=>{const bar=$('n9bar'),ic=k=>`<svg class="i" viewBox="0 0 24 24">${ICN[k]||''}</svg>`;
+  bar.innerHTML=`<button type="button" class="icb n9x" data-n9="x" aria-label="${esc(t('n9_quit'))}" title="${esc(t('n9_quit'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="n9seg" role="tablist" aria-label="${esc(t('n9_ses'))}">${SESS_MAIN.map(k=>`<button type="button" role="tab" data-n9="${k}" aria-selected="${view===k}">${ic(k)}<span>${esc(t(k))}</span></button>`).join('')}</div>
+  <div class="n9opt" role="group" aria-label="${esc(t('n9_opts'))}">${SESS_OPT.map(k=>`<button type="button" class="icb" data-n9="${k}" aria-pressed="${view===k}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${ic(k)}</button>`).join('')}</div>`};
+$('n9bar').addEventListener('click',e=>{const b=e.target.closest('[data-n9]');if(!b)return;const k=b.dataset.n9;if(k==='x')n9close();else show(view===k&&SESS_OPT.includes(k)?N9.mode:k)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!document.body.classList.contains('n9s'))return;if(document.querySelector('dialog[open]')||$('set').classList.contains('open')||e.target.closest('input,textarea,select,[contenteditable]'))return;n9close()});
+
+/* ---------- pastille : la session reste visible hors de l'écran de session ---------- */
+{const p=document.createElement('button');p.id='n9pill';p.type='button';p.className='n9pill';p.hidden=true;document.body.append(p);p.onclick=()=>n9open()}
+const n9left=r=>{const now=Date.now(),f=s=>fmt(Math.max(0,s));
+  return r==='pomo'||r==='timer'||r==='chrono'?hfVal(r):r==='exam'?f((EX.end-now)/1000):r==='deep'?f((DP.end-now)/1000):r==='nap'?f((N.end-now)/1000):''};
+const n9pill=()=>{const p=$('n9pill'),r=n9run(),on=!!r&&!SESS.includes(view);p.hidden=!on;if(!on)return;
+  const sj=SUBJ.list.find(x=>x.id===SUBJ.cur);
+  p.innerHTML=`<i aria-hidden="true"></i><span>${esc(sj?sj.n:t(r))}</span><b class="n9num">${n9left(r)}</b>`;p.setAttribute('aria-label',t('n9_back')+' · '+t(r)+' '+n9left(r))};
+setInterval(()=>{if(!document.hidden){n9pill();if(view==='home')n9tickHome()}},1000);
+
+/* ---------- Accueil : prochaine session · emploi du temps · raccourcis ---------- */
+{const g=document.querySelector('#home .hm-grid');if(g){const a=document.createElement('div');a.className='card w n9next';a.id='wNext';const b=document.createElement('div');b.className='card w n9sc';b.id='wSc';g.prepend(a);$('wNow').after(b)}}
+const n9plan=()=>{const now=new Date(),a=dayStart(now);return calOcc(now,new Date(+a+864e5)).filter(o=>o.e>now&&['rev','hw','exam','proj'].includes(o.ev.ty))[0]||null};
+const n9sub=ev=>{const lk=ev&&ev.lk||'';if(lk.startsWith('s:'))return SUBJ.list.find(x=>x.id===lk.slice(2))||null;if(lk.startsWith('d:')){const d=docById(lk.slice(2));return d&&SUBJ.list.find(x=>x.id===d.sub)||null}return null};
+const n9stat=()=>{const a=dayStart(new Date()),ss=inRange(a,new Date(+a+864e5)).filter(s=>s.ok),m=minsOf(ss);return!ss.length?t('n9_stat0'):ss.length===1?t('n9_stat1',{m:fmtDur(m)}):t('n9_stat',{n:ss.length,m:fmtDur(m)})};
+const n9modeSub=m=>m==='pomo'?t('n9_min',{n:cfg.work}):m==='timer'?fmt(T.total):'0:00';
+const drawNext=()=>{const el=$('wNext');if(!el)return;const r=hfRunning(),k=r.replace('-p',''),pl=!r&&n9plan(),sj=r?SUBJ.list.find(x=>x.id===SUBJ.cur):n9sub(pl&&pl.ev),m=k||HF.m||'pomo';
+  const chip=sj?`<span class="chip n9chip"><i style="background:${sj.c}"></i>${esc(sj.n)}</span>`:'';
+  const kick=r?`${esc(t(r.endsWith('-p')?'n9_pause':'n9_run'))} · ${esc(t(k))}`:pl?`${esc(t('n9_next'))} · ${esc(t('n9_at',{h:hm(pl.s)}))}`:esc(t('n9_free'));
+  const title=r?`<b class="n9big n9num" id="n9V">${hfVal(k)}</b>`:`<h2>${esc(pl?pl.ev.t:t(m))}</h2>`;
+  el.innerHTML=`<p class="n9kick">${kick}</p>${title}<div class="n9meta">${chip}<span>${esc(n9stat())}</span></div>
+   ${r?'':`<div class="n9modes" role="radiogroup" aria-label="${esc(t('n9_ses'))}">${['pomo','timer','chrono'].map(x=>`<button type="button" role="radio" data-m9="${x}" aria-checked="${m===x}"><svg class="i" viewBox="0 0 24 24">${ICN[x]}</svg><b>${esc(t(x))}</b><small>${esc(n9modeSub(x))}</small></button>`).join('')}</div>`}
+   <div class="n9act"><button type="button" class="go n9start" data-a9="go"><svg class="i" viewBox="0 0 24 24">${ICN.play}</svg>${esc(t(r?'n9_resume':'n9_start'))}</button><button type="button" class="gh" data-a9="all">${esc(t('n9_all'))}</button></div>`;
+  el._pl=pl};
+const n9tickHome=()=>{const v=$('n9V');if(v){const r=hfRunning();if(r)v.textContent=hfVal(r.replace('-p',''));else drawNext()}else if(hfRunning())drawNext()};
+$('home').addEventListener('click',e=>{const el=$('wNext');if(!el||!el.contains(e.target))return;
+  const o=e.target.closest('[data-m9]');if(o){HF.m=o.dataset.m9;store.set('hfm',HF.m);drawNext();const n=el.querySelector(`[data-m9="${HF.m}"]`);n&&n.focus();return}
+  const a=e.target.closest('[data-a9]');if(!a)return;
+  if(a.dataset.a9==='all'){n9open(hfRunning().replace('-p','')||HF.m);return}
+  const r=hfRunning();if(r){hfStart(r.replace('-p',''));return}
+  const s=n9sub(el._pl&&el._pl.ev);if(s&&SUBJ.cur!==s.id){SUBJ.cur=s.id;saveSubj();buildSubj()}
+  hfStart(HF.m||'pomo')});
+const drawSc=()=>{const el=$('wSc');if(!el)return;const out=[],ic=k=>`<svg class="i" viewBox="0 0 24 24">${ICN[k]}</svg>`;
+  const due=kDueN();if(due)out.push(['cards',due===1?t('n9_cards1'):t('n9_cards',{n:due}),'cards']);
+  const T0=today(),tk=TD.t.filter(x=>x.st!=='done'&&x.d&&x.d<=T0).length;if(tk)out.push(['todo',tk===1?t('n9_tasks1'):t('n9_tasks',{n:tk}),'todo']);
+  const d=(DOCS.d||[]).filter(x=>x.open).sort((a,b)=>b.open-a.open)[0];if(d)out.push(['book',t('n9_doc',{d:d.name.replace(/\.pdf$/i,'')}),'doc:'+d.id]);
+  if(out.length<3){const a=dayStart(new Date()),tm=calOcc(new Date(+a+864e5),new Date(+a+2*864e5)).find(o=>['hw','exam'].includes(o.ev.ty));if(tm)out.push(['cal',t('n9_tom',{t:tm.ev.t}),'cal'])}
+  el.innerHTML=`<h4>${esc(t('n9_sc'))}</h4>`+(out.length?`<div class="n9list">${out.slice(0,3).map(([i,txt,go])=>`<button type="button" data-g9="${esc(go)}">${ic(i)}<span>${esc(txt)}</span><svg class="i n9chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join('')}</div>`:`<p class="wempty">${esc(t('n9_none'))}</p><button type="button" class="gh sm" data-g9="cal">${esc(t('n9_plan'))}</button>`)};
+$('home').addEventListener('click',e=>{const b=e.target.closest('[data-g9]');if(!b||!$('wSc').contains(b))return;const g=b.dataset.g9;
+  if(g.startsWith('doc:')){show('docs');if(typeof dOpen==='function')dOpen(g.slice(4))}else show(g)});
+const n9home=()=>{drawNext();drawSc()};
+window.__home6=(f=>()=>{f&&f();n9home()})(window.__home6);
+
+/* L'ancrage (mémorisation) quitte l'Accueil pour Révisions › Fiches */
+{const anc=$('k8Anc'),cs=$('cards');if(anc&&cs){const h=cs.querySelector('.hd1');h?h.after(anc):cs.prepend(anc)}}
+
+/* ---------- état de chaque écran ---------- */
+window.__orgShow=(f=>v=>{f&&f(v);const s=SESS.includes(v);document.body.classList.toggle('n9s',s);$('n9bar').hidden=!s;
+  if(s){if(SESS_MAIN.includes(v)){N9.mode=v;store.set('n9mode',v)}n9bar()}else{N9.last=v;store.set('n9last',v)}
+  if(v==='cards'&&typeof k8drawAnc==='function')try{k8drawAnc()}catch(e){}
+  n9pill()})(window.__orgShow);
+new MutationObserver(()=>{if(document.body.classList.contains('n9s'))n9bar();n9navExtra();if(view==='home')n9home()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.body.classList.add('n9');
+/* ================= v9 · onglet Cours =================
+   Bibliothèque façon Drive : dossiers = matières, chapitres, récents, recherche, grille ou liste.
+   Nouveaux documents sans PDF : Note (pages lignées, texte au clavier) et Tableau (pages à points).
+   Ils reposent sur un PDF vierge d'une page : lecteur, pages, export et impression restent les mêmes.
+   Éditeur : outil Lasso (déplacer, agrandir, recolorer, dupliquer, supprimer) et raccourcis V P H T E L.
+   Données : doc.kind ('pdf' | 'note' | 'board'), doc.ch (chapitre). Rien d'autre ne change. */
+const LC9={
+ fr:{c9_subs:'Matières',c9_lib:'Bibliothèque',c9_q:'Rechercher un cours',c9_new:'Nouveau',c9_imp:'Importer un PDF',c9_note:'Nouvelle note',c9_board:'Nouveau tableau',c9_note_n:'Note du {d}',c9_board_n:'Tableau du {d}',c9_all:'Tous',c9_none:'Sans matière',c9_rec:'Récents',c9_noch:'Sans chapitre',c9_grid:'Grille',c9_list:'Liste',c9_k_pdf:'PDF',c9_k_note:'Note',c9_k_board:'Tableau',c9_pg1:'1 page',c9_pg:'{n} pages',c9_open:'Ouvrir',c9_ren:'Renommer',c9_mv:'Changer de matière',c9_mvto:'Dans « {s} »',c9_ch:'Chapitre…',c9_chq:'Chapitre de ce cours',c9_chh:'Par exemple : Chapitre 3, Thermodynamique',c9_renq:'Nouveau nom',c9_quiz:'Lancer le quiz',c9_del:'Supprimer',c9_opts:'Options de « {d} »',c9_empty:'Aucun cours ici pour l’instant',c9_emptyp:'Importe un PDF, ou crée une note ou un tableau.',c9_nores:'Aucun cours ne correspond à « {q} ».',c9_ok:'Valider',c9_lasso:'Lasso',c9_dup:'Dupliquer',c9_selc:'Couleur de la sélection',c9_kb:'Raccourcis : V lecture · P stylo · H surligneur · T texte · E gomme · L lasso',c9_n:'{n} cours'},
+ en:{c9_subs:'Subjects',c9_lib:'Library',c9_q:'Search your courses',c9_new:'New',c9_imp:'Import a PDF',c9_note:'New note',c9_board:'New board',c9_note_n:'Note of {d}',c9_board_n:'Board of {d}',c9_all:'All',c9_none:'No subject',c9_rec:'Recent',c9_noch:'No chapter',c9_grid:'Grid',c9_list:'List',c9_k_pdf:'PDF',c9_k_note:'Note',c9_k_board:'Board',c9_pg1:'1 page',c9_pg:'{n} pages',c9_open:'Open',c9_ren:'Rename',c9_mv:'Change subject',c9_mvto:'Into “{s}”',c9_ch:'Chapter…',c9_chq:'Chapter of this course',c9_chh:'For example: Chapter 3, Thermodynamics',c9_renq:'New name',c9_quiz:'Start the quiz',c9_del:'Delete',c9_opts:'Options for “{d}”',c9_empty:'No course here yet',c9_emptyp:'Import a PDF, or create a note or a board.',c9_nores:'No course matches “{q}”.',c9_ok:'Save',c9_lasso:'Lasso',c9_dup:'Duplicate',c9_selc:'Selection colour',c9_kb:'Shortcuts: V read · P pen · H highlighter · T text · E eraser · L lasso',c9_n:'{n} courses'},
+ it:{c9_subs:'Materie',c9_lib:'Libreria',c9_q:'Cerca un corso',c9_new:'Nuovo',c9_imp:'Importa un PDF',c9_note:'Nuova nota',c9_board:'Nuova lavagna',c9_note_n:'Nota del {d}',c9_board_n:'Lavagna del {d}',c9_all:'Tutti',c9_none:'Senza materia',c9_rec:'Recenti',c9_noch:'Senza capitolo',c9_grid:'Griglia',c9_list:'Elenco',c9_k_pdf:'PDF',c9_k_note:'Nota',c9_k_board:'Lavagna',c9_pg1:'1 pagina',c9_pg:'{n} pagine',c9_open:'Apri',c9_ren:'Rinomina',c9_mv:'Cambia materia',c9_mvto:'In «{s}»',c9_ch:'Capitolo…',c9_chq:'Capitolo di questo corso',c9_chh:'Per esempio: Capitolo 3, Termodinamica',c9_renq:'Nuovo nome',c9_quiz:'Avvia il quiz',c9_del:'Elimina',c9_opts:'Opzioni di «{d}»',c9_empty:'Ancora nessun corso qui',c9_emptyp:'Importa un PDF, oppure crea una nota o una lavagna.',c9_nores:'Nessun corso corrisponde a «{q}».',c9_ok:'Conferma',c9_lasso:'Lazo',c9_dup:'Duplica',c9_selc:'Colore della selezione',c9_kb:'Scorciatoie: V lettura · P penna · H evidenziatore · T testo · E gomma · L lazo',c9_n:'{n} corsi'},
+ ar:{c9_subs:'المواد',c9_lib:'المكتبة',c9_q:'ابحث عن درس',c9_new:'جديد',c9_imp:'استيراد PDF',c9_note:'ملاحظة جديدة',c9_board:'لوح جديد',c9_note_n:'ملاحظة {d}',c9_board_n:'لوح {d}',c9_all:'الكل',c9_none:'بلا مادة',c9_rec:'الأحدث',c9_noch:'بلا فصل',c9_grid:'شبكة',c9_list:'قائمة',c9_k_pdf:'PDF',c9_k_note:'ملاحظة',c9_k_board:'لوح',c9_pg1:'صفحة واحدة',c9_pg:'{n} صفحات',c9_open:'فتح',c9_ren:'إعادة التسمية',c9_mv:'تغيير المادة',c9_mvto:'إلى «{s}»',c9_ch:'الفصل…',c9_chq:'فصل هذا الدرس',c9_chh:'مثال: الفصل 3، الديناميكا الحرارية',c9_renq:'الاسم الجديد',c9_quiz:'بدء الاختبار',c9_del:'حذف',c9_opts:'خيارات «{d}»',c9_empty:'لا توجد دروس هنا بعد',c9_emptyp:'استورد ملف PDF أو أنشئ ملاحظة أو لوحًا.',c9_nores:'لا يوجد درس يطابق «{q}».',c9_ok:'تأكيد',c9_lasso:'التحديد الحر',c9_dup:'تكرار',c9_selc:'لون التحديد',c9_kb:'اختصارات: V قراءة · P قلم · H تظليل · T نص · E ممحاة · L تحديد حر',c9_n:'{n} دروس'},
+ ru:{c9_subs:'Предметы',c9_lib:'Библиотека',c9_q:'Найти курс',c9_new:'Создать',c9_imp:'Импорт PDF',c9_note:'Новая заметка',c9_board:'Новая доска',c9_note_n:'Заметка от {d}',c9_board_n:'Доска от {d}',c9_all:'Все',c9_none:'Без предмета',c9_rec:'Недавние',c9_noch:'Без главы',c9_grid:'Сетка',c9_list:'Список',c9_k_pdf:'PDF',c9_k_note:'Заметка',c9_k_board:'Доска',c9_pg1:'1 страница',c9_pg:'Страниц: {n}',c9_open:'Открыть',c9_ren:'Переименовать',c9_mv:'Сменить предмет',c9_mvto:'В «{s}»',c9_ch:'Глава…',c9_chq:'Глава этого курса',c9_chh:'Например: Глава 3, Термодинамика',c9_renq:'Новое название',c9_quiz:'Начать тест',c9_del:'Удалить',c9_opts:'Параметры «{d}»',c9_empty:'Здесь пока нет курсов',c9_emptyp:'Импортируй PDF или создай заметку или доску.',c9_nores:'Нет курсов по запросу «{q}».',c9_ok:'Сохранить',c9_lasso:'Лассо',c9_dup:'Дублировать',c9_selc:'Цвет выделения',c9_kb:'Клавиши: V чтение · P перо · H маркер · T текст · E ластик · L лассо',c9_n:'Курсов: {n}'},
+ zh:{c9_subs:'科目',c9_lib:'资料库',c9_q:'搜索课程',c9_new:'新建',c9_imp:'导入 PDF',c9_note:'新建笔记',c9_board:'新建白板',c9_note_n:'{d} 的笔记',c9_board_n:'{d} 的白板',c9_all:'全部',c9_none:'无科目',c9_rec:'最近',c9_noch:'无章节',c9_grid:'网格',c9_list:'列表',c9_k_pdf:'PDF',c9_k_note:'笔记',c9_k_board:'白板',c9_pg1:'1 页',c9_pg:'{n} 页',c9_open:'打开',c9_ren:'重命名',c9_mv:'更改科目',c9_mvto:'移到“{s}”',c9_ch:'章节…',c9_chq:'本课程的章节',c9_chh:'例如：第 3 章，热力学',c9_renq:'新名称',c9_quiz:'开始测验',c9_del:'删除',c9_opts:'“{d}”的选项',c9_empty:'这里还没有课程',c9_emptyp:'导入 PDF，或新建笔记或白板。',c9_nores:'没有与“{q}”匹配的课程。',c9_ok:'确定',c9_lasso:'套索',c9_dup:'复制',c9_selc:'所选内容颜色',c9_kb:'快捷键：V 阅读 · P 笔 · H 荧光笔 · T 文字 · E 橡皮擦 · L 套索',c9_n:'{n} 门课程'},
+ ja:{c9_subs:'科目',c9_lib:'ライブラリ',c9_q:'授業を検索',c9_new:'新規',c9_imp:'PDF を読み込む',c9_note:'新しいノート',c9_board:'新しいボード',c9_note_n:'{d} のノート',c9_board_n:'{d} のボード',c9_all:'すべて',c9_none:'科目なし',c9_rec:'最近',c9_noch:'章なし',c9_grid:'グリッド',c9_list:'リスト',c9_k_pdf:'PDF',c9_k_note:'ノート',c9_k_board:'ボード',c9_pg1:'1 ページ',c9_pg:'{n} ページ',c9_open:'開く',c9_ren:'名前を変更',c9_mv:'科目を変更',c9_mvto:'「{s}」へ',c9_ch:'章…',c9_chq:'この授業の章',c9_chh:'例：第3章、熱力学',c9_renq:'新しい名前',c9_quiz:'クイズを始める',c9_del:'削除',c9_opts:'「{d}」のオプション',c9_empty:'まだ授業がありません',c9_emptyp:'PDF を読み込むか、ノートやボードを作成しよう。',c9_nores:'「{q}」に一致する授業はありません。',c9_ok:'保存',c9_lasso:'なげなわ',c9_dup:'複製',c9_selc:'選択範囲の色',c9_kb:'ショートカット：V 閲覧 · P ペン · H マーカー · T テキスト · E 消しゴム · L なげなわ',c9_n:'授業 {n} 件'}
+};
+for(const k in LC9)if(L[k])Object.assign(L[k],LC9[k]);
+ICN.lasso='<path d="M12 4c4.7 0 8 2.3 8 5.3s-3.6 5.4-8 5.4c-1.3 0-2.6-.2-3.7-.6"/><path d="M8.3 14.1C5.6 13.2 4 11.4 4 9.3 4 6.3 7.3 4 12 4"/><path d="M8.3 14.1c-.5 1.5-.2 3.3 1 4.4 1 .9 1.1 2.1.4 3"/>';
+ICN.note='<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6M9 18.5h3.5"/>';
+ICN.board='<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M12 16.5V20M8.5 20h7M7.5 13l3-3.5 2.5 2 3.5-4"/>';
+ICN.pdf='<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M8.5 16.5v-4h1.3a1.2 1.2 0 0 1 0 2.4H8.5M12.5 16.5v-4h.8a2 2 0 0 1 0 4zM16.5 12.5h-1.8v4M14.7 14.4h1.5"/>';
+ICN.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>';
+
+/* ---------- PDF vierge (une page A4) pour les notes et les tableaux ---------- */
+const c9blank=()=>{const o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<<>>>>'];
+  let s='%PDF-1.4\n';const off=[];o.forEach((x,i)=>{off.push(s.length);s+=`${i+1} 0 obj\n${x}\nendobj\n`});const xr=s.length;
+  s+=`xref\n0 ${o.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${o.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF\n`;
+  return new Blob([s],{type:'application/pdf'})};
+const C9={f:store.get('c9f','all'),vw:store.get('c9vw','grid'),q:''};
+const kindOf=d=>d.kind||'pdf';
+const c9tpl=k=>k==='note'?'lined':'dot';
+const c9new=async kind=>{const id=nid(),tpl=c9tpl(kind),sub=C9.f!=='all'&&C9.f!=='none'&&SUBJ.list.some(s=>s.id===C9.f)?C9.f:null;
+  try{await IDB.put('pdf',id,c9blank());
+    DOCS.d.push({id,sub,ch:'',kind,name:t(kind==='note'?'c9_note_n':'c9_board_n',{d:fmtD(new Date(),{day:'numeric',month:'short'})}),pages:1,pl:[{id:'x'+nid(),tpl}],added:Date.now(),open:0,page:1});
+    dSave();await dOpen(id);if(kind==='note'){const b=$('dTools').querySelector('[data-tool="text"]');if(b)b.click()}else{const b=$('dTools').querySelector('[data-tool="pen"]');if(b)b.click()}}
+  catch(e){console.error(e);toast(t('d_err'))}};
+
+/* ---------- petite fenêtre de saisie ---------- */
+const c9ask=(title,val,hint,opts)=>new Promise(res=>{let d=$('c9Dlg');
+  if(!d){d=document.createElement('dialog');d.id='c9Dlg';d.className='c9dlg';d.innerHTML=`<form method="dialog"><h3 id="c9DlgT"></h3><input id="c9In" maxlength="120" autocomplete="off" list="c9Dl"><datalist id="c9Dl"></datalist><p class="lbl" id="c9DlgH"></p><div class="c9act"><button class="gh" value="no" type="submit"></button><button class="go" value="ok" type="submit"></button></div></form>`;document.body.append(d)}
+  $('c9DlgT').textContent=title;$('c9DlgH').textContent=hint||'';$('c9DlgH').hidden=!hint;const i=$('c9In');i.value=val||'';i.setAttribute('aria-label',title);
+  $('c9Dl').innerHTML=(opts||[]).map(o=>`<option value="${esc(o)}"></option>`).join('');
+  const [no,ok]=d.querySelectorAll('.c9act button');no.textContent=t('cancel');ok.textContent=t('c9_ok');
+  d.onclose=()=>{d.onclose=null;res(d.returnValue==='ok'?i.value.trim():null)};d.returnValue='';d.showModal();i.focus();i.select()});
+
+/* ---------- bibliothèque ---------- */
+{const lib=document.createElement('div');lib.id='c9Lib';lib.className='c9lib';$('dLib').append(lib);$('docs').classList.add('c9on')}
+const c9docs=()=>DOCS.d.filter(d=>d&&d.id);
+const c9in=(d,f)=>f==='all'?true:f==='none'?!d.sub||!SUBJ.list.some(s=>s.id===d.sub):d.sub===f;
+const c9pages=d=>{const n=d.pl?d.pl.length:d.pages||1;return n===1?t('c9_pg1'):t('c9_pg',{n})};
+const c9item=(d,ss)=>{const s=docStats(d.id),k=kindOf(d),sj=SUBJ.list.find(x=>x.id===d.sub);
+  return`<div class="c9it" role="listitem" data-doc="${d.id}"><button type="button" class="c9th" data-op="1" aria-label="${esc(t('c9_open')+' · '+d.name)}"><img alt="" data-th="${d.id}" data-k="${k}"><span class="c9k"><svg class="i" viewBox="0 0 24 24">${ICN[k==='pdf'?'pdf':k]}</svg>${esc(t('c9_k_'+k))}</span></button>
+  <div class="c9m"><button type="button" class="c9nm" data-op="1" title="${esc(d.name)}">${esc(d.name)}</button><small>${sj&&ss?`<i class="c9dot" style="background:${sj.c}"></i>${esc(sj.n)} · `:''}${d.ch?esc(d.ch)+' · ':''}${esc(c9pages(d))}${s.c+s.q?' · '+esc(t('d_items',{n:s.c+s.q})):''}</small>${s.c+s.q?`<span class="pb"><i style="width:${s.p}%"></i></span>`:''}</div>
+  <button type="button" class="icb c9mn" data-mn="1" aria-haspopup="menu" aria-label="${esc(t('c9_opts',{d:d.name}))}"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button></div>`};
+const c9group=(title,list,dot,ss)=>list.length?`<div class="c9g" role="group"><h3>${dot?`<i class="c9dot" style="background:${dot}"></i>`:''}${esc(title)}<small>${list.length}</small></h3><div class="c9items ${C9.vw}" role="list">${list.map(d=>c9item(d,ss)).join('')}</div></div>`:'';
+const c9render=()=>{const el=$('c9Lib');if(!el||D4.doc)return;const all=c9docs(),q=C9.q.trim().toLowerCase();
+  if(C9.f!=='all'&&C9.f!=='none'&&!SUBJ.list.some(s=>s.id===C9.f))C9.f='all';
+  const cnt=f=>all.filter(d=>c9in(d,f)).length,byRec=(a,b)=>(b.open||b.added||0)-(a.open||a.added||0);
+  const folders=[['all',t('c9_all'),''],...SUBJ.list.map(s=>[s.id,s.n,s.c]),...(cnt('none')?[['none',t('c9_none'),'']]:[])];
+  let body='';
+  if(q){const hit=all.filter(d=>[d.name,d.ch,(SUBJ.list.find(s=>s.id===d.sub)||{}).n].some(x=>x&&String(x).toLowerCase().includes(q))).sort(byRec);
+    body=hit.length?c9group(t('c9_n',{n:hit.length}),hit,'',1):`<p class="c9none">${esc(t('c9_nores',{q:C9.q.trim()}))}</p>`}
+  else{const mine=all.filter(d=>c9in(d,C9.f));
+    if(!mine.length)body=`<div class="c9empty"><svg class="i" viewBox="0 0 24 24">${ICN.book}</svg><b>${esc(t('c9_empty'))}</b><p>${esc(t('c9_emptyp'))}</p><div class="c9act"><button type="button" class="go sm" data-nw="pdf">${esc(t('c9_imp'))}</button><button type="button" class="gh sm" data-nw="note">${esc(t('c9_note'))}</button><button type="button" class="gh sm" data-nw="board">${esc(t('c9_board'))}</button></div></div>`;
+    else if(C9.f==='all'){const rec=all.filter(d=>d.open).sort(byRec).slice(0,4);
+      body=(all.length>4&&rec.length?c9group(t('c9_rec'),rec,'',1):'')+SUBJ.list.map(s=>c9group(s.n,all.filter(d=>d.sub===s.id).sort(byRec),s.c)).join('')+c9group(t('c9_none'),all.filter(d=>c9in(d,'none')).sort(byRec));}
+    else{const chs=[...new Set(mine.map(d=>d.ch||''))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,lang,{numeric:true}));
+      body=chs.map(c=>c9group(c||t('c9_noch'),mine.filter(d=>(d.ch||'')===c).sort(byRec))).join('')}}
+  el.innerHTML=`<div class="c9top"><h1>${esc(t('t_cours'))}</h1><div class="c9bar">
+     <label class="c9s"><svg class="i" viewBox="0 0 24 24">${ICN.search}</svg><input type="search" id="c9Q" placeholder="${esc(t('c9_q'))}" aria-label="${esc(t('c9_q'))}" value="${esc(C9.q)}"></label>
+     <div class="c9vw" role="group"><button type="button" class="icb" data-vw="grid" aria-pressed="${C9.vw==='grid'}" aria-label="${esc(t('c9_grid'))}" title="${esc(t('c9_grid'))}"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" class="icb" data-vw="list" aria-pressed="${C9.vw==='list'}" aria-label="${esc(t('c9_list'))}" title="${esc(t('c9_list'))}"><svg class="i" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="5" cy="6.5" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="17.5" r="1.2"/></svg></button></div>
+     <button type="button" class="go sm c9newb" id="c9New" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${esc(t('c9_new'))}</button></div></div>
+   <div class="c9fold" role="tablist" aria-label="${esc(t('c9_subs'))}">${folders.map(([id,n,c])=>`<button type="button" role="tab" data-f="${id}" aria-selected="${C9.f===id&&!q}">${c?`<i class="c9dot" style="background:${c}"></i>`:''}<span>${esc(n)}</span><small>${cnt(id)}</small></button>`).join('')}</div>
+   <div class="c9body">${body}</div>`;
+  c9thumbs()};
+const c9thumbs=()=>$('c9Lib').querySelectorAll('img[data-th]').forEach(async im=>{const id=im.dataset.th,d=docById(id);if(!d)return;
+  try{if(kindOf(d)==='pdf'){const u=await IDB.get('thumb',id);if(u)im.src=u;return}
+    const ink=await IDB.get('ink',id)||{},p=(d.pl||[])[0];const cv=document.createElement('canvas');cv.width=360;cv.height=509;drawTpl(cv,p&&p.tpl||c9tpl(kindOf(d)));
+    if(p)drawItems(cv.getContext('2d'),cv.width,cv.height,ink[p.id]||[],null);im.src=cv.toDataURL('image/jpeg',.75)}catch(e){}});
+new MutationObserver(()=>c9render()).observe($('dGrid'),{childList:true});
+const c9menu=(a,d)=>{const s=docStats(d.id),k=kindOf(d);
+  dMenu(a,[{l:t('c9_open'),fn:()=>dOpen(d.id)},{l:t('c9_ren'),fn:async()=>{const v=await c9ask(t('c9_renq'),d.name);if(v){d.name=v;dSave();c9render()}}},
+    {l:t('c9_mv'),fn:()=>dMenu(a,[...SUBJ.list.map(x=>({l:t('c9_mvto',{s:x.n}),off:d.sub===x.id,fn:()=>{d.sub=x.id;dSave();c9render()}})),{sep:1},{l:t('c9_none'),off:!d.sub,fn:()=>{d.sub=null;dSave();c9render()}}])},
+    {l:t('c9_ch'),fn:async()=>{const ex=[...new Set(c9docs().filter(x=>x.sub===d.sub&&x.ch).map(x=>x.ch))];const v=await c9ask(t('c9_chq'),d.ch||'',t('c9_chh'),ex);if(v!==null){d.ch=v;dSave();c9render()}}},
+    ...(s.q?[{l:t('c9_quiz'),fn:()=>qStart(d.id)}]:[]),{sep:1},
+    {l:t('c9_del'),danger:1,fn:()=>ask(t('d_delq')+'\n\n'+d.name,t('del')).then(ok=>{if(!ok)return;const id=d.id;DOCS.d=DOCS.d.filter(x=>x!==d);dSave();['pdf','ink','thumb'].forEach(st=>IDB.del(st,id).catch(()=>{}));QZ.q=QZ.q.filter(x=>x.doc!==id);qSave();K.c.forEach(c=>{if(c.doc===id)delete c.doc});kSave();drawDocs();c9render()})}])};
+$('c9Lib').addEventListener('click',e=>{const T=e.target;
+  const f=T.closest('[data-f]');if(f){C9.f=f.dataset.f;C9.q='';store.set('c9f',C9.f);c9render();const n=$('c9Lib').querySelector(`[data-f="${C9.f}"]`);n&&n.focus();return}
+  const v=T.closest('[data-vw]');if(v){C9.vw=v.dataset.vw;store.set('c9vw',C9.vw);c9render();return}
+  const nb=T.closest('#c9New');if(nb){if(menuOpenFor(nb))return;dMenu(nb,[{l:t('c9_imp'),fn:()=>c9imp()},{l:t('c9_note'),fn:()=>c9new('note')},{l:t('c9_board'),fn:()=>c9new('board')}]);return}
+  const nw=T.closest('[data-nw]');if(nw){nw.dataset.nw==='pdf'?c9imp():c9new(nw.dataset.nw);return}
+  const it=T.closest('[data-doc]');if(!it)return;const d=docById(it.dataset.doc);if(!d)return;
+  if(T.closest('[data-mn]')){const a=T.closest('[data-mn]');if(menuOpenFor(a))return;c9menu(a,d);return}
+  if(T.closest('[data-op]'))dOpen(d.id)});
+$('c9Lib').addEventListener('contextmenu',e=>{const it=e.target.closest('[data-doc]');if(!it)return;e.preventDefault();const a=it.querySelector('[data-mn]'),d=docById(it.dataset.doc);if(a&&d)c9menu(a,d)});
+$('c9Lib').addEventListener('input',e=>{if(e.target.id!=='c9Q')return;C9.q=e.target.value;const pos=e.target.selectionStart;c9render();const i=$('c9Q');i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}});
+$('c9Lib').addEventListener('keydown',e=>{if(e.target.id==='c9Q'&&e.key==='Escape'&&C9.q){e.preventDefault();e.stopPropagation();C9.q='';c9render();$('c9Q').focus()}});
+const c9imp=()=>{D4.upSub=C9.f!=='all'&&C9.f!=='none'?C9.f:null;$('dFile').click()};
+
+/* ---------- éditeur : lasso ---------- */
+{const tb=$('dTools'),er=tb.querySelector('[data-tool="erase"]'),b=document.createElement('button');b.dataset.tool='lasso';b.dataset.i='c9_lasso';b.textContent=t('c9_lasso');(er||tb.lastChild).after(b)}
+const KEYT={v:'read',p:'pen',h:'hl',t:'text',e:'erase',l:'lasso'};
+const c9tips=()=>{$('dTools').querySelectorAll('[data-tool]').forEach(b=>{const k=Object.keys(KEYT).find(x=>KEYT[x]===b.dataset.tool);if(k)b.title=b.textContent.trim()+' ('+k.toUpperCase()+')'});$('dTools').setAttribute('aria-label',t('c9_kb'))};
+c9tips();
+const SEL={n:0,id:'',items:[],el:null,drag:0};
+const selClear=()=>{if(SEL.el)SEL.el.remove();SEL.el=null;SEL.items=[];SEL.n=0;SEL.id=''};
+const pip=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const bboxOf=(items,W,H)=>{let x0=1,y0=1,x1=0,y1=0;const ar=H/W;
+  items.forEach(s=>{if(s.t){x0=Math.min(x0,s.x);y0=Math.min(y0,s.y);x1=Math.max(x1,s.x+s.w);y1=Math.max(y1,s.y+txH(s,W,H))}else{const px=s.w/2,py=s.w/2/ar;s.p.forEach(([x,y])=>{x0=Math.min(x0,x-px);y0=Math.min(y0,y-py);x1=Math.max(x1,x+px);y1=Math.max(y1,y+py)})}});
+  return[Math.max(0,x0),Math.max(0,y0),Math.min(1,x1),Math.min(1,y1)]};
+const xform=(s,f)=>{const o=JSON.parse(JSON.stringify(s));if(o.t){const [x,y]=f(o.x,o.y);o.x=r4(x);o.y=r4(y)}else o.p=o.p.map(([x,y])=>f(x,y).map(r4));return o};
+const selDraw=()=>{const w=pageEl(SEL.n);if(!w||!SEL.items.length){selClear();return}const ik=w.querySelector('.ik'),W=ik.width||w.clientWidth,H=ik.height||w.clientHeight,[x0,y0,x1,y1]=bboxOf(SEL.items,W,H);
+  let el=SEL.el;if(!el||!el.isConnected){el=document.createElement('div');el.className='c9sel';el.tabIndex=-1;
+    el.innerHTML=`<div class="c9selbar" role="toolbar" aria-label="${esc(t('c9_lasso'))}">${INKC.map((c,i)=>`<button type="button" data-sc="${i}" style="--c:${c}" aria-label="${esc(t('c9_selc'))} ${esc((t('dv_ink').split(',')[i])||c)}"></button>`).join('')}<span class="dsep"></span><button type="button" class="gh sm" data-sa="dup">${esc(t('c9_dup'))}</button><button type="button" class="gh sm c9dg" data-sa="del">${esc(t('c9_del'))}</button></div><span class="c9rs" aria-hidden="true"></span>`;
+    w.append(el);SEL.el=el;selWire(el)}
+  el.style.left=x0*100+'%';el.style.top=y0*100+'%';el.style.width=Math.max(.01,x1-x0)*100+'%';el.style.height=Math.max(.01,y1-y0)*100+'%';el.classList.toggle('c9low',y0<.08)};
+const selCommit=(rm,add)=>{const a=inkOf(SEL.n);rm.forEach(x=>arrRm(a,x));add.forEach(x=>a.push(x));hPush({k:'ink',id:SEL.id,rm,add});inkSave();redrawPage(SEL.n);SEL.items=add;selDraw()};
+const selWire=el=>{
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.c9selbar')||!e.isPrimary||SEL.drag)return;e.preventDefault();e.stopPropagation();const w=pageEl(SEL.n);if(!w)return;
+    const r0=w.getBoundingClientRect(),px0=(e.clientX-r0.left)/r0.width,py0=(e.clientY-r0.top)/r0.height,orig=SEL.items.slice(),rs=e.target.classList.contains('c9rs'),ik=w.querySelector('.ik'),W=ik.width,H=ik.height,[bx,by,bx1]=bboxOf(orig,W,H),bw=Math.max(.01,bx1-bx);
+    let cur=orig.map(s=>JSON.parse(JSON.stringify(s)));const a=inkOf(SEL.n);orig.forEach(x=>arrRm(a,x));a.push(...cur);try{el.setPointerCapture(e.pointerId)}catch(x){}
+    SEL.drag=1;const mv=ev=>{if(!w.isConnected)return up();const r=w.getBoundingClientRect(),dx=(ev.clientX-r.left)/r.width-px0,dy=(ev.clientY-r.top)/r.height-py0;cur.forEach(x=>arrRm(a,x));
+      if(rs){const k=clamp((bw+dx)/bw,.2,5);cur=orig.map(s=>{const o=xform(s,(x,y)=>[bx+(x-bx)*k,by+(y-by)*k]);if(o.t){o.w=r4(o.w*k);o.z=r4(o.z*k)}else o.w=+(o.w*k).toFixed(5);return o})}
+      else cur=orig.map(s=>xform(s,(x,y)=>[x+dx,y+dy]));
+      a.push(...cur);SEL.items=cur;drawInk(ik,SEL.n);selDraw()};
+    let done=0;const up=()=>{if(done)return;done=1;SEL.drag=0;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('lostpointercapture',up);
+      cur.forEach(x=>arrRm(a,x));a.push(...orig);SEL.items=orig;if(cur.some((c,i)=>JSON.stringify(c)!==JSON.stringify(orig[i])))selCommit(orig,cur);else{redrawPage(SEL.n);selDraw()}el.focus({preventScroll:true})};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up)});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const orig=SEL.items.slice();
+    if(b.dataset.sc!=null){const c=INKC[+b.dataset.sc];selCommit(orig,orig.map(s=>({...JSON.parse(JSON.stringify(s)),c:s.h?s.c:c})))}
+    else if(b.dataset.sa==='del'){const n=SEL.n;selCommit(orig,[]);selClear();redrawPage(n)}
+    else if(b.dataset.sa==='dup'){const cp=orig.map(s=>xform(s,(x,y)=>[clamp(x+.02,0,1),clamp(y+.015,0,1)]));const a=inkOf(SEL.n);cp.forEach(x=>a.push(x));hPush({k:'ink',id:SEL.id,rm:[],add:cp});inkSave();redrawPage(SEL.n);SEL.items=cp;selDraw()}});
+  el.addEventListener('keydown',e=>{const d={ArrowLeft:[-.005,0],ArrowRight:[.005,0],ArrowUp:[0,-.005],ArrowDown:[0,.005]}[e.key];
+    if(d){e.preventDefault();const k=e.shiftKey?4:1,orig=SEL.items.slice();selCommit(orig,orig.map(s=>xform(s,(x,y)=>[x+d[0]*k,y+d[1]*k])))}
+    else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();const n=SEL.n;selCommit(SEL.items.slice(),[]);selClear();redrawPage(n)}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();selClear()}})};
+(()=>{const box=$('dPages');let poly=null,cv=null,n=0;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]};
+  const paint=()=>{drawInk(cv,n);if(!poly||poly.length<2)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.save();c.setLineDash([6*(W/800),5*(W/800)]);c.lineWidth=Math.max(1.5,W/500);c.strokeStyle='#2E6A45';c.fillStyle='rgba(46,106,69,.08)';c.beginPath();poly.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath();c.fill();c.stroke();c.restore()};
+  box.addEventListener('pointerdown',e=>{if(D4.tool!=='lasso')return;const k=e.target;if(!k.classList||!k.classList.contains('ik')||e.button>0)return;if(D4.pen&&e.pointerType==='touch')return;
+    e.preventDefault();e.stopPropagation();selClear();cv=k;n=+cv.parentNode.dataset.p;poly=[pt(e)];try{cv.setPointerCapture(e.pointerId)}catch(x){}},true);
+  box.addEventListener('pointermove',e=>{if(!poly||D4.tool!=='lasso')return;e.stopPropagation();const p=pt(e),l=poly[poly.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.004){poly.push(p);paint()}},true);
+  const end=e=>{if(!poly)return;e.stopPropagation();const P=poly;poly=null;drawInk(cv,n);if(P.length<3)return;const pg=pgAt(n);if(!pg)return;
+    const W=cv.width,H=cv.height,arr=inkOf(n);const items=arr.filter(s=>{if(s.t){const cx=s.x+s.w/2,cy=s.y+txH(s,W,H)/2;return pip(cx,cy,P)}const k=s.p.filter(([x,y])=>pip(x,y,P)).length;return k&&k>=s.p.length*.5});
+    if(!items.length)return;SEL.n=n;SEL.id=pg.id;SEL.items=items;selDraw();SEL.el&&SEL.el.focus({preventScroll:true})};
+  box.addEventListener('pointerup',end,true);box.addEventListener('pointercancel',end,true)})();
+/* la sélection disparaît dès que le document change ailleurs */
+['dUndo','dRedo','dBack','dZi','dZo','dAddPg'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',selClear,true)});
+$('dTools').addEventListener('click',e=>{if(e.target.closest('[data-tool]'))selClear()},true);
+document.addEventListener('keydown',e=>{if(view!=='docs'||!D4.doc||$('dView').hidden)return;
+  if((e.metaKey||e.ctrlKey)&&'zy'.includes(e.key.toLowerCase())){selClear();return}
+  const tg=e.target&&e.target.closest?e.target:document.body;if(e.metaKey||e.ctrlKey||e.altKey||tg.closest('input,textarea,select,[contenteditable="true"],.c9sel,.tbox')||document.querySelector('dialog[open]'))return;
+  const tl=KEYT[e.key.toLowerCase()];if(!tl)return;const b=$('dTools').querySelector(`[data-tool="${tl}"]`);if(b){e.preventDefault();b.click()}});
+
+/* ---------- textes selon la langue ---------- */
+new MutationObserver(()=>{c9tips();if(view==='docs'&&!D4.doc)c9render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.__orgShow=(f=>v=>{f&&f(v);if(v==='docs'&&!D4.doc)c9render()})(window.__orgShow);
+/* sous-onglets de Cours : Bibliothèque · Matières */
+const c9sub=()=>{const a=$('subnav').querySelector('[data-v="docs"] span'),b=$('subnav').querySelector('[data-v="subj"] span');if(a)a.textContent=t('c9_lib');if(b)b.textContent=t('c9_subs')};
+window.__bs=(f=>()=>{f&&f();c9sub()})(window.__bs);
+new MutationObserver(c9sub).observe($('subnav'),{childList:true});
+/* ================= v9 · onglet Révisions =================
+   Nouveau sous-onglet « Aperçu » (premier de Révisions) : ce qu'il faut revoir aujourd'hui,
+   les paquets par matière, la génération depuis un cours (avec la clé IA de l'élève),
+   la mémoire (ancrage) et la méthode des J. Fiches et Quiz restent tels quels.
+   Le mode de quiz « examen blanc » devient « Test complet » (il se confondait avec l'Épreuve blanche). */
+const LRV={
+ fr:{revs:'Aperçu',rv_t:'Révisions',rv_today:'Aujourd’hui',rv_due:'{c} fiches et {q} questions à revoir',rv_due1:'{n} à revoir',rv_ok:'Tout est à jour',rv_next:'Prochaine fiche à revoir : {d}',rv_nocard:'Pas encore de fiches. Crée-en une, ou génère-les depuis un cours.',rv_min:'environ {n} min',rv_go:'Réviser maintenant',rv_quiz:'Refaire le quiz',rv_add:'Nouvelle fiche',rv_gen:'Générer avec l’IA',rv_decks:'Paquets',rv_deck:'{n} fiches',rv_deck1:'1 fiche',rv_dued:'{n} à revoir',rv_mast:'{p} % maîtrisé',rv_rev:'Réviser',rv_src:'Générer depuis un cours',rv_srcp:'Fiches, QCM et questions ouvertes à partir d’un PDF. L’IA utilise ta propre clé ; sans clé, tu peux toujours écrire tes fiches.',rv_srcgo:'Générer',rv_nosrc:'Importe un PDF dans Cours pour générer des fiches.',rv_imp:'Aller dans Cours',rv_mem:'Mémoire',rv_j:'Méthode des J',rv_jp:'Planifie tes révisions à J+1, J+3, J+7… dans l’Agenda, pour chaque cours.',rv_jgo:'Planifier mes révisions',rv_tomo:'demain',rv_nosub:'Sans matière',qm_exam:'Test complet'},
+ en:{revs:'Overview',rv_t:'Review',rv_today:'Today',rv_due:'{c} cards and {q} questions to review',rv_due1:'{n} to review',rv_ok:'All caught up',rv_next:'Next card due: {d}',rv_nocard:'No cards yet. Create one, or generate them from a course.',rv_min:'about {n} min',rv_go:'Review now',rv_quiz:'Redo the quiz',rv_add:'New card',rv_gen:'Generate with AI',rv_decks:'Decks',rv_deck:'{n} cards',rv_deck1:'1 card',rv_dued:'{n} due',rv_mast:'{p}% mastered',rv_rev:'Review',rv_src:'Generate from a course',rv_srcp:'Cards, multiple-choice and open questions from a PDF. The AI uses your own key; without one, you can always write your cards.',rv_srcgo:'Generate',rv_nosrc:'Import a PDF in Courses to generate cards.',rv_imp:'Go to Courses',rv_mem:'Memory',rv_j:'Spaced days method',rv_jp:'Schedule reviews on day 1, 3, 7… in your calendar, for each course.',rv_jgo:'Plan my reviews',rv_tomo:'tomorrow',rv_nosub:'No subject',qm_exam:'Full test'},
+ it:{revs:'Panoramica',rv_t:'Ripasso',rv_today:'Oggi',rv_due:'{c} schede e {q} domande da ripassare',rv_due1:'{n} da ripassare',rv_ok:'Tutto in regola',rv_next:'Prossima scheda da ripassare: {d}',rv_nocard:'Ancora nessuna scheda. Creane una o generale da un corso.',rv_min:'circa {n} min',rv_go:'Ripassa ora',rv_quiz:'Rifai il quiz',rv_add:'Nuova scheda',rv_gen:'Genera con l’IA',rv_decks:'Mazzi',rv_deck:'{n} schede',rv_deck1:'1 scheda',rv_dued:'{n} da ripassare',rv_mast:'{p}% padroneggiato',rv_rev:'Ripassa',rv_src:'Genera da un corso',rv_srcp:'Schede, quiz a scelta multipla e domande aperte da un PDF. L’IA usa la tua chiave; senza chiave puoi sempre scrivere le tue schede.',rv_srcgo:'Genera',rv_nosrc:'Importa un PDF in Corsi per generare schede.',rv_imp:'Vai a Corsi',rv_mem:'Memoria',rv_j:'Metodo dei giorni J',rv_jp:'Pianifica i ripassi a G+1, G+3, G+7… nell’agenda, per ogni corso.',rv_jgo:'Pianifica i ripassi',rv_tomo:'domani',rv_nosub:'Senza materia',qm_exam:'Test completo'},
+ ar:{revs:'نظرة عامة',rv_t:'المراجعة',rv_today:'اليوم',rv_due:'{c} بطاقات و{q} أسئلة للمراجعة',rv_due1:'{n} للمراجعة',rv_ok:'كل شيء محدَّث',rv_next:'البطاقة التالية للمراجعة: {d}',rv_nocard:'لا توجد بطاقات بعد. أنشئ واحدة أو ولّدها من درس.',rv_min:'نحو {n} د',rv_go:'راجع الآن',rv_quiz:'أعد الاختبار',rv_add:'بطاقة جديدة',rv_gen:'توليد بالذكاء الاصطناعي',rv_decks:'المجموعات',rv_deck:'{n} بطاقات',rv_deck1:'بطاقة واحدة',rv_dued:'{n} للمراجعة',rv_mast:'إتقان {p}٪',rv_rev:'راجع',rv_src:'توليد من درس',rv_srcp:'بطاقات وأسئلة اختيار من متعدد وأسئلة مفتوحة من ملف PDF. يستخدم الذكاء الاصطناعي مفتاحك الخاص؛ ومن دون مفتاح يمكنك دائمًا كتابة بطاقاتك.',rv_srcgo:'توليد',rv_nosrc:'استورد ملف PDF في الدروس لتوليد البطاقات.',rv_imp:'إلى الدروس',rv_mem:'الذاكرة',rv_j:'طريقة الأيام J',rv_jp:'خطّط لمراجعاتك في اليوم 1 و3 و7… في التقويم، لكل درس.',rv_jgo:'خطّط لمراجعاتي',rv_tomo:'غدًا',rv_nosub:'بلا مادة',qm_exam:'اختبار كامل'},
+ ru:{revs:'Обзор',rv_t:'Повторение',rv_today:'Сегодня',rv_due:'Карточек: {c}, вопросов: {q} — к повторению',rv_due1:'К повторению: {n}',rv_ok:'Всё повторено',rv_next:'Следующая карточка: {d}',rv_nocard:'Карточек пока нет. Создай карточку или сгенерируй её из курса.',rv_min:'около {n} мин',rv_go:'Повторить сейчас',rv_quiz:'Пройти тест снова',rv_add:'Новая карточка',rv_gen:'Сгенерировать с ИИ',rv_decks:'Колоды',rv_deck:'Карточек: {n}',rv_deck1:'1 карточка',rv_dued:'К повторению: {n}',rv_mast:'Освоено {p}%',rv_rev:'Повторить',rv_src:'Сгенерировать из курса',rv_srcp:'Карточки, тесты и открытые вопросы из PDF. ИИ работает с твоим ключом; без ключа можно писать карточки самому.',rv_srcgo:'Сгенерировать',rv_nosrc:'Импортируй PDF в «Курсы», чтобы генерировать карточки.',rv_imp:'Открыть «Курсы»',rv_mem:'Память',rv_j:'Метод интервальных дней',rv_jp:'Запланируй повторения на день 1, 3, 7… в календаре для каждого курса.',rv_jgo:'Спланировать повторения',rv_tomo:'завтра',rv_nosub:'Без предмета',qm_exam:'Полный тест'},
+ zh:{revs:'概览',rv_t:'复习',rv_today:'今天',rv_due:'{c} 张卡片和 {q} 道题待复习',rv_due1:'{n} 项待复习',rv_ok:'全部已复习',rv_next:'下一张待复习卡片：{d}',rv_nocard:'还没有卡片。新建一张，或从课程生成。',rv_min:'约 {n} 分钟',rv_go:'立即复习',rv_quiz:'重做测验',rv_add:'新建卡片',rv_gen:'用 AI 生成',rv_decks:'卡组',rv_deck:'{n} 张卡片',rv_deck1:'1 张卡片',rv_dued:'{n} 张待复习',rv_mast:'已掌握 {p}%',rv_rev:'复习',rv_src:'从课程生成',rv_srcp:'从 PDF 生成卡片、选择题和问答题。AI 使用你自己的密钥；没有密钥也可以自己写卡片。',rv_srcgo:'生成',rv_nosrc:'在“课程”中导入 PDF 即可生成卡片。',rv_imp:'前往课程',rv_mem:'记忆',rv_j:'间隔日复习法',rv_jp:'在日程中为每门课程安排第 1、3、7… 天的复习。',rv_jgo:'规划复习',rv_tomo:'明天',rv_nosub:'无科目',qm_exam:'完整测试'},
+ ja:{revs:'概要',rv_t:'復習',rv_today:'今日',rv_due:'復習するカード {c} 枚・問題 {q} 問',rv_due1:'復習 {n} 件',rv_ok:'すべて復習済み',rv_next:'次に復習するカード：{d}',rv_nocard:'まだカードがありません。作成するか、授業から生成しよう。',rv_min:'約 {n} 分',rv_go:'今すぐ復習',rv_quiz:'クイズをやり直す',rv_add:'新しいカード',rv_gen:'AI で生成',rv_decks:'デッキ',rv_deck:'カード {n} 枚',rv_deck1:'カード 1 枚',rv_dued:'復習 {n} 枚',rv_mast:'習得 {p}%',rv_rev:'復習',rv_src:'授業から生成',rv_srcp:'PDF からカード・選択問題・記述問題を作成。AI はあなたのキーを使います。キーがなくても自分でカードを書けます。',rv_srcgo:'生成',rv_nosrc:'「授業」に PDF を読み込むとカードを生成できます。',rv_imp:'授業へ',rv_mem:'記憶',rv_j:'間隔反復の日程',rv_jp:'授業ごとに 1・3・7 日後… の復習をカレンダーに入れよう。',rv_jgo:'復習を計画する',rv_tomo:'明日',rv_nosub:'科目なし',qm_exam:'総合テスト'}
+};
+for(const k in LRV)if(L[k])Object.assign(L[k],LRV[k]);
+ICN.revs='<path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="4.5"/>';
+ICN.spark='<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>';
+
+/* ---------- nouvelle vue + place dans la navigation ---------- */
+{const s=document.createElement('section');s.id='revs';s.hidden=true;$('cards').before(s);VIEWS.push('revs')}
+[N9_DESK,N9_MOB].forEach(G=>{const g=G.find(x=>x[0]==='rev');if(g&&!g[1].includes('revs'))g[1].unshift('revs')});
+n9set();
+{const anc=$('k8Anc');if(anc)$('revs').append(anc)}
+
+const RV={};
+const rvQuizLeft=sub=>QZ.q.filter(x=>x.last!==1&&(!sub||(docById(x.doc)||{}).sub===sub)).length;
+const rvDeck=id=>{const c=K.c.filter(k=>id===''?!k.sub||!SUBJ.list.some(s=>s.id===k.sub):k.sub===id),n=Date.now();
+  return{n:c.length,due:c.filter(k=>k.due<=n&&!k.fl).length,p:c.length?Math.round(c.filter(k=>k.b>=3).length/c.length*100):0,q:rvQuizLeft(id||null)}};
+const rvWhen=ts=>{const d0=dayStart(new Date()),d=dayStart(new Date(ts)),k=Math.round((d-d0)/864e5);return k<=1?t('rv_tomo'):fmtD(new Date(ts),{weekday:'long',day:'numeric',month:'long'})};
+const drawRevs=()=>{const el=$('revs');if(!el)return;const now=Date.now(),due=kDueN(),qn=QZ.q.filter(x=>x.last!==1).length,tot=due+qn;
+  const mins=tot?Math.max(5,Math.round((due*.4+qn*.8)/5)*5):0,nx=K.c.filter(k=>!k.fl&&k.due>now).sort((a,b)=>a.due-b.due)[0];
+  const ic=k=>`<svg class="i" viewBox="0 0 24 24">${ICN[k]}</svg>`;
+  const hero=K.c.length||QZ.q.length?(tot?`<p class="rvbig">${esc(due&&qn?t('rv_due',{c:due,q:qn}):t('rv_due1',{n:tot}))}</p><p class="rvsub">${esc(t('rv_min',{n:mins}))}</p>
+      <div class="rvact">${due?`<button type="button" class="go" data-rv="go">${esc(t('rv_go'))}</button>`:''}${qn?`<button type="button" class="${due?'gh':'go'}" data-rv="quiz">${esc(t('rv_quiz'))}</button>`:''}</div>`
+     :`<p class="rvbig">${esc(t('rv_ok'))}</p>${nx?`<p class="rvsub">${esc(t('rv_next',{d:rvWhen(nx.due)}))}</p>`:''}`)
+    :`<p class="rvbig">${esc(t('rv_nocard'))}</p><div class="rvact"><button type="button" class="go" data-rv="add">${esc(t('rv_add'))}</button><button type="button" class="gh" data-rv="gen">${esc(t('rv_gen'))}</button></div>`;
+  const decks=[...SUBJ.list.map(s=>[s.id,s.n,s.c]),['',t('rv_nosub'),'var(--mute)']].map(([id,n,c])=>[id,n,c,rvDeck(id)]).filter(x=>x[3].n||x[3].q);
+  const docs=(DOCS.d||[]).filter(d=>(d.kind||'pdf')==='pdf').sort((a,b)=>(b.open||b.added||0)-(a.open||a.added||0)).slice(0,5);
+  el.innerHTML=`<div class="hd1 rvhd"><h1>${esc(t('rv_t'))}</h1><div class="rvact"><button type="button" class="gh sm" data-rv="add">${ic('cards')}${esc(t('rv_add'))}</button><button type="button" class="go sm" data-rv="gen">${ic('spark')}${esc(t('rv_gen'))}</button></div></div>
+   <div class="card rvhero"><p class="n9kick">${esc(t('rv_today'))}</p>${hero}</div>
+   ${decks.length?`<h3 class="rvh">${esc(t('rv_decks'))}</h3><div class="rvdecks">${decks.map(([id,n,c,x])=>`<div class="card rvdk" style="--c:${c}"><div class="rvdkh"><i></i><b>${esc(n)}</b></div>
+      <small>${esc(x.n===1?t('rv_deck1'):t('rv_deck',{n:x.n}))}${x.due?' · <span class="rvdue">'+esc(t('rv_dued',{n:x.due}))+'</span>':''}</small>
+      <span class="pb"><i style="width:${x.p}%"></i></span><small class="lbl">${esc(t('rv_mast',{p:x.p}))}</small>
+      <div class="rvact">${x.n?`<button type="button" class="${x.due?'go':'gh'} sm" data-deck="${id}">${esc(t('rv_rev'))}</button>`:''}${x.q?`<button type="button" class="gh sm" data-rv="quiz">${esc(t('quiz'))}</button>`:''}</div></div>`).join('')}</div>`:''}
+   <h3 class="rvh">${esc(t('rv_src'))}</h3><p class="lbl rvp">${esc(t('rv_srcp'))}</p>
+   ${docs.length?`<div class="card rvsrc">${docs.map(d=>{const s=SUBJ.list.find(x=>x.id===d.sub),st=docStats(d.id);return`<div class="rvrow"><svg class="i" viewBox="0 0 24 24">${ICN.pdf}</svg><span><b>${esc(d.name)}</b><small>${s?`<i class="c9dot" style="background:${s.c}"></i>${esc(s.n)} · `:''}${esc(t('c9_pg',{n:d.pl?d.pl.length:d.pages}))}${st.c+st.q?' · '+esc(t('d_items',{n:st.c+st.q})):''}</small></span><button type="button" class="gh sm" data-src="${d.id}">${ic('spark')}${esc(t('rv_srcgo'))}</button></div>`}).join('')}</div>`
+     :`<div class="card rvsrc rvnone"><p>${esc(t('rv_nosrc'))}</p><button type="button" class="gh sm" data-rv="docs">${esc(t('rv_imp'))}</button></div>`}
+   <h3 class="rvh">${esc(t('rv_mem'))}</h3><div id="rvMem"></div>
+   <div class="card rvj"><div><b>${esc(t('rv_j'))}</b><p>${esc(t('rv_jp'))}</p></div><button type="button" class="gh" data-rv="j">${esc(t('rv_jgo'))}</button></div>`;
+  if(!$('k8Anc')&&typeof k8drawAnc==='function')try{k8drawAnc()}catch(e){}const anc=$('k8Anc');if(anc){$('rvMem').append(anc);try{k8drawAnc(true)}catch(e){}}};
+$('revs').addEventListener('click',async e=>{const b=e.target.closest('[data-rv],[data-deck],[data-src]');if(!b)return;
+  if(b.dataset.deck!=null){KS.mode='rev';KS.sub=b.dataset.deck;KS.eo=false;show('cards');kQueue();kNext();return}
+  if(b.dataset.src){if(!CAI.on){keyOpen(t('ak_need'));return}show('docs');await dOpen(b.dataset.src);genOpen();return}
+  const a=b.dataset.rv;
+  if(a==='go'){KS.mode='rev';KS.sub='';KS.eo=false;show('cards');kQueue();kNext()}
+  else if(a==='quiz')show('quiz');
+  else if(a==='add'){KS.mode='all';show('cards');if(typeof drawCards==='function')drawCards();setTimeout(()=>{const q=$('kfQ');if(q)q.focus()},120)}
+  else if(a==='gen'){if(!CAI.on){keyOpen(t('ak_need'));return}const d=(DOCS.d||[]).filter(x=>(x.kind||'pdf')==='pdf').sort((x,y)=>(y.open||y.added||0)-(x.open||x.added||0))[0];if(d){show('docs');await dOpen(d.id);genOpen()}else show('docs')}
+  else if(a==='docs')show('docs');
+  else if(a==='j'&&typeof k8jOpen==='function')k8jOpen()});
+window.__orgShow=(f=>v=>{f&&f(v);if(v==='revs')drawRevs()})(window.__orgShow);
+new MutationObserver(()=>{if(view==='revs')drawRevs()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+/* ================= v9 · Agenda et Réglages =================
+   Agenda : les tâches datées des 7 prochains jours (et en retard) apparaissent au-dessus de la grille ;
+   un bloc existant peut lancer une session (avec sa matière) ; Annuler et Enregistrer ont la même largeur.
+   Réglages : « Facturation » devient « Abonnement » ; deux rubriques en plus : IA (ta clé) et
+   Confidentialité (export, effacement des données de cet appareil, documents légaux). */
+const LAR={
+ fr:{sn_bill:'Abonnement',sn_ia:'IA',sn_priv:'Confidentialité',ar_tk:'Tâches à venir',ar_tkall:'Toutes les tâches',ar_late:'En retard',ar_go:'Lancer une session',ar_ia:'Ta clé IA',ar_iap:'Kōro utilise ta propre clé (Gemini, Claude ou autre) pour générer des fiches, des QCM et répondre avec Kibo. Le texte part directement de ton appareil vers le fournisseur choisi ; la clé reste sur cet appareil et n’est jamais synchronisée.',ar_priv:'Tes données',ar_privp:'Sans compte, tout reste sur cet appareil. Avec un compte, ta progression est aussi copiée pour la retrouver ailleurs.',ar_wipe:'Effacer les données de cet appareil',ar_wipeq:'Effacer toutes les données de Kōro sur cet appareil ? Cours, fiches, sessions, agenda et réglages seront supprimés ici. Ce que ton compte a déjà synchronisé n’est pas touché. Cette action est définitive.',ar_wipeok:'Tout effacer',ar_legal:'Documents',ar_cgv:'Conditions d’utilisation et de vente',ar_conf:'Politique de confidentialité',ar_ml:'Mentions légales'},
+ en:{sn_bill:'Subscription',sn_ia:'AI',sn_priv:'Privacy',ar_tk:'Upcoming tasks',ar_tkall:'All tasks',ar_late:'Overdue',ar_go:'Start a session',ar_ia:'Your AI key',ar_iap:'Kōro uses your own key (Gemini, Claude or another) to generate cards and quizzes and to answer with Kibo. Text goes straight from your device to the provider you chose; the key stays on this device and is never synced.',ar_priv:'Your data',ar_privp:'Without an account, everything stays on this device. With an account, your progress is also copied so you can find it elsewhere.',ar_wipe:'Erase this device’s data',ar_wipeq:'Erase all Kōro data on this device? Courses, cards, sessions, calendar and settings will be deleted here. What your account has already synced is not touched. This can’t be undone.',ar_wipeok:'Erase everything',ar_legal:'Documents',ar_cgv:'Terms of use and sale',ar_conf:'Privacy policy',ar_ml:'Legal notice'},
+ it:{sn_bill:'Abbonamento',sn_ia:'IA',sn_priv:'Privacy',ar_tk:'Attività in arrivo',ar_tkall:'Tutte le attività',ar_late:'In ritardo',ar_go:'Avvia una sessione',ar_ia:'La tua chiave IA',ar_iap:'Kōro usa la tua chiave (Gemini, Claude o altro) per generare schede e quiz e rispondere con Kibo. Il testo va direttamente dal tuo dispositivo al fornitore scelto; la chiave resta su questo dispositivo e non viene mai sincronizzata.',ar_priv:'I tuoi dati',ar_privp:'Senza account tutto resta su questo dispositivo. Con un account i tuoi progressi vengono anche copiati per ritrovarli altrove.',ar_wipe:'Cancella i dati di questo dispositivo',ar_wipeq:'Cancellare tutti i dati di Kōro su questo dispositivo? Corsi, schede, sessioni, agenda e impostazioni verranno eliminati qui. Ciò che il tuo account ha già sincronizzato non viene toccato. L’azione è definitiva.',ar_wipeok:'Cancella tutto',ar_legal:'Documenti',ar_cgv:'Condizioni d’uso e di vendita',ar_conf:'Informativa sulla privacy',ar_ml:'Note legali'},
+ ar:{sn_bill:'الاشتراك',sn_ia:'الذكاء الاصطناعي',sn_priv:'الخصوصية',ar_tk:'المهام القادمة',ar_tkall:'كل المهام',ar_late:'متأخرة',ar_go:'ابدأ جلسة',ar_ia:'مفتاح الذكاء الاصطناعي',ar_iap:'يستخدم Kōro مفتاحك الخاص (Gemini أو Claude أو غيرهما) لتوليد البطاقات والاختبارات والإجابة مع Kibo. يذهب النص مباشرة من جهازك إلى المزوّد الذي اخترته؛ ويبقى المفتاح على هذا الجهاز ولا تتم مزامنته أبدًا.',ar_priv:'بياناتك',ar_privp:'من دون حساب، يبقى كل شيء على هذا الجهاز. ومع حساب، تُنسخ تقدّمك أيضًا لتجده في مكان آخر.',ar_wipe:'مسح بيانات هذا الجهاز',ar_wipeq:'هل تريد مسح كل بيانات Kōro على هذا الجهاز؟ ستُحذف هنا الدروس والبطاقات والجلسات والتقويم والإعدادات. ما زامنه حسابك بالفعل لن يُمس. لا يمكن التراجع عن ذلك.',ar_wipeok:'امسح كل شيء',ar_legal:'المستندات',ar_cgv:'شروط الاستخدام والبيع',ar_conf:'سياسة الخصوصية',ar_ml:'الإشعارات القانونية'},
+ ru:{sn_bill:'Подписка',sn_ia:'ИИ',sn_priv:'Конфиденциальность',ar_tk:'Ближайшие задачи',ar_tkall:'Все задачи',ar_late:'Просрочено',ar_go:'Начать сессию',ar_ia:'Твой ключ ИИ',ar_iap:'Kōro использует твой ключ (Gemini, Claude или другой), чтобы создавать карточки и тесты и отвечать через Kibo. Текст идёт напрямую с твоего устройства к выбранному провайдеру; ключ остаётся на этом устройстве и никогда не синхронизируется.',ar_priv:'Твои данные',ar_privp:'Без аккаунта всё остаётся на этом устройстве. С аккаунтом прогресс ещё и копируется, чтобы ты нашёл его на других устройствах.',ar_wipe:'Стереть данные на этом устройстве',ar_wipeq:'Стереть все данные Kōro на этом устройстве? Курсы, карточки, сессии, календарь и настройки будут удалены здесь. То, что аккаунт уже синхронизировал, не затрагивается. Это действие необратимо.',ar_wipeok:'Стереть всё',ar_legal:'Документы',ar_cgv:'Условия использования и продажи',ar_conf:'Политика конфиденциальности',ar_ml:'Правовая информация'},
+ zh:{sn_bill:'订阅',sn_ia:'AI',sn_priv:'隐私',ar_tk:'即将到来的任务',ar_tkall:'全部任务',ar_late:'已逾期',ar_go:'开始专注',ar_ia:'你的 AI 密钥',ar_iap:'Kōro 使用你自己的密钥（Gemini、Claude 或其他）来生成卡片和测验，并让 Kibo 回答问题。文本直接从你的设备发送到你选择的服务商；密钥只保存在本设备上，从不同步。',ar_priv:'你的数据',ar_privp:'不登录时，所有内容都只保存在本设备上。登录后，你的进度也会被复制，方便在其他设备上找回。',ar_wipe:'清除本设备上的数据',ar_wipeq:'要清除本设备上 Kōro 的全部数据吗？课程、卡片、专注记录、日程和设置都会在这里被删除。账户已同步的内容不受影响。此操作无法撤销。',ar_wipeok:'全部清除',ar_legal:'文件',ar_cgv:'使用及销售条款',ar_conf:'隐私政策',ar_ml:'法律声明'},
+ ja:{sn_bill:'サブスクリプション',sn_ia:'AI',sn_priv:'プライバシー',ar_tk:'今後のタスク',ar_tkall:'すべてのタスク',ar_late:'期限切れ',ar_go:'セッションを始める',ar_ia:'あなたの AI キー',ar_iap:'Kōro はあなた自身のキー（Gemini、Claude など）を使ってカードやクイズを作り、Kibo で回答します。テキストはあなたの端末から選んだプロバイダーへ直接送られ、キーはこの端末だけに保存され、同期されません。',ar_priv:'あなたのデータ',ar_privp:'アカウントなしでは、すべてこの端末だけに保存されます。アカウントがあれば、進捗はほかの端末でも使えるようにコピーされます。',ar_wipe:'この端末のデータを消去',ar_wipeq:'この端末の Kōro のデータをすべて消去しますか？授業、カード、セッション、カレンダー、設定がこの端末から削除されます。アカウントで同期済みの内容は影響を受けません。元に戻せません。',ar_wipeok:'すべて消去',ar_legal:'書類',ar_cgv:'利用規約・販売条件',ar_conf:'プライバシーポリシー',ar_ml:'法的表示'}
+};
+for(const k in LAR)if(L[k])Object.assign(L[k],LAR[k]);
+
+/* ---------- Agenda : tâches à venir ---------- */
+{const box=document.createElement('div');box.id='arTk';box.className='artk';const nav=$('calNav');if(nav)nav.after(box)}
+const arTk=()=>{const el=$('arTk');if(!el)return;const T0=today(),lim=ymd(new Date(Date.now()+7*864e5));
+  const list=TD.t.filter(x=>x.st!=='done'&&x.d&&x.d<=lim).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.pr||4)-(b.pr||4)).slice(0,8);
+  if(!list.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+  el.innerHTML=`<div class="artkh"><b>${esc(t('ar_tk'))}</b><button type="button" class="lnk" data-ar="all">${esc(t('ar_tkall'))}</button></div><ul>${list.map(x=>{const late=x.d<T0,d=new Date(x.d+'T12:00');
+    return`<li${late?' class="late"':''}><button type="button" class="arck" data-tk="${esc(x.id)}" aria-label="${esc(x.t||'')}"></button><span>${esc(x.t||'')}</span><small>${late?esc(t('ar_late')):x.d===T0?esc(t('today')):esc(fmtD(d,{weekday:'short',day:'numeric'}))}</small></li>`}).join('')}</ul>`};
+$('cal').addEventListener('click',e=>{const a=e.target.closest('[data-ar="all"]');if(a){show('todo');return}
+  const c=e.target.closest('.arck');if(!c)return;const x=TD.t.find(y=>y.id===c.dataset.tk);if(!x)return;c.classList.add('on');setTimeout(()=>{if(typeof tkToggle==='function')tkToggle(x);arTk()},220)});
+window.__orgShow=(f=>v=>{f&&f(v);if(v==='cal')arTk()})(window.__orgShow);
+
+/* ---------- Agenda : lancer une session depuis un bloc ---------- */
+{const no=$('evNo');if(no){const b=document.createElement('button');b.type='button';b.className='gh arses';b.id='arGo';b.hidden=true;
+  b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${ICN.play}</svg><span></span>`;no.parentElement.before(b);
+  b.onclick=()=>{const v=($('evLk')||{}).value||'';let s=null;if(v.startsWith('s:'))s=v.slice(2);else if(v.startsWith('d:')){const d=docById(v.slice(2));s=d&&d.sub}
+    if(s&&SUBJ.list.some(x=>x.id===s)){SUBJ.cur=s;saveSubj();buildSubj()}$('evDlg').close();hfStart('pomo')};
+  new MutationObserver(()=>{const d=$('evDlg');if(!d.open)return;b.querySelector('span').textContent=t('ar_go');b.hidden=!!$('evDel').hidden}).observe($('evDlg'),{attributes:true,attributeFilter:['open']})}}
+
+/* ---------- Réglages : IA et Confidentialité ---------- */
+{const nav=$('setNav'),C=$('setC'),mk=(k,ic,lbl)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='st_'+k;b.setAttribute('aria-controls','sp_'+k);b.dataset.s=k;b.setAttribute('aria-selected','false');b.tabIndex=-1;
+    b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${ic}</svg><span data-i="${lbl}">${esc(t(lbl))}</span>`;nav.append(b);
+    const p=document.createElement('section');p.className='setp';p.setAttribute('role','tabpanel');p.id='sp_'+k;p.setAttribute('aria-labelledby','st_'+k);p.dataset.s=k;p.hidden=true;C.append(p);return p};
+  const ia=mk('ia',ICN.spark,'sn_ia'),pv=mk('priv','<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/>','sn_priv');
+  ia.innerHTML=`<h3 data-i="ar_ia"></h3><p class="lbl arp" data-i="ar_iap"></p><div class="gl2" id="arIaB"></div>`;
+  const kb=$('keyBtn');if(kb)$('arIaB').append(kb);
+  pv.innerHTML=`<h3 data-i="ar_priv"></h3><p class="lbl arp" data-i="ar_privp"></p><div id="arData"></div>
+   <div class="gl2"><button type="button" class="gh ardg" id="arWipe" data-i="ar_wipe"></button></div>
+   <h3 data-i="ar_legal"></h3><div class="gl2 arlg" id="arLegal"></div>`;
+  const ds=$('dataSet');if(ds){const h=ds.previousElementSibling;if(h&&h.matches('h3'))h.remove();$('arData').append(ds)}
+  const base=location.pathname.includes('/app/')?'../':'https://koroapp.fr/';
+  $('arLegal').innerHTML=[['cgv.html','ar_cgv'],['confidentialite.html','ar_conf'],['mentions-legales.html','ar_ml']].map(([h,k])=>`<a class="gh" href="${base}${h}" target="_blank" rel="noopener" data-i="${k}"></a>`).join('');
+  pv.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));ia.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $('arWipe').onclick=()=>ask(t('ar_wipeq'),t('ar_wipeok')).then(async ok=>{if(!ok)return;
+    try{Object.keys(localStorage).filter(k=>k.startsWith('pomo.')||k.startsWith('koro.')).forEach(k=>localStorage.removeItem(k));
+      await new Promise(r=>{const q=indexedDB.deleteDatabase('koro');q.onsuccess=q.onerror=q.onblocked=()=>r()})}catch(e){}
+    location.reload()})}
+
+/* lien « Se connecter » du site : app/#compte ouvre le compte */
+if(location.hash==='#compte'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const b=$('accBtn');if(b)b.click()},900)}
+/* ================= v9 · finitions =================
+   1. Polices des styles de minuteur chargées à la demande : seule celle du style choisi au démarrage,
+      toutes quand on ouvre Réglages › Minuteur (pour les aperçus). Fraunces seule pèse plusieurs centaines de Ko.
+   2. Vibrations (téléphones Android : l'API n'existe pas sur iPhone dans un navigateur) :
+      légère quand on coche une tâche, double quand une session de travail se termine. Désactivables. */
+const LFN={
+ fr:{fn_hap:'Vibrations',fn_hapd:'Une légère vibration quand tu coches une tâche, une double à la fin d’une session. Sur Android seulement : les navigateurs de l’iPhone ne vibrent pas.'},
+ en:{fn_hap:'Vibrations',fn_hapd:'A light vibration when you tick a task, a double one when a session ends. Android only: iPhone browsers don’t vibrate.'},
+ it:{fn_hap:'Vibrazioni',fn_hapd:'Una vibrazione leggera quando spunti un’attività, doppia alla fine di una sessione. Solo Android: i browser dell’iPhone non vibrano.'},
+ ar:{fn_hap:'الاهتزاز',fn_hapd:'اهتزاز خفيف عند إنجاز مهمة، ومزدوج عند انتهاء الجلسة. على أندرويد فقط: متصفحات آيفون لا تهتز.'},
+ ru:{fn_hap:'Вибрация',fn_hapd:'Лёгкая вибрация, когда отмечаешь задачу, двойная — в конце сессии. Только Android: браузеры iPhone не вибрируют.'},
+ zh:{fn_hap:'振动',fn_hapd:'勾选任务时轻振一下，专注结束时振动两下。仅限安卓：iPhone 浏览器不支持振动。'},
+ ja:{fn_hap:'バイブレーション',fn_hapd:'タスクを完了すると軽く、セッションが終わると2回振動します。Android のみ：iPhone のブラウザは振動しません。'}
+};
+for(const k in LFN)if(L[k])Object.assign(L[k],LFN[k]);
+
+/* ---------- 1. polices à la demande ---------- */
+const FSPEC={'Fraunces':'Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1','Caveat':'Caveat:wght@600','Oswald':'Oswald:wght@500','Instrument Serif':'Instrument+Serif',
+  'Tilt Neon':'Tilt+Neon','Share Tech Mono':'Share+Tech+Mono','Fredoka':'Fredoka:wght@500','Anton':'Anton','Silkscreen':'Silkscreen','Special Elite':'Special+Elite','Quicksand':'Quicksand:wght@400'};
+const fnDone=new Set();
+const fnLoad=list=>{const need=[...new Set(list.map(f=>String(f||'').replace(/["']/g,'').trim()))].filter(f=>FSPEC[f]&&!fnDone.has(f));if(!need.length)return;
+  need.forEach(f=>fnDone.add(f));const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+need.map(f=>'family='+FSPEC[f]).join('&')+'&display=swap';document.head.append(l)};
+try{fnLoad([CK[clk]&&CK[clk].fd])}catch(e){}
+{const p=$('sp_timer');if(p)new MutationObserver(()=>{if(!p.hidden)fnLoad(CKK.map(k=>CK[k].fd))}).observe(p,{attributes:true,attributeFilter:['hidden']})}
+document.addEventListener('click',e=>{if(e.target.closest('#styles [data-k],#styles button'))setTimeout(()=>{try{fnLoad([CK[clk].fd])}catch(x){}},0)},true);
+
+/* ---------- 2. vibrations ---------- */
+const HAP={on:store.get('hap',true),ok:typeof navigator.vibrate==='function'};
+const hap=p=>{if(HAP.on&&HAP.ok&&!calm.matches)try{navigator.vibrate(p)}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('.tkc,.arck,.ck:not(.on)'))hap(12)},true);
+{let n0=S.length;setInterval(()=>{if(S.length===n0+1){const s=S[S.length-1];if(s&&s.ok!==false&&Math.abs(Date.now()-((s.s||0)+(s.d||0)*1000))<15000)hap([30,70,30])}n0=S.length},1000)}
+{const p=$('sp_timer');if(p&&HAP.ok){const w=document.createElement('div');w.className='fnhap';
+  w.innerHTML=`<h3 data-i="fn_hap"></h3><div class="fnrow"><p class="lbl" data-i="fn_hapd"></p><button type="button" class="sw2 fnsw" role="switch" aria-checked="${HAP.on}" data-i-aria="fn_hap"></button></div>`;p.append(w);
+  const sw=w.querySelector('button'),lab=()=>{w.querySelectorAll('[data-i]').forEach(x=>x.textContent=t(x.dataset.i));sw.setAttribute('aria-label',t('fn_hap'))};lab();
+  sw.onclick=()=>{HAP.on=!HAP.on;store.set('hap',HAP.on);sw.setAttribute('aria-checked',HAP.on);if(HAP.on)hap(15)};
+  new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}
+
+/* ---------- 3. accessibilité : champs sans libellé (l'indication sert de nom pour les lecteurs d'écran) ---------- */
+const fnLabels=()=>document.querySelectorAll('input.intent,#tdQ').forEach(i=>{if(i.placeholder)i.setAttribute('aria-label',i.placeholder)});
+window.__orgShow=(f=>v=>{f&&f(v);setTimeout(fnLabels,0)})(window.__orgShow);
+new MutationObserver(()=>setTimeout(fnLabels,0)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+fnLabels();
+/* ================= v9 · ambiances « Lieux » =================
+   Huit lieux enregistrés (nouvelles prises d'enregistrements du domaine public, faites avec earshot,
+   libres d'usage) : app/sons/*.mp3, 45 s chacun, environ 540 Ko, même volume (-24 LUFS).
+   Chaque lieu est une piste du mixeur d'ambiance comme les autres (volume, « seulement pendant le travail »,
+   fond assorti). Lecture : la boucle se chevauche avec un fondu de 3 s, et deux cycles sont toujours
+   programmés à l'avance sur l'horloge audio, pour que l'onglet en arrière-plan ne crée pas de trou. */
+const LLX={
+ fr:{grp5:'Lieux',lx:'Forêt sous la pluie|Lac au matin|Pluie à la fenêtre|Café|Bord de mer|Orage lointain|Feu de camp|Nuit d’été',lx_err:'Ce son n’a pas pu se charger. Vérifie ta connexion.'},
+ en:{grp5:'Places',lx:'Rainy forest|Lake at dawn|Rain on the window|Café|Seaside|Distant storm|Campfire|Summer night',lx_err:'This sound couldn’t load. Check your connection.'},
+ it:{grp5:'Luoghi',lx:'Bosco sotto la pioggia|Lago all’alba|Pioggia alla finestra|Caffè|Riva del mare|Temporale lontano|Fuoco da campo|Notte d’estate',lx_err:'Questo suono non si è caricato. Controlla la connessione.'},
+ ar:{grp5:'أماكن',lx:'غابة تحت المطر|بحيرة في الصباح|مطر على النافذة|مقهى|شاطئ البحر|عاصفة بعيدة|نار المخيم|ليلة صيف',lx_err:'تعذّر تحميل هذا الصوت. تحقّق من اتصالك.'},
+ ru:{grp5:'Места',lx:'Лес под дождём|Озеро на рассвете|Дождь за окном|Кафе|Берег моря|Далёкая гроза|Костёр|Летняя ночь',lx_err:'Не удалось загрузить звук. Проверь подключение.'},
+ zh:{grp5:'地点',lx:'雨中森林|清晨湖畔|窗外的雨|咖啡馆|海边|远处的雷雨|篝火|夏夜',lx_err:'声音加载失败，请检查网络。'},
+ ja:{grp5:'場所',lx:'雨の森|朝の湖|窓辺の雨|カフェ|海辺|遠くの雷雨|たき火|夏の夜'}
+};
+LLX.ja.lx_err='音を読み込めませんでした。接続を確認してください。';
+/* les noms de sons sont lus par position (ta('snd',i)) : les lieux s'ajoutent à la suite des 20 sons existants */
+for(const k in LLX)if(L[k]){L[k].lx_err=LLX[k].lx_err;if(L[k].grp&&L[k].grp.split('|').length===5)L[k].grp+='|'+LLX[k].grp5;if(L[k].snd&&L[k].snd.split('|').length===20)L[k].snd+='|'+LLX[k].lx}
+
+const LX=[['l_foret','foret-pluie','rain','rain'],['l_lac','lac-matin','bird','forest'],['l_fenetre','pluie-fenetre','drop','rain'],['l_cafe','cafe','cup','cafe'],
+  ['l_cote','cote','waves','ocean'],['l_orage','orage','storm','storm'],['l_feu','feu','fire','fire'],['l_nuit','nuit-ete','moon','night']];
+const lxBuf={};
+const lxLoad=f=>lxBuf[f]||(lxBuf[f]=fetch('sons/'+f+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+  .then(b=>new Promise((ok,ko)=>ac.decodeAudioData(b,ok,ko))).catch(e=>{delete lxBuf[f];throw e}));
+const lxPlay=f=>(o,ks)=>{const st={dead:false};ks.push({stop(){st.dead=true}});
+  lxLoad(f).then(buf=>{if(st.dead)return;const X=3,P=Math.max(5,buf.duration-X);let next=ac.currentTime+.05;
+    const at=t=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+X);g.gain.setValueAtTime(1,t+buf.duration-X);g.gain.linearRampToValueAtTime(0,t+buf.duration);
+      s.connect(g);g.connect(o);s.start(t);s.stop(t+buf.duration+.05);ks.push(s);s.onended=()=>{const i=ks.indexOf(s);if(i>=0)ks.splice(i,1);try{g.disconnect()}catch(e){}}};
+    const pump=()=>{if(st.dead)return;while(next<ac.currentTime+2*P+1){at(next);next+=P}setTimeout(pump,15000)};pump()})
+  .catch(()=>toast(t('lx_err')))};
+LX.forEach(([k,f,i,sc])=>{TR[k]={g:5,i,sc,b:lxPlay(f)};TRK.push(k)});
 /* ================= boucle ================= */
 let lastSec=-1;
 const redrawAll=()=>{drawP();drawC();drawT();drawN();lastSec=-1};

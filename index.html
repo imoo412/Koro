@@ -8,27 +8,31 @@ const off=()=>{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}c
 document.addEventListener('DOMContentLoaded',off);addEventListener('load',off)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kōro — concentre-toi, révise, regarde ton travail pousser</title>
-<meta name="description" content="Kōro est l’app de concentration et de révision des étudiants : minuteur, fiches à répétition espacée, cours PDF transformés en quiz, épreuves blanches, agenda synchronisé avec Google Agenda et Kibo, un tuteur IA. Gratuite, sans pub, sur Windows, Mac, Linux, iPad, iPhone et Android.">
-<meta name="theme-color" content="#000">
-<meta property="og:title" content="Kōro — focus et révisions pour les étudiants">
-<meta property="og:description" content="Minuteur, fiches, épreuves blanches et un jardin qui pousse avec ton travail. Gratuit, sans pub.">
+<title>Kōro — l’app de révision des étudiants</title>
+<meta name="description" content="Kōro est l’app de révision des étudiants : cours PDF et notes annotables, fiches à répétition espacée et quiz, agenda relié à Google Agenda, tâches, sessions de concentration en plein écran et Kibo, un tuteur IA. Gratuite, sans pub, sur Windows, Mac, Linux, iPad, iPhone et Android.">
+<meta name="theme-color" content="#0E1310">
+<meta property="og:title" content="Kōro — l’app de révision des étudiants">
+<meta property="og:description" content="Cours, fiches, agenda et sessions de concentration au même endroit. Gratuit, sans pub.">
 <meta property="og:image" content="app/icon-512.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500..700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Onest:wght@400;600;700&display=swap">
 <link rel="icon" type="image/png" href="app/icon-180.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <style>
-:root{color-scheme:dark;--bg:#000;--bg2:#0a0a0b;--card:#0f0f10;--ink:#f4f4f5;--mid:#8d8d93;--line:rgba(255,255,255,.09);--fill:rgba(255,255,255,.06);--green:#f4f4f5;--green2:#bdbdc2;--gold:#f2c14e;
-  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Geist","Segoe UI Variable Display","Segoe UI",Roboto,"Noto Sans",Ubuntu,Cantarell,system-ui,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";--mono:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,"Cascadia Mono","DejaVu Sans Mono","Liberation Mono",monospace;--max:1160px}
+/* Couleurs et polices : les mêmes tokens que l’app (koro-tokens.css, thème Nature, version sombre) */
+:root{color-scheme:dark;--bg:#0E1310;--bg2:#121A15;--card:#151B17;--ink:#ECEFE6;--mid:#A3ABA0;--line:rgba(236,239,230,.10);--fill:rgba(236,239,230,.06);--green:#86C597;--green2:#A3D6B0;--gold:#E7B866;--display:"Familjen Grotesk","Onest",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --sys:"Atkinson Hyperlegible Next","Onest",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Display","Segoe UI",Roboto,"Noto Sans",Ubuntu,Cantarell,system-ui,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";--mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono","DejaVu Sans Mono","Liberation Mono",monospace;--max:1160px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1400px 800px at 50% -10%,rgba(255,255,255,.09),transparent 60%) no-repeat,var(--bg);color:var(--ink);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:radial-gradient(1400px 800px at 50% -10%,rgba(134,197,151,.12),transparent 60%) no-repeat,var(--bg);color:var(--ink);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,svg,canvas{display:block}
-::selection{background:rgba(255,255,255,.3)}
+::selection{background:rgba(134,197,151,.35)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em}
+.pr b,.nums b,.k37s b{font-family:var(--display);font-variant-numeric:tabular-nums}
 .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--green)}
 .eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
 h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.05;font-weight:700;text-wrap:balance}
 h2{font-size:clamp(34px,5.2vw,62px)}
@@ -37,24 +41,47 @@ p{margin:0}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mid);max-width:56ch;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--green);color:#000;box-shadow:0 10px 30px -10px rgba(255,255,255,.55)}
+.btn.pri{background:var(--green);color:#0E1310;box-shadow:0 10px 30px -12px rgba(134,197,151,.6)}
 @media (hover:hover){.btn.pri:hover{background:#fff;transform:translateY(-1px)}}
 .btn.sec{background:var(--fill);border:1px solid var(--line)}
 .btn.sec:hover{background:rgba(255,255,255,.1)}
 .btn svg{width:18px;height:18px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 
+/* démo jouable */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}
+.dsess,.dcard{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px;display:grid;justify-items:center;align-content:center;gap:18px;min-height:360px}
+.dring{position:relative;width:min(240px,72%)}
+.dring svg{width:100%;height:auto}
+.dclk{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 18%}
+.dclk b{font:600 clamp(40px,6vw,56px)/1 var(--display);font-variant-numeric:tabular-nums}
+.dclk span{color:var(--mid);font-size:14px;margin-top:6px}
+.dbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dflip{position:relative;width:min(380px,100%);aspect-ratio:1.45/1;border:0;padding:0;background:none;cursor:pointer;perspective:900px;color:inherit;font:inherit}
+.dflip>span{position:absolute;inset:0;display:grid;align-content:center;gap:10px;padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);text-align:start;font:600 clamp(19px,2.4vw,23px)/1.3 var(--display);backface-visibility:hidden;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.dflip small{font:600 13px var(--sys);color:var(--green)}
+.dflip em{font:400 13px var(--sys);font-style:normal;color:var(--mid)}
+.dflip .da{transform:rotateY(180deg)}
+.dflip[aria-pressed="true"] .dq{transform:rotateY(-180deg)}
+.dflip[aria-pressed="true"] .da{transform:rotateY(0)}
+.dgr{display:flex;gap:10px}
+.dgr[hidden]{display:none}
+.dnote{margin:0;min-height:1.6em;color:var(--mid);font-size:15px;text-align:center}
+@media(prefers-reduced-motion:reduce){.dflip>span{transition:none}}
 /* barre du haut */
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
 .top.sc{background:rgba(10,15,12,.78);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.logo img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.logo img{width:32px;height:32px;border-radius:8px}
 .top nav{display:flex;gap:24px;margin-inline-start:auto;font-size:15px}
 .top nav a{text-decoration:none;color:var(--mid);transition:color .2s}
 .top nav a:hover{color:var(--ink)}
 .top .btn{min-height:40px;padding:0 18px;font-size:15px}
-@media(max-width:860px){.top nav{display:none}.top .btn{margin-inline-start:auto}}
+.top .login{text-decoration:none;font-size:15px;font-weight:600;color:var(--mid);padding:8px 2px;transition:color .2s;white-space:nowrap}.top .login:hover{color:var(--ink)}
+@media(max-width:860px){.top nav{display:none}.top .login{margin-inline-start:auto}}
+@media(max-width:420px){.top .login{display:none}.top .btn{margin-inline-start:auto}}
 
 /* héros */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden}
@@ -131,8 +158,8 @@ section.blk{padding:clamp(90px,12vw,150px) 0;position:relative}
 .app span{position:absolute;bottom:-22px;font-weight:500;color:var(--mid);font-size:11px}
 .app.x::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(10,15,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%23eef0e8' stroke-width='1.8'/%3E%3Cpath d='M6 18L18 6' stroke='%23eef0e8' stroke-width='1.8'/%3E%3C/svg%3E") center/38% no-repeat;opacity:0;transition:opacity .4s}
 .apps.on .app.x::after{opacity:1}
-.apps .a1{background:linear-gradient(135deg,#ff5f6d,#c2185b)}.apps .a2{background:linear-gradient(135deg,#1db954,#0f7a37)}.apps .a3{background:linear-gradient(135deg,#7f5af0,#4c2bd1)}.apps .a4{background:linear-gradient(135deg,#ff9f0a,#e0570f)}
-.apps .a5{background:linear-gradient(135deg,#3a3a3c,#1c1c1e)}.apps .a6{background:linear-gradient(135deg,#0a84ff,#0050b3)}.apps .a7{background:linear-gradient(135deg,#2f8a55,#14532d)}.apps .a8{background:linear-gradient(135deg,#ffd60a,#c99700);color:#222}
+.apps .a1{background:linear-gradient(135deg,#ff5f6d,#c2185b)}.apps .a2{background:linear-gradient(135deg,#1db954,#0f7a37)}.apps .a3{background:linear-gradient(135deg,#7f5af0,#4c2bd1)}.apps .a4{background:linear-gradient(135deg,#E2B75E,#e0570f)}
+.apps .a5{background:linear-gradient(135deg,#3a3a3c,#1c1c1e)}.apps .a6{background:linear-gradient(135deg,#9DB2C8,#0050b3)}.apps .a7{background:linear-gradient(135deg,#2f8a55,#14532d)}.apps .a8{background:linear-gradient(135deg,#ffd60a,#c99700);color:#222}
 
 /* appareils */
 .devices{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,26px);margin-top:20px;padding-bottom:10px}
@@ -271,8 +298,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .anm .rw b{display:block;font-size:14px}.anm .rw small{color:var(--mid);font-size:12px}
 .anm .rw em{font-style:normal;font-size:12px;font-weight:650;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .anm .k37s{display:flex;align-items:baseline;gap:10px;margin-top:6px}
-.anm .k37s b{font-size:34px;font-weight:650;color:#9d8cff;line-height:1}
-.anm .k37s span{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;background:rgba(63,179,122,.16);color:#4cc48a}
+.anm .k37s b{font-size:34px;font-weight:650;color:#86C597;line-height:1}
+.anm .k37s span{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;background:rgba(63,179,122,.16);color:#8E9E45}
 .anm svg.ev{width:100%;height:auto;display:block}
 .anm .ev text{font-size:13px;font-weight:700;font-family:inherit}
 .anm .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .2s}
@@ -302,8 +329,8 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#"><img src="app/icon-180.png" alt="">Kōro</a>
-    <nav aria-label="Sections"><a href="#cycle">Comment ça marche</a><a href="#epreuve">Épreuve blanche</a><a href="#cours">Cours PDF</a><a href="#kibo">Kibo</a><a href="#agenda">Agenda</a><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav>
-    <a class="btn pri" href="app/">Ouvrir Kōro</a>
+    <nav aria-label="Sections"><a href="#cycle">Comment ça marche</a><a href="#cours">Cours</a><a href="#fiches">Révisions</a><a href="#agenda">Agenda</a><a href="#epreuve">Session</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav>
+    <a class="lnk login" href="app/#compte">Se connecter</a><a class="btn pri" href="app/">Ouvrir Kōro</a>
   </div>
 </header>
 
@@ -313,8 +340,8 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   <div class="wrap">
     <div class="copy">
       <span class="eyebrow rv">Pour les étudiants</span>
-      <h1 class="rv">Concentre-toi.<br>Révise.<br><em>Regarde ton travail pousser.</em></h1>
-      <p class="lead rv">Kōro réunit un minuteur de concentration, des fiches qui reviennent au bon moment, tes cours PDF transformés en quiz et des épreuves blanches chronométrées. Pour le lycée, la prépa, la fac et les concours. Chaque minute de travail fait pousser ton jardin.</p>
+      <h1 class="rv">Organise-toi.<br>Concentre-toi.<br><em>Retiens pour de bon.</em></h1>
+      <p class="lead rv">Kōro réunit tes cours annotables, des fiches qui reviennent au bon moment, ton agenda et des sessions de concentration en plein écran. Pour le lycée, le BTS, la fac, les écoles et les prépas. Chaque minute de travail fait pousser ton jardin.</p>
       <div class="ctas rv"><a class="btn pri" href="app/">Commencer gratuitement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="#cycle">Voir comment ça marche</a></div>
       <div class="trust rv"><span>Gratuit</span><span>Sans pub</span><span>Marche hors ligne</span><span>Windows, Mac, Linux, iPad, iPhone, Android</span></div>
     </div>
@@ -326,9 +353,27 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   <div class="wrap">
     <div class="head"><span class="eyebrow rv">Le cycle Kōro</span><h2 class="rv">Trois gestes. Un seul rituel.</h2><p class="lead rv">Pas de tableau de bord à remplir. Tu lances une séance, tu révises ce qui doit l’être, et ta progression se voit d’elle-même.</p></div>
     <div class="cycle">
-      <article class="step rv"><span class="n">01</span><div class="art ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50" fill="none" stroke-width="6"/><circle class="pg" id="ringPg" cx="60" cy="60" r="50" fill="none" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/><text x="60" y="69" text-anchor="middle" id="ringTx">25:00</text></svg></div><h3>Concentre-toi</h3><p>Un Pomodoro, une séance longue ou une épreuve blanche. Sur Mac, Kōro ferme les apps qui te distraient le temps de la séance.</p></article>
+      <article class="step rv"><span class="n">01</span><div class="art ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50" fill="none" stroke-width="6"/><circle class="pg" id="ringPg" cx="60" cy="60" r="50" fill="none" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/><text x="60" y="69" text-anchor="middle" id="ringTx">25:00</text></svg></div><h3>Concentre-toi</h3><p>Un Pomodoro, un minuteur, un chrono ou une épreuve blanche, en plein écran. Dans l’app Mac installée depuis Claude, Kōro ferme aussi les apps qui te distraient.</p></article>
       <article class="step rv"><span class="n">02</span><div class="art"><div class="mini" id="miniCard"><div class="in"><div class="f">Dérivée de ln(x) ?</div><div class="b">1/x, pour x &gt; 0</div></div></div></div><h3>Révise</h3><p>Tes fiches reviennent juste avant que tu les oublies, au rythme de ta mémoire.</p></article>
       <article class="step rv"><span class="n">03</span><div class="art sprout"><svg viewBox="-60 -110 120 120" aria-hidden="true"><ellipse cx="0" cy="2" rx="46" ry="8" fill="#161617"/><g class="grow" id="sprout"><rect x="-3" y="-44" width="6" height="44" rx="3" fill="#7a4e33"/><circle cx="0" cy="-62" r="26" fill="#3aa05a"/><circle cx="12" cy="-54" r="15" fill="#2f8a4c"/><circle cx="-10" cy="-74" r="10" fill="#7bd389"/></g></svg></div><h3>Regarde-le pousser</h3><p>Chaque séance réussie plante un arbre. Ton jardin en 3D devient la carte de ton année.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="demo">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Essaie, là, maintenant</span><h2 class="rv">Deux minutes pour sentir la différence.</h2><p class="lead rv">Lance une mini-session, puis retourne la fiche. C’est exactement ce que tu feras dans Kōro, en plein écran et sans distraction.</p></div>
+    <div class="demo rv">
+      <div class="dsess">
+        <div class="dring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(236,239,230,.10)" stroke-width="6"/><circle id="dRing" cx="60" cy="60" r="52" fill="none" stroke="#86C597" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg>
+        <div class="dclk"><b id="dT">2:00</b><span id="dS" aria-live="polite">Prêt quand tu l’es</span></div></div>
+        <div class="dbtn"><button type="button" class="btn pri" id="dGo">Lancer 2 minutes</button><button type="button" class="btn sec" id="dRe" hidden>Recommencer</button></div>
+      </div>
+      <div class="dcard">
+        <button type="button" class="dflip" id="dFlip" aria-pressed="false"><span class="dq"><small>Physique · fiche</small>Quelle est l’unité de la puissance ?<em>Touche pour retourner</em></span><span class="da"><small>Réponse</small>Le watt (W), soit un joule par seconde.</span></button>
+        <div class="dgr" id="dGr" hidden><button type="button" class="btn sec" data-g="0">À revoir</button><button type="button" class="btn sec" data-g="1">Je savais</button></div>
+        <p class="dnote" id="dNote" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -361,9 +406,9 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
       <ul class="rv"><li><span><b>Par matière</b> : maths, physique, chimie, ou ce que tu veux.</span></li><li><span><b>Chaque révision compte</b> dans ton objectif du jour et fait pousser un arbre.</span></li><li><span><b>Sur tous tes appareils</b> avec ton compte : tes fiches te suivent dans le métro.</span></li></ul>
     </div>
     <div class="deck rv" id="deck" aria-hidden="true">
-      <div class="c"><small><i style="background:#bf5af2"></i>Chimie</small><p>Définition d’un acide selon Brønsted</p><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-      <div class="c"><small><i style="background:#ff9f0a"></i>Physique</small><p>Unité de la constante de Planck</p><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-      <div class="c"><small><i style="background:#0a84ff"></i>Maths</small><p>Énoncé du théorème de Rolle</p><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="c"><small><i style="background:#C99AB2"></i>Chimie</small><p>Définition d’un acide selon Brønsted</p><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="c"><small><i style="background:#E2B75E"></i>Physique</small><p>Unité de la constante de Planck</p><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="c"><small><i style="background:#9DB2C8"></i>Maths</small><p>Énoncé du théorème de Rolle</p><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
     </div>
   </div>
 </section>
@@ -373,15 +418,15 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
     <div class="txt">
       <span class="eyebrow rv">Ancrage</span>
       <h2 class="rv">Vois ta mémoire progresser.</h2>
-      <p class="lead rv">Dès l’accueil, Kōro te dit ce qu’il reste à revoir aujourd’hui : fiches, QCM et QROC. Une courbe suit ton apprentissage jour après jour, de « À apprendre » jusqu’à « Maîtrisé ».</p>
+      <p class="lead rv">Dans Révisions, Kōro te dit ce qu’il reste à revoir aujourd’hui : fiches, QCM et QROC. Une courbe suit ton apprentissage jour après jour, de « À apprendre » jusqu’à « Maîtrisé ».</p>
       <ul class="rv"><li><span><b>Une courbe par type</b> : fiches, QCM ou QROC, sur 7, 30 ou 90 jours.</span></li><li><span><b>Trois seuils clairs</b> pour savoir où tu en es avant le partiel.</span></li><li><span><b>La carte de ta mémoire</b> : chaque fiche placée selon le temps que tu la retiens.</span></li></ul>
     </div>
     <div class="anm rv" id="anm" aria-hidden="true">
-      <div class="rw" style="--c:#9d8cff"><span class="ic"><svg viewBox="0 0 32 32"><rect x="9" y="4.5" width="17" height="20" rx="4" transform="rotate(9 17.5 14.5)" fill="currentColor" opacity=".22"/><rect x="6" y="7.5" width="17" height="20" rx="4" fill="currentColor" opacity=".9"/><path d="M10.5 14h8M10.5 18h5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Fiches</b><small>12 à revoir</small></span><em>Réviser</em></div>
-      <div class="rw" style="--c:#5aa6ef"><span class="ic"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="6" fill="currentColor" opacity=".22"/><circle cx="10.5" cy="12" r="3.4" fill="currentColor"/><circle cx="10.5" cy="20.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 12h7M16.5 20.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b>QCM</b><small>8 à revoir</small></span><em>Réviser</em></div>
-      <div class="rw" style="--c:#4cc48a"><span class="ic"><svg viewBox="0 0 32 32"><path d="M6 8.5A4.5 4.5 0 0 1 10.5 4h11A4.5 4.5 0 0 1 26 8.5v8a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 4.6V21A4.5 4.5 0 0 1 6 16.5z" fill="currentColor" opacity=".22"/><path d="M11 10.5h10M11 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21.2 17.6l5.6-5.6 2.4 2.4-5.6 5.6-3.2.8z" fill="currentColor"/></svg></span><span><b>QROC</b><small>À jour</small></span><em style="background:transparent;color:var(--mid);border:1px solid var(--line)">✓</em></div>
+      <div class="rw" style="--c:#86C597"><span class="ic"><svg viewBox="0 0 32 32"><rect x="9" y="4.5" width="17" height="20" rx="4" transform="rotate(9 17.5 14.5)" fill="currentColor" opacity=".22"/><rect x="6" y="7.5" width="17" height="20" rx="4" fill="currentColor" opacity=".9"/><path d="M10.5 14h8M10.5 18h5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Fiches</b><small>12 à revoir</small></span><em>Réviser</em></div>
+      <div class="rw" style="--c:#7CC4C9"><span class="ic"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="6" fill="currentColor" opacity=".22"/><circle cx="10.5" cy="12" r="3.4" fill="currentColor"/><circle cx="10.5" cy="20.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 12h7M16.5 20.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b>QCM</b><small>8 à revoir</small></span><em>Réviser</em></div>
+      <div class="rw" style="--c:#8E9E45"><span class="ic"><svg viewBox="0 0 32 32"><path d="M6 8.5A4.5 4.5 0 0 1 10.5 4h11A4.5 4.5 0 0 1 26 8.5v8a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 4.6V21A4.5 4.5 0 0 1 6 16.5z" fill="currentColor" opacity=".22"/><path d="M11 10.5h10M11 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21.2 17.6l5.6-5.6 2.4 2.4-5.6 5.6-3.2.8z" fill="currentColor"/></svg></span><span><b>QROC</b><small>À jour</small></span><em style="background:transparent;color:var(--mid);border:1px solid var(--line)">✓</em></div>
       <div class="k37s"><b>83 %</b><span>Maîtrisé</span></div>
-      <svg class="ev" viewBox="0 0 520 190"><defs><linearGradient id="evg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d8cff" stop-opacity=".35"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="106.0" width="410" height="64.0" fill="#E5484D" opacity=".08"/><text x="428" y="142.0" fill="#E5484D">À apprendre</text><rect x="10" y="50.0" width="410" height="56.0" fill="#E8A33A" opacity=".08"/><text x="428" y="82.0" fill="#E8A33A">Bien</text><rect x="10" y="10.0" width="410" height="40.0" fill="#3FB37A" opacity=".08"/><text x="428" y="34.0" fill="#3FB37A">Maîtrisé</text><path class="ar" d="M10.0 141.2 L32.8 138.0 L55.6 128.4 L78.3 130.0 L101.1 120.4 L123.9 114.0 L146.7 115.6 L169.4 104.4 L192.2 96.4 L215.0 98.0 L237.8 86.8 L260.6 78.8 L283.3 72.4 L306.1 74.0 L328.9 64.4 L351.7 56.4 L374.4 51.6 L397.2 43.6 L420.0 37.2 L420.0 170.0 L10 170.0 Z" fill="url(#evg)"/><path class="ln" d="M10.0 141.2 L32.8 138.0 L55.6 128.4 L78.3 130.0 L101.1 120.4 L123.9 114.0 L146.7 115.6 L169.4 104.4 L192.2 96.4 L215.0 98.0 L237.8 86.8 L260.6 78.8 L283.3 72.4 L306.1 74.0 L328.9 64.4 L351.7 56.4 L374.4 51.6 L397.2 43.6 L420.0 37.2" fill="none" stroke="#9d8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle cx="420.0" cy="37.2" r="5" fill="#9d8cff"/></svg>
+      <svg class="ev" viewBox="0 0 520 190"><defs><linearGradient id="evg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86C597" stop-opacity=".35"/><stop offset="1" stop-color="#86C597" stop-opacity="0"/></linearGradient></defs><rect x="10" y="106.0" width="410" height="64.0" fill="#E5484D" opacity=".08"/><text x="428" y="142.0" fill="#E5484D">À apprendre</text><rect x="10" y="50.0" width="410" height="56.0" fill="#E8A33A" opacity=".08"/><text x="428" y="82.0" fill="#E8A33A">Bien</text><rect x="10" y="10.0" width="410" height="40.0" fill="#3FB37A" opacity=".08"/><text x="428" y="34.0" fill="#3FB37A">Maîtrisé</text><path class="ar" d="M10.0 141.2 L32.8 138.0 L55.6 128.4 L78.3 130.0 L101.1 120.4 L123.9 114.0 L146.7 115.6 L169.4 104.4 L192.2 96.4 L215.0 98.0 L237.8 86.8 L260.6 78.8 L283.3 72.4 L306.1 74.0 L328.9 64.4 L351.7 56.4 L374.4 51.6 L397.2 43.6 L420.0 37.2 L420.0 170.0 L10 170.0 Z" fill="url(#evg)"/><path class="ln" d="M10.0 141.2 L32.8 138.0 L55.6 128.4 L78.3 130.0 L101.1 120.4 L123.9 114.0 L146.7 115.6 L169.4 104.4 L192.2 96.4 L215.0 98.0 L237.8 86.8 L260.6 78.8 L283.3 72.4 L306.1 74.0 L328.9 64.4 L351.7 56.4 L374.4 51.6 L397.2 43.6 L420.0 37.2" fill="none" stroke="#86C597" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle cx="420.0" cy="37.2" r="5" fill="#86C597"/></svg>
     </div>
   </div>
 </section>
@@ -389,10 +434,10 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 <section class="blk" id="cours">
   <div class="wrap feat">
     <div class="txt">
-      <span class="eyebrow rv">Cours PDF et IA</span>
+      <span class="eyebrow rv">Cours</span>
       <h2 class="rv">Ton cours devient un quiz.</h2>
       <p class="lead rv">Importe ton PDF, lis-le et annote-le au stylet comme sur papier. En un geste, Kōro en tire des fiches, des QROC et des QCM, et suit ce que tu maîtrises.</p>
-      <ul class="rv"><li><span><b>Stylo, surligneur, gomme</b> : à l’Apple Pencil sur iPad, au doigt ou à la souris.</span></li><li><span><b>Fiches, QROC et QCM</b> rédigés à partir de ton cours, rien que ton cours.</span></li><li><span><b>Cinq façons de réviser</b> : classique, chrono, vrai ou faux, texte à trous, examen blanc.</span></li><li><span><b>Avec Kōro Max</b> : une fiche de synthèse et un tuteur qui répond à tes questions sur le cours.</span></li><li><span><b>Une progression par cours</b>, pour savoir ce qu’il reste à revoir avant le DS.</span></li></ul>
+      <ul class="rv"><li><span><b>Stylo, surligneur, gomme</b> : à l’Apple Pencil sur iPad, au doigt ou à la souris.</span></li><li><span><b>Fiches, QROC et QCM</b> rédigés à partir de ton cours, rien que ton cours.</span></li><li><span><b>Cinq façons de réviser</b> : classique, chrono, vrai ou faux, texte à trous, test complet.</span></li><li><span><b>Notes et tableaux</b> sans PDF, lasso pour déplacer ce que tu as écrit, export PDF et impression.</span></li><li><span><b>Avec Kōro Max</b> : une fiche de synthèse et un tuteur qui répond à tes questions sur le cours.</span></li><li><span><b>Une progression par cours</b>, pour savoir ce qu’il reste à revoir avant le DS.</span></li></ul>
     </div>
     <div class="pdfm rv" aria-hidden="true">
       <div class="pg"><b>Chapitre 3 · Séries</b><i class="hl"></i><span></span><span></span><span class="s"></span><svg viewBox="0 0 200 30"><path d="M4 20c20-14 34 8 52-2s30-10 46 0 32 4 48-6 24-2 44 4"/></svg><span></span><span class="s"></span></div>
@@ -412,7 +457,7 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
     </div>
     <div class="kbm rv" aria-hidden="true">
       <span class="u">Fais-moi un schéma de la photosynthèse</span>
-      <div class="mm"><span class="root">Photosynthèse</span><div style="--c:#6E8EF0"><b>Ingrédients</b><span>Lumière</span><span>CO₂ · Eau</span></div><div style="--c:#E8933F"><b>Lieu</b><span>Chloroplastes</span><span>Feuilles</span></div><div style="--c:#3FB37A"><b>Produits</b><span>Glucose</span><span>O₂ rejeté</span></div></div>
+      <div class="mm"><span class="root">Photosynthèse</span><div style="--c:#9DB2C8"><b>Ingrédients</b><span>Lumière</span><span>CO₂ · Eau</span></div><div style="--c:#E2B75E"><b>Lieu</b><span>Chloroplastes</span><span>Feuilles</span></div><div style="--c:#3FB37A"><b>Produits</b><span>Glucose</span><span>O₂ rejeté</span></div></div>
     </div>
   </div>
 </section>
@@ -441,7 +486,7 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
     </div>
     <div class="plm rv" id="plm" aria-hidden="true">
       <div class="q"><p>Quand es-tu disponible ?</p><div class="ch"><span class="on">Lu</span><span class="on">Ma</span><span class="on">Me</span><span class="on">Je</span><span class="on">Ve</span><span>Sa</span><span>Di</span><span class="on">17:00 à 21:00</span><span class="on">45 min</span></div></div>
-      <div class="wk"><div><small>Lun</small><i style="--c:#5aa6ef;transition-delay:0.15s">Maths</i><i style="--c:#E8A33A;transition-delay:0.23s">J+3 · Dérivées</i></div><div><small>Mar</small><i style="--c:#4cc48a;transition-delay:0.31s">Physique</i></div><div><small>Mer</small><i style="--c:#9d8cff;transition-delay:0.47s">Anglais</i><i style="--c:#5aa6ef;transition-delay:0.55s">Maths</i></div><div><small>Jeu</small><i style="--c:#E5484D;transition-delay:0.63s">Chimie</i><i style="--c:#E8A33A;transition-delay:0.71s">J+7 · Suites</i></div><div><small>Ven</small><i style="--c:#4cc48a;transition-delay:0.79s">Physique</i><i style="--c:#5aa6ef;transition-delay:0.87s">Maths</i></div></div>
+      <div class="wk"><div><small>Lun</small><i style="--c:#7CC4C9;transition-delay:0.15s">Maths</i><i style="--c:#E8A33A;transition-delay:0.23s">J+3 · Dérivées</i></div><div><small>Mar</small><i style="--c:#8E9E45;transition-delay:0.31s">Physique</i></div><div><small>Mer</small><i style="--c:#86C597;transition-delay:0.47s">Anglais</i><i style="--c:#7CC4C9;transition-delay:0.55s">Maths</i></div><div><small>Jeu</small><i style="--c:#E5484D;transition-delay:0.63s">Chimie</i><i style="--c:#E8A33A;transition-delay:0.71s">J+7 · Suites</i></div><div><small>Ven</small><i style="--c:#8E9E45;transition-delay:0.79s">Physique</i><i style="--c:#7CC4C9;transition-delay:0.87s">Maths</i></div></div>
       <span class="lab">Méthode des J · Les dérivées</span>
       <div class="jt"><span>J+1</span><i></i><span>J+3</span><i></i><span>J+7</span><i></i><span>J+15</span><i></i><span>J+30</span><i></i><span>J+60</span><i></i><span>J+120</span></div>
     </div>
@@ -451,9 +496,9 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 <section class="blk" id="focus">
   <div class="wrap feat">
     <div class="txt">
-      <span class="eyebrow rv">Mode concentration sur Mac</span>
+      <span class="eyebrow rv">Session et mode concentration</span>
       <h2 class="rv">Les distractions attendront.</h2>
-      <p class="lead rv">Sur Mac, l’app installée ferme les apps et les sites de ta liste dès qu’ils s’ouvrent, et peut couper les notifications. Sur Windows, Linux, iPhone, iPad et Android, un navigateur ne peut pas bloquer d’autres apps : Kōro passe en plein écran et te rappelle doucement à l’ordre. Une sortie d’urgence reste toujours possible.</p>
+      <p class="lead rv">La session s’ouvre en plein écran, avec ton ambiance. Dans l’app Mac installée depuis Claude, Kōro ferme les apps et les sites de ta liste dès qu’ils s’ouvrent, et peut couper les notifications. Sur Windows, Linux, iPhone, iPad et Android, un navigateur ne peut pas bloquer d’autres apps : Kōro passe en plein écran et te rappelle doucement à l’ordre. Une sortie d’urgence reste toujours possible.</p>
     </div>
     <div class="panel rv" aria-hidden="true">
       <div class="apps" id="apps"><div class="app a1 x">IG<span>Instagram</span></div><div class="app a2 x">♪<span>Musique</span></div><div class="app a3 x">D<span>Discord</span></div><div class="app a4 x">▶<span>Vidéos</span></div><div class="app a5">✎<span>Notes</span></div><div class="app a6">PDF<span>Aperçu</span></div><div class="app a7">K<span>Kōro</span></div><div class="app a8">∑<span>Calcul</span></div></div>
@@ -464,7 +509,7 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 
 <section class="blk" id="appareils">
   <div class="wrap">
-    <div class="head" style="align-items:center;text-align:center;margin-inline:auto"><span class="eyebrow rv">Mac, iPad, iPhone</span><h2 class="rv">Commence sur ton ordi. Finis dans le métro.</h2><p class="lead rv">Crée ton compte une fois : tes séances, tes fiches et ton jardin te suivent sur chaque appareil. Sans compte, tout reste sur ton appareil.</p></div>
+    <div class="head" style="align-items:center;text-align:center;margin-inline:auto"><span class="eyebrow rv">Ordinateur, tablette, téléphone</span><h2 class="rv">Commence sur ton ordi. Finis dans le métro.</h2><p class="lead rv">Crée ton compte une fois : tes séances, tes fiches et ton jardin te suivent sur chaque appareil. Sans compte, tout reste sur ton appareil.</p></div>
     <div class="devices" id="devices" aria-hidden="true">
       <div class="dev ipad rv"><div class="scr"><div class="mn"><svg viewBox="0 0 120 150"><text x="60" y="22" text-anchor="middle" font-size="9" fill="#8d8d93">Fiches</text><rect x="14" y="40" width="92" height="64" rx="10" fill="#141d17" stroke="rgba(255,255,255,.12)"/><text x="60" y="76" text-anchor="middle" font-size="8">Théorème de Rolle</text><rect x="14" y="116" width="44" height="16" rx="8" fill="rgba(255,255,255,.08)"/><rect x="62" y="116" width="44" height="16" rx="8" fill="#f4f4f5"/></svg></div></div></div>
       <div class="dev mac rv"><div class="scr"><div class="sb"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mn"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="60" cy="60" r="46" fill="none" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="19">18:24</text><text x="60" y="84" text-anchor="middle" font-size="6" fill="#8d8d93">Concentration</text></svg></div></div></div>
@@ -490,14 +535,14 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
       <article class="plan rv"><h3>Gratuit</h3><p class="pr"><b>0 €</b><span>pour toujours</span></p><p class="ds">Tout pour te concentrer et t’organiser.</p>
         <ul><li>Pomodoro, séances longues, épreuves blanches</li><li>Fiches et répétition espacée</li><li>Agenda, Google Agenda, matières</li><li>Méthode des J et planning automatique</li><li>Courbe d’apprentissage et ancrage du jour</li><li>13 styles de minuteur, 10 sonneries</li><li>Jardin, historique, statistiques</li><li>3 cours PDF</li><li>10 créations IA par mois</li><li>15 messages à Kibo par jour</li></ul>
         <a class="btn sec" href="app/">Commencer</a></article>
-      <article class="plan pro rv"><span class="tag">Le plus choisi</span><h3>Kōro Plus</h3><p class="pr"><b data-y="49,99 €" data-m="5,99 €">49,99 €</b><span data-y="par an, soit 4,17 € par mois" data-m="par mois, sans engagement">par an, soit 4,17 € par mois</span></p><p class="ds">L’IA qui transforme tes cours en questions.</p>
+      <article class="plan pro rv"><h3>Kōro Plus</h3><p class="pr"><b data-y="49,99 €" data-m="5,99 €">49,99 €</b><span data-y="par an, soit 4,17 € par mois" data-m="par mois, sans engagement">par an, soit 4,17 € par mois</span></p><p class="ds">L’IA qui transforme tes cours en questions.</p>
         <ul><li>Tout le gratuit</li><li>30 cours PDF</li><li>100 créations IA par mois</li><li>100 messages à Kibo par jour</li><li>Progression par cours et par matière</li></ul>
         <a class="btn pri" href="app/#pro">Prendre Plus</a></article>
       <article class="plan rv"><h3>Kōro Max</h3><p class="pr"><b data-y="99,99 €" data-m="11,99 €">99,99 €</b><span data-y="par an, soit 8,33 € par mois" data-m="par mois, sans engagement">par an, soit 8,33 € par mois</span></p><p class="ds">Pour les grosses périodes d’examens.</p>
-        <ul><li>Tout Kōro Plus</li><li>Cours PDF illimités</li><li>Créations IA illimitées</li><li>Kibo illimité</li><li>Fiche de synthèse et questions sur chaque cours</li></ul>
+        <ul><li>Tout Kōro Plus</li><li>Cours PDF illimités</li><li>Créations IA sans compter*</li><li>Kibo sans compter*</li><li>Fiche de synthèse et questions sur chaque cours</li></ul>
         <a class="btn sec" href="app/#pro">Prendre Max</a></article>
     </div>
-    <p class="fine rv">Paiement sécurisé par Stripe. Résiliable en un clic. L’IA fonctionne avec ta propre clé IA : une clé Gemini gratuite suffit.</p>
+    <p class="fine rv">Paiement sécurisé par Stripe. Résiliable en un clic. L’IA fonctionne avec ta propre clé IA : une clé Gemini gratuite suffit. *Usage personnel normal, jusqu’à 1 000 créations IA par mois (voir les CGV).</p>
   </div>
 </section>
 
@@ -518,14 +563,14 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
     <div class="head"><span class="eyebrow rv">Questions</span><h2 class="rv">Ce qu’on nous demande.</h2></div>
     <div class="faq rv">
       <details><summary>Kōro est vraiment gratuit ?</summary><p>Oui. Minuteurs, fiches, épreuves blanches, cours PDF, agenda, jardin et synchronisation sont gratuits, sans publicité. La version gratuite comprend 3 cours PDF, 10 créations IA par mois et 15 messages à Kibo par jour. Pour l’IA, il te suffit d’une clé gratuite Gemini (Google), à coller une fois dans l’app.</p></details>
-      <details><summary>Quelle différence entre Plus et Max ?</summary><p>Kōro Plus (5,99 € par mois ou 49,99 € par an) va jusqu’à 30 cours PDF, 100 créations IA par mois et 100 messages à Kibo par jour. Kōro Max (11,99 € par mois ou 99,99 € par an) rend tout illimité : cours, créations et Kibo. Paiement par carte via Stripe, résiliable à tout moment depuis l’app.</p></details>
-      <details><summary>C’est quoi la méthode des J ?</summary><p>Après avoir appris une notion (le jour J), tu la revois à intervalles de plus en plus longs : J+1, J+3, J+7, J+15, J+30, et jusqu’à J+120. Dans l’agenda de Kōro, un bouton pose ces rappels pour toi ; tu les coches quand c’est fait, et l’accueil te montre ceux du jour.</p></details>
+      <details><summary>Quelle différence entre Plus et Max ?</summary><p>Kōro Plus (5,99 € par mois ou 49,99 € par an) va jusqu’à 30 cours PDF, 100 créations IA par mois et 100 messages à Kibo par jour. Kōro Max (11,99 € par mois ou 99,99 € par an) enlève les limites de cours, de créations et de Kibo, dans le cadre d’un usage personnel normal (jusqu’à 1 000 créations IA par mois). Paiement par carte via Stripe, résiliable à tout moment depuis l’app.</p></details>
+      <details><summary>C’est quoi la méthode des J ?</summary><p>Après avoir appris une notion (le jour J), tu la revois à intervalles de plus en plus longs : J+1, J+3, J+7, J+15, J+30, et jusqu’à J+120. Dans l’agenda de Kōro, un bouton pose ces rappels pour toi ; tu les coches quand c’est fait, et Révisions et l’agenda te montrent ceux du jour.</p></details>
       <details><summary>Kibo peut faire mon emploi du temps ?</summary><p>Oui. Dans l’agenda, « Planning avec Kibo » te pose quelques questions (période, matières, niveau, horaires, durée des séances) puis propose un planning que tu peux retoucher avant de l’ajouter. Il évite tes cours et tes événements. Avec ta clé IA, il suit aussi ta demande écrite ; sans clé, Kōro fait le planning seul.</p></details>
       <details><summary>L’IA invente-t-elle des choses ?</summary><p>Elle rédige les questions uniquement à partir du texte de ton cours. Relis quand même les fiches : tu peux les modifier ou les supprimer. Les PDF scannés (images sans texte) ne peuvent pas encore être lus.</p></details>
       <details><summary>Est-ce que je dois créer un compte ?</summary><p>Non. Sans compte, tout reste sur ton appareil. Le compte sert uniquement à retrouver ta progression sur tes autres appareils.</p></details>
       <details><summary>Que deviennent mes données ?</summary><p>Avec un compte, ta progression (séances, fiches, réglages) est enregistrée sur un serveur sécurisé et n’est visible que par toi. Rien n’est vendu ni partagé. Le détail est dans la page Confidentialité.</p></details>
       <details><summary>Ça marche sur mon ordinateur et mon téléphone ?</summary><p>Oui : Windows, Mac, Linux, iPad, iPhone et Android. Kōro s’installe depuis le navigateur, sans passer par un store. Avec un compte, tes séances, tes fiches et ton agenda te suivent partout.</p></details>
-      <details><summary>Le blocage des apps marche partout ?</summary><p>Non, et on préfère le dire. Sur Mac, l’app installée ferme les apps et les sites de ta liste. Sur Windows, Linux, iPhone, iPad et Android, un navigateur ne peut pas bloquer d’autres apps : Kōro passe en plein écran et te rappelle doucement à l’ordre. Sur téléphone, active aussi le mode Concentration de ton appareil.</p></details>
+      <details><summary>Le blocage des apps marche partout ?</summary><p>Non, et on préfère le dire. Dans l’app Mac installée depuis Claude, Kōro ferme les apps et les sites de ta liste (la version ajoutée au Dock depuis Safari ne le peut pas). Sur Windows, Linux, iPhone, iPad et Android, un navigateur ne peut pas bloquer d’autres apps : Kōro passe en plein écran et te rappelle doucement à l’ordre. Sur téléphone, active aussi le mode Concentration de ton appareil.</p></details>
       <details><summary>Ça marche sans internet ?</summary><p>Oui. Après la première ouverture, Kōro fonctionne hors ligne. La synchronisation reprend toute seule quand tu retrouves du réseau.</p></details>
     </div>
   </div>
@@ -535,6 +580,7 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   <div class="wrap">
     <img src="app/icon-180.png" alt="" width="72" height="72" style="border-radius:17px" class="rv">
     <h2 class="rv">Ton prochain examen commence par 25 minutes.</h2>
+    <p class="lead rv beta">Kōro est en bêta ouverte. Tes retours décident de la suite.</p>
     <a class="btn pri rv" href="app/">Commencer maintenant</a>
   </div>
 </section>
@@ -547,10 +593,22 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
 document.body.classList.remove('no-js');
+// démo : mini-session de 2 minutes et fiche à retourner
+(()=>{const T=document.getElementById('dT');if(!T)return;const R=document.getElementById('dRing'),S=document.getElementById('dS'),G=document.getElementById('dGo'),RE=document.getElementById('dRe');
+  const TOT=120;let left=TOT,end=0,tm=0;
+  const draw=()=>{T.textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');R.setAttribute('stroke-dasharray',(left/TOT*100)+' 100')};
+  const tick=()=>{left=Math.max(0,(end-Date.now())/1000);draw();if(left<=0){clearInterval(tm);tm=0;S.textContent='Bravo : 2 minutes de concentration. Dans Kōro, ta pousse aurait grandi.';G.textContent='Encore 2 minutes';G.hidden=false;RE.hidden=true}};
+  G.onclick=()=>{if(tm){clearInterval(tm);tm=0;left=Math.max(0,(end-Date.now())/1000);G.textContent='Reprendre';S.textContent='En pause';return}
+    if(left<=0)left=TOT;end=Date.now()+left*1000;tm=setInterval(tick,250);G.textContent='Pause';RE.hidden=false;S.textContent='Concentration';tick()};
+  RE.onclick=()=>{clearInterval(tm);tm=0;left=TOT;draw();G.textContent='Lancer 2 minutes';RE.hidden=true;S.textContent='Prêt quand tu l’es'};draw();
+  const F=document.getElementById('dFlip'),GR=document.getElementById('dGr'),N=document.getElementById('dNote');
+  F.onclick=()=>{const on=F.getAttribute('aria-pressed')!=='true';F.setAttribute('aria-pressed',on);GR.hidden=!on;N.textContent=''};
+  GR.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;N.textContent=b.dataset.g==='1'?'Elle reviendra dans quelques jours, juste avant que tu l’oublies.':'Elle reviendra demain. Kōro s’adapte à ta mémoire.';F.setAttribute('aria-pressed','false');GR.hidden=true}})();
+
 const PERF=window.KPERF=(()=>{const m=navigator.deviceMemory||8,c=navigator.hardwareConcurrency||8,coarse=matchMedia('(pointer:coarse)').matches,save=!!(navigator.connection&&navigator.connection.saveData);return{low:m<=2||c<=2||save,lite:coarse||m<=4||c<=4||innerWidth<760}})();
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const top_=document.getElementById('top');

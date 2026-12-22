@@ -26,3 +26,7 @@ Les 8 ambiances ont été fabriquées le 18/12/2026 avec earshot :
 Licence : libres d'usage, y compris commercial, sans attribution obligatoire.
 
 Format : boucles de 45 s, MP3 96 kbit/s, volume harmonisé à -24 LUFS.
+
+## Sons ajoutés en v56 (21/12/2026)
+Six nouveaux lieux dans `app/sons/`, faits avec earshot à partir d'enregistrements du domaine public, libres d'usage (y compris commercial) sans mention obligatoire. 45 s chacun, normalisés à -24 LUFS, MP3 96 kb/s :
+`ruisseau.mp3` (stream/brook), `vent-arbres.mp3` (wind/trees), `pluie-tente.mp3` (rain/tent), `pluie-tole.mp3` (rain/tin_roof), `nuit-tropicale.mp3` (jungle/night), `sous-l-eau.mp3` (underwater/deep).

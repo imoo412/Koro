@@ -48,7 +48,13 @@
   "46-v8.css",
   "47-v9.css",
   "48-v9-cours.css",
-  "49-v9-revisions.css"
+  "49-v9-revisions.css",
+  "50-v10-dock.css",
+  "51-v10-kibo.css",
+  "52-v10-outils.css",
+  "53-v10-mouvement.css",
+  "54-v10-immersif.css",
+  "55-v10-reglages.css"
  ],
  "js": [
   "01-outils.js",
@@ -93,6 +99,15 @@
   "41-v9-agenda-reglages.js",
   "42-v9-finitions.js",
   "43-v9-lieux.js",
+  "44-v10-dock.js",
+  "45-v10-kibo.js",
+  "46-v10-examen-blanc.js",
+  "47-v10-partiels.js",
+  "48-v10-notes.js",
+  "49-v10-bien-etre.js",
+  "50-v10-scene3d.js",
+  "51-v10-mouvement.js",
+  "52-v10-reglages.js",
   "22-boucle.js"
  ]
 }

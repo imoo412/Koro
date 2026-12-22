@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded',off);addEventListener('load',off)}c
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kōro — l’app de révision des étudiants</title>
-<meta name="description" content="Kōro est l’app de révision des étudiants : cours PDF et notes annotables, fiches à répétition espacée et quiz, agenda relié à Google Agenda, tâches, sessions de concentration en plein écran et Kibo, un tuteur IA. Gratuite, sans pub, sur Windows, Mac, Linux, iPad, iPhone et Android.">
+<meta name="description" content="Kōro est l’app de révision des étudiants : cours PDF annotables, fiches à répétition espacée, examens blancs corrigés, partiels planifiés jusqu’à la veille, agenda, ambiances immersives avec Pomodoro et Kibo, un tuteur IA. Gratuite, sans pub, sur Windows, Mac, Linux, iPad, iPhone et Android.">
 <meta name="theme-color" content="#0E1310">
 <meta property="og:title" content="Kōro — l’app de révision des étudiants">
 <meta property="og:description" content="Cours, fiches, agenda et sessions de concentration au même endroit. Gratuit, sans pub.">
@@ -323,13 +323,52 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.anm .ln{stroke-dashoffset:0;transition:none}.anm .ar{opacity:1;transition:none}.plm .wk i{opacity:1;transform:none;transition:none}}
 @media (orientation:landscape) and (max-height:520px){.hero{align-items:center;min-height:100svh;padding:calc(76px + env(safe-area-inset-top)) 0 28px}.hero .copy{max-width:min(54%,460px);gap:14px}.hero .copy::before{display:none}.hero h1{font-size:clamp(26px,4.1vw,36px);line-height:1.02}.hero .copy>p{font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.trust{display:none}.scroll-cue{display:none}}
 html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
+
+/* ---------- v60 : ambiance, examen blanc, partiels, et le reste ---------- */
+.ambx{display:flex;flex-direction:column;gap:12px}
+.ambs{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);transition:background-image .6s;animation:ambkb 28s ease-in-out infinite alternate}
+@keyframes ambkb{from{background-size:108%}to{background-size:118%;background-position:42% 46%}}
+.ambs::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 48%,rgba(6,10,8,.32),rgba(6,10,8,0) 70%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(0,0,0,.35))}
+.ambt{position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:#F4F6EE;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.ambt small{font:600 11px/1 var(--sys,system-ui);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.ambt b{font-family:var(--font-display,var(--sys));font-weight:500;font-size:clamp(48px,8vw,86px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ambn{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 16px;border-radius:999px;background:rgba(10,14,12,.35);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#F4F6EE;font-size:13px;font-weight:600;white-space:nowrap}
+.ambth{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ambth button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:3/2;cursor:pointer;background:var(--card);outline-offset:2px}
+.ambth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ambth button:hover img{transform:scale(1.06)}
+.ambth span{position:absolute;left:6px;bottom:5px;color:#fff;font-size:11.5px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ambth button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--acc,#86C597)}
+.mkm .mks{display:flex;align-items:baseline;gap:8px;margin:18px 0 14px}.mkm .mks b{font-size:64px;line-height:1;letter-spacing:-.04em;color:#E7B866}.mkm .mks span{color:var(--mid);font-size:20px}
+.mkr{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.mkr i{width:9px;height:9px;border-radius:50%;flex:none}.mkr span{flex:1}.mkr em{font-style:normal;color:var(--mid)}
+.mkr.ok i{background:#86C597}.mkr.part i{background:#E7B866}.mkr.ko i{background:#D98A6E}
+.mkf{margin:12px 0 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--mid);font-size:13.5px}
+.mkb{display:inline-block;padding:10px 16px;border-radius:999px;background:#86C597;color:#0D1A11;font-weight:700;font-size:13.5px}
+.plx .plh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.plx .plh b{display:block;font-size:20px;margin-bottom:4px}.plx .plh span{color:var(--mid);font-size:13.5px}
+.plx .plh em{font-style:normal;padding:8px 12px;border-radius:12px;background:rgba(231,184,102,.15);color:#E7B866;font-weight:700;font-size:18px}
+.plb{height:8px;border-radius:4px;background:rgba(255,255,255,.07);margin:16px 0 8px;overflow:hidden}.plb i{display:block;height:100%;background:#86C597;border-radius:4px}
+.plm2{margin:0 0 10px;color:var(--mid);font-size:13px}.pltd{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:rgba(134,197,151,.12);font-size:13.5px;font-weight:600}
+.plx ul{list-style:none;margin:0;padding:0}.plx li{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14.5px}
+.plx li::before{content:"";width:17px;height:17px;border-radius:5px;border:1.5px solid var(--line);flex:none}
+.plx li.ok{color:var(--mid);text-decoration:line-through}.plx li.ok::before{background:#86C597;border-color:#86C597}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0}
+.more>div{padding:22px 0;border-top:1px solid var(--line)}
+.more dt{font-weight:700;font-size:18px;margin-bottom:6px}.more dd{margin:0;color:var(--mid);line-height:1.55}
+@media(max-width:760px){.more{grid-template-columns:1fr}.ambth{grid-template-columns:repeat(5,1fr);gap:6px}.ambth span{display:none}}
+@media(prefers-reduced-motion:reduce){.ambs{animation:none}}
+.top nav a{white-space:nowrap}@media(max-width:1320px){.top nav{gap:16px;font-size:14px}}
+.mkm .top2{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mid);font-size:14px}
+.mkm .tag{padding:5px 12px;border-radius:999px;background:rgba(242,193,78,.14);color:#E7B866;font-weight:600;font-size:13px;font-family:var(--display)}
+.mkm .mks,.mkr em,.plx .plh span,.plx .plh em,.plm2,.ambt b{font-family:var(--display)}
+.plx ul li::before{background-image:none!important;border-radius:5px!important;width:17px!important;height:17px!important;margin:0!important;background-color:transparent!important;border:1.5px solid var(--line)}
+.plx ul li.ok::before{background:#86C597 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230D1A11' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat!important;border-color:#86C597}
 </style>
 </head>
 <body class="no-js">
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#"><img src="app/icon-180.png" alt="">Kōro</a>
-    <nav aria-label="Sections"><a href="#cycle">Comment ça marche</a><a href="#cours">Cours</a><a href="#fiches">Révisions</a><a href="#agenda">Agenda</a><a href="#epreuve">Session</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#cycle">Comment ça marche</a><a href="#cours">Cours</a><a href="#fiches">Révisions</a><a href="#agenda">Agenda</a><a href="#ambiance">Ambiance</a><a href="#epreuve">Session</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav>
     <a class="lnk login" href="app/#compte">Se connecter</a><a class="btn pri" href="app/">Ouvrir Kōro</a>
   </div>
 </header>
@@ -397,6 +436,26 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   </div>
 </section>
 
+<section class="blk" id="examen" style="padding-top:0">
+  <div class="wrap feat rev">
+    <div class="txt">
+      <span class="eyebrow rv">Examen blanc</span>
+      <h2 class="rv">Un vrai sujet, corrigé et noté sur 20.</h2>
+      <p class="lead rv">Choisis jusqu’à trois cours, la durée et la difficulté. Kibo écrit un sujet avec des QCM et des questions ouvertes, tu composes avec le chrono, puis tu reçois ta note et une correction question par question.</p>
+      <ul class="rv"><li><span><b>Les QCM sont corrigés tout de suite</b>, tes réponses rédigées par l’IA, avec ce qui manquait.</span></li><li><span><b>Tes erreurs deviennent des fiches</b> en un clic, pour ne pas les refaire le jour J.</span></li><li><span><b>Tes notes restent</b> : tu vois ta progression d’un examen blanc à l’autre.</span></li></ul>
+    </div>
+    <div class="panel mkm rv" aria-hidden="true">
+      <div class="top2"><span>Examen blanc · Intégrales</span><span class="tag">45 min</span></div>
+      <div class="mks"><b>13,5</b><span>/ 20</span></div>
+      <div class="mkr ok"><i></i><span>Question 1 · Primitive de 1/x</span><em>2 / 2</em></div>
+      <div class="mkr part"><i></i><span>Question 3 · Théorème fondamental</span><em>5,5 / 8</em></div>
+      <div class="mkr ko"><i></i><span>Question 4 · Relation de Chasles</span><em>0 / 4</em></div>
+      <p class="mkf">« Bonne idée, mais il manque la pente de la tangente. »</p>
+      <span class="mkb">Ajouter mes 2 erreurs aux fiches</span>
+    </div>
+  </div>
+</section>
+
 <section class="blk" id="fiches">
   <div class="wrap feat rev">
     <div class="txt">
@@ -452,8 +511,8 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
     <div class="txt">
       <span class="eyebrow rv">Kibo</span>
       <h2 class="rv">Un tuteur qui connaît ton cours.</h2>
-      <p class="lead rv">Bloqué sur une notion ? Kibo t’explique pas à pas, t’interroge et te fait des schémas clairs : carte mentale, étapes, comparaison, cycle ou frise.</p>
-      <ul class="rv"><li><span><b>Il répond d’abord avec ton cours</b> et te dit quand il va au-delà.</span></li><li><span><b>Ses fiches et ses QCM</b> s’ajoutent à tes révisions en un clic.</span></li><li><span><b>Ta propre clé IA</b> : une clé Gemini gratuite suffit, elle reste sur ton appareil.</span></li><li><span><b>Un petit compagnon</b> : il te félicite après une séance, fête ta série de jours et t’encourage avant un examen. Discret, et tu peux le faire taire.</span></li></ul>
+      <p class="lead rv">Bloqué sur une notion ? Kibo t’explique pas à pas, t’interroge et te fait des schémas clairs. Ou bien il te guide, question après question, jusqu’à ce que tu trouves toi-même.</p>
+      <ul class="rv"><li><span><b>Mode tuteur</b> : des questions et des indices plutôt que la réponse toute faite. Ou le mode simple, avec des mots de tous les jours.</span></li><li><span><b>À l’oral</b> : il lit ses réponses, transforme ton cours en mini-podcast à deux voix, et tu peux lui parler au lieu d’écrire.</span></li><li><span><b>Il connaît ton planning</b> : fiches à revoir, partiels qui approchent, séances prévues. Demande-lui quoi réviser maintenant.</span></li><li><span><b>Il répond d’abord avec ton cours</b>, et ses fiches et QCM s’ajoutent à tes révisions en un clic. Avec ta propre clé IA : une clé Gemini gratuite suffit, elle reste sur ton appareil.</span></li></ul>
     </div>
     <div class="kbm rv" aria-hidden="true">
       <span class="u">Fais-moi un schéma de la photosynthèse</span>
@@ -493,6 +552,24 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   </div>
 </section>
 
+<section class="blk" id="partiels" style="padding-top:0">
+  <div class="wrap feat rev">
+    <div class="txt">
+      <span class="eyebrow rv">Partiels</span>
+      <h2 class="rv">Ton partiel, préparé jusqu’à la veille.</h2>
+      <p class="lead rv">Entre la date et la liste des chapitres. Kōro répartit les révisions jour par jour : chaque chapitre est travaillé, puis revu à J+1, J+3 et J+7, et la veille sert à une révision générale.</p>
+      <ul class="rv"><li><span><b>Le compte à rebours</b> reste sur l’accueil, avec ce qu’il y a à faire aujourd’hui.</span></li><li><span><b>Coche un chapitre</b> quand il est prêt : le plan se refait sans lui.</span></li><li><span><b>Tout arrive dans ton agenda</b>, à l’heure que tu as choisie.</span></li></ul>
+    </div>
+    <div class="panel plx rv" aria-hidden="true">
+      <div class="plh"><div><b>Partiel d’analyse</b><span>jeudi 31 décembre · 09:00</span></div><em>J-10</em></div>
+      <div class="plb"><i style="width:25%"></i></div>
+      <p class="plm2">1 / 4 chapitres prêts · 10 séances prévues</p>
+      <p class="pltd">Aujourd’hui : Dérivées + rappel Limites</p>
+      <ul><li class="ok">Limites</li><li>Dérivées</li><li>Intégrales</li><li>Suites</li></ul>
+    </div>
+  </div>
+</section>
+
 <section class="blk" id="focus">
   <div class="wrap feat">
     <div class="txt">
@@ -504,6 +581,42 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
       <div class="apps" id="apps"><div class="app a1 x">IG<span>Instagram</span></div><div class="app a2 x">♪<span>Musique</span></div><div class="app a3 x">D<span>Discord</span></div><div class="app a4 x">▶<span>Vidéos</span></div><div class="app a5">✎<span>Notes</span></div><div class="app a6">PDF<span>Aperçu</span></div><div class="app a7">K<span>Kōro</span></div><div class="app a8">∑<span>Calcul</span></div></div>
       <div style="height:30px"></div>
     </div>
+  </div>
+</section>
+
+<section class="blk" id="ambiance">
+  <div class="wrap feat">
+    <div class="txt">
+      <span class="eyebrow rv">Ambiance</span>
+      <h2 class="rv">Choisis un lieu. Tout le reste disparaît.</h2>
+      <p class="lead rv">Forêt sous la pluie, bord de mer, feu de camp, café la nuit… Touche un lieu : il s’ouvre en plein écran, ton Pomodoro au centre, dans un paysage qui bouge doucement avec le son.</p>
+      <ul class="rv"><li><span><b>Des forêts en 3D, en temps réel</b> : arbres et herbes dans le vent, brume, lucioles. La mer ondule, le feu crépite.</span></li><li><span><b>Les commandes s’effacent</b> après quelques secondes : il ne reste que le paysage et ton temps.</span></li><li><span><b>14 lieux et 20 sons</b>, enregistrés et libres de droits, en boucle sans coupure. Tu peux aussi les mélanger.</span></li></ul>
+    </div>
+    <div class="ambx rv">
+      <div class="ambs" id="ambS" style="background-image:url(img/ambiance-foret.jpg)" role="img" aria-label="Lac au matin, en plein écran avec le minuteur">
+        <div class="ambt"><small>Concentration</small><b id="ambT">24:12</b></div>
+        <span class="ambn" id="ambN">Lac au matin</span>
+      </div>
+      <div class="ambth" role="group" aria-label="Lieux">
+        <button type="button" data-img="foret" data-n="Lac au matin" aria-pressed="true"><img src="img/ambiance-foret.jpg" alt="" loading="lazy"><span>Lac</span></button>
+        <button type="button" data-img="mer" data-n="Bord de mer" aria-pressed="false"><img src="img/ambiance-mer.jpg" alt="" loading="lazy"><span>Mer</span></button>
+        <button type="button" data-img="feu" data-n="Feu de camp" aria-pressed="false"><img src="img/ambiance-feu.jpg" alt="" loading="lazy"><span>Feu</span></button>
+        <button type="button" data-img="cafe" data-n="Pluie à la fenêtre" aria-pressed="false"><img src="img/ambiance-cafe.jpg" alt="" loading="lazy"><span>Café</span></button>
+        <button type="button" data-img="sous-eau" data-n="Sous l’eau" aria-pressed="false"><img src="img/ambiance-sous-eau.jpg" alt="" loading="lazy"><span>Sous l’eau</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="plus" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Et aussi</span><h2 class="rv">Le reste, bien rangé.</h2></div>
+    <dl class="more rv">
+      <div><dt>Notes et moyennes</dt><dd>Tes notes avec leurs coefficients, ta moyenne par matière, et la note qu’il te faut au prochain contrôle pour atteindre ton objectif.</dd></div>
+      <div><dt>Bien-être</dt><dd>Ton humeur du jour, une minute de respiration guidée, un rappel de pause après 90 minutes. Rien n’est partagé.</dd></div>
+      <div><dt>Tout au clavier</dt><dd>⌘K (Ctrl+K) pour aller partout et tout lancer, ⌘J pour Kibo. Une barre en bas pour le reste, sur ordinateur comme sur téléphone.</dd></div>
+      <div><dt>En sept langues</dt><dd>Français, anglais, italien, arabe, russe, chinois et japonais.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -562,6 +675,8 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
   <div class="wrap">
     <div class="head"><span class="eyebrow rv">Questions</span><h2 class="rv">Ce qu’on nous demande.</h2></div>
     <div class="faq rv">
+      <details><summary>Les sons d’ambiance sont libres de droits ?</summary><p>Oui. Ce sont des enregistrements du domaine public, retravaillés pour Kōro : tu peux les écouter partout, même en stream. Les paysages 3D sont créés en code par Kōro.</p></details>
+      <details><summary>L’examen blanc a besoin de l’IA ?</summary><p>Oui pour écrire le sujet et corriger les réponses rédigées : il utilise ta propre clé IA (une clé Gemini gratuite suffit) ou l’IA de Claude dans l’app Mac installée depuis Claude. Les QCM, eux, sont corrigés sans IA.</p></details>
       <details><summary>Kōro est vraiment gratuit ?</summary><p>Oui. Minuteurs, fiches, épreuves blanches, cours PDF, agenda, jardin et synchronisation sont gratuits, sans publicité. La version gratuite comprend 3 cours PDF, 10 créations IA par mois et 15 messages à Kibo par jour. Pour l’IA, il te suffit d’une clé gratuite Gemini (Google), à coller une fois dans l’app.</p></details>
       <details><summary>Quelle différence entre Plus et Max ?</summary><p>Kōro Plus (5,99 € par mois ou 49,99 € par an) va jusqu’à 30 cours PDF, 100 créations IA par mois et 100 messages à Kibo par jour. Kōro Max (11,99 € par mois ou 99,99 € par an) enlève les limites de cours, de créations et de Kibo, dans le cadre d’un usage personnel normal (jusqu’à 1 000 créations IA par mois). Paiement par carte via Stripe, résiliable à tout moment depuis l’app.</p></details>
       <details><summary>C’est quoi la méthode des J ?</summary><p>Après avoir appris une notion (le jour J), tu la revois à intervalles de plus en plus longs : J+1, J+3, J+7, J+15, J+30, et jusqu’à J+120. Dans l’agenda de Kōro, un bouton pose ces rappels pour toi ; tu les coches quand c’est fait, et Révisions et l’agenda te montrent ceux du jour.</p></details>
@@ -775,5 +890,12 @@ if(T){
       lis.forEach((li,i)=>setTimeout(()=>li.classList.remove('st-pre'),i*60))},200)}})();
 </script>
 <script>(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting)}),{threshold:.35});['anm','plm'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)})})();</script>
+
+<script>
+(()=>{const S=document.getElementById('ambS'),N=document.getElementById('ambN'),T=document.getElementById('ambT');if(!S)return;
+ document.querySelectorAll('.ambth button').forEach(b=>b.addEventListener('click',()=>{S.style.backgroundImage=`url(img/ambiance-${b.dataset.img}.jpg)`;N.textContent=b.dataset.n;S.setAttribute('aria-label',b.dataset.n);
+   document.querySelectorAll('.ambth button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ let s=24*60+12;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;s=s>0?s-1:25*60;T.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)})();
+</script>
 </body>
 </html>

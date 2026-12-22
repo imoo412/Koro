@@ -1,0 +1,24 @@
+/* ==========================================================================
+   v10 · Kibo : modes, planning, lecture à voix haute, dictée
+   ========================================================================== */
+.kb10bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.kb10seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-pill);background:var(--sunk);border:1px solid var(--line)}
+.kb10seg button{min-height:32px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:none;color:var(--ink-2);font:600 13px/1 var(--font-text);cursor:pointer}
+.kb10seg button[aria-checked="true"]{background:var(--moss);color:var(--on-moss)}
+.kb10seg button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.kb10pl{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 var(--font-text);color:var(--ink-2);cursor:pointer;min-height:32px}
+.kb10pl input{width:18px;height:18px;accent-color:var(--moss);margin:0}
+.kb10tip{flex-basis:100%;margin:0;font:400 12.5px/1.4 var(--font-text);color:var(--mute)}
+.kb10say{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius-pill);
+  background:none;color:var(--ink-2);font:600 12px/1 var(--font-text);cursor:pointer}
+.kb10say .i{width:15px;height:15px}
+.kb10say:hover{color:var(--ink);border-color:var(--border)}
+.kb10say[aria-pressed="true"]{background:var(--moss-soft);color:var(--ink);border-color:transparent}
+.kb10say:focus-visible,.kb10mic:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.kb10mic{flex:none;align-self:flex-end}
+.kb10mic.on{background:var(--clay-soft,var(--amber-soft));color:var(--clay,var(--amber));animation:kb10p 1.2s ease-in-out infinite}
+@keyframes kb10p{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--amber) 25%,transparent)}}
+.kb10c{display:inline-flex;align-items:center;gap:6px}
+.kb10c .i{width:15px;height:15px}
+#kbSug .kb10c[data-kb10="now"]{background:var(--moss-soft);color:var(--ink);border-color:transparent}
+@media(prefers-reduced-motion:reduce){.kb10mic.on{animation:none}}

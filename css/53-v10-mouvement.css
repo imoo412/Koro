@@ -1,0 +1,43 @@
+/* ==========================================================================
+   v10 · mouvement (repère du dock, entrée des cartes, rebonds) et scène d'ambiance
+   ========================================================================== */
+/* repère du dock : il glisse sous l'onglet actif */
+.dock10 #nav{position:relative!important}
+.d10ind{position:absolute;left:0;top:0;z-index:0;border-radius:22px;background:var(--moss-soft);pointer-events:none;opacity:0;
+  transition:transform 420ms cubic-bezier(.22,1,.36,1),width 420ms cubic-bezier(.22,1,.36,1),opacity 200ms var(--ease-out)}
+.dock10 #nav .nb,.dock10 .d10ses{position:relative;z-index:1}
+.dock10 #nav .nb[aria-selected="true"]{background:transparent!important}
+.dock10 #nav .nb[aria-selected="true"] .i{transform:translateY(-1px);transition:transform 300ms var(--ease-spring)}
+/* bouton Session : un anneau respire quand une session tourne ailleurs */
+.d10ses.run .d10dot{animation:mvbreath 3.2s ease-in-out infinite}
+@keyframes mvbreath{0%,100%{box-shadow:0 10px 24px -8px color-mix(in srgb,var(--moss) 70%,transparent),0 0 0 5px var(--bg),0 0 0 6px color-mix(in srgb,var(--moss) 0%,transparent)}
+  50%{box-shadow:0 10px 24px -8px color-mix(in srgb,var(--moss) 70%,transparent),0 0 0 5px var(--bg),0 0 0 11px color-mix(in srgb,var(--moss) 35%,transparent)}}
+/* entrée des cartes à l'ouverture d'un écran */
+.mvin>.card,.mvin .plgrid>.card,.mvin .grsubs>.card,.mvin .wbrow>.card,.mvin .grtop>.card,.mvin .hm-grid>.card{animation:mvup 520ms cubic-bezier(.22,1,.36,1) both}
+.mvin>.card:nth-child(2),.mvin .plgrid>.card:nth-child(2),.mvin .grsubs>.card:nth-child(2),.mvin .wbrow>.card:nth-child(2),.mvin .grtop>.card:nth-child(2),.mvin .hm-grid>.card:nth-child(2){animation-delay:50ms}
+.mvin>.card:nth-child(3),.mvin .plgrid>.card:nth-child(3),.mvin .grsubs>.card:nth-child(3),.mvin .hm-grid>.card:nth-child(3){animation-delay:100ms}
+.mvin>.card:nth-child(n+4),.mvin .plgrid>.card:nth-child(n+4),.mvin .grsubs>.card:nth-child(n+4),.mvin .hm-grid>.card:nth-child(n+4){animation-delay:150ms}
+@keyframes mvup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* humeur : rebond du visage choisi */
+.wbpick button.mvpop svg{animation:mvpop 460ms cubic-bezier(.3,1.6,.5,1)}
+@keyframes mvpop{0%{transform:scale(.85)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* chapitres cochés : le trait passe sur le texte */
+.plch span{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size 300ms var(--ease-out),color 300ms}
+.plch input:checked+span{text-decoration:none!important;background-size:100% 1.5px}
+/* palette et dialogues v10 : ouverture en fondu */
+.cmd10[open],.wbdlg[open]{animation:mvdlg 220ms cubic-bezier(.22,1,.36,1)}
+@keyframes mvdlg{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+.mkopts button,.wbpick button,.mkdoc{transition:transform 160ms var(--ease-out),background-color 160ms,border-color 160ms}
+.mkopts button:active,.mkdoc:active{transform:scale(.98)}
+.mkbar .mkt b.low{animation:mvlow 1.6s ease-in-out infinite}
+@keyframes mvlow{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.d10ind,.d10ses.run .d10dot,.mvin .card,.mvin>.card,.wbpick button.mvpop svg,.cmd10[open],.wbdlg[open],.mkbar .mkt b.low{animation:none!important;transition:none!important}}
+
+/* ---------- scène d'ambiance : remplace l'égaliseur ---------- */
+#amb #viz{display:none!important}
+.sc3w{position:relative;width:100%;height:clamp(220px,34vh,340px);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -30px #000;flex:none}
+.sc3w canvas{display:block;width:100%;height:100%}
+.sc3cap{position:absolute;left:18px;bottom:14px;margin:0;display:flex;flex-direction:column;gap:2px;font:700 20px/1.15 var(--font-display);color:#F2F4EC;text-shadow:0 1px 10px rgba(0,0,0,.45);letter-spacing:-.01em}
+html[dir="rtl"] .sc3cap{left:auto;right:18px}
+.sc3cap small{font:600 11.5px/1 var(--font-text);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sc3w.lt .sc3cap{color:#1D2833;text-shadow:none}
